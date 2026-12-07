@@ -47,8 +47,8 @@ def plot_training(history: list[dict], path: Path) -> None:
 def plot_timeline(ep: dict, s: dict, events: list[dict], cal, path: Path, title: str = "") -> None:
     f = s["frame_idx"]
     x = series(s, cal)
-    fig, axes = plt.subplots(4, 1, figsize=(10, 6.5), sharex=True,
-                             gridspec_kw={"height_ratios": [1.2, 1, 1, 0.6]})
+    fig, axes = plt.subplots(5, 1, figsize=(10, 7.5), sharex=True,
+                             gridspec_kw={"height_ratios": [1.2, 1, 1, 1, 0.6]})
     idx = np.linspace(0, len(ep["frames"]) - 1, 10).astype(int)
     axes[0].imshow(np.concatenate([ep["frames"][i] for i in idx], 1),
                    extent=(0, len(ep["frames"]), 0, len(ep["frames"]) / 10), aspect="auto")
@@ -61,8 +61,8 @@ def plot_timeline(ep: dict, s: dict, events: list[dict], cal, path: Path, title:
             ax.axhline(thr, color="#C44E52", lw=0.8, ls="--")
         ax.set_ylabel(lab, fontsize=8)
         ax.spines[["top", "right"]].set_visible(False)
-    axes[2].set_yscale("symlog", linthresh=1e-4)
-    for ax in axes[1:]:
+    axes[2].set_yscale("log")
+    for ax in axes[1:-1]:
         for lab in ep["labels"]:
             ax.axvspan(lab["start"], lab["end"], color=COLORS[lab["type"]], alpha=0.25, lw=0)
         for c in ep.get("cuts", []):

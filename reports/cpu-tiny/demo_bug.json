@@ -1,0 +1,31 @@
+{
+  "video": "runs/tiny/demo_bug.mp4",
+  "fps": 15.0,
+  "n_frames": 300,
+  "events": [
+    {
+      "start_frame": 59,
+      "end_frame": 98,
+      "start_s": 3.93,
+      "end_s": 6.53,
+      "signals": [
+        "stagnation"
+      ],
+      "severity": 4.333,
+      "confidence": 0.769,
+      "suspected": "freeze/soft-lock (screen stopped changing)"
+    }
+  ],
+  "ground_truth": [
+    {
+      "type": "freeze",
+      "start": 58,
+      "end": 99
+    },
+    {
+      "type": "softlock",
+      "start": 137,
+      "end": 181
+    }
+  ]
+}

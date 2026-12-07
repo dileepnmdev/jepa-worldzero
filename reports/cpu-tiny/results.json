@@ -1,0 +1,165 @@
+{
+  "results": {
+    "Pixel-difference baseline (no learning)": {
+      "recall": {
+        "freeze": 1.0,
+        "softlock": 0.05,
+        "teleport": 0.1,
+        "clipping": 1.0,
+        "missing_texture": 1.0,
+        "stutter": 0.25
+      },
+      "recall_all": 0.5666666666666667,
+      "precision": 0.883495145631068,
+      "false_alarms_per_min_clean": 0.44999999999999996,
+      "n_bugs": 120,
+      "n_events": 103
+    },
+    "Surprise only, no scene-cut suppression": {
+      "recall": {
+        "freeze": 0.6,
+        "softlock": 0.1,
+        "teleport": 0.5,
+        "clipping": 0.6,
+        "missing_texture": 1.0,
+        "stutter": 0.15
+      },
+      "recall_all": 0.49166666666666664,
+      "precision": 0.631578947368421,
+      "false_alarms_per_min_clean": 3.4499999999999997,
+      "n_bugs": 120,
+      "n_events": 133
+    },
+    "Surprise only": {
+      "recall": {
+        "freeze": 0.15,
+        "softlock": 0.0,
+        "teleport": 0.5,
+        "clipping": 0.55,
+        "missing_texture": 1.0,
+        "stutter": 0.15
+      },
+      "recall_all": 0.39166666666666666,
+      "precision": 0.9315068493150684,
+      "false_alarms_per_min_clean": 0.3,
+      "n_bugs": 120,
+      "n_events": 73
+    },
+    "Stagnation only": {
+      "recall": {
+        "freeze": 1.0,
+        "softlock": 0.0,
+        "teleport": 0.0,
+        "clipping": 0.0,
+        "missing_texture": 0.0,
+        "stutter": 0.0
+      },
+      "recall_all": 0.16666666666666666,
+      "precision": 0.9523809523809523,
+      "false_alarms_per_min_clean": 0.0,
+      "n_bugs": 120,
+      "n_events": 21
+    },
+    "Unresponsive only": {
+      "recall": {
+        "freeze": 0.0,
+        "softlock": 0.05,
+        "teleport": 0.0,
+        "clipping": 0.1,
+        "missing_texture": 0.05,
+        "stutter": 0.0
+      },
+      "recall_all": 0.03333333333333333,
+      "precision": 0.21739130434782608,
+      "false_alarms_per_min_clean": 1.3499999999999999,
+      "n_bugs": 120,
+      "n_events": 23
+    },
+    "Surprise + stagnation": {
+      "recall": {
+        "freeze": 1.0,
+        "softlock": 0.0,
+        "teleport": 0.5,
+        "clipping": 0.55,
+        "missing_texture": 1.0,
+        "stutter": 0.15
+      },
+      "recall_all": 0.5333333333333333,
+      "precision": 0.9340659340659341,
+      "false_alarms_per_min_clean": 0.3,
+      "n_bugs": 120,
+      "n_events": 91
+    },
+    "Full model (with input log)": {
+      "recall": {
+        "freeze": 1.0,
+        "softlock": 0.05,
+        "teleport": 0.5,
+        "clipping": 0.55,
+        "missing_texture": 1.0,
+        "stutter": 0.15
+      },
+      "recall_all": 0.5416666666666666,
+      "precision": 0.7876106194690266,
+      "false_alarms_per_min_clean": 1.65,
+      "n_bugs": 120,
+      "n_events": 113
+    },
+    "Full model, raw video (no input log)": {
+      "recall": {
+        "freeze": 1.0,
+        "softlock": 0.0,
+        "teleport": 0.5,
+        "clipping": 0.55,
+        "missing_texture": 1.0,
+        "stutter": 0.15
+      },
+      "recall_all": 0.5333333333333333,
+      "precision": 0.9340659340659341,
+      "false_alarms_per_min_clean": 0.3,
+      "n_bugs": 120,
+      "n_events": 91
+    }
+  },
+  "prediction": {
+    "pred_err": 0.005710800644010305,
+    "copy_last_err": 0.005799434147775173
+  },
+  "config": {
+    "seed": 0,
+    "out_dir": "runs/tiny",
+    "fps": 15,
+    "episode_len": 300,
+    "n_train": 160,
+    "n_val": 30,
+    "n_test_bug": 60,
+    "n_test_clean": 20,
+    "bugs_per_episode": 2,
+    "encoder": "tiny",
+    "latent_dim": 64,
+    "predictor": "conv",
+    "context": 2,
+    "hidden": 128,
+    "steps": 3000,
+    "batch_size": 128,
+    "lr": 0.0003,
+    "weight_decay": 0.0001,
+    "ema": 0.99,
+    "predictor_steps": 1500,
+    "action_dropout": 0.2,
+    "var_weight": 1.0,
+    "cov_weight": 0.04,
+    "log_every": 250,
+    "device": "cpu",
+    "quantile": 0.9995,
+    "merge_gap": 3,
+    "tolerance": 3,
+    "cut_threshold": 0.2,
+    "calib_cut_threshold": 0.05,
+    "unresp_window": 6,
+    "stagnation_min_len": 6,
+    "vjepa_model": "facebook/vjepa2-vitl-fpc64-256",
+    "vjepa_clip_frames": 16
+  },
+  "runtime_s": 1234.9367175102234
+}

@@ -20,12 +20,17 @@ scripts needed.
 
 | Signal | Definition | Catches |
 |---|---|---|
-| **Surprise** | `1 - cos(ẑ_t, z_t)` | teleports, clipping, broken visuals |
-| **Stagnation** | long runs of latent velocity `1 - cos(z_{t-1}, z_t)` ≈ 0 | freezes, hangs |
+| **Surprise** | per-patch prediction error, standardised per screen location on clean footage, top-2 patches | teleports, clipping, broken visuals |
+| **Stagnation** | long runs where no patch latent changes | freezes, hangs |
 | **Unresponsive** | outcome matches the model's "no input" prediction better than its "with input" prediction, although a key was pressed | input-ignored soft-locks |
 
+* **Spatial latents.** Like V-JEPA's patch tokens, the model keeps a feature grid instead of one
+  vector per frame, so a 4×6-pixel character is not averaged away.
 * **False alarms are the enemy.** Thresholds are calibrated per game on clean footage, and frames
   around scene cuts (level loads, camera cuts) are suppressed.
+* **Two-stage training.** Stage 1 trains encoder + predictor JEPA-style (EMA target encoder,
+  VICReg anti-collapse). Stage 2 freezes the encoder and fine-tunes the predictor on cached latents,
+  which is also exactly the V-JEPA 2 recipe.
 
 ## Architecture
 
@@ -46,7 +51,8 @@ jepa_worldzero/
   data/       episode recorder (frames + actions + labels), .npz storage, ffmpeg video I/O
   bugs/       6 synthetic bug types with ground-truth frame intervals
   encoders/   TinyEncoder (CPU, trained JEPA-style) · VJEPA2Encoder (frozen, Hugging Face)
-  models/     action-conditioned predictors (MLP, causal Transformer)
+              both output an 8×8 grid of patch features per 2-frame tubelet
+  models/     action-conditioned predictors on patch grids (conv, spatial Transformer)
   scoring/    signals, per-game calibration, scene-cut suppression, event merging
   eval/       per-bug-type recall, precision, false alarms/min, plots, markdown report
   pipeline.py simulate -> train -> calibrate -> evaluate -> report
@@ -92,7 +98,35 @@ jwz run --config configs/gpu_vjepa2.yaml
 
 ## Current results
 
-RESULTS_PLACEHOLDER
+CPU run of `configs/tiny.yaml` (21 min on 4 CPU cores): 160 clean training episodes, 60 test
+episodes with 2 injected bugs each (120 bugs), 20 clean test episodes for the false-alarm rate.
+Thresholds are calibrated on separate clean footage, never on test data. Full report:
+[`reports/cpu-tiny/REPORT.md`](reports/cpu-tiny/REPORT.md).
+
+| Detector | freeze | softlock | teleport | clipping | missing_texture | stutter | **All** | Precision | False alarms/min |
+|---|---|---|---|---|---|---|---|---|---|
+| Pixel-difference baseline (no learning) | 100% | 5% | 10% | 100% | 100% | 25% | **57%** | 88% | 0.45 |
+| Surprise only | 15% | 0% | 50% | 55% | 100% | 15% | **39%** | 93% | 0.30 |
+| Stagnation only | 100% | 0% | 0% | 0% | 0% | 0% | **17%** | 95% | 0.00 |
+| Surprise + stagnation | 100% | 0% | 50% | 55% | 100% | 15% | **53%** | 93% | 0.30 |
+| Full model (with input log) | 100% | 5% | 50% | 55% | 100% | 15% | **54%** | 79% | 1.65 |
+| Full model, raw video (no input log) | 100% | 0% | 50% | 55% | 100% | 15% | **53%** | 93% | 0.30 |
+
+**What this shows, honestly:**
+
+* **Works:** freezes (100%) and missing textures (100%) at 0.3 false alarms per minute, with 93% precision.
+  The learned model catches **teleports far better than pixel differencing (50% vs 10%)**.
+  Stagnation and scene-cut suppression clearly earn their place.
+* **Not yet:** soft-locks (~0–5%), stutter (15%) and clipping (55%, where the naive pixel baseline gets 100%).
+  Overall the tiny model (53%) is **not yet better than the pixel baseline (57%)** on this simple simulator.
+* **Why:** the tiny CPU encoder only beats "assume nothing changes" by ~2% in prediction error
+  (0.0057 vs 0.0058), so it has learned little of the player's dynamics.
+  Soft-locks need exactly that: knowing that a pressed key *should* have moved the player.
+* **Next:** run the frozen V-JEPA 2 encoder on GPU (notebook), then a longer/larger tiny run and
+  multi-step prediction to force real dynamics learning.
+
+![timeline](reports/cpu-tiny/timeline_1.png)
+
 
 ## Limitations
 
