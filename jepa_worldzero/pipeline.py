@@ -155,7 +155,7 @@ def run(cfg: Config, log=print) -> dict:
     log("[6/6] writing report")
     plot_training(history, out / "training.png")
     timelines = []
-    for i in range(3):
+    for i in range(min(3, len(bug))):
         fn = f"timeline_{i}.png"
         types = ", ".join(lab["type"] for lab in bug[i]["labels"])
         plot_timeline(bug[i], s_bug[i], full_events[i], cal, out / fn, f"Test episode {i}: injected {types}")

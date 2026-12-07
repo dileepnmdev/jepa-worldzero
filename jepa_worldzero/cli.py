@@ -36,7 +36,8 @@ def main(argv: list[str] | None = None) -> None:
         from .config import load_config
         from .pipeline import run
 
-        run(load_config(a.config, steps=a.steps, out_dir=a.out_dir, device=a.device))
+        run(load_config(a.config, steps=a.steps, out_dir=a.out_dir, device=a.device),
+            log=lambda msg: print(msg, flush=True))
     elif a.cmd == "simulate":
         from .data.episodes import make_split, save_episode
 
