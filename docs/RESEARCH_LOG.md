@@ -129,4 +129,8 @@ Newest entries at the bottom. Each entry: date/time (UTC), step, what was done, 
 * **Doubts:** the toast, popup and carousel never appear in clean sessions, so "surprise" may just be noticing
   "something new is on screen". A simple "never-seen-before screen region" check might do as well. UNVERIFIED.
   10 test sessions per trap, so each number moves in steps of 10 points.
-* Reviewer: full re-run from scratch in progress at commit time; result to be added below.
+* Reviewer: re-ran the full script from scratch (training included) into a separate folder: every results table
+  and the prediction error are identical. `pytest`: 10 passed.
+* **Next: step 5 (improve or stop). Suggested first improvement: re-record with a stuck agent that rarely repeats
+  the same click, so the action-repetition baseline is not inflated; second: a "never-seen-before screen region"
+  baseline to test whether "surprise" is more than novelty detection.**
