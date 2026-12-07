@@ -1,0 +1,13 @@
+# GPU run with the frozen V-JEPA 2 ViT-L encoder (Colab / rented GPU).
+# Untested in the CPU build environment.
+out_dir: runs/vjepa2
+encoder: vjepa2
+latent_dim: 1024
+predictor: transformer
+context: 4
+hidden: 1024
+steps: 8000
+batch_size: 256
+device: cuda
+vjepa_model: facebook/vjepa2-vitl-fpc64-256
+vjepa_clip_frames: 16

@@ -1,0 +1,7 @@
+# CPU end-to-end run with the small trainable encoder (minutes on a laptop).
+out_dir: runs/tiny
+encoder: tiny
+predictor: mlp
+context: 2
+steps: 3000
+batch_size: 128

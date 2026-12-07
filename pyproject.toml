@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "jepa-worldzero"
+version = "0.1.0"
+description = "Action-conditioned JEPA world model for automated game QA: flags soft-locks, freezes, clipping and visual glitches in gameplay recordings."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "Apache-2.0" }
+dependencies = ["numpy>=1.24", "torch>=2.1", "pyyaml>=6", "matplotlib>=3.7"]
+
+[project.optional-dependencies]
+vjepa2 = ["transformers>=4.53", "accelerate"]
+dev = ["pytest>=7"]
+
+[project.scripts]
+jwz = "jepa_worldzero.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["jepa_worldzero*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
