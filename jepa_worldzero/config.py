@@ -23,10 +23,10 @@ class Config:
 
     # --- model ---
     encoder: str = "tiny"    # tiny | vjepa2
-    latent_dim: int = 128
-    predictor: str = "mlp"   # mlp | transformer
+    latent_dim: int = 64      # channels per patch
+    predictor: str = "conv"  # conv | transformer
     context: int = 2         # number of past latents the predictor sees
-    hidden: int = 512
+    hidden: int = 128
 
     # --- training ---
     steps: int = 3000
@@ -34,6 +34,7 @@ class Config:
     lr: float = 3e-4
     weight_decay: float = 1e-4
     ema: float = 0.99
+    predictor_steps: int = 1500   # stage 2: predictor fine-tune on frozen encoder latents
     action_dropout: float = 0.2   # replace actions by UNKNOWN so raw videos can be scored
     var_weight: float = 1.0
     cov_weight: float = 0.04
@@ -44,7 +45,8 @@ class Config:
     quantile: float = 0.9995
     merge_gap: int = 3
     tolerance: int = 3
-    cut_threshold: float = 0.5
+    cut_threshold: float = 0.2        # scene-cut suppression at detection time
+    calib_cut_threshold: float = 0.05  # stricter exclusion on clean calibration footage
     unresp_window: int = 6
     stagnation_min_len: int = 6
 

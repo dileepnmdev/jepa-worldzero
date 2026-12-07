@@ -6,8 +6,9 @@ UNTESTED in the CPU build environment: written against the documented
 verify shapes before trusting results.
 
 Video is cut into clips of ``clip_frames``; each clip yields
-``clip_frames // tubelet_size`` latents, one per 2-frame tubelet, obtained by
-mean-pooling the patch tokens of that tubelet.
+``clip_frames // tubelet_size`` latents, one per 2-frame tubelet. Each latent is
+the tubelet's grid of patch tokens [D, h, w] (16x16 patches at 256 px), average
+pooled to ``grid`` x ``grid`` to keep the predictor light.
 """
 from __future__ import annotations
 
@@ -17,14 +18,14 @@ import torch
 
 class VJEPA2Encoder:
     def __init__(self, model_id: str = "facebook/vjepa2-vitl-fpc64-256", device: str = "cuda",
-                 clip_frames: int = 16, dtype: torch.dtype = torch.float16):
+                 clip_frames: int = 16, dtype: torch.dtype = torch.float16, grid: int = 8):
         from transformers import AutoModel, AutoVideoProcessor
 
         self.processor = AutoVideoProcessor.from_pretrained(model_id)
         self.model = AutoModel.from_pretrained(model_id, torch_dtype=dtype).to(device).eval()
         for p in self.model.parameters():
             p.requires_grad_(False)
-        self.device, self.clip_frames = device, clip_frames
+        self.device, self.clip_frames, self.grid = device, clip_frames, grid
         self.tubelet = int(getattr(self.model.config, "tubelet_size", 2))
         self.dim = int(self.model.config.hidden_size)
         if clip_frames % self.tubelet:
@@ -43,8 +44,12 @@ class VJEPA2Encoder:
             clip = frames[c * self.clip_frames:(c + 1) * self.clip_frames]  # [F, H, W, 3]
             inputs = self.processor(clip, return_tensors="pt").to(self.device)
             feats = self.model.get_vision_features(**inputs)  # [1, tokens, D], time-major tokens
-            feats = feats.float().reshape(1, per_clip, -1, feats.shape[-1]).mean(2)
-            out.append(feats[0].cpu())
+            D = feats.shape[-1]
+            side = int(round((feats.shape[1] // per_clip) ** 0.5))
+            g = feats.float().reshape(per_clip, side, side, D).permute(0, 3, 1, 2)  # [t, D, side, side]
+            if side != self.grid:
+                g = torch.nn.functional.adaptive_avg_pool2d(g, self.grid)
+            out.append(g.cpu())
         Z = torch.cat(out).numpy().astype(np.float32)
         frame_idx = np.arange(len(Z)) * self.tubelet + (self.tubelet - 1)
         keep = frame_idx < T

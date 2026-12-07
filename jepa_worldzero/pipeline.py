@@ -87,24 +87,30 @@ def run(cfg: Config, log=print) -> dict:
     data = build_data(cfg)
 
     log(f"[2/6] training ({cfg.encoder} encoder, {cfg.predictor} predictor)")
+    init_pred = None
     if cfg.encoder == "tiny":
-        encoder, pred, history = train_tiny_jepa(cfg, data["train"], data["val"], log)
+        encoder, init_pred, history = train_tiny_jepa(cfg, data["train"], data["val"], log)
+        log(f"      stage 2: predictor fine-tune on frozen encoder latents ({cfg.predictor_steps} steps)")
     else:
-        encoder = load_encoder(cfg)
-        lat = []
-        for ep in data["train"]:
-            Z, fidx = encoder.encode_episode(ep["frames"])
-            lat.append((Z, ep["actions"][fidx]))
-        pred, history = train_predictor_frozen(cfg, lat, log)
+        encoder, history = load_encoder(cfg), []
+    lat = []
+    for ep in data["train"]:
+        Z, fidx = encoder.encode_episode(ep["frames"])
+        lat.append((Z, ep["actions"][fidx]))
+    pred, hist2 = train_predictor_frozen(cfg, lat, log, init=init_pred,
+                                         steps=cfg.predictor_steps if cfg.encoder == "tiny" else cfg.steps)
+    del lat
+    log(f"      after stage 2: {evaluate_prediction(encoder, pred, data['val'][:8], cfg.context, cfg.device)}")
 
     log("[3/6] calibrating thresholds on clean footage")
     K = cfg.context
     val_s = [score_frames(cfg, encoder, pred, e["frames"], e["actions"]) for e in data["val"]]
-    cal = calibrate(val_s, cfg.quantile, cfg.cut_threshold, K, cfg.stagnation_min_len)
+    cal = calibrate(val_s, cfg.quantile, cfg.cut_threshold, K, cfg.stagnation_min_len, cfg.calib_cut_threshold)
     pix_cal = calibrate([pixel_baseline_scores(e["frames"]) for e in data["val"]], cfg.quantile,
-                        cfg.cut_threshold, 1, cfg.stagnation_min_len)
+                        cfg.cut_threshold, 1, cfg.stagnation_min_len, cfg.calib_cut_threshold)
     save_checkpoint(out / "checkpoint.pt", cfg, encoder, pred, cal)
-    log(f"      {cal}")
+    log(f"      surprise>{cal.surprise:.2f}  velocity<{cal.velocity:.2e} for >={cal.stagnation_len} steps  "
+        f"unresponsive>{cal.unresponsive:.2e}")
 
     log("[4/6] scoring test episodes")
     bug = data["test_bug"]; clean = data["test_clean"]

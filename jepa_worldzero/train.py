@@ -18,11 +18,14 @@ import torch.nn.functional as F
 
 from .config import Config
 from .encoders.tiny import TinyEncoder, TinyEncoderNet
+from .latent import map_error, norm_channels_t
 from .models.predictor import build_predictor
 from .sim.platformer import NOOP, UNKNOWN
 
 
 def _vicreg(z: torch.Tensor) -> tuple[torch.Tensor, torch.Tensor]:
+    """z: [B, K, D, h, w] -> treat every patch vector as a sample."""
+    z = z.transpose(2, -1).reshape(-1, z.shape[2])
     std = torch.sqrt(z.var(0) + 1e-4)
     var = F.relu(1.0 - std).mean()
     zc = z - z.mean(0)
@@ -40,33 +43,31 @@ def _drop_actions(a: torch.Tensor, p: float, gen: torch.Generator) -> torch.Tens
 
 @torch.no_grad()
 def predict_all(pred: torch.nn.Module, Z: np.ndarray, A: np.ndarray, K: int,
-                last_action: int | None = None, device: str = "cpu") -> np.ndarray:
-    """Predict z_i from (z_{i-K..i-1}, a_{i-K..i-1}) for every i >= K. Returns [N-K, D]."""
+                last_action: int | None = None, device: str = "cpu", batch: int = 256) -> np.ndarray:
+    """Predict z_i from (z_{i-K..i-1}, a_{i-K..i-1}) for every i >= K. Returns [N-K, D, h, w]."""
     N = len(Z)
     idx = np.arange(K, N)[:, None] + np.arange(-K, 0)[None]
-    z = torch.as_tensor(Z[idx], device=device)
-    a = torch.as_tensor(A[idx], device=device).long()
-    if last_action is not None:
-        a[:, -1] = last_action
-    return pred(z, a).cpu().numpy()
-
-
-def cosine_error(a: np.ndarray, b: np.ndarray) -> np.ndarray:
-    a = a / (np.linalg.norm(a, axis=-1, keepdims=True) + 1e-8)
-    b = b / (np.linalg.norm(b, axis=-1, keepdims=True) + 1e-8)
-    return 1.0 - (a * b).sum(-1)
+    out = []
+    for i in range(0, len(idx), batch):
+        j = idx[i:i + batch]
+        z = torch.as_tensor(Z[j], device=device)
+        a = torch.as_tensor(A[j], device=device).long()
+        if last_action is not None:
+            a[:, -1] = last_action
+        out.append(pred(z, a).cpu().numpy())
+    return np.concatenate(out) if out else np.zeros((0,) + Z.shape[1:], np.float32)
 
 
 def evaluate_prediction(encoder, pred, episodes: list[dict], K: int, device: str = "cpu") -> dict:
-    """Mean cosine error of the predictor vs a copy-last-latent baseline."""
+    """Mean per-patch prediction error of the world model vs a copy-last-latent baseline."""
     pred.eval()
     errs, base = [], []
     for ep in episodes:
         Z, fidx = encoder.encode_episode(ep["frames"])
         A = ep["actions"][fidx]
         zh = predict_all(pred, Z, A, K, device=device)
-        errs.append(cosine_error(zh, Z[K:]))
-        base.append(cosine_error(Z[K - 1:-1], Z[K:]))
+        errs.append(map_error(zh, Z[K:]).ravel())
+        base.append(map_error(Z[K - 1:-1], Z[K:]).ravel())
     return {"pred_err": float(np.mean(np.concatenate(errs))), "copy_last_err": float(np.mean(np.concatenate(base)))}
 
 
@@ -96,15 +97,16 @@ def train_tiny_jepa(cfg: Config, train_eps: list[dict], val_eps: list[dict],
         x = clip.permute(0, 1, 4, 2, 3).float().div_(255).to(dev)
         pairs = torch.cat([x[:, :-1], x[:, 1:]], 2)  # [B, K+1, 6, H, W]: z_{t-K+1} .. z_{t+1}
         B = pairs.shape[0]
-        z_ctx = online(pairs[:, :K].flatten(0, 1)).view(B, K, D)
+        z_ctx = online(pairs[:, :K].flatten(0, 1))
+        z_ctx = z_ctx.view(B, K, *z_ctx.shape[1:])
         with torch.no_grad():
             z_tgt = target(pairs[:, K])
         a = actions[e[:, None], t[:, None] + torch.arange(-K + 1, 1)]
         a = _drop_actions(a, cfg.action_dropout, gen).to(dev)
         z_hat = pred(z_ctx, a)
 
-        l_pred = (1 - F.cosine_similarity(z_hat, z_tgt, dim=-1)).mean()
-        l_var, l_cov = _vicreg(z_ctx.flatten(0, 1))
+        l_pred = F.mse_loss(norm_channels_t(z_hat), norm_channels_t(z_tgt))
+        l_var, l_cov = _vicreg(z_ctx)
         loss = l_pred + cfg.var_weight * l_var + cfg.cov_weight * l_cov
         opt.zero_grad(set_to_none=True)
         loss.backward()
@@ -126,32 +128,37 @@ def train_tiny_jepa(cfg: Config, train_eps: list[dict], val_eps: list[dict],
 
 
 def train_predictor_frozen(cfg: Config, latents: list[tuple[np.ndarray, np.ndarray]],
-                           log: Callable[[str], None] = print) -> tuple[torch.nn.Module, list[dict]]:
-    """Train only the predictor on cached (Z, A) sequences from a frozen encoder."""
+                           log: Callable[[str], None] = print, init: torch.nn.Module | None = None,
+                           steps: int | None = None) -> tuple[torch.nn.Module, list[dict]]:
+    """Train (or fine-tune ``init``) the predictor on cached (Z, A) sequences of a frozen encoder."""
     torch.manual_seed(cfg.seed)
-    gen = torch.Generator().manual_seed(cfg.seed)
+    gen = torch.Generator().manual_seed(cfg.seed + 1)
     dev, K = cfg.device, cfg.context
-    D = latents[0][0].shape[1]
-    pred = build_predictor(cfg.predictor, D, K, cfg.hidden).to(dev)
+    steps = steps or cfg.steps
+    D = latents[0][0].shape[1]  # latents: [N, D, h, w]
+    pred = init if init is not None else build_predictor(cfg.predictor, D, K, cfg.hidden)
+    pred = pred.to(dev).train()
     opt = torch.optim.AdamW(pred.parameters(), lr=cfg.lr, weight_decay=cfg.weight_decay)
+    sched = torch.optim.lr_scheduler.OneCycleLR(opt, cfg.lr, total_steps=steps, pct_start=0.05)
+    lengths = torch.tensor([len(z) for z, _ in latents])
     Zs = [torch.as_tensor(z) for z, _ in latents]
     As = [torch.as_tensor(a).long() for _, a in latents]
+    offs = torch.arange(-K, 0)
     history = []
-    for step in range(1, cfg.steps + 1):
-        z_b, a_b, y_b = [], [], []
-        for _ in range(cfg.batch_size):
-            i = int(torch.randint(0, len(Zs), (1,), generator=gen))
-            t = int(torch.randint(K, len(Zs[i]), (1,), generator=gen))
-            z_b.append(Zs[i][t - K:t]); a_b.append(As[i][t - K:t]); y_b.append(Zs[i][t])
-        z, a, y = torch.stack(z_b).to(dev), torch.stack(a_b), torch.stack(y_b).to(dev)
+    for step in range(1, steps + 1):
+        ei = torch.randint(0, len(Zs), (cfg.batch_size,), generator=gen)
+        ti = (torch.rand(cfg.batch_size, generator=gen) * (lengths[ei] - K)).long() + K
+        z = torch.stack([Zs[e][t + offs] for e, t in zip(ei.tolist(), ti.tolist())]).to(dev)
+        a = torch.stack([As[e][t + offs] for e, t in zip(ei.tolist(), ti.tolist())])
+        y = torch.stack([Zs[e][t] for e, t in zip(ei.tolist(), ti.tolist())]).to(dev)
         a = _drop_actions(a, cfg.action_dropout, gen).to(dev)
-        loss = (1 - F.cosine_similarity(pred(z, a), y, dim=-1)).mean()
-        opt.zero_grad(set_to_none=True); loss.backward(); opt.step()
-        if step % cfg.log_every == 0 or step == cfg.steps:
+        loss = F.mse_loss(norm_channels_t(pred(z, a)), norm_channels_t(y))
+        opt.zero_grad(set_to_none=True); loss.backward(); opt.step(); sched.step()
+        if step % cfg.log_every == 0 or step == steps:
             history.append({"step": step, "pred": loss.item()})
-            log(f"step {step:5d} pred {loss.item():.4f}")
+            log(f"      predictor step {step:5d} loss {loss.item():.4f}")
     pred.eval()
     return pred, history
 
 
-__all__ = ["train_tiny_jepa", "train_predictor_frozen", "predict_all", "cosine_error", "evaluate_prediction", "NOOP"]
+__all__ = ["train_tiny_jepa", "train_predictor_frozen", "predict_all", "evaluate_prediction", "NOOP"]

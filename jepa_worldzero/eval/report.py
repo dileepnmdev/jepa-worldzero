@@ -11,6 +11,7 @@ import matplotlib.pyplot as plt  # noqa: E402
 import numpy as np  # noqa: E402
 
 from ..bugs.inject import BUG_TYPES  # noqa: E402
+from ..scoring.scorer import series  # noqa: E402
 
 COLORS = {"freeze": "#4C72B0", "softlock": "#DD8452", "teleport": "#55A868", "clipping": "#C44E52",
           "missing_texture": "#8172B3", "stutter": "#937860"}
@@ -38,23 +39,24 @@ def plot_training(history: list[dict], path: Path) -> None:
     fig, ax = plt.subplots(figsize=(6, 3.2))
     ax.plot(s, [h["pred_err"] for h in history], label="world model (validation)")
     ax.plot(s, [h["copy_last_err"] for h in history], "--", label="copy-last-latent baseline")
-    ax.set_xlabel("training step"); ax.set_ylabel("cosine prediction error"); ax.set_yscale("log")
+    ax.set_xlabel("training step"); ax.set_ylabel("per-patch prediction error"); ax.set_yscale("log")
     ax.legend(frameon=False); ax.spines[["top", "right"]].set_visible(False)
     fig.tight_layout(); fig.savefig(path, dpi=130); plt.close(fig)
 
 
 def plot_timeline(ep: dict, s: dict, events: list[dict], cal, path: Path, title: str = "") -> None:
     f = s["frame_idx"]
+    x = series(s, cal)
     fig, axes = plt.subplots(4, 1, figsize=(10, 6.5), sharex=True,
                              gridspec_kw={"height_ratios": [1.2, 1, 1, 0.6]})
     idx = np.linspace(0, len(ep["frames"]) - 1, 10).astype(int)
     axes[0].imshow(np.concatenate([ep["frames"][i] for i in idx], 1),
                    extent=(0, len(ep["frames"]), 0, len(ep["frames"]) / 10), aspect="auto")
     axes[0].set_yticks([]); axes[0].set_title(title, loc="left", fontsize=10)
-    panels = [("surprise", cal.surprise, "surprise"), ("velocity", cal.velocity, "latent velocity"),
+    panels = [("surprise", cal.surprise, "surprise (z)"), ("velocity", cal.velocity, "latent velocity"),
               ("unresponsive", cal.unresponsive, "input ignored")]
     for ax, (k, thr, lab) in zip(axes[1:], panels):
-        ax.plot(f, s[k], lw=1, color="#333")
+        ax.plot(f, x[k], lw=1, color="#333")
         if np.isfinite(thr):
             ax.axhline(thr, color="#C44E52", lw=0.8, ls="--")
         ax.set_ylabel(lab, fontsize=8)
@@ -89,7 +91,7 @@ def write_report(out: Path, cfg, results: dict, pred_eval: dict, cal, history: l
         "",
         "## World-model prediction quality (clean test footage)",
         "",
-        f"* Cosine prediction error of the world model: **{pred_eval['pred_err']:.4f}**",
+        f"* Per-patch prediction error of the world model: **{pred_eval['pred_err']:.4f}**",
         f"* Copy-last-latent baseline (assume nothing changes): {pred_eval['copy_last_err']:.4f}",
         "",
         "## Bug detection (recall per bug type)",
@@ -103,7 +105,7 @@ def write_report(out: Path, cfg, results: dict, pred_eval: dict, cal, history: l
         "## Calibrated thresholds",
         "",
         "```json",
-        json.dumps(cal.to_dict(), indent=2),
+        json.dumps({k: v for k, v in cal.to_dict().items() if not k.startswith("err_")}, indent=2),
         "```",
         "",
         "## Plots",

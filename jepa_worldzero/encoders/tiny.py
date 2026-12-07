@@ -1,7 +1,10 @@
 """Small CNN encoder trained JEPA-style on CPU.
 
-Each latent z_t encodes a 2-frame "tubelet" (x_{t-1}, x_t) stacked on channels,
-so it carries motion, mirroring V-JEPA 2's 2-frame tubelets.
+Each latent encodes a 2-frame "tubelet" (x_{t-1}, x_t) stacked on channels, so it
+carries motion, mirroring V-JEPA 2's 2-frame tubelets. The output is a spatial
+grid of patch features [D, 8, 8] (one per 8x8-pixel patch), like V-JEPA's patch
+tokens: small objects such as the player stay visible instead of being averaged
+away in one global vector.
 """
 from __future__ import annotations
 
@@ -11,17 +14,21 @@ from torch import nn
 
 
 class TinyEncoderNet(nn.Module):
-    def __init__(self, dim: int = 128, in_frames: int = 2):
+    def __init__(self, dim: int = 64, in_frames: int = 2):
         super().__init__()
 
-        def block(i, o):
+        def down(i, o):
             return nn.Sequential(nn.Conv2d(i, o, 4, 2, 1), nn.GroupNorm(8, o), nn.GELU())
 
-        self.conv = nn.Sequential(block(3 * in_frames, 32), block(32, 64), block(64, 128), block(128, 128))
-        self.head = nn.Sequential(nn.Flatten(), nn.Linear(128 * 4 * 4, dim))
+        self.dim = dim
+        self.conv = nn.Sequential(
+            down(3 * in_frames, 32), down(32, 64), down(64, 128),           # 64 -> 8
+            nn.Conv2d(128, 128, 3, 1, 1), nn.GroupNorm(8, 128), nn.GELU(),  # local context
+            nn.Conv2d(128, dim, 1),
+        )
 
-    def forward(self, x: torch.Tensor) -> torch.Tensor:  # x: [B, 6, 64, 64] in [0, 1]
-        return self.head(self.conv(x))
+    def forward(self, x: torch.Tensor) -> torch.Tensor:  # [B, 6, 64, 64] -> [B, D, 8, 8]
+        return self.conv(x)
 
 
 def to_tensor(frames: np.ndarray | torch.Tensor) -> torch.Tensor:
@@ -39,7 +46,7 @@ def pair_frames(x: torch.Tensor) -> torch.Tensor:
 class TinyEncoder:
     def __init__(self, net: TinyEncoderNet, device: str = "cpu"):
         self.net, self.device = net.to(device).eval(), device
-        self.dim = net.head[-1].out_features
+        self.dim = net.dim
 
     @torch.no_grad()
     def encode_episode(self, frames: np.ndarray, batch: int = 512) -> tuple[np.ndarray, np.ndarray]:

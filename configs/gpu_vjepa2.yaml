@@ -5,7 +5,7 @@ encoder: vjepa2
 latent_dim: 1024
 predictor: transformer
 context: 4
-hidden: 1024
+hidden: 256
 steps: 8000
 batch_size: 256
 device: cuda
