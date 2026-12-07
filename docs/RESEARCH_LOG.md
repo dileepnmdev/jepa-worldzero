@@ -61,3 +61,35 @@ Newest entries at the bottom. Each entry: date/time (UTC), step, what was done, 
 * Reviewer: re-ran `dataset_stats.py` (identical output) and `pytest` (10 passed). Recording timing is
   not bit-for-bit reproducible (browser timing), so re-recording gives similar, not identical, data.
 * **Next: step 3 (simple baselines: screen-hash stagnation and action repetition).**
+
+## 2026-12-07 18:40 UTC: step 3 done (simple baselines) [trial 2, run 2]
+
+* `agentsim/common.py`: fixed data split used by every later step (clean 0–89 train, 90–119
+  calibrate, 120–149 clean test for false alarms; trap 150–209 test), event matching (tolerance 1 step)
+  and the results table. `agentsim/baselines.py`: screen-hash stagnation, action repetition, both
+  combined, a bias check, and a full parameter grid.
+* Command: `PYTHONPATH=.:agentsim python agentsim/baselines.py runs/agent_npz runs/agent_raw reports/agent-baselines`
+  (tables in `reports/agent-baselines/baselines.md`, numbers in `baselines.json`). 10 test episodes per trap,
+  so each recall number moves in steps of 10 points.
+
+| Detector | dead_button | blocking_modal | infinite_spinner | silent_fail_toast | bounce_back | busy_but_stuck | All | Hard 3 | Precision | False alarms /100 steps |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Screen-hash (h=2, N=3) | 100% | 100% | 90% | 50% | 90% | 20% | 75% | 53% | 77% | 0.58 |
+| Action repetition (k=3, W=4) | 70% | 80% | 80% | 70% | 70% | 70% | 73% | 70% | 98% | 0.00 |
+| Both combined | 100% | 100% | 90% | 90% | 100% | 90% | 95% | 93% | 81% | 0.58 |
+| Best grid setting (repeat k=2, W=3), picked on test | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 82% | 0.67 |
+
+* **What this means:** the screen-only baseline behaves as expected (fails on busy_but_stuck 20% and
+  silent_fail_toast 50%). But the action-repetition baseline is very strong, because our scripted stuck agent
+  retries the same click about half the time (immediate repeated clicks: 0.0 per 100 steps in clean test episodes vs 5.5 in trap episodes). Removing Escape/Close
+  clicks barely changes it (72% vs 73%), so the bias is the **retries**, not those two actions.
+* **Consequence for the plan:** on this dataset the step-5 bar ("beat both baselines on hard cases by ≥15
+  points") cannot be met against the combined baseline (93% on hard cases). Two fair comparisons remain:
+  (a) world model vs the screen-only baseline (53% on hard cases), both seeing only the screen;
+  (b) re-record with a harder agent that rarely repeats itself while stuck (varies targets, scrolls,
+  types), which is what real LLM agents often do. Recommend doing (b) before claiming anything.
+* Reviewer: re-ran the script twice (identical output, md5 match); `pytest` 10 passed. The "best grid setting" row is
+  tuned on the test set and is an optimistic upper bound only. UNVERIFIED: whether real computer-use
+  agents repeat actions as often as our scripted one; no real-agent data yet.
+* **Next: step 4 (world model on agent sessions), reported against the screen-only baseline and, separately,
+  with action input; then consider re-recording with a less repetitive stuck agent.**
