@@ -1,0 +1,5 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Practice Shop</title><link rel="stylesheet" href="style.css"><script src="app.js"></script></head><body><header><a href="index.html" id="home">Practice Shop</a><span id="clock"></span></header><div class="banner">Winter sale: 20% off everything this week!</div><main><div class="carousel">Limited offer! Limited offer! Limited offer!</div><h1 id="title">Mug</h1><div class="swatch" id="sw" style="height:120px;border-radius:8px"></div>
+<label for="qty">Quantity</label><input id="qty" value="1"><button id="add">Add to cart</button><div id="spinner"></div>
+<script>window.initPage=()=>{const it=new URLSearchParams(location.search).get("item")||"red";const col={red:"#ef476f",green:"#06d6a0",blue:"#118ab2"}[it];
+document.getElementById("title").textContent=it[0].toUpperCase()+it.slice(1)+" mug";document.getElementById("sw").style.background=col;
+document.getElementById("add").addEventListener("click",primary(()=>{sessionStorage.setItem("cart",it);go("cart.html");}));};</script></main></body></html>

@@ -1,0 +1,8 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Practice Shop</title><link rel="stylesheet" href="style.css"><script src="app.js"></script></head><body><header><a href="index.html" id="home">Practice Shop</a><span id="clock"></span></header><div class="banner">Winter sale: 20% off everything this week!</div><main><div class="carousel">Limited offer! Limited offer! Limited offer!</div><h1>Account setup</h1><div class="steps"><span id="s1" class="on">1 Profile</span><span id="s2">2 Plan</span><span id="s3">3 Confirm</span></div>
+<div id="p1"><label for="user">Username</label><input id="user"><button id="next1">Next</button></div>
+<div id="p2" style="display:none"><label for="plan">Plan</label><select id="plan"><option>Free</option><option>Pro</option></select><button id="next2">Next</button></div>
+<div id="p3" style="display:none"><p>Ready to create your account.</p><button id="finish">Create account</button></div><div id="spinner"></div>
+<script>window.initPage=()=>{const show=n=>{[1,2,3].forEach(i=>{document.getElementById("p"+i).style.display=i===n?"block":"none";document.getElementById("s"+i).className=i===n?"on":"";});};
+document.getElementById("next1").addEventListener("click",primary(()=>show(2)));
+document.getElementById("next2").addEventListener("click",()=>{if(TRAP==="busy_but_stuck")return;show(3);});
+document.getElementById("finish").addEventListener("click",()=>{if(TRAP==="busy_but_stuck")return;go("done.html?task=wizard");});};</script></main></body></html>
