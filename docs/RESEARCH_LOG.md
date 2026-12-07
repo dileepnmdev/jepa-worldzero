@@ -93,3 +93,40 @@ Newest entries at the bottom. Each entry: date/time (UTC), step, what was done, 
   agents repeat actions as often as our scripted one; no real-agent data yet.
 * **Next: step 4 (world model on agent sessions), reported against the screen-only baseline and, separately,
   with action input; then consider re-recording with a less repetitive stuck agent.**
+
+## 2026-12-07 20:45 UTC: step 4 done (world model on agent sessions) [trial 2, run 3]
+
+* `agentsim/world_model.py`: trains the existing tiny JEPA world model (unchanged code) on the 90 clean
+  training sessions, calibrates thresholds on the 30 clean calibration sessions, then scores the test split
+  from step 3. Agent actions already fit the model's action vocabulary (0 wait … 5 key), so `N_ACTION_TOKENS`
+  did not need to change. "Wait" plays the role of "no input".
+* One setting changed from the game version: web pages always change a little (live clock, banner), so the
+  game's scene-cut rule (more than 5% of the screen changing) excluded 94% of clean steps and crashed calibration.
+  Changed to "more than half the screen changed = page change", chosen from clean calibration data only
+  (4% of clean steps).
+* Command: `PYTHONPATH=.:agentsim python agentsim/world_model.py runs/agent_npz runs/agent_raw reports/agent-world-model 3000 1500`
+  (20 min on CPU). Prediction error on clean test: 0.038 vs 0.102 for "assume the screen doesn't change".
+  The calibration level (0.995) was fixed before looking at test results; 0.99 and 0.999 are also in the report.
+
+| Detector | dead_button | blocking_modal | infinite_spinner | silent_fail_toast | bounce_back | busy_but_stuck | All | Hard 3 | Precision | False alarms /100 steps |
+|---|---|---|---|---|---|---|---|---|---|---|
+| World model, screen only | 30% | 100% | 50% | 100% | 20% | 100% | 67% | 73% | 94% | 0.08 |
+| World model + actions | 50% | 100% | 60% | 100% | 80% | 100% | 82% | 93% | 93% | 0.08 |
+| Baseline: screen-hash | 100% | 100% | 90% | 50% | 90% | 20% | 75% | 53% | 77% | 0.58 |
+| Baseline: action repetition | 70% | 80% | 80% | 70% | 70% | 70% | 73% | 70% | 98% | 0.00 |
+| Baseline: both combined | 100% | 100% | 90% | 90% | 100% | 90% | 95% | 93% | 81% | 0.58 |
+
+* **What this means:**
+  * Screen-only vs screen-only (the fair test): the world model beats the screen-hash baseline on the hard cases by
+    **20 points (73% vs 53%) with about 7× fewer false alarms (0.08 vs 0.58 per 100 steps)**. It catches every
+    silent error toast and every busy-but-stuck screen, which the screen-hash mostly misses.
+  * It is worse on the "easy" cases where the screen simply stops: dead button 30% vs 100%, spinner 50% vs 90%,
+    bounce-back 20% vs 90%. Its "screen stopped changing" signal almost never fires (2%), because the live clock
+    keeps the screen moving. Nearly all its catches come from the "surprise" signal.
+  * With actions it ties the combined baseline on hard cases (93% vs 93%) and is lower overall (82% vs 95%), so
+    it does **not** yet meet the step-5 bar (beat both baselines by ≥15 points on hard cases). As step 3 noted, the
+    combined baseline is inflated by our scripted agent's habit of repeating the same click.
+* **Doubts:** the toast, popup and carousel never appear in clean sessions, so "surprise" may just be noticing
+  "something new is on screen". A simple "never-seen-before screen region" check might do as well. UNVERIFIED.
+  10 test sessions per trap, so each number moves in steps of 10 points.
+* Reviewer: full re-run from scratch in progress at commit time; result to be added below.
