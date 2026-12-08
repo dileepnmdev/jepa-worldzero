@@ -134,3 +134,39 @@ Newest entries at the bottom. Each entry: date/time (UTC), step, what was done, 
 * **Next: step 5 (improve or stop). Suggested first improvement: re-record with a stuck agent that rarely repeats
   the same click, so the action-repetition baseline is not inflated; second: a "never-seen-before screen region"
   baseline to test whether "surprise" is more than novelty detection.**
+
+## 2026-12-08 04:05 UTC: backlog item 1 done (less repetitive stuck agent) [continuous run 1]
+
+* `agentsim/record.js --style varied` (the original style is still the default, so step 2 data can be reproduced):
+  a stuck agent now retries the failed action only ~10% of the time; otherwise it clicks other visible
+  buttons/links (~35%), types into a field, scrolls, waits, presses Escape or clicks Close. Clean sessions now
+  also press Escape, click Close and sometimes repeat a click (~6% of steps).
+* Commands: `node agentsim/record.js --out runs/agent_raw_v2 --clean 150 --trap 60 --steps 40 --workers 4 --seed 1 --style varied`
+  (25 min), `python agentsim/to_npz.py runs/agent_raw_v2 runs/agent_npz_v2`, `python agentsim/dataset_stats.py runs/agent_npz_v2`,
+  then `PYTHONPATH=.:agentsim python agentsim/baselines.py runs/agent_npz_v2 runs/agent_raw_v2 reports/agent-baselines-v2` and
+  `PYTHONPATH=.:agentsim python agentsim/world_model.py runs/agent_npz_v2 runs/agent_raw_v2 reports/agent-world-model-v2 3000 1500` (21 min).
+* Data: 210 sessions (150 clean, 10 per trap), stuck periods 8–14 steps, no label problems. Immediate repeated clicks:
+  1.1 per 100 steps in clean test vs 2.1 in trap sessions (was 0.0 vs 5.5), and Escape / Close now appear in both.
+* Same split, same code and settings as step 4; thresholds from clean calibration only (quantile 0.995 fixed in advance).
+
+| Detector (v2 data) | dead_button | blocking_modal | infinite_spinner | silent_fail_toast | bounce_back | busy_but_stuck | All | Hard 3 | Precision | False alarms /100 steps |
+|---|---|---|---|---|---|---|---|---|---|---|
+| World model, screen only | 30% | 100% | 30% | 80% | 30% | 90% | 60% | 67% | 98% | 0.00 |
+| World model + actions | 50% | 100% | 30% | 80% | 50% | 90% | 67% | 73% | 96% | 0.33 |
+| Baseline: screen-hash | 80% | 100% | 70% | 30% | 80% | 30% | 65% | 47% | 72% | 0.75 |
+| Baseline: action repetition | 30% | 40% | 30% | 10% | 30% | 30% | 28% | 23% | 86% | 0.08 |
+| Baseline: both combined | 80% | 100% | 80% | 30% | 80% | 40% | 68% | 50% | 74% | 0.75 |
+
+* **What this means:**
+  * With a more realistic stuck agent, the action-repetition baseline collapses (73% → 28% overall), and the combined
+    baseline drops from 93% to 50% on the hard cases.
+  * The world model barely changes, and now **meets the plan's bar on the hard cases**: 73% vs 50% for the best baseline
+    (+23 points) with fewer false alarms (0.33 vs 0.75 per 100 steps). Screen only vs screen only: 67% vs 47% (+20) with
+    zero false alarms on the 30 clean test sessions.
+  * Overall (all six traps) it is roughly level with the baselines (67% vs 68%): it is still weak when the page simply
+    stops responding (dead button 50%, spinner 30%, bounce-back 50%), and its "screen stopped changing" signal never fires
+    (live clock). Almost all its catches come from the "surprise" signal.
+* **Doubts (UNVERIFIED):** (1) the toast, popup and carousel never appear in clean sessions, so "surprise" may be plain
+  novelty detection; backlog item 2 tests this and is now the most important check. (2) 10 trap sessions per type, so
+  each recall moves in steps of 10 points. (3) Still a scripted agent on one practice website.
+* Reviewer: baselines re-run (identical file). Full world-model re-run from scratch in progress at commit time; result to be added below.

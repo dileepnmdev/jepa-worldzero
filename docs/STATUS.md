@@ -1,16 +1,20 @@
 # Status (plain English)
 
-*Updated by every research run. Last update: 2026-12-08, before the continuous loop started.*
+*Updated by every research run. Last update: 2026-12-08 ~04:10 UTC (continuous run 1).*
 
-**Best result so far:** looking only at the screen, our AI model spots 73% of the tricky
-"stuck" cases vs 53% for a simple "screen stopped changing" check, with ~7× fewer false alarms.
+**Best result so far:** with a more realistic stuck robot agent (one that tries different
+things instead of hammering one button), our AI model catches **73% of the tricky stuck
+cases vs 50% for the simple checks**, with fewer false alarms. That passes the bar we set
+(beat the simple checks by 15+ points on tricky cases).
 
-**Weak spot:** it misses most "button does nothing" cases (30% vs 100%), because the page's
-clock keeps the screen moving.
+**What changed this run:** re-recorded all 210 sessions with the more realistic agent. The
+simple "same thing again" check fell apart (28% overall); our model barely changed.
 
-**Not a win yet:** two simple checks combined tie it on tricky cases and beat it overall, partly
-because our robot agent repeats the same click when stuck (unrealistic).
+**Weak spot:** it still misses many "page just stops responding" cases (dead button,
+endless spinner), where the simple screen check is better. Overall the two are level.
 
-**Next:** re-record with a more realistic stuck agent (backlog item 1).
+**Biggest doubt:** our model might just be noticing "something new on screen" (an error
+message or popup it has never seen). Next run tests a simple "new thing on screen" check
+to find out whether the model really adds something.
 
 **Problems for the owner:** none.

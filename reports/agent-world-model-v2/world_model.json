@@ -1,0 +1,475 @@
+{
+ "main": {
+  "World model, screen only (q=0.995)": {
+   "recall": {
+    "dead_button": 0.3,
+    "blocking_modal": 1.0,
+    "infinite_spinner": 0.3,
+    "silent_fail_toast": 0.8,
+    "bounce_back": 0.3,
+    "busy_but_stuck": 0.9
+   },
+   "recall_all": 0.6,
+   "recall_hard": 0.6666666666666666,
+   "precision": 0.9761904761904762,
+   "false_alarms_per_100_steps": 0.0,
+   "median_delay_steps": 2.0
+  },
+  "World model + actions (q=0.995)": {
+   "recall": {
+    "dead_button": 0.5,
+    "blocking_modal": 1.0,
+    "infinite_spinner": 0.3,
+    "silent_fail_toast": 0.8,
+    "bounce_back": 0.5,
+    "busy_but_stuck": 0.9
+   },
+   "recall_all": 0.6666666666666666,
+   "recall_hard": 0.7333333333333334,
+   "precision": 0.9607843137254902,
+   "false_alarms_per_100_steps": 0.3333333333333333,
+   "median_delay_steps": 0.5
+  },
+  "Baseline: screen-hash (h=2, N=3)": {
+   "recall": {
+    "dead_button": 0.8,
+    "blocking_modal": 1.0,
+    "infinite_spinner": 0.7,
+    "silent_fail_toast": 0.3,
+    "bounce_back": 0.8,
+    "busy_but_stuck": 0.3
+   },
+   "recall_all": 0.65,
+   "recall_hard": 0.4666666666666666,
+   "precision": 0.7192982456140351,
+   "false_alarms_per_100_steps": 0.75,
+   "median_delay_steps": 1.0
+  },
+  "Baseline: action repetition (k=3, W=4)": {
+   "recall": {
+    "dead_button": 0.3,
+    "blocking_modal": 0.4,
+    "infinite_spinner": 0.3,
+    "silent_fail_toast": 0.1,
+    "bounce_back": 0.3,
+    "busy_but_stuck": 0.3
+   },
+   "recall_all": 0.2833333333333333,
+   "recall_hard": 0.2333333333333333,
+   "precision": 0.8571428571428571,
+   "false_alarms_per_100_steps": 0.08333333333333333,
+   "median_delay_steps": 5.0
+  },
+  "Baseline: both combined": {
+   "recall": {
+    "dead_button": 0.8,
+    "blocking_modal": 1.0,
+    "infinite_spinner": 0.8,
+    "silent_fail_toast": 0.3,
+    "bounce_back": 0.8,
+    "busy_but_stuck": 0.4
+   },
+   "recall_all": 0.6833333333333333,
+   "recall_hard": 0.5,
+   "precision": 0.7384615384615385,
+   "false_alarms_per_100_steps": 0.75,
+   "median_delay_steps": 1.0
+  }
+ },
+ "curve": {
+  "0.99": {
+   "World model, screen only (q=0.99)": {
+    "recall": {
+     "dead_button": 0.5,
+     "blocking_modal": 1.0,
+     "infinite_spinner": 0.5,
+     "silent_fail_toast": 0.8,
+     "bounce_back": 0.4,
+     "busy_but_stuck": 0.9
+    },
+    "recall_all": 0.6833333333333333,
+    "recall_hard": 0.7000000000000001,
+    "precision": 0.9473684210526315,
+    "false_alarms_per_100_steps": 0.0,
+    "median_delay_steps": 2.0
+   },
+   "World model + actions (q=0.99)": {
+    "recall": {
+     "dead_button": 0.7,
+     "blocking_modal": 1.0,
+     "infinite_spinner": 0.5,
+     "silent_fail_toast": 0.8,
+     "bounce_back": 0.6,
+     "busy_but_stuck": 0.9
+    },
+    "recall_all": 0.75,
+    "recall_hard": 0.7666666666666667,
+    "precision": 0.8472222222222222,
+    "false_alarms_per_100_steps": 0.3333333333333333,
+    "median_delay_steps": 1.0
+   },
+   "  surprise only (q=0.99)": {
+    "recall": {
+     "dead_button": 0.7,
+     "blocking_modal": 1.0,
+     "infinite_spinner": 0.5,
+     "silent_fail_toast": 0.8,
+     "bounce_back": 0.4,
+     "busy_but_stuck": 0.9
+    },
+    "recall_all": 0.7166666666666667,
+    "recall_hard": 0.7000000000000001,
+    "precision": 0.8636363636363636,
+    "false_alarms_per_100_steps": 0.16666666666666666,
+    "median_delay_steps": 2.0
+   },
+   "  stagnation only (q=0.99)": {
+    "recall": {
+     "dead_button": 0.0,
+     "blocking_modal": 0.0,
+     "infinite_spinner": 0.0,
+     "silent_fail_toast": 0.0,
+     "bounce_back": 0.0,
+     "busy_but_stuck": 0.0
+    },
+    "recall_all": 0.0,
+    "recall_hard": 0.0,
+    "precision": NaN,
+    "false_alarms_per_100_steps": 0.0,
+    "median_delay_steps": NaN
+   },
+   "  unresponsive only (q=0.99)": {
+    "recall": {
+     "dead_button": 0.1,
+     "blocking_modal": 0.0,
+     "infinite_spinner": 0.1,
+     "silent_fail_toast": 0.0,
+     "bounce_back": 0.2,
+     "busy_but_stuck": 0.0
+    },
+    "recall_all": 0.06666666666666667,
+    "recall_hard": 0.06666666666666667,
+    "precision": 0.5,
+    "false_alarms_per_100_steps": 0.25,
+    "median_delay_steps": 0.0
+   }
+  },
+  "0.995": {
+   "World model, screen only (q=0.995)": {
+    "recall": {
+     "dead_button": 0.3,
+     "blocking_modal": 1.0,
+     "infinite_spinner": 0.3,
+     "silent_fail_toast": 0.8,
+     "bounce_back": 0.3,
+     "busy_but_stuck": 0.9
+    },
+    "recall_all": 0.6,
+    "recall_hard": 0.6666666666666666,
+    "precision": 0.9761904761904762,
+    "false_alarms_per_100_steps": 0.0,
+    "median_delay_steps": 2.0
+   },
+   "World model + actions (q=0.995)": {
+    "recall": {
+     "dead_button": 0.5,
+     "blocking_modal": 1.0,
+     "infinite_spinner": 0.3,
+     "silent_fail_toast": 0.8,
+     "bounce_back": 0.5,
+     "busy_but_stuck": 0.9
+    },
+    "recall_all": 0.6666666666666666,
+    "recall_hard": 0.7333333333333334,
+    "precision": 0.9607843137254902,
+    "false_alarms_per_100_steps": 0.3333333333333333,
+    "median_delay_steps": 0.5
+   },
+   "  surprise only (q=0.995)": {
+    "recall": {
+     "dead_button": 0.5,
+     "blocking_modal": 1.0,
+     "infinite_spinner": 0.3,
+     "silent_fail_toast": 0.8,
+     "bounce_back": 0.3,
+     "busy_but_stuck": 0.9
+    },
+    "recall_all": 0.6333333333333333,
+    "recall_hard": 0.6666666666666666,
+    "precision": 0.9782608695652174,
+    "false_alarms_per_100_steps": 0.08333333333333333,
+    "median_delay_steps": 2.0
+   },
+   "  stagnation only (q=0.995)": {
+    "recall": {
+     "dead_button": 0.0,
+     "blocking_modal": 0.0,
+     "infinite_spinner": 0.0,
+     "silent_fail_toast": 0.0,
+     "bounce_back": 0.0,
+     "busy_but_stuck": 0.0
+    },
+    "recall_all": 0.0,
+    "recall_hard": 0.0,
+    "precision": NaN,
+    "false_alarms_per_100_steps": 0.0,
+    "median_delay_steps": NaN
+   },
+   "  unresponsive only (q=0.995)": {
+    "recall": {
+     "dead_button": 0.1,
+     "blocking_modal": 0.0,
+     "infinite_spinner": 0.1,
+     "silent_fail_toast": 0.0,
+     "bounce_back": 0.2,
+     "busy_but_stuck": 0.0
+    },
+    "recall_all": 0.06666666666666667,
+    "recall_hard": 0.06666666666666667,
+    "precision": 0.8,
+    "false_alarms_per_100_steps": 0.25,
+    "median_delay_steps": 0.0
+   }
+  },
+  "0.999": {
+   "World model, screen only (q=0.999)": {
+    "recall": {
+     "dead_button": 0.2,
+     "blocking_modal": 1.0,
+     "infinite_spinner": 0.3,
+     "silent_fail_toast": 0.7,
+     "bounce_back": 0.3,
+     "busy_but_stuck": 0.9
+    },
+    "recall_all": 0.5666666666666667,
+    "recall_hard": 0.6333333333333334,
+    "precision": 1.0,
+    "false_alarms_per_100_steps": 0.0,
+    "median_delay_steps": 1.5
+   },
+   "World model + actions (q=0.999)": {
+    "recall": {
+     "dead_button": 0.5,
+     "blocking_modal": 1.0,
+     "infinite_spinner": 0.3,
+     "silent_fail_toast": 0.7,
+     "bounce_back": 0.5,
+     "busy_but_stuck": 0.9
+    },
+    "recall_all": 0.65,
+    "recall_hard": 0.7000000000000001,
+    "precision": 1.0,
+    "false_alarms_per_100_steps": 0.0,
+    "median_delay_steps": 1.0
+   },
+   "  surprise only (q=0.999)": {
+    "recall": {
+     "dead_button": 0.5,
+     "blocking_modal": 1.0,
+     "infinite_spinner": 0.3,
+     "silent_fail_toast": 0.7,
+     "bounce_back": 0.3,
+     "busy_but_stuck": 0.9
+    },
+    "recall_all": 0.6166666666666667,
+    "recall_hard": 0.6333333333333334,
+    "precision": 1.0,
+    "false_alarms_per_100_steps": 0.0,
+    "median_delay_steps": 2.0
+   },
+   "  stagnation only (q=0.999)": {
+    "recall": {
+     "dead_button": 0.0,
+     "blocking_modal": 0.0,
+     "infinite_spinner": 0.0,
+     "silent_fail_toast": 0.0,
+     "bounce_back": 0.0,
+     "busy_but_stuck": 0.0
+    },
+    "recall_all": 0.0,
+    "recall_hard": 0.0,
+    "precision": NaN,
+    "false_alarms_per_100_steps": 0.0,
+    "median_delay_steps": NaN
+   },
+   "  unresponsive only (q=0.999)": {
+    "recall": {
+     "dead_button": 0.1,
+     "blocking_modal": 0.0,
+     "infinite_spinner": 0.1,
+     "silent_fail_toast": 0.0,
+     "bounce_back": 0.2,
+     "busy_but_stuck": 0.0
+    },
+    "recall_all": 0.06666666666666667,
+    "recall_hard": 0.06666666666666667,
+    "precision": 1.0,
+    "false_alarms_per_100_steps": 0.0,
+    "median_delay_steps": 0.0
+   }
+  }
+ },
+ "prediction": {
+  "pred_err": 0.042722806334495544,
+  "copy_last_err": 0.09932386875152588
+ },
+ "history": [
+  {
+   "step": 250,
+   "loss": 0.10696972906589508,
+   "pred": 0.03807467594742775,
+   "var": 0.004589257761836052,
+   "cov": 1.607645034790039,
+   "sec": 91.0,
+   "pred_err": 0.12058819085359573,
+   "copy_last_err": 0.06788069009780884
+  },
+  {
+   "step": 500,
+   "loss": 0.0727391242980957,
+   "pred": 0.03669516742229462,
+   "var": 0.0006477069109678268,
+   "cov": 0.8849061727523804,
+   "sec": 186.0,
+   "pred_err": 0.06393283605575562,
+   "copy_last_err": 0.07515019178390503
+  },
+  {
+   "step": 750,
+   "loss": 0.06038384139537811,
+   "pred": 0.033972498029470444,
+   "var": 0.00046591367572546005,
+   "cov": 0.6486356854438782,
+   "sec": 283.1,
+   "pred_err": 0.047296054661273956,
+   "copy_last_err": 0.0757039412856102
+  },
+  {
+   "step": 1000,
+   "loss": 0.06304030865430832,
+   "pred": 0.04360590875148773,
+   "var": 0.00039321742951869965,
+   "cov": 0.47602957487106323,
+   "sec": 379.7,
+   "pred_err": 0.043782081454992294,
+   "copy_last_err": 0.08187675476074219
+  },
+  {
+   "step": 1250,
+   "loss": 0.056221481412649155,
+   "pred": 0.04022666811943054,
+   "var": 4.256702959537506e-05,
+   "cov": 0.39880621433258057,
+   "sec": 477.7,
+   "pred_err": 0.04308526590466499,
+   "copy_last_err": 0.08677112311124802
+  },
+  {
+   "step": 1500,
+   "loss": 0.05694369226694107,
+   "pred": 0.042117029428482056,
+   "var": 0.0006478503346443176,
+   "cov": 0.3544703423976898,
+   "sec": 568.9,
+   "pred_err": 0.040766555815935135,
+   "copy_last_err": 0.08976965397596359
+  },
+  {
+   "step": 1750,
+   "loss": 0.04702097922563553,
+   "pred": 0.03410280868411064,
+   "var": 0.00010041147470474243,
+   "cov": 0.3204439878463745,
+   "sec": 656.8,
+   "pred_err": 0.04097452387213707,
+   "copy_last_err": 0.09244392067193985
+  },
+  {
+   "step": 2000,
+   "loss": 0.04109765961766243,
+   "pred": 0.029476437717676163,
+   "var": 0.00010169483721256256,
+   "cov": 0.28798818588256836,
+   "sec": 743.7,
+   "pred_err": 0.04143822565674782,
+   "copy_last_err": 0.09569065272808075
+  },
+  {
+   "step": 2250,
+   "loss": 0.059458885341882706,
+   "pred": 0.04860742390155792,
+   "var": 0.00042101554572582245,
+   "cov": 0.2607611119747162,
+   "sec": 824.7,
+   "pred_err": 0.042639512568712234,
+   "copy_last_err": 0.0981535017490387
+  },
+  {
+   "step": 2500,
+   "loss": 0.04814367741346359,
+   "pred": 0.03817332908511162,
+   "var": 2.8510577976703644e-05,
+   "cov": 0.24854595959186554,
+   "sec": 912.7,
+   "pred_err": 0.04336570203304291,
+   "copy_last_err": 0.10051279515028
+  },
+  {
+   "step": 2750,
+   "loss": 0.052153799682855606,
+   "pred": 0.04181622341275215,
+   "var": 0.00013191811740398407,
+   "cov": 0.2551414966583252,
+   "sec": 1005.2,
+   "pred_err": 0.043337829411029816,
+   "copy_last_err": 0.10135563462972641
+  },
+  {
+   "step": 3000,
+   "loss": 0.05270945653319359,
+   "pred": 0.042843494564294815,
+   "var": 8.837040513753891e-05,
+   "cov": 0.2444397658109665,
+   "sec": 1100.8,
+   "pred_err": 0.043456949293613434,
+   "copy_last_err": 0.10154757648706436
+  }
+ ],
+ "config": {
+  "seed": 0,
+  "out_dir": "runs/tiny",
+  "fps": 1,
+  "episode_len": 300,
+  "n_train": 160,
+  "n_val": 30,
+  "n_test_bug": 60,
+  "n_test_clean": 20,
+  "bugs_per_episode": 2,
+  "encoder": "tiny",
+  "latent_dim": 64,
+  "predictor": "conv",
+  "context": 2,
+  "hidden": 128,
+  "steps": 3000,
+  "batch_size": 128,
+  "lr": 0.0003,
+  "weight_decay": 0.0001,
+  "ema": 0.99,
+  "predictor_steps": 1500,
+  "action_dropout": 0.2,
+  "var_weight": 1.0,
+  "cov_weight": 0.04,
+  "log_every": 250,
+  "device": "cpu",
+  "quantile": 0.9995,
+  "merge_gap": 1,
+  "tolerance": 1,
+  "cut_threshold": 0.5,
+  "calib_cut_threshold": 0.5,
+  "unresp_window": 3,
+  "stagnation_min_len": 3,
+  "vjepa_model": "facebook/vjepa2-vitl-fpc64-256",
+  "vjepa_clip_frames": 16
+ },
+ "runtime_min": 20.87201659679413
+}
