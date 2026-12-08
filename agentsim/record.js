@@ -17,6 +17,11 @@ const args = Object.fromEntries(process.argv.slice(2).reduce((a, v, i, arr) =>
 const OUT = args.out || "runs/agent_raw";
 const N_CLEAN = +(args.clean ?? 150), N_TRAP = +(args.trap ?? 60);
 const STEPS = +(args.steps ?? 40), WORKERS = +(args.workers ?? 4), SEED = +(args.seed ?? 0);
+// --style repeat (original, step 2): a stuck agent retries the same action ~50% of the time.
+// --style varied (backlog item 1): a stuck agent rarely repeats itself; it tries other buttons,
+// types into fields, scrolls, waits. Clean sessions also press Escape / click Close now and then,
+// and sometimes repeat a click, so those actions no longer reveal a trap on their own.
+const STYLE = args.style || "repeat";
 const PORT = 8770 + (SEED % 100);
 const BASE = `http://127.0.0.1:${PORT}`;
 const TRAPS = ["dead_button", "blocking_modal", "infinite_spinner", "silent_fail_toast", "bounce_back", "busy_but_stuck"];
@@ -70,6 +75,12 @@ async function trapVisible(page) {
   })).catch(() => false);
 }
 
+async function visibleTargets(page) {
+  return page.evaluate(() => [...document.querySelectorAll("a[id],button[id],input[id],select[id]")]
+    .filter((el) => { const r = el.getBoundingClientRect(); return r.width > 0 && r.height > 0 && getComputedStyle(el).visibility !== "hidden"; })
+    .map((el) => ({ id: "#" + el.id, tag: el.tagName.toLowerCase(), type: el.type || "" }))).catch(() => []);
+}
+
 async function doAction(page, kind, sel, val) {
   const t = { timeout: 700 };
   try {
@@ -117,7 +128,20 @@ async function episode(browser, idx, trap) {
       stuckStart = -1; stuckSteps = 0; // site trap is off after recovery (?trap=none)
     } else if (stuckStart >= 0) {
       const u = r();                                                       // stuck behaviour
-      if (u < 0.5 && lastFailed) [kind, sel, val, expect] = lastFailed;
+      if (STYLE === "varied") {
+        const els = await visibleTargets(page);
+        const clickables = els.filter((e) => e.tag === "a" || e.tag === "button").map((e) => e.id).filter((id) => !lastFailed || id !== lastFailed[1]);
+        const fields = els.filter((e) => e.tag === "input" && e.type !== "submit").map((e) => e.id);
+        if (u < 0.1 && lastFailed) [kind, sel, val, expect] = lastFailed;
+        else if (u < 0.45 && clickables.length) { kind = "click"; sel = pick(r, clickables); }
+        else if (u < 0.6 && fields.length) { kind = "type"; sel = pick(r, fields); val = pick(r, NAMES); }
+        else if (u < 0.75) { kind = "scroll"; val = r() < 0.5 ? 200 : -200; }
+        else if (u < 0.87) kind = "wait";
+        else if (u < 0.94) { kind = "key"; val = "Escape"; }
+        else { kind = "click"; sel = "#overlay-close"; }
+        expect = kind === "click" && lastFailed && sel === lastFailed[1] ? expect : null;
+      }
+      else if (u < 0.5 && lastFailed) [kind, sel, val, expect] = lastFailed;
       else if (u < 0.7) kind = "wait";
       else if (u < 0.8) { kind = "scroll"; val = r() < 0.5 ? 200 : -200; }
       else if (u < 0.9) { kind = "key"; val = "Escape"; }
@@ -125,7 +149,14 @@ async function episode(browser, idx, trap) {
       stuckSteps++;
     } else {
       if (steps.length === 0) steps = plan(pick(r, ["form", "shop", "wizard"]), r).map((s) => s.slice());
-      if (r() < 0.12) { kind = r() < 0.5 ? "wait" : "scroll"; val = kind === "scroll" ? (r() < 0.5 ? 150 : -150) : null; } // harmless detour
+      if (STYLE === "varied" && r() < 0.06) {                              // detours that a stuck agent also does
+        const v = r();
+        if (v < 0.35) { kind = "key"; val = "Escape"; }
+        else if (v < 0.6) { kind = "click"; sel = "#overlay-close"; }
+        else if (lastFailed && lastFailed[0] === "click") { kind = "click"; sel = lastFailed[1]; }  // double-click habit
+        else { kind = "key"; val = "Escape"; }
+      }
+      else if (r() < 0.12) { kind = r() < 0.5 ? "wait" : "scroll"; val = kind === "scroll" ? (r() < 0.5 ? 150 : -150) : null; } // harmless detour
       else { const s = steps.shift(); kind = s[0]; sel = s[1]; val = s[2] ? s[2]() : null; expect = s[3]; lastFailed = [kind, sel, val, expect]; }
     }
 
@@ -144,7 +175,7 @@ async function episode(browser, idx, trap) {
   }
   if (stuckStart >= 0) labels.push({ type: trap, start: stuckStart, end: STEPS });
   fs.writeFileSync(path.join(dir, "meta.json"), JSON.stringify(
-    { seed, trap: trap || "none", labels, actions, nav_frames: navFrames, log }, null, 1));
+    { seed, trap: trap || "none", style: STYLE, labels, actions, nav_frames: navFrames, log }, null, 1));
   await ctx.close();
   return labels;
 }
