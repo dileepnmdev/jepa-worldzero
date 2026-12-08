@@ -54,12 +54,33 @@ than simple heuristics, especially on the hard cases simple heuristics miss.
    episodes (map agent actions to a small token vocabulary; extend `N_ACTION_TOKENS` if
    needed without breaking the game pipeline or tests), calibrate on clean data, score
    traps. Compare against baselines in one table. Run `pytest` before pushing.
-5. **Improve or stop:** if the world model does not beat both baselines on the hard cases
-   (busy_but_stuck, silent_fail_toast, bounce_back) by ≥ 15 points of recall at a
-   comparable false-alarm rate, try at most 3 targeted improvements, logging each. If it
-   still does not, write a clear "does not beat simple heuristics yet" conclusion.
-6. **Summary:** write `docs/AGENT_STUCK_RESULTS.md` in plain, non-technical English:
-   what was tested, the table, what works, what doesn't, recommended next decision.
+5. **Continuous research loop (never finishes):** steps 1–4 are done. From now on every run
+   takes the top unfinished item in `docs/BACKLOG.md`, does it (or the next ~90-minute slice of
+   it), and then updates the backlog:
+   * mark the item done (with the log date) or note how far it got;
+   * add follow-up items the results suggest, each with a one-line reason;
+   * re-order so the item most likely to show whether the world model beats simple
+     heuristics on the hard cases is at the top.
+   Keep the backlog at 5–15 open items. If it ever runs low, add items from
+   "Ideas when the backlog is empty" at the bottom of it.
+6. **Plain-English status:** at the end of every run, rewrite `docs/STATUS.md` (at most ~25
+   lines, no jargon): current best result vs the simple baselines, what changed this run, what
+   is next, and any problem the owner should know about. Every ~10 runs, also refresh
+   `docs/AGENT_STUCK_RESULTS.md` (the longer write-up: what was tested, the table, what works,
+   what doesn't, recommended decision).
+
+## Keeping the loop healthy
+
+* **Never repeat a failure:** if the last two log entries failed on the same item for the same
+  reason, move that item down the backlog with the reason, and do a different one.
+* **Fair comparisons only:** a new world-model result counts only against baselines scored on
+  the same data and split, with thresholds set on clean data (never tuned on test). Say so if not.
+* **Missing data:** `runs/` is not in git and can disappear when the cloud machine is replaced.
+  If it is missing, regenerate it with the commands in the log (step 2) before anything else.
+* **Disk:** delete scratch outputs you no longer need; keep `runs/` under ~3 GB.
+* **Tests:** run `pytest` before every push; never push code that breaks it.
+* **Size:** if `docs/RESEARCH_LOG.md` passes ~1,500 lines, move older entries to
+  `docs/log_archive/` and leave a one-paragraph summary at the top.
 
 ## Each run: worker, then reviewer
 
