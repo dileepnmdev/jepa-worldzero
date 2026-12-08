@@ -24,8 +24,12 @@ SPLITS = {"train": range(0, 90), "calibrate": range(90, 120), "clean_test": rang
 
 
 def load_split(npz_dir: str, raw_dir: str, split: str) -> list[dict]:
+    return load_range(npz_dir, raw_dir, SPLITS[split])
+
+
+def load_range(npz_dir: str, raw_dir: str, idxs) -> list[dict]:
     eps = []
-    for i in SPLITS[split]:
+    for i in idxs:
         d = np.load(Path(npz_dir) / f"ep_{i:04d}.npz")
         meta = json.loads(str(d["meta"]))
         raw = json.loads((Path(raw_dir) / f"ep_{i:04d}" / "meta.json").read_text())

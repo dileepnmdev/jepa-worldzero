@@ -23,6 +23,7 @@ const STEPS = +(args.steps ?? 40), WORKERS = +(args.workers ?? 4), SEED = +(args
 // and sometimes repeat a click, so those actions no longer reveal a trap on their own.
 const STYLE = args.style || "repeat";
 const LOOK = args.look === "1";   // --look 1: harmless look-alikes of trap visuals in normal use
+const THEME = args.theme || "a";  // --theme b: the second website (held-out tests) 
 const PORT = 8770 + (SEED % 100);
 const BASE = `http://127.0.0.1:${PORT}`;
 const TRAPS = ["dead_button", "blocking_modal", "infinite_spinner", "silent_fail_toast", "bounce_back", "busy_but_stuck"];
@@ -103,7 +104,7 @@ async function episode(browser, idx, trap) {
   fs.mkdirSync(dir, { recursive: true });
   const ctx = await browser.newContext({ viewport: { width: 512, height: 512 } });
   const page = await ctx.newPage();
-  await page.goto(`${BASE}/index.html?trap=none${LOOK ? "&look=1" : ""}`);
+  await page.goto(`${BASE}/index.html?trap=none${LOOK ? "&look=1" : ""}${THEME === "b" ? "&theme=b" : ""}`);
   await page.waitForTimeout(400);
 
   const actions = [], log = [], navFrames = [];
@@ -179,7 +180,7 @@ async function episode(browser, idx, trap) {
   }
   if (stuckStart >= 0) labels.push({ type: trap, start: stuckStart, end: STEPS });
   fs.writeFileSync(path.join(dir, "meta.json"), JSON.stringify(
-    { seed, trap: trap || "none", style: STYLE, look: LOOK, labels, actions, nav_frames: navFrames, log }, null, 1));
+    { seed, trap: trap || "none", style: STYLE, look: LOOK, theme: THEME, labels, actions, nav_frames: navFrames, log }, null, 1));
   await ctx.close();
   return labels;
 }

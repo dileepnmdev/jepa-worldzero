@@ -16,6 +16,9 @@ window.TRAP = TRAP;
 // carry the class "harmless" so the recorder does not label them as traps.
 if (params.has("look")) sessionStorage.setItem("look", params.get("look"));
 const LOOK = sessionStorage.getItem("look") === "1";
+// Theme (?theme=b, kept for the session): a second website with a different look (style_b.css + texts).
+if (params.has("theme")) sessionStorage.setItem("theme", params.get("theme"));
+const THEME_B = sessionStorage.getItem("theme") === "b";
 const HARMLESS_TOASTS = [["Saved", "#2a9d8f"], ["Welcome back!", "#118ab2"], ["Item added", "#2a9d8f"],
   ["Connection lost, reconnected (E-1041)", "#c0392b"], ["Something went wrong, retrying... done", "#c0392b"]];
 
@@ -44,9 +47,15 @@ function primary(action) {
 }
 
 document.addEventListener("DOMContentLoaded", () => {
+  if (THEME_B) {
+    const css = document.querySelector('link[rel="stylesheet"]'); if (css) css.href = "style_b.css";
+    const set = (sel, txt) => document.querySelectorAll(sel).forEach((el) => (el.textContent = txt));
+    set("#home", "Nimbus Market"); set(".banner", "Free shipping on orders over $30 - members save more");
+    set(".carousel", "Members only: 2 for 1 today");
+  }
   tick();
   document.body.insertAdjacentHTML("beforeend",
-    '<div id="toast"></div><div id="overlay"><div class="box"><p><b>Subscribe to our newsletter!</b></p>' +
+    '<div id="toast"></div><div id="overlay"><div class="box"><p><b>' + (THEME_B ? "Join Nimbus Club for free gifts" : "Subscribe to our newsletter!") + '</b></p>' +
     '<button id="overlay-close">Close</button></div></div>');
   const bt = sessionStorage.getItem("bounce_to");
   if (TRAP === "bounce_back" && bt && !location.pathname.endsWith("index.html")) {
