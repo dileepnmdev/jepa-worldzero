@@ -282,3 +282,40 @@ Newest entries at the bottom. Each entry: date/time (UTC), step, what was done, 
 * Reviewer: re-ran `cross_site.py` from scratch (training included): every number identical. `pytest` 10 passed;
   `check_site.js` all checks passed (site A unchanged by the theme code).
 * **Next: backlog item 1 (pretrained encoder on CPU).**
+
+## 2026-12-08 11:20 UTC: pretrained encoder BLOCKED; no-training "did the page react to the click?" rule tried [continuous run 5]
+
+* **Backlog item 1 (pretrained encoder on CPU) is blocked by this cloud environment's network settings.** The proxy refuses
+  huggingface.co and download.pytorch.org ("no rule or network setting allows this host"); PyPI works but does not host model
+  weights. Checked with `curl -I` on the model config / weight URLs. Under the hard rules an unattended run cannot change network
+  settings, so this needs the owner: either allow `huggingface.co` for this environment (one approval in Claude), or run the
+  V-JEPA 2 Colab notebook (`notebooks/colab_train_vjepa2.ipynb`). Nothing was downloaded or changed.
+* Moved on to the next item that can be done here: `agentsim/effect_rule.py`, a no-training rule. For each step, effect = fraction
+  of 8×8-pixel screen patches that changed; a click is "ineffective" if its effect is at or below a threshold (10th percentile of
+  clean clicks, from site A, or from a 30-session warm-up on site B); alarm when ≥ 2 of the last 5 actions were ineffective clicks.
+  Settings fixed before looking at test results. Variant `new` ignores patches that were already moving at the previous step
+  (clock, banner, carousel).
+* First attempt bug, fixed before the numbers below: with a threshold of exactly 0 (variant `new`), "effect < threshold" can never
+  be true, so the rule never fired; changed to "≤".
+* Commands: `PYTHONPATH=.:agentsim python agentsim/effect_rule.py runs/agent_npz_v3 runs/agent_raw_v3 runs/agent_npz_b runs/agent_raw_b reports/agent-effect-rule all`
+  (and `... reports/agent-effect-rule-new new`). Site A = v3 look-alike data; site B = unseen website.
+
+| Detector | dead_button | blocking_modal | infinite_spinner | silent_fail_toast | bounce_back | busy_but_stuck | All | Hard 3 | Precision | False alarms /100 steps |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Site A: screen-hash | 30% | 100% | 50% | 20% | 40% | 30% | 45% | 30% | 82% | 0.75 |
+| Site A: click-effect | 30% | 60% | 60% | 60% | 10% | 0% | 37% | 23% | 76% | 0.50 |
+| Site A: click-effect, ignore moving areas | 30% | 80% | 70% | 30% | 30% | 90% | 55% | 50% | 46% | 2.33 |
+| Site B: screen-hash | 60% | 100% | 60% | 60% | 50% | 90% | 70% | 67% | 77% | 0.75 |
+| Site B: click-effect, zero-shot | 80% | 90% | 90% | 70% | 40% | 100% | 78% | 70% | 56% | 2.42 |
+| Site B: click-effect, warm-up on B | 70% | 90% | 30% | 40% | 40% | 60% | 55% | 47% | 66% | 0.75 |
+| Site B: click-effect, ignore moving areas | 60% | 90% | 20% | 30% | 40% | 80% | 53% | 50% | 39% | 3.67 |
+| Site B: click-effect (zero-shot) + screen-hash | 100% | 100% | 100% | 90% | 70% | 100% | 93% | 87% | 56% | 2.92 |
+
+* **What this means:** no improvement. At a false-alarm rate comparable to screen-hash (0.75 per 100 steps), the click-effect rule
+  is worse on both sites (site B warm-up: 47% vs 67% on hard cases). Higher numbers only come with 3–5× more false alarms
+  (about one false alarm per normal session), which would not be acceptable in a product. The "ignore moving areas" variant does
+  catch busy-but-stuck screens (90% on site A, which screen-hash misses) but raises far too many false alarms; a smarter version
+  of that idea is the most promising lead here. UNVERIFIED whether it can be made precise.
+* The best detector on an unseen website is still plain **screen-hash** (67% of hard cases, 0.75 false alarms per 100 steps).
+* Reviewer: re-ran both variants into a separate folder: result files identical. `pytest` 10 passed.
+* **Next: backlog item "many websites for training" (pretrained encoder stays blocked until the owner allows the download host).**

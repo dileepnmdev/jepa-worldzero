@@ -5,7 +5,9 @@ Ordered: top item = next. Each run takes the top open item, then updates this li
 
 ## Open
 
-1. [ ] **Pretrained encoder on CPU (moved up, now most important).** Replace the tiny from-scratch encoder with a
+1. [ ] **BLOCKED (needs owner): pretrained encoder on CPU.** Network blocks huggingface.co and download.pytorch.org
+   (2026-12-08). Unblock: owner allows huggingface.co for this environment, or runs the Colab V-JEPA 2 notebook. Until then
+   skip this item. Replace the tiny from-scratch encoder with a
    pretrained image model that already "knows" screens in general (try, in order: a small model installable from PyPI with
    weights downloadable without sign-up; check the network allows the download first). Freeze it, train only the predictor on
    site A, run `cross_site.py`-style tests on site B. *Why: the tiny model does not carry over to an unseen website at all
@@ -14,10 +16,11 @@ Ordered: top item = next. Each run takes the top open item, then updates this li
 2. [ ] **Many websites for training.** Make 4–6 more themes/layouts (different structure, not only colours: e.g. sidebar
    navigation, multi-column forms, different button positions), train on several, test on a held-out one. *Why: a model can only
    learn "what a page normally does after a click" in general if it sees many different pages.*
-3. [ ] **"After an action" signal.** Score each step by how unusual the screen is *given the action just taken*
-   (e.g. after a main-button click the page normally changes a lot; under a trap it does not). Try it as a no-training rule
-   (change after a click vs after a wait), which could work on unseen sites like screen-hash does, and inside the world model (predicted change after the action vs the actual change). *Why: this is the likely
-   reason novelty still works on v3 (2026-12-08), and unlike novelty it could carry over to websites never seen.*
+3. [~] **"After an action" signal.** Done as a no-training rule (`agentsim/effect_rule.py`, 2026-12-08): no better than
+   screen-hash at equal false alarms. Remaining: the "ignore moving areas" variant catches busy-but-stuck (90% on site A) but
+   with ~3x the false alarms; try making it precise (e.g. compare against the same page's normal reaction to that button, or
+   require the clicked element's area to stay unchanged). Also try the same idea inside a world model once a pretrained
+   encoder is available.
 4. [ ] **Ignore clocks and animations.** Make "screen stopped changing" robust to small moving
    regions (per-region stagnation, or mask regions that always move in clean data). *Why: the world
    model catches only 30% of dead buttons vs 100% for screen-hash (step 4).*
