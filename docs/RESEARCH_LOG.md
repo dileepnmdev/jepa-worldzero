@@ -239,4 +239,5 @@ Newest entries at the bottom. Each entry: date/time (UTC), step, what was done, 
   in normal use: normally the page moves on, but under a trap it stays with a pressed/focused button, a red error, or a
   spinner that never ends. That is a real clue, but one a novelty check can only learn **for one website**: on a site it
   has never seen, everything is new. The held-out website test decides this.
-* Reviewer: baselines and novelty re-run (identical). World-model re-run in progress at commit time; result below.
+* Reviewer: re-ran baselines, novelty and the full world-model script from scratch: all results identical. `pytest` 10 passed.
+* **Next: backlog item 1 (held-out website).**
