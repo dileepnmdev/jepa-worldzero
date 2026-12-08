@@ -1,22 +1,20 @@
 # Status (plain English)
 
-*Updated by every research run. Last update: 2026-12-08 ~17:05 UTC (continuous run 8).*
+*Updated by every research run. Last update: 2026-12-08 ~19:15 UTC (continuous run 9).*
 
-**New: a one-page summary of everything so far is in `docs/AGENT_STUCK_RESULTS.md`.** Short version:
+**Summary of everything so far:** `docs/AGENT_STUCK_RESULTS.md`. Short version: our small AI model
+does not beat the simplest check ("the screen stopped changing") on a website it has never seen.
 
-* Our small AI model looked good at first, but each fairer test removed its advantage. On a website
-  it has never seen, it loses clearly to the simplest check ("the screen stopped changing"), which
-  catches about two-thirds of the tricky stuck cases.
-* **Recommendation:** don't build a product on the current small model. The test that could change
-  the answer is a *pretrained* model (like V-JEPA 2) that already understands screens. If that also
-  fails on an unseen website, stop this product direction.
+**This run, a small step forward without AI:** a check that learns, for each button, how much the page
+normally changes when you click it, and flags clicks that change much less. Combined with the simple
+screen check, it catches **80%** of the tricky stuck cases on the unseen website, against 67% for the
+screen check alone. The cost is more false alarms: about one in every 2.3 normal sessions instead of
+one in 3.3. The next run checks whether this holds up on 3 times more test data.
 
-**Needs you (unblocks that deciding test):**
+**Still blocked and still the most important step:** testing a pretrained model that already
+understands screens. That needs you to do one of these:
 1. **Allow downloads from huggingface.co for this cloud environment.** It's a single approval:
    ask me "allow huggingface downloads" in the chat. It's free.
 2. **Or run the V-JEPA 2 test on free Google Colab** (`notebooks/colab_train_vjepa2.ipynb`).
-
-**Meanwhile the loop keeps going** with the smaller remaining ideas (a sharper "did the page react
-to the click?" check, bigger test sets). These are worth less than the blocked test.
 
 **Problems for the owner:** none besides the blocked download.

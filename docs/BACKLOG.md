@@ -13,13 +13,12 @@ Ordered: top item = next. Each run takes the top open item, then updates this li
    site A, run `cross_site.py`-style tests on site B. *Why: the tiny model does not carry over to an unseen website at all
    (2026-12-08: prediction worse than "nothing changes" on site B; 7–10% of hard cases after warm-up). If no pretrained
    weights can be downloaded here, log it as blocked and say that the owner's Colab V-JEPA 2 run is the way forward.*
-2. [~] **"After an action" signal.** Done as a no-training rule (`agentsim/effect_rule.py`, 2026-12-08): no better than
-   screen-hash at equal false alarms. Remaining: the "ignore moving areas" variant catches busy-but-stuck (90% on site A) but
-   with ~3x the false alarms; try making it precise (e.g. compare against the same page's normal reaction to that button, or
-   require the clicked element's area to stay unchanged). Also try the same idea inside a world model once a pretrained
-   encoder is available.
-3. [ ] **Bigger test set.** 30 trap sessions per type instead of 10, so results move in steps of
-   ~3 points instead of 10. *Why: current numbers are too coarse to trust small differences.*
+2. [~] **"After an action" signal.** No-training rules done (`effect_rule.py`, `effect_rule2.py`, 2026-12-08). Best so far:
+   per-button click effect + screen-hash, 80% vs 67% of hard cases on unseen site B (warm-up on B), at ~1.4x the false alarms.
+   Remaining: the same idea inside a world model once a pretrained encoder is available; identifying buttons without ids.
+3. [ ] **Bigger test set (moved up: next).** 30 trap sessions per type instead of 10 on site B (and A), so results move in steps of
+   ~3 points instead of 10. Re-score screen-hash and per-button + screen-hash. *Why: the per-button gain (+13 points on B,
+   2026-12-08) is about one-and-a-bit sessions per trap type; it must hold on more data before it counts.*
 4. [~] **Many websites for training.** First slice done (2026-12-08): sites C, D, E (different layouts, same pages); training on
    4 sites barely helps on unseen site B (23% vs 7% of hard cases; screen-hash 67%). Remaining: sites with different page
    *structure and tasks* (not only CSS), and more of them. Worth doing mainly together with a pretrained encoder.

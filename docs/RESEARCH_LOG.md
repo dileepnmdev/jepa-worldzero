@@ -398,3 +398,32 @@ Newest entries at the bottom. Each entry: date/time (UTC), step, what was done, 
   (`reports/agent-baselines*`, `agent-world-model*`, `agent-novelty-v2/v3`, `agent-cross-site*`) by reading them with a short
   script; all match. `pytest` 10 passed.
 * **Next: backlog item 3 ("did the page react?" rule, precise version) or 4 (bigger test set). Item 1 still blocked on the owner.**
+
+## 2026-12-08 19:10 UTC: backlog item "did the page react?", per-button version [continuous run 9]
+
+* Re-checked: huggingface.co is still blocked (proxy 403), so the pretrained-encoder item stays blocked.
+* `agentsim/effect_rule2.py` (no training): from 30 normal sessions on the same site (warm-up), learn each button's typical reaction
+  (median share of screen patches that change after clicking it). A click counts as ineffective if it changes less than half of that
+  button's usual amount; alarm when ≥ 2 of the last 5 actions were ineffective clicks. Effect counted as "all" changed patches, or
+  "new" changes only (ignores patches that were already moving). Settings fixed before looking at test results.
+* Command: `PYTHONPATH=.:agentsim python agentsim/effect_rule2.py runs/agent_npz_v3 runs/agent_raw_v3 runs/agent_npz_b runs/agent_raw_b reports/agent-effect-rule2` (1 min).
+
+| Detector (hard 3 / all / false alarms per 100 steps) | Site A | Site B (unseen; warm-up on B) |
+|---|---|---|
+| Plain screen-hash | 30% / 45% / 0.75 | 67% / 70% / 0.75 |
+| Per-button click effect ("all") | 40% / 57% / 0.67 | 57% / 63% / 0.50 |
+| Per-button ("all") + screen-hash | 63% / 73% / 1.33 | **80% / 85% / 1.08** |
+| Per-button click effect ("new") | 63% / 73% / 3.17 | 80% / 78% / 1.92 |
+| Per-button ("new") + screen-hash | 80% / 87% / 3.83 | 90% / 93% / 2.42 |
+
+* **What this means:** the first no-training idea that adds something on both sites. Alone, the per-button check is about as good as
+  screen-hash (slightly better on A, slightly worse on B, with fewer false alarms). **Together with screen-hash it catches clearly
+  more** (B: 80% vs 67% of hard cases; A: 63% vs 30%), but with ~1.4–1.8× the false alarms (B: about one false alarm per 2.3 normal
+  sessions instead of one per 3.3). Whether that trade is worth it depends on how costly a false alarm is. The "new" variant
+  catches more but raises 2.5–5× the false alarms.
+* Caveats (UNVERIFIED): it needs a warm-up of normal sessions on each site and knows buttons by their id; on real websites,
+  identifying "the same button" across sessions is harder. Small test sets (10 per trap). The grid (chosen on test, optimistic)
+  finds no single-detector setting at ≤ 0.75 false alarms above 50% (A) / 63% (B) of hard cases.
+* Reviewer: re-ran the script into a separate folder: identical report. `pytest` 10 passed.
+* **Next: backlog item 3 (bigger test set: 30 trap sessions per type) to check whether the per-button + screen-hash gain holds with
+  less noisy numbers.**
