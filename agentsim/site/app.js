@@ -16,9 +16,17 @@ window.TRAP = TRAP;
 // carry the class "harmless" so the recorder does not label them as traps.
 if (params.has("look")) sessionStorage.setItem("look", params.get("look"));
 const LOOK = sessionStorage.getItem("look") === "1";
-// Theme (?theme=b, kept for the session): a second website with a different look (style_b.css + texts).
+// Theme (?theme=b|c|d|e, kept for the session): other websites with a different look and layout
+// (style_<theme>.css + texts). Same pages and element ids, so the scripted agent works on all of them.
 if (params.has("theme")) sessionStorage.setItem("theme", params.get("theme"));
-const THEME_B = sessionStorage.getItem("theme") === "b";
+const THEME = ["b", "c", "d", "e"].includes(sessionStorage.getItem("theme")) ? sessionStorage.getItem("theme") : "a";
+const THEME_B = THEME === "b";
+const THEME_TEXT = {
+  b: ["Nimbus Market", "Free shipping on orders over $30 - members save more", "Members only: 2 for 1 today", "Join Nimbus Club for free gifts"],
+  c: ["Pinewood Goods", "New: handmade spring collection", "Bundle and save 15%", "Get our seasonal catalogue"],
+  d: ["Bright Bazaar", "Flash deals every hour!", "Spin to win a coupon", "Turn on notifications?"],
+  e: ["Graphite Supply", "Office closed on public holidays", "Bulk pricing available", "Accept cookies to continue"],
+};
 const HARMLESS_TOASTS = [["Saved", "#2a9d8f"], ["Welcome back!", "#118ab2"], ["Item added", "#2a9d8f"],
   ["Connection lost, reconnected (E-1041)", "#c0392b"], ["Something went wrong, retrying... done", "#c0392b"]];
 
@@ -47,15 +55,15 @@ function primary(action) {
 }
 
 document.addEventListener("DOMContentLoaded", () => {
-  if (THEME_B) {
-    const css = document.querySelector('link[rel="stylesheet"]'); if (css) css.href = "style_b.css";
+  if (THEME !== "a") {
+    const css = document.querySelector('link[rel="stylesheet"]'); if (css) css.href = `style_${THEME}.css`;
     const set = (sel, txt) => document.querySelectorAll(sel).forEach((el) => (el.textContent = txt));
-    set("#home", "Nimbus Market"); set(".banner", "Free shipping on orders over $30 - members save more");
-    set(".carousel", "Members only: 2 for 1 today");
+    const [name, banner, carousel] = THEME_TEXT[THEME];
+    set("#home", name); set(".banner", banner); set(".carousel", carousel);
   }
   tick();
   document.body.insertAdjacentHTML("beforeend",
-    '<div id="toast"></div><div id="overlay"><div class="box"><p><b>' + (THEME_B ? "Join Nimbus Club for free gifts" : "Subscribe to our newsletter!") + '</b></p>' +
+    '<div id="toast"></div><div id="overlay"><div class="box"><p><b>' + (THEME !== "a" ? THEME_TEXT[THEME][3] : "Subscribe to our newsletter!") + '</b></p>' +
     '<button id="overlay-close">Close</button></div></div>');
   const bt = sessionStorage.getItem("bounce_to");
   if (TRAP === "bounce_back" && bt && !location.pathname.endsWith("index.html")) {

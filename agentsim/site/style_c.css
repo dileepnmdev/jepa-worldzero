@@ -1,0 +1,26 @@
+/* Theme C ("Pinewood Goods"): sidebar layout. Header becomes a left column (name + clock stacked),
+   banner runs down the right edge, content in the middle, light green palette, square buttons. */
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Trebuchet MS", sans-serif; background: #eef5ee; color: #213; display: grid; grid-template-columns: 120px 1fr 34px; min-height: 100vh; }
+header { grid-column: 1; grid-row: 1 / span 2; background: #2f5d50; color: #fff; padding: 16px 10px; display: flex; flex-direction: column; gap: 18px; }
+header a { color: #fff; text-decoration: none; font-weight: 700; font-size: 15px; }
+#clock { font-size: 12px; opacity: .8; }
+.banner { grid-column: 3; grid-row: 1 / span 2; writing-mode: vertical-rl; overflow: hidden; background: linear-gradient(180deg,#c9e4c5,#80b192,#c9e4c5); background-size: 100% 400%; animation: slidev 7s linear infinite; color: #213; font-size: 12px; padding: 8px 6px; }
+@keyframes slidev { from { background-position: 0 0; } to { background-position: 0 400%; } }
+@keyframes slide { from { background-position: 0 0; } to { background-position: 400% 0; } }
+main { grid-column: 2; grid-row: 1; margin: 14px; background: #fff; border: 1px solid #b7d3b9; padding: 14px 18px; min-height: 300px; }
+h1 { font-size: 20px; margin: 0 0 10px; border-bottom: 3px solid #2f5d50; padding-bottom: 6px; }
+label { display: block; margin: 8px 0 2px; font-size: 14px; }
+input, select { width: 100%; padding: 6px; font-size: 14px; border: 2px solid #2f5d50; border-radius: 0; background: #f7fbf7; }
+button, .btn { display: block; width: 100%; margin-top: 10px; padding: 9px; font-size: 15px; border: 0; border-radius: 0; background: #2f5d50; color: #fff; cursor: pointer; text-decoration: none; text-align: center; }
+.grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+.card { border: 2px solid #b7d3b9; padding: 8px; }
+.card .swatch { height: 44px; margin-bottom: 4px; }
+.steps { display: flex; flex-direction: column; gap: 2px; margin-bottom: 10px; }
+.steps span { padding: 4px 8px; background: #e2eee2; font-size: 13px; }
+.steps span.on { background: #80b192; color: #fff; }
+#toast { position: fixed; left: 130px; right: 50px; top: 0; background: #c0392b; color: #fff; padding: 8px 12px; font-size: 14px; display: none; text-align: center; }
+#overlay { position: fixed; inset: 0; background: #2f5d50cc; display: none; align-items: flex-end; justify-content: center; }
+#overlay .box { background: #fff; padding: 20px; width: 100%; text-align: center; }
+#spinner { display: none; margin: 16px auto; width: 120px; height: 8px; background: linear-gradient(90deg,#2f5d50 30%,#c9e4c5 30%); background-size: 200% 100%; animation: slide 1s linear infinite; }
+.carousel { display: none; height: 46px; margin-bottom: 10px; background: linear-gradient(90deg,#80b192,#f2c14e,#80b192); background-size: 400% 100%; animation: slide 3s linear infinite; color: #213; font-weight: 700; padding: 12px; }
