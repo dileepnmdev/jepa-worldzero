@@ -357,3 +357,33 @@ Newest entries at the bottom. Each entry: date/time (UTC), step, what was done, 
   label differs). `pytest` 10 passed; `check_site.js` all checks passed. Report files now come from the re-run.
 * **Next: backlog item 2 (screen-hash that ignores clocks and animations); item 1 stays blocked until the owner allows
   huggingface.co.**
+
+## 2026-12-08 15:00 UTC: backlog item "screen-hash that ignores always-moving areas" [continuous run 7]
+
+* `agentsim/masked_hash.py` (no training): 8×8 grid of screen patches; a patch "changed" if its mean colour change > 8/255. Ignore
+  patches that move on their own, found either from a **warm-up** on normal sessions of the same site (patch changed in ≥ 30% of
+  steps) or **online** (patch changed in ≥ 2 of the previous 3 steps). Alarm when ≥ 3 steps in a row have at most 1 changed
+  remaining patch. Settings fixed before looking at test results; a parameter grid is reported for orientation only.
+* One targeted fix after the first result: with every warm-up step counted, page changes caused by the agent's own clicks made
+  60 of 64 patches look "always moving" on site A, so almost every step looked "unchanged". Variant `wait` builds the warm-up
+  mask only from steps where the agent waited (24 patches on A, 14 on B).
+* Commands: `PYTHONPATH=.:agentsim python agentsim/masked_hash.py runs/agent_npz_v3 runs/agent_raw_v3 runs/agent_npz_b runs/agent_raw_b reports/agent-masked-hash all`
+  and `... reports/agent-masked-hash-wait wait`. Site A = v3 look-alike data, site B = unseen website (warm-up = B sessions 0–29).
+
+| Detector (hard 3 / all / false alarms per 100 steps) | Site A | Site B (unseen) |
+|---|---|---|
+| Plain screen-hash | 30% / 45% / 0.75 | 67% / 70% / 0.75 |
+| Ignore moving areas, warm-up (all steps) | 100% / 100% / 7.83 | 97% / 98% / 8.50 |
+| Ignore moving areas, warm-up (wait steps) | 60% / 70% / 1.83 | 30% / 40% / 0.17 |
+| Ignore moving areas, online | 67% / 73% / 3.92 | 80% / 77% / 5.25 |
+| Wait-step mask from site A, used on B (zero-shot) | n/a | 23% / 33% / 0.08 |
+
+* **What this means:** no reliable improvement. Every variant either raises many more false alarms (2–11× plain screen-hash) or,
+  on the unseen site, catches fewer stuck cases. The grid shows the results swing widely with small setting changes (site B,
+  wait mask: 10% to 90% of hard cases), so any single good-looking setting would be luck, not a method. The only settings at or
+  below plain screen-hash's false-alarm rate that also catch more on site A get 40–43% vs 30% (grid, chosen on test: optimistic).
+* Plain screen-hash (N=3) stays the best robust no-training detector across both sites.
+* Reviewer: re-ran both variants into a separate folder: tables identical. (The first `all` report had been written before the
+  mode was added to its title line; regenerated, now byte-identical.) `pytest` 10 passed.
+* **Next: backlog item 2 (write the plain-English results summary). Item 1 (pretrained encoder) is
+  still blocked: it needs the owner to allow huggingface.co or run the Colab notebook.**

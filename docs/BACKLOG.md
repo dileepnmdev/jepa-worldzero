@@ -13,10 +13,9 @@ Ordered: top item = next. Each run takes the top open item, then updates this li
    site A, run `cross_site.py`-style tests on site B. *Why: the tiny model does not carry over to an unseen website at all
    (2026-12-08: prediction worse than "nothing changes" on site B; 7–10% of hard cases after warm-up). If no pretrained
    weights can be downloaded here, log it as blocked and say that the owner's Colab V-JEPA 2 run is the way forward.*
-2. [ ] **Ignore clocks and animations in screen-hash.** Screen-hash is the best detector on unseen websites (67% of hard
-   cases). Make it ignore regions that always move (clock, banner, carousel), learned from a short warm-up on the site or from
-   the previous steps, so "the rest of the page stopped changing" is detected. Test on sites A and B. *Why: improving the
-   strongest no-training detector is useful on its own and gives a stronger, fairer bar for any world model.*
+2. [ ] **Write the results summary** `docs/AGENT_STUCK_RESULTS.md` (plan step 6): plain English, everything tested so far
+   (steps 1–4, runs 1–7), one table per stage, what works, what doesn't, and the recommended decision. *Why: due after ~10
+   runs; the main path is blocked on the owner, so a clear write-up is the most useful thing for them now.*
 3. [~] **"After an action" signal.** Done as a no-training rule (`agentsim/effect_rule.py`, 2026-12-08): no better than
    screen-hash at equal false alarms. Remaining: the "ignore moving areas" variant catches busy-but-stuck (90% on site A) but
    with ~3x the false alarms; try making it precise (e.g. compare against the same page's normal reaction to that button, or
@@ -35,6 +34,9 @@ Ordered: top item = next. Each run takes the top open item, then updates this li
 
 ## Done
 
+* [x] Screen-hash that ignores always-moving areas (2026-12-08): `agentsim/masked_hash.py`. No reliable improvement
+  (more false alarms or fewer catches on the unseen site; very sensitive to settings).
+
 * [x] Held-out website (2026-12-08): site B, `cross_site.py`. Nothing learned carries over; screen-hash 67% on hard
   cases is best; tiny world model 7–10% after warm-up.
 * [x] Harmless look-alikes in normal sessions (2026-12-08): `--look 1`, v3 data. World model collapses to 17% on
@@ -50,6 +52,7 @@ Ordered: top item = next. Each run takes the top open item, then updates this li
   world model. See `RESEARCH_LOG.md`.
 
 ## Ideas when the backlog is empty
+
 
 * Stronger encoder features that run on CPU (e.g. a small pretrained image model, if installable
   from PyPI without sign-up), compared on the same split.

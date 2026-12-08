@@ -1,21 +1,23 @@
 # Status (plain English)
 
-*Updated by every research run. Last update: 2026-12-08 ~14:15 UTC (continuous run 6).*
+*Updated by every research run. Last update: 2026-12-08 ~15:10 UTC (continuous run 7).*
 
 **Where things stand:** on a website it has never seen, the best stuck detector is still the
-simplest one, "the screen stopped changing", which catches about two-thirds of the tricky cases.
+simplest one: "the screen stopped changing". It catches about two-thirds of the tricky cases.
+Our own AI model does not beat it yet.
 
-**This run:** built 3 more practice websites with different layouts and trained our small model on
-4 websites instead of 1. It helped only a little: on the unseen website it now catches about 1 in 4
-tricky cases (was 1 in 10), still far behind the simple check. Our model needs to start from
-something that already understands screens in general; training a tiny model from scratch on a
-few hand-made sites is not enough.
+**This run:** tried making that simple check smarter by ignoring the parts of the page that always
+move (clock, banners). It didn't reliably help. Every version either raised many more false alarms
+or missed more on the new website, and the results jumped around with tiny setting changes.
+
+**The honest picture after 7 runs:** the practice-site tests are done and the simple ideas are
+largely used up. The step that could change the answer is a pretrained model that already
+understands screens, and that is blocked here.
 
 **Needs you (unblocks the most important next step):**
 1. **Allow downloads from huggingface.co for this cloud environment.** It's a single approval:
-   ask me "allow huggingface downloads" in the chat. It's free, and it lets the runs test a
-   pretrained model that already understands screens.
+   ask me "allow huggingface downloads" in the chat. It's free.
 2. **Or run the V-JEPA 2 test on free Google Colab** (`notebooks/colab_train_vjepa2.ipynb`).
 
-**Meanwhile the loop keeps working on:** making the simple check smarter (ignoring clocks and
-moving banners), and the "did the page react to the click?" idea.
+**Next run:** writes one plain-English summary of everything tested so far
+(`docs/AGENT_STUCK_RESULTS.md`), so you can decide what to do next.
