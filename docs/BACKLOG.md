@@ -13,19 +13,20 @@ Ordered: top item = next. Each run takes the top open item, then updates this li
    site A, run `cross_site.py`-style tests on site B. *Why: the tiny model does not carry over to an unseen website at all
    (2026-12-08: prediction worse than "nothing changes" on site B; 7–10% of hard cases after warm-up). If no pretrained
    weights can be downloaded here, log it as blocked and say that the owner's Colab V-JEPA 2 run is the way forward.*
-2. [ ] **Many websites for training.** Make 4–6 more themes/layouts (different structure, not only colours: e.g. sidebar
-   navigation, multi-column forms, different button positions), train on several, test on a held-out one. *Why: a model can only
-   learn "what a page normally does after a click" in general if it sees many different pages.*
+2. [ ] **Ignore clocks and animations in screen-hash.** Screen-hash is the best detector on unseen websites (67% of hard
+   cases). Make it ignore regions that always move (clock, banner, carousel), learned from a short warm-up on the site or from
+   the previous steps, so "the rest of the page stopped changing" is detected. Test on sites A and B. *Why: improving the
+   strongest no-training detector is useful on its own and gives a stronger, fairer bar for any world model.*
 3. [~] **"After an action" signal.** Done as a no-training rule (`agentsim/effect_rule.py`, 2026-12-08): no better than
    screen-hash at equal false alarms. Remaining: the "ignore moving areas" variant catches busy-but-stuck (90% on site A) but
    with ~3x the false alarms; try making it precise (e.g. compare against the same page's normal reaction to that button, or
    require the clicked element's area to stay unchanged). Also try the same idea inside a world model once a pretrained
    encoder is available.
-4. [ ] **Ignore clocks and animations.** Make "screen stopped changing" robust to small moving
-   regions (per-region stagnation, or mask regions that always move in clean data). *Why: the world
-   model catches only 30% of dead buttons vs 100% for screen-hash (step 4).*
-5. [ ] **Bigger test set.** 30 trap sessions per type instead of 10, so results move in steps of
+4. [ ] **Bigger test set.** 30 trap sessions per type instead of 10, so results move in steps of
    ~3 points instead of 10. *Why: current numbers are too coarse to trust small differences.*
+5. [~] **Many websites for training.** First slice done (2026-12-08): sites C, D, E (different layouts, same pages); training on
+   4 sites barely helps on unseen site B (23% vs 7% of hard cases; screen-hash 67%). Remaining: sites with different page
+   *structure and tasks* (not only CSS), and more of them. Worth doing mainly together with a pretrained encoder.
 6. [ ] **New trap types.** Add harder traps: a click that opens the wrong page, a form that clears
    itself, a page that loads forever with a progress bar that moves. *Why: test whether the world
    model generalises to traps it was not tuned on.*

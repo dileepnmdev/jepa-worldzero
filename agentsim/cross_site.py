@@ -55,7 +55,7 @@ def main(a_npz, a_raw, b_npz, b_raw, out_dir, steps=3000, pred_steps=1500, extra
     st, sc = [nov.scores(e["frames"]) for e in trap_b], [nov.scores(e["frames"]) for e in clean_b]
     for name, cal in (("zero-shot", calib_a), ("warm-up on B", calib_b)):
         thr = float(np.quantile(np.concatenate([nov.scores(e["frames"]) for e in cal]), Q))
-        rows[f"Novelty, memory of site A ({name})"] = ev([s > thr for s in st], [s > thr for s in sc])
+        rows[f"Novelty, memory of training sites ({name})"] = ev([s > thr for s in st], [s > thr for s in sc])
 
     cfg = Config(encoder="tiny", predictor="conv", steps=steps, predictor_steps=pred_steps, fps=1, tolerance=1,
                  merge_gap=1, stagnation_min_len=3, unresp_window=3, seed=0, cut_threshold=0.5, calib_cut_threshold=0.5)

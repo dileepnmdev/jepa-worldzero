@@ -319,3 +319,38 @@ Newest entries at the bottom. Each entry: date/time (UTC), step, what was done, 
 * The best detector on an unseen website is still plain **screen-hash** (67% of hard cases, 0.75 false alarms per 100 steps).
 * Reviewer: re-ran both variants into a separate folder: result files identical. `pytest` 10 passed.
 * **Next: backlog item "many websites for training" (pretrained encoder stays blocked until the owner allows the download host).**
+
+## 2026-12-08 14:10 UTC: backlog item "many websites for training", first slice [continuous run 6]
+
+* Three more practice websites, each with a different *layout*, not only colours (`agentsim/site/style_c.css`, `style_d.css`,
+  `style_e.css`; `?theme=c|d|e`; recorder `--theme c|d|e`):
+  * C "Pinewood Goods": sidebar on the left, banner down the right edge, full-width square buttons, two-column products,
+    popup at the bottom, progress-bar spinner.
+  * D "Bright Bazaar": banner on top, header at the bottom, centred rounded cards, labels left of fields, round product
+    tiles, step dots.
+  * E "Graphite Supply": dense grey business look, narrow right-aligned column, tiny text, buttons floated right, list products.
+  Same pages and element ids as A and B, so the scripted agent works on all. Visual check done; tasks complete on all three.
+* Commands: `node agentsim/record.js --out runs/agent_raw_<t> --clean 60 --trap 0 --steps 40 --workers 4 --seed <20+ord(t)> --style varied --look 1 --theme <t>`
+  for t in c, d, e (seeds 119, 120, 121), then `to_npz.py`. 60 clean sessions each.
+* `cross_site.py` now takes `--extra NPZ:RAW` (repeatable) to add other websites' clean sessions to training. Training =
+  site A (90) + C, D, E (180) = 270 sessions; test = unseen site B (as in run 4). Command:
+  `PYTHONPATH=.:agentsim python agentsim/cross_site.py runs/agent_npz_v3 runs/agent_raw_v3 runs/agent_npz_b runs/agent_raw_b reports/agent-cross-site-multi 3000 1500 --extra runs/agent_npz_c:runs/agent_raw_c --extra runs/agent_npz_d:runs/agent_raw_d --extra runs/agent_npz_e:runs/agent_raw_e` (24 min).
+
+| Tested on unseen site B (hard 3 / all / false alarms per 100 steps) | trained on 1 site (run 4) | trained on 4 sites |
+|---|---|---|
+| Screen-hash (no training) | 67% / 70% / 0.75 | same |
+| World model + actions, warm-up on B | 7% / 25% / 0.08 | 23% / 33% / 0.25 |
+| World model, screen only, warm-up on B | 10% / 25% / 0.08 | 13% / 23% / 0.25 |
+| World model, zero-shot | 93% / 92% / 6.33 (alarm always on) | same |
+| Novelty, warm-up on B | 0% | 0% |
+| Next-screen prediction error on B (vs "nothing changes") | 0.54 vs 0.41 | 0.39 vs 0.31 |
+
+* **What this means:** four websites instead of one helps only a little. On the unseen website the world model still
+  predicts worse than "nothing changes", and after a warm-up it catches 23% of the hard cases vs 67% for screen-hash.
+  Zero-shot it still alarms constantly. Four hand-made sites with identical page structure are not enough variety for a
+  from-scratch model; together with run 4, this strongly suggests the encoder itself must be pretrained on many real screens.
+* Oddity, UNVERIFIED: on site A the prediction error became tiny (0.0018 vs 0.0024 for "nothing changes"; before 0.077 vs
+  0.104). The latent space probably shrank in scale when trained on more sites; the ratio, not the raw number, is what matters.
+* A row label in the first run was wrong ("memory of site A" although the memory includes all four training sites); fixed in
+  the script before the reviewer re-run, numbers unaffected.
+* Reviewer: full re-run in progress at commit time; result below.
