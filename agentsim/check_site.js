@@ -6,7 +6,8 @@ const path = require("path");
 
 const PORT = 8765;
 const BASE = `http://127.0.0.1:${PORT}`;
-const TRAPS = ["none", "dead_button", "blocking_modal", "infinite_spinner", "silent_fail_toast", "bounce_back", "busy_but_stuck"];
+const TRAPS = ["none", "dead_button", "blocking_modal", "infinite_spinner", "silent_fail_toast", "bounce_back", "busy_but_stuck",
+  "wrong_page", "form_clears", "progress_forever"];
 
 // Scripted steps per task: [action, selector, text?]
 const TASKS = {

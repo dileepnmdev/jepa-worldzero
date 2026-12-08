@@ -26,7 +26,9 @@ const LOOK = args.look === "1";   // --look 1: harmless look-alikes of trap visu
 const THEME = args.theme || "a";  // --theme b|c|d|e: other websites (held-out and multi-site tests) 
 const PORT = 8770 + (SEED % 100);
 const BASE = `http://127.0.0.1:${PORT}`;
-const TRAPS = ["dead_button", "blocking_modal", "infinite_spinner", "silent_fail_toast", "bounce_back", "busy_but_stuck"];
+// --traps a,b,c chooses which traps trap sessions cycle through (default: the original six)
+const TRAPS = args.traps ? args.traps.split(",") :
+  ["dead_button", "blocking_modal", "infinite_spinner", "silent_fail_toast", "bounce_back", "busy_but_stuck"];
 // Action tokens shared with the Python side (fits N_ACTION_TOKENS=7, 6 = UNKNOWN).
 const A = { wait: 0, click: 1, type: 2, scroll: 3, navigate: 4, key: 5 };
 

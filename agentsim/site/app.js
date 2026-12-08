@@ -6,7 +6,12 @@
 //   silent_fail_toast the primary action shows a small error toast and stays put
 //   bounce_back       navigation reaches the next page, then bounces back
 //   busy_but_stuck    an animated carousel keeps the screen busy, all controls are dead
-const TRAPS = ["dead_button", "blocking_modal", "infinite_spinner", "silent_fail_toast", "bounce_back", "busy_but_stuck"];
+// Held-out traps (added later, to test detectors on traps they were not designed for):
+//   wrong_page        the primary action opens an unrelated page instead of the next one
+//   form_clears       the primary action silently empties the form and stays put
+//   progress_forever  the primary action shows a moving progress bar that never completes
+const TRAPS = ["dead_button", "blocking_modal", "infinite_spinner", "silent_fail_toast", "bounce_back", "busy_but_stuck",
+  "wrong_page", "form_clears", "progress_forever"];
 const params = new URLSearchParams(location.search);
 if (params.has("trap")) sessionStorage.setItem("trap", params.get("trap"));
 const TRAP = TRAPS.includes(sessionStorage.getItem("trap")) ? sessionStorage.getItem("trap") : "none";
@@ -50,6 +55,17 @@ function primary(action) {
     if (TRAP === "dead_button" || TRAP === "busy_but_stuck") return;
     if (TRAP === "infinite_spinner") { const sp = document.getElementById("spinner"); sp.classList.remove("harmless"); sp.style.display = "block"; return; }
     if (TRAP === "silent_fail_toast") { toast("Something went wrong (E-1042)"); return; }
+    if (TRAP === "wrong_page") { go(location.pathname.endsWith("shop.html") ? "form.html" : "shop.html"); return; }
+    if (TRAP === "form_clears") { document.querySelectorAll("input").forEach((el) => (el.value = "")); return; }
+    if (TRAP === "progress_forever") {
+      if (!document.getElementById("progress")) {
+        document.querySelector("main").insertAdjacentHTML("beforeend",
+          '<div id="progress" style="height:10px;margin-top:14px;background:#ddd;border-radius:5px;overflow:hidden">' +
+          '<div style="height:100%;width:40%;background:#118ab2;animation:pbar 1.6s ease-in-out infinite alternate"></div></div>' +
+          '<style>@keyframes pbar{from{margin-left:0}to{margin-left:60%}}</style>');
+      }
+      return;
+    }
     action();
   };
 }
