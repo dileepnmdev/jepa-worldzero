@@ -11,6 +11,13 @@ const params = new URLSearchParams(location.search);
 if (params.has("trap")) sessionStorage.setItem("trap", params.get("trap"));
 const TRAP = TRAPS.includes(sessionStorage.getItem("trap")) ? sessionStorage.getItem("trap") : "none";
 window.TRAP = TRAP;
+// Look-alike mode (?look=1, kept for the session): harmless versions of every trap visual also
+// appear in normal use, so "something new on screen" no longer means "stuck". Harmless elements
+// carry the class "harmless" so the recorder does not label them as traps.
+if (params.has("look")) sessionStorage.setItem("look", params.get("look"));
+const LOOK = sessionStorage.getItem("look") === "1";
+const HARMLESS_TOASTS = [["Saved", "#2a9d8f"], ["Welcome back!", "#118ab2"], ["Item added", "#2a9d8f"],
+  ["Connection lost, reconnected (E-1041)", "#c0392b"], ["Something went wrong, retrying... done", "#c0392b"]];
 
 function tick() { const c = document.getElementById("clock"); if (c) c.textContent = new Date().toLocaleTimeString(); }
 setInterval(tick, 1000);
@@ -23,14 +30,14 @@ function go(url) {
   location.href = url;
 }
 
-function toast(msg) { const t = document.getElementById("toast"); t.textContent = msg; t.style.display = "block"; }
+function toast(msg) { const t = document.getElementById("toast"); t.classList.remove("harmless"); t.style.background = "#c0392b"; t.textContent = msg; t.style.display = "block"; }
 
 // Wrap the page's primary action according to the trap.
 function primary(action) {
   return (ev) => {
     if (ev) ev.preventDefault();
     if (TRAP === "dead_button" || TRAP === "busy_but_stuck") return;
-    if (TRAP === "infinite_spinner") { document.getElementById("spinner").style.display = "block"; return; }
+    if (TRAP === "infinite_spinner") { const sp = document.getElementById("spinner"); sp.classList.remove("harmless"); sp.style.display = "block"; return; }
     if (TRAP === "silent_fail_toast") { toast("Something went wrong (E-1042)"); return; }
     action();
   };
@@ -57,6 +64,27 @@ document.addEventListener("DOMContentLoaded", () => {
       el.addEventListener("keydown", (e) => { e.preventDefault(); e.stopImmediatePropagation(); }, true);
     });
   }
-  // the overlay close button is dead in blocking_modal mode by design
+  // the overlay close button is dead in blocking_modal mode by design; harmless popups close
+  const ov = document.getElementById("overlay");
+  const closeHarmless = () => { if (ov.classList.contains("harmless")) { ov.style.display = "none"; ov.classList.remove("harmless"); } };
+  document.getElementById("overlay-close").addEventListener("click", closeHarmless);
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeHarmless(); });
+  if (LOOK) {
+    const page = location.pathname.split("/").pop() || "index.html";
+    if (TRAP !== "busy_but_stuck" && Math.random() < 0.5)
+      document.querySelectorAll(".carousel").forEach((c) => { c.style.display = "block"; c.classList.add("harmless"); });
+    if (TRAP !== "blocking_modal" && page !== "index.html" && Math.random() < 0.25)
+      setTimeout(() => { ov.classList.add("harmless"); ov.style.display = "flex"; }, 300);
+    const sp = document.getElementById("spinner");
+    if (sp && sp.style.display !== "block" && Math.random() < 0.3) {
+      sp.classList.add("harmless"); sp.style.display = "block";
+      setTimeout(() => { if (sp.classList.contains("harmless")) { sp.style.display = "none"; sp.classList.remove("harmless"); } }, 1000);
+    }
+    if (Math.random() < 0.3) {
+      const t = document.getElementById("toast"), [msg, col] = HARMLESS_TOASTS[Math.floor(Math.random() * HARMLESS_TOASTS.length)];
+      t.textContent = msg; t.style.background = col; t.classList.add("harmless"); t.style.display = "block";
+      setTimeout(() => { if (t.classList.contains("harmless")) { t.style.display = "none"; t.classList.remove("harmless"); } }, 1500);
+    }
+  }
   if (window.initPage) window.initPage();
 });

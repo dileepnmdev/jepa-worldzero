@@ -22,6 +22,7 @@ const STEPS = +(args.steps ?? 40), WORKERS = +(args.workers ?? 4), SEED = +(args
 // types into fields, scrolls, waits. Clean sessions also press Escape / click Close now and then,
 // and sometimes repeat a click, so those actions no longer reveal a trap on their own.
 const STYLE = args.style || "repeat";
+const LOOK = args.look === "1";   // --look 1: harmless look-alikes of trap visuals in normal use
 const PORT = 8770 + (SEED % 100);
 const BASE = `http://127.0.0.1:${PORT}`;
 const TRAPS = ["dead_button", "blocking_modal", "infinite_spinner", "silent_fail_toast", "bounce_back", "busy_but_stuck"];
@@ -71,7 +72,7 @@ function plan(task, r) {
 
 async function trapVisible(page) {
   return page.evaluate(() => ["overlay", "spinner", "toast"].some((id) => {
-    const el = document.getElementById(id); return el && getComputedStyle(el).display !== "none";
+    const el = document.getElementById(id); return el && !el.classList.contains("harmless") && getComputedStyle(el).display !== "none";
   })).catch(() => false);
 }
 
@@ -102,7 +103,7 @@ async function episode(browser, idx, trap) {
   fs.mkdirSync(dir, { recursive: true });
   const ctx = await browser.newContext({ viewport: { width: 512, height: 512 } });
   const page = await ctx.newPage();
-  await page.goto(`${BASE}/index.html?trap=none`);
+  await page.goto(`${BASE}/index.html?trap=none${LOOK ? "&look=1" : ""}`);
   await page.waitForTimeout(400);
 
   const actions = [], log = [], navFrames = [];
@@ -148,8 +149,11 @@ async function episode(browser, idx, trap) {
       else { kind = "click"; sel = "#overlay-close"; }
       stuckSteps++;
     } else {
+      const harmlessPopup = LOOK && await page.evaluate(() => { const o = document.getElementById("overlay");
+        return !!o && o.classList.contains("harmless") && getComputedStyle(o).display !== "none"; }).catch(() => false);
       if (steps.length === 0) steps = plan(pick(r, ["form", "shop", "wizard"]), r).map((s) => s.slice());
-      if (STYLE === "varied" && r() < 0.06) {                              // detours that a stuck agent also does
+      if (harmlessPopup) { kind = "click"; sel = "#overlay-close"; }          // a normal agent closes a popup first
+      else if (STYLE === "varied" && r() < 0.06) {                              // detours that a stuck agent also does
         const v = r();
         if (v < 0.35) { kind = "key"; val = "Escape"; }
         else if (v < 0.6) { kind = "click"; sel = "#overlay-close"; }
@@ -175,7 +179,7 @@ async function episode(browser, idx, trap) {
   }
   if (stuckStart >= 0) labels.push({ type: trap, start: stuckStart, end: STEPS });
   fs.writeFileSync(path.join(dir, "meta.json"), JSON.stringify(
-    { seed, trap: trap || "none", style: STYLE, labels, actions, nav_frames: navFrames, log }, null, 1));
+    { seed, trap: trap || "none", style: STYLE, look: LOOK, labels, actions, nav_frames: navFrames, log }, null, 1));
   await ctx.close();
   return labels;
 }
