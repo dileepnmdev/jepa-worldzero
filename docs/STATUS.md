@@ -1,20 +1,23 @@
 # Status (plain English)
 
-*Updated by every research run. Last update: 2026-12-08 ~08:15 UTC (continuous run 3).*
+*Updated by every research run. Last update: 2026-12-08 ~09:55 UTC (continuous run 4).*
 
-**Honest headline:** our current AI model is not good enough yet. When normal sessions also
-show harmless popups, loading spinners and messages (as real websites do), it catches only
-**17%** of the tricky stuck cases. Before, it caught 73%, but that was mostly from noticing
-"something unusual appeared", which no longer tells stuck apart from normal.
+**Honest headline:** the decisive test failed for our current small model. Trained on one
+practice website and tested on a second one it had never seen, it no longer understands the
+pages at all. Its guesses about the next screen are worse than "nothing will change", and it
+catches only about 1 in 10 of the tricky stuck cases.
 
-**What still works:** a simple check that remembers what this one website normally looks like
-catches 90%. It seems to notice that after the agent clicks the main button, the page does not
-move on as it normally would. That is a real clue, but a memory of one website cannot work on
-websites it has never seen, which is what a real product needs.
+**What does work on a new website:** the simplest check, "the screen stopped changing", catches
+about two-thirds of the tricky cases with no training at all. The "have I seen this screen?"
+check fails on a new website, as expected.
 
-**What's next:** (1) the decisive test: train on one website, test on a different one;
-(2) teach the model the "did the page react to the click as expected?" clue directly;
-(3) try a stronger model, since the tiny one can no longer predict the busier pages well.
+**What this means:** a small model trained from scratch on one website is not a product. The
+idea can still work, but only with a model that already understands screens in general (a
+pretrained model such as V-JEPA 2) and training on many different websites.
 
-**Problems for the owner:** none. The loop is running normally. This is the research doing its
-job: finding out early what does and doesn't work.
+**What's next:** (1) try a pretrained image model that runs on this computer, if one can be
+downloaded without signing up; (2) build several more practice websites to train on.
+
+**Problems for the owner:** if no pretrained model can be downloaded here, the next real step
+is the V-JEPA 2 test on free Google Colab, which needs you to open it once. The runs will say so
+in this file if that happens.

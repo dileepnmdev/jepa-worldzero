@@ -5,33 +5,34 @@ Ordered: top item = next. Each run takes the top open item, then updates this li
 
 ## Open
 
-1. [ ] **Held-out website (decisive test).** Build a second small site with a different look and layout; train on site A,
-   test on site B (both clean and traps). *Why: real agents visit unseen sites, where "new" is normal; this is the
-   test that matters for a product. Use look-alike mode (`--look 1`) and the varied agent on both sites;
-   score novelty, simple checks and world model. Novelty is expected to fail there; the question is whether anything works.*
-2. [ ] **"After an action" signal.** Score each step by how unusual the screen is *given the action just taken*
-   (e.g. after a main-button click the page normally changes a lot; under a trap it does not). Try it as a simple rule
-   and inside the world model (predicted change after the action vs the actual change). *Why: this is the likely
+1. [ ] **Pretrained encoder on CPU (moved up, now most important).** Replace the tiny from-scratch encoder with a
+   pretrained image model that already "knows" screens in general (try, in order: a small model installable from PyPI with
+   weights downloadable without sign-up; check the network allows the download first). Freeze it, train only the predictor on
+   site A, run `cross_site.py`-style tests on site B. *Why: the tiny model does not carry over to an unseen website at all
+   (2026-12-08: prediction worse than "nothing changes" on site B; 7–10% of hard cases after warm-up). If no pretrained
+   weights can be downloaded here, log it as blocked and say that the owner's Colab V-JEPA 2 run is the way forward.*
+2. [ ] **Many websites for training.** Make 4–6 more themes/layouts (different structure, not only colours: e.g. sidebar
+   navigation, multi-column forms, different button positions), train on several, test on a held-out one. *Why: a model can only
+   learn "what a page normally does after a click" in general if it sees many different pages.*
+3. [ ] **"After an action" signal.** Score each step by how unusual the screen is *given the action just taken*
+   (e.g. after a main-button click the page normally changes a lot; under a trap it does not). Try it as a no-training rule
+   (change after a click vs after a wait), which could work on unseen sites like screen-hash does, and inside the world model (predicted change after the action vs the actual change). *Why: this is the likely
    reason novelty still works on v3 (2026-12-08), and unlike novelty it could carry over to websites never seen.*
-3. [ ] **Stronger encoder on CPU.** The tiny model's prediction became poor on v3 (0.077 vs 0.104 for "nothing
-   changes"). Try a larger tiny encoder / longer training, or a small pretrained image model if it can be installed from
-   PyPI with no sign-up. *Why: the world model collapsed to 17% on look-alike data; it may be too weak to model the page.*
 4. [ ] **Ignore clocks and animations.** Make "screen stopped changing" robust to small moving
    regions (per-region stagnation, or mask regions that always move in clean data). *Why: the world
    model catches only 30% of dead buttons vs 100% for screen-hash (step 4).*
 5. [ ] **Bigger test set.** 30 trap sessions per type instead of 10, so results move in steps of
    ~3 points instead of 10. *Why: current numbers are too coarse to trust small differences.*
-6. [ ] **Effect-of-action signal for web.** Retune the "unresponsive" signal for web sessions
-   (compare predicted change after a click vs after wait), and report it alone. *Why: it fires on only
-   15% of traps now; it is the signal that should catch busy-but-stuck and wrong-effect cases.*
-7. [ ] **New trap types.** Add harder traps: a click that opens the wrong page, a form that clears
+6. [ ] **New trap types.** Add harder traps: a click that opens the wrong page, a form that clears
    itself, a page that loads forever with a progress bar that moves. *Why: test whether the world
    model generalises to traps it was not tuned on.*
-8. [ ] **Repeat key results with a second recording seed.** *Why: one dataset of 10 sessions per trap; check
-   the +23-point gap holds on fresh data before trusting it.*
+7. [ ] **Repeat key results with a second recording seed.** *Why: one dataset of 10 sessions per trap; check
+   that any future win holds on fresh data before trusting it.*
 
 ## Done
 
+* [x] Held-out website (2026-12-08): site B, `cross_site.py`. Nothing learned carries over; screen-hash 67% on hard
+  cases is best; tiny world model 7–10% after warm-up.
 * [x] Harmless look-alikes in normal sessions (2026-12-08): `--look 1`, v3 data. World model collapses to 17% on
   hard cases; novelty still 90% (likely "the page did not move on after a main click").
 

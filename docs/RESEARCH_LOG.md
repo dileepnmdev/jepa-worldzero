@@ -241,3 +241,42 @@ Newest entries at the bottom. Each entry: date/time (UTC), step, what was done, 
   has never seen, everything is new. The held-out website test decides this.
 * Reviewer: re-ran baselines, novelty and the full world-model script from scratch: all results identical. `pytest` 10 passed.
 * **Next: backlog item 1 (held-out website).**
+
+## 2026-12-08 09:50 UTC: backlog item "held-out website" done [continuous run 4]
+
+* Website B ("Nimbus Market", `?theme=b`, `agentsim/site/style_b.css`): same pages and buttons as site A, but a different
+  look: dark colours, orange header with the clock on the left, left-aligned layout, banner at the bottom, pill
+  buttons, one-column product list, messages top-left, square spinner, different texts. Visual check done.
+  Limitation: the page *structure* and tasks are the same as site A, so this is an easier held-out test than a real new website.
+* Recorder: `--theme b`. Command: `node agentsim/record.js --out runs/agent_raw_b --clean 60 --trap 60 --steps 40 --workers 4 --seed 3 --style varied --look 1 --theme b`,
+  then `to_npz.py runs/agent_raw_b runs/agent_npz_b`. 120 sessions (60 clean, 10 per trap), no label problems.
+* `agentsim/cross_site.py`: novelty and world model learn from site A (v3 data, clean sessions 0–89); test on site B
+  (clean 30–59 for false alarms, traps 60–119). Thresholds set two ways, both without trap labels: **zero-shot** (from site A's
+  clean calibration sessions) or **warm-up** (from 30 normal sessions on site B). Command:
+  `PYTHONPATH=.:agentsim python agentsim/cross_site.py runs/agent_npz_v3 runs/agent_raw_v3 runs/agent_npz_b runs/agent_raw_b reports/agent-cross-site` (21 min).
+
+| Detector, tested on unseen site B | dead_button | blocking_modal | infinite_spinner | silent_fail_toast | bounce_back | busy_but_stuck | All | Hard 3 | Precision | False alarms /100 steps |
+|---|---|---|---|---|---|---|---|---|---|---|
+| **Screen-hash (no training)** | 60% | 100% | 60% | 60% | 50% | 90% | **70%** | **67%** | 77% | 0.75 |
+| Screen-hash + repetition | 60% | 100% | 60% | 60% | 50% | 90% | 70% | 67% | 75% | 0.75 |
+| Novelty, zero-shot | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 2.50 |
+| Novelty, warm-up on B | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | n/a | 0.00 |
+| World model, screen only, zero-shot | 90% | 100% | 80% | 90% | 90% | 100% | 92% | 93% | 42% | 6.33 |
+| World model, screen only, warm-up on B | 0% | 100% | 20% | 10% | 20% | 0% | 25% | 10% | 100% | 0.08 |
+| World model + actions, zero-shot | 90% | 100% | 80% | 90% | 90% | 100% | 92% | 93% | 42% | 6.33 |
+| World model + actions, warm-up on B | 10% | 100% | 20% | 0% | 20% | 0% | 25% | 7% | 100% | 0.08 |
+
+* **How to read the zero-shot rows:** their high recall is meaningless. On site B almost every screen looks new to them, so the
+  alarm is on nearly all the time: 2.5 (novelty) and 6.3 (world model) false alarms per 100 steps, i.e. one to three false
+  alarms in every normal 40-step session. Novelty's 100% precision only means one long alarm covers each whole session.
+* **What this means (decisive for the current model):**
+  * The tiny world model does **not** carry over to a new website. On site B its next-screen prediction is worse than "nothing
+    changes" (error 0.54 vs 0.41; on site A it was 0.077 vs 0.104). Zero-shot it alarms constantly; after a warm-up on site B
+    it catches only 7–10% of the hard cases.
+  * Novelty fails the same way, as expected: a memory of one website says nothing about another.
+  * The only detector that works on the unseen site is the one that learns nothing: **screen-hash, 67% on hard cases**
+    (it does better on site B than on site A, 30%, probably because B's banner and carousel change less per step. UNVERIFIED).
+* **Conclusion so far:** a world model trained from scratch on one small website is not a product. To have any chance it must
+  understand screens in general, i.e. a pretrained encoder trained on many different screens (V-JEPA 2 or a pretrained image
+  model), and/or training data from many different websites. This is now the top of the backlog.
+* Reviewer: full re-run of `cross_site.py` in progress at commit time; result below.
