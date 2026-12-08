@@ -1,6 +1,6 @@
 # Can our world model tell when an AI agent is stuck? Results so far
 
-*Plain-English summary of all experiments up to 2026-12-08 (plan steps 1–4 and continuous runs 1–7).
+*Plain-English summary of all experiments up to 2026-12-08 (plan steps 1–4 and continuous runs 1–11; updated after run 11).
 Every number comes from a saved report in `reports/` that a script in `agentsim/` can recreate; the
 details and commands are in `docs/RESEARCH_LOG.md`.*
 
@@ -48,10 +48,28 @@ ways of making the screen check ignore clocks and moving banners. None beat the 
 reliably: each either raised several times more false alarms or caught fewer stuck cases on the new
 website.
 
+## Later: a better simple rule (runs 9–11)
+
+Since the world model could not be improved here, we looked for the best detector without one. A check
+that learns, from a few normal sessions on a website, **how much each button normally changes the page**
+and flags clicks that change much less, added to the plain screen check:
+
+| Test on the unseen website B | Screen check alone | Screen check + per-button check |
+|---|---|---|
+| Original hard cases, 30 sessions per trap (run 10) | 73% caught, 0.86 false alarms | **86% caught**, 1.61 false alarms |
+| Three new trap types it was never designed for (run 11) | 64% caught, 0.86 false alarms | **78% caught**, 1.61 false alarms |
+
+With 30 sessions per trap, the gain is clearly real (95% range: +6 to +19 points on the original traps,
++7 to +20 on the new ones). The price is about twice as many false alarms: roughly one in every 1.6 normal
+sessions instead of one in 2.9. It needs a short warm-up of normal sessions on each website, and on these
+practice sites it recognises a button by its id, which real websites would make harder.
+
 ## What works
 
-* **The plain screen check** ("nothing changed for 3 steps") is the most dependable detector we have:
-  it works on a website it has never seen, catching about two-thirds of the hard cases with few false alarms.
+* **The plain screen check** ("nothing changed for 3 steps") works on a website it has never seen, catching
+  about two-thirds to three-quarters of the hard cases with few false alarms.
+* **Screen check + per-button check** catches clearly more (86%, and 78% on new kinds of trap) at the cost of
+  about twice the false alarms. It is the best detector found so far, and it is a set of simple rules, not AI.
 * **The testing setup itself** works well. It caught two misleading results before we believed them
   (the robot's repeat habit, and traps that simply looked new), and every result reproduced exactly on re-runs.
 
@@ -78,8 +96,9 @@ website.
    That test is blocked in this cloud environment (model downloads are not allowed). It needs the owner to
    either allow downloads from huggingface.co here (one approval, free) or run the Colab notebook
    `notebooks/colab_train_vjepa2.ipynb`.
-3. **If the pretrained model also fails to beat the screen check on an unseen website**, stop this product
-   direction. At that point a "stuck detector" is better built from simple rules, with no world model, and
-   the world-model effort should move to a different problem.
+3. **If the pretrained model also fails to beat the simple rules on an unseen website** (now: screen check +
+   per-button check), stop the world-model version of this product. A "stuck detector" could still be built
+   from those simple rules, but it would be easy for others to copy, and the world-model effort should move to
+   a different problem.
 4. **If it succeeds**, the next steps are: more varied websites, real AI agents instead of the scripted
    robot, and larger test sets.

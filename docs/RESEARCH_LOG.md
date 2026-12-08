@@ -453,3 +453,29 @@ Newest entries at the bottom. Each entry: date/time (UTC), step, what was done, 
 * Reviewer: re-ran the script into a separate folder (identical, before and after the cleanup). `pytest` 10 passed.
 * **Next: backlog item 5 (new trap types), the remaining test of whether these rules generalise. Item 1 (pretrained encoder) is still
   blocked on the owner.**
+
+## 2026-12-08 23:15 UTC: backlog item "new trap types" (held-out traps) [continuous run 11]
+
+* Three traps added after every detector setting was fixed (`agentsim/site/app.js`): `wrong_page` (main button opens an unrelated
+  page), `form_clears` (main button silently empties the form), `progress_forever` (moving progress bar that never completes). Recorder
+  option `--traps a,b,c`. `node agentsim/check_site.js` (now 30 checks): all passed; every new trap blocks all 3 tasks.
+* Command: `node agentsim/record.js --out runs/agent_raw_b3 --clean 0 --trap 90 --steps 40 --workers 4 --seed 5 --style varied --look 1 --theme b --traps wrong_page,form_clears,progress_forever`
+  (90 sessions on unseen site B, 30 per new trap, no label problems), then
+  `PYTHONPATH=.:agentsim python agentsim/new_traps_b.py runs/agent_npz_b runs/agent_raw_b runs/agent_npz_b2 runs/agent_raw_b2 runs/agent_npz_b3 runs/agent_raw_b3 reports/agent-new-traps-b`.
+  Nothing re-tuned; false alarms from the same 90 normal site-B sessions as run 10.
+
+| Detector (site B, held-out traps, 30 each) | wrong_page | form_clears | progress_forever | All 3 | Precision | False alarms /100 steps |
+|---|---|---|---|---|---|---|
+| Screen-hash | 73% | 70% | 50% | 64% | 75% | 0.86 |
+| Per-button click effect | 33% | 47% | 50% | 43% | 73% | 0.97 |
+| **Per-button + screen-hash** | 80% | 80% | 73% | **78%** | 69% | 1.61 |
+
+* 95% intervals (2,000 session resamples): recall 54–74% vs 69–86%; **gain +7 to +20 points**; false alarms as in run 10.
+* **What this means:** the per-button + screen-hash combination generalises to trap types it was never designed or tuned for, with
+  about the same gain as on the original traps (+14 vs +13 points), and the same price (about twice the false alarms).
+  Both detectors are simple rules; no world model involved.
+* Reviewer: re-ran the scorer into a separate folder: identical report. `pytest` 10 passed. Raw PNGs of the new recording deleted
+  after conversion (as in run 10); `runs/` 516 MB.
+* Same run: updated `docs/AGENT_STUCK_RESULTS.md` with runs 9–11 (new section "a better simple rule", numbers copied from
+  `reports/agent-big-test-b` and `reports/agent-new-traps-b`, checked against those files).
+* **Next: backlog item 3 (fewer false alarms for per-button + screen-hash). Item 1 still blocked on the owner.**

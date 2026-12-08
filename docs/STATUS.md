@@ -1,24 +1,25 @@
 # Status (plain English)
 
-*Updated by every research run. Last update: 2026-12-08 ~21:40 UTC (continuous run 10).*
+*Updated by every research run. Last update: 2026-12-08 ~23:25 UTC (continuous run 11).*
 
-**Summary of everything so far:** `docs/AGENT_STUCK_RESULTS.md`.
+**Summary of everything so far:** `docs/AGENT_STUCK_RESULTS.md` (updated this run).
 
-**This run:** re-tested last run's best idea on 3 times more data from the unseen website. It holds:
-- **The idea:** a check that knows how much each button normally changes the page, added to the
-  simple "screen stopped changing" check.
-- **Catches:** it finds **86%** of the tricky stuck cases, against 73% for the simple check alone.
-  With this much data we can say the gain is real: somewhere between 6 and 19 points.
-- **The price:** about twice as many false alarms, roughly one in every 1.6 normal sessions
-  instead of one in 2.9.
+**This run:** tested the best detector on 3 new kinds of stuck situation it was never designed for:
+a button that opens the wrong page, a form that silently clears itself, and a progress bar that runs
+forever. It still works:
+- **Catches:** it finds **78%** of them, against 64% for the plain "screen stopped changing" check
+  (a real gain of somewhere between 7 and 20 points).
+- **The price:** about twice as many false alarms.
 
-**Important:** this progress uses simple rules, not our AI world model. The world model still does
-not beat these rules.
+**The overall picture:**
+- **Best detector:** simple rules, namely the screen check plus a check that knows how much each
+  button normally changes the page.
+- **Our AI world model:** it doesn't beat them, because it doesn't work on websites it hasn't seen.
+- **The deciding test:** a pretrained model that already understands screens. That is still blocked.
 
-**Still blocked and still the deciding step:** testing a pretrained model that already
-understands screens. That needs you to do one of these:
+**Needs you (one of these):**
 1. **Allow downloads from huggingface.co for this cloud environment.** It's a single approval:
    ask me "allow huggingface downloads" in the chat. It's free.
 2. **Or run the V-JEPA 2 test on free Google Colab** (`notebooks/colab_train_vjepa2.ipynb`).
 
-**Next run:** new kinds of traps the rules were not designed for, to see whether they still work.
+**Next run:** try to cut the best rule's false alarms without losing what it catches.
