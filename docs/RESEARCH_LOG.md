@@ -169,4 +169,6 @@ Newest entries at the bottom. Each entry: date/time (UTC), step, what was done, 
 * **Doubts (UNVERIFIED):** (1) the toast, popup and carousel never appear in clean sessions, so "surprise" may be plain
   novelty detection; backlog item 2 tests this and is now the most important check. (2) 10 trap sessions per type, so
   each recall moves in steps of 10 points. (3) Still a scripted agent on one practice website.
-* Reviewer: baselines re-run (identical file). Full world-model re-run from scratch in progress at commit time; result to be added below.
+* Reviewer: re-ran the baselines (identical file) and the full world-model script from scratch, training included
+  (every results table identical). `pytest`: 10 passed.
+* **Next: backlog item 1 ("never-seen-before screen" baseline).**
