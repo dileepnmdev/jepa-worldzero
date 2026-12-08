@@ -204,3 +204,39 @@ Newest entries at the bottom. Each entry: date/time (UTC), step, what was done, 
   *what an action should do*, which is the real product claim. These are now the top backlog items.
 * Reviewer: re-ran the script (identical output); `pytest` 10 passed.
 * **Next: backlog item 1 (harmless look-alikes in normal sessions).**
+
+## 2026-12-08 08:10 UTC: backlog item "harmless look-alikes in normal sessions" done [continuous run 3]
+
+* Site: new look-alike mode (`?look=1`, kept for the session). In normal use, harmless versions of every trap visual
+  now appear at random: a moving carousel (50% of pages), a popup whose Close button works (25%), a loading spinner
+  that stops after 1 s (30%), and a small message for 1.5 s (30%; some red, e.g. "Connection lost, reconnected
+  (E-1041)"). They carry a `harmless` class so the recorder does not label them as traps. The recorder (`--look 1`) makes
+  a normal agent close a harmless popup before continuing. `node agentsim/check_site.js` still passes (look mode is off by default).
+  Visual check: a clean session shows popups, carousels, messages and a spinner.
+* Commands: `node agentsim/record.js --out runs/agent_raw_v3 --clean 150 --trap 60 --steps 40 --workers 4 --seed 2 --style varied --look 1`,
+  `to_npz.py runs/agent_raw_v3 runs/agent_npz_v3`, then `baselines.py`, `novelty.py` and `world_model.py ... 3000 1500` on
+  `runs/agent_npz_v3 runs/agent_raw_v3` (reports in `reports/agent-*-v3/`). 210 sessions, stuck periods 8–14 steps, no label problems.
+
+| Detector (v3 data, look-alikes) | dead_button | blocking_modal | infinite_spinner | silent_fail_toast | bounce_back | busy_but_stuck | All | Hard 3 | Precision | False alarms /100 steps |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Novelty only | 90% | 100% | 100% | 100% | 80% | 90% | 93% | 90% | 86% | 0.75 |
+| Novelty only, strict (q=0.999) | 10% | 100% | 20% | 20% | 50% | 50% | 42% | 40% | 97% | 0.00 |
+| World model + actions | 20% | 20% | 10% | 0% | 10% | 40% | 17% | 17% | 77% | 0.25 |
+| World model, screen only | 20% | 20% | 10% | 0% | 10% | 20% | 13% | 10% | 80% | 0.25 |
+| Screen-hash + repetition | 40% | 100% | 50% | 60% | 50% | 50% | 58% | 53% | 85% | 0.83 |
+| Screen-hash | 30% | 100% | 50% | 20% | 40% | 30% | 45% | 30% | 82% | 0.75 |
+
+* **What this means (bad news for the current model):**
+  * The tiny world model **collapses** (73% → 17% on hard cases) once harmless popups, spinners and messages are normal.
+    Its next-screen prediction also gets much worse (error 0.077 vs 0.104 for "nothing changes"; it was 0.043 vs 0.099).
+    Its catches came from "something unusual appeared", and that no longer separates traps from normal use.
+  * The simple checks also get worse (screen-hash + repetition 50% → 53%, but screen-hash alone 47% → 30%).
+  * The novelty check is still at 90%, but it drops to 40% at its strictest setting, so it now sits close to its
+    false-alarm limit. It mostly fires right after the agent clicks the page's main button (submit / add / next).
+* **Checked and ruled out:** the clock. Trap sessions are recorded last, so their clock shows times never seen in training.
+  Hiding the clock row changes nothing (v3: 90% → 90% hard; v2: 87% → 90%).
+* **UNVERIFIED (likely):** novelty still works because the screen *right after a main-button click* never looks like that
+  in normal use: normally the page moves on, but under a trap it stays with a pressed/focused button, a red error, or a
+  spinner that never ends. That is a real clue, but one a novelty check can only learn **for one website**: on a site it
+  has never seen, everything is new. The held-out website test decides this.
+* Reviewer: baselines and novelty re-run (identical). World-model re-run in progress at commit time; result below.
