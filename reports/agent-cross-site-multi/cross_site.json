@@ -30,7 +30,7 @@
    "false_alarms_per_100_steps": 0.75,
    "median_delay_steps": 1.0
   },
-  "Novelty, memory of site A (zero-shot)": {
+  "Novelty, memory of training sites (zero-shot)": {
    "recall": {
     "dead_button": 1.0,
     "blocking_modal": 1.0,
@@ -45,7 +45,7 @@
    "false_alarms_per_100_steps": 2.5,
    "median_delay_steps": 0.0
   },
-  "Novelty, memory of site A (warm-up on B)": {
+  "Novelty, memory of training sites (warm-up on B)": {
    "recall": {
     "dead_button": 0.0,
     "blocking_modal": 0.0,
@@ -135,5 +135,5 @@
   "runs/agent_npz_d:runs/agent_raw_d",
   "runs/agent_npz_e:runs/agent_raw_e"
  ],
- "runtime_min": 23.92942641178767
+ "runtime_min": 23.03894025484721
 }

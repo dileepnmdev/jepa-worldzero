@@ -353,4 +353,7 @@ Newest entries at the bottom. Each entry: date/time (UTC), step, what was done, 
   0.104). The latent space probably shrank in scale when trained on more sites; the ratio, not the raw number, is what matters.
 * A row label in the first run was wrong ("memory of site A" although the memory includes all four training sites); fixed in
   the script before the reviewer re-run, numbers unaffected.
-* Reviewer: full re-run in progress at commit time; result below.
+* Reviewer: re-ran the full multi-site script from scratch (training included): every number identical (only the fixed row
+  label differs). `pytest` 10 passed; `check_site.js` all checks passed. Report files now come from the re-run.
+* **Next: backlog item 2 (screen-hash that ignores clocks and animations); item 1 stays blocked until the owner allows
+  huggingface.co.**
