@@ -16,19 +16,19 @@ Ordered: top item = next. Each run takes the top open item, then updates this li
 2. [~] **"After an action" signal.** No-training rules done (`effect_rule.py`, `effect_rule2.py`, 2026-12-08). Best so far:
    per-button click effect + screen-hash, 80% vs 67% of hard cases on unseen site B (warm-up on B), at ~1.4x the false alarms.
    Remaining: the same idea inside a world model once a pretrained encoder is available; identifying buttons without ids.
-3. [ ] **Bigger test set (moved up: next).** 30 trap sessions per type instead of 10 on site B (and A), so results move in steps of
-   ~3 points instead of 10. Re-score screen-hash and per-button + screen-hash. *Why: the per-button gain (+13 points on B,
-   2026-12-08) is about one-and-a-bit sessions per trap type; it must hold on more data before it counts.*
+3. [ ] **New trap types (next).** Add harder traps: a click that opens the wrong page, a form that clears
+   itself, a page that loads forever with a progress bar that moves. *Why: test whether the world
+   model generalises to traps it was not tuned on.*
 4. [~] **Many websites for training.** First slice done (2026-12-08): sites C, D, E (different layouts, same pages); training on
    4 sites barely helps on unseen site B (23% vs 7% of hard cases; screen-hash 67%). Remaining: sites with different page
    *structure and tasks* (not only CSS), and more of them. Worth doing mainly together with a pretrained encoder.
-5. [ ] **New trap types.** Add harder traps: a click that opens the wrong page, a form that clears
-   itself, a page that loads forever with a progress bar that moves. *Why: test whether the world
-   model generalises to traps it was not tuned on.*
-6. [ ] **Repeat key results with a second recording seed.** *Why: one dataset of 10 sessions per trap; check
+5. [~] **Repeat key results with a second recording seed.** Done for the per-button result (site B, seed 4, 2026-12-08). *Why: check
    that any future win holds on fresh data before trusting it.*
 
 ## Done
+
+* [x] Bigger test set on site B (2026-12-08): 30 per trap. Per-button + screen-hash 86% vs 73% of hard cases (gain +6 to +19
+  points, 95%), false alarms 1.61 vs 0.86 per 100 steps.
 
 * [x] Results summary `docs/AGENT_STUCK_RESULTS.md` (2026-12-08). Refresh it every ~10 runs or after any big result.
 

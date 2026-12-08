@@ -427,3 +427,29 @@ Newest entries at the bottom. Each entry: date/time (UTC), step, what was done, 
 * Reviewer: re-ran the script into a separate folder: identical report. `pytest` 10 passed.
 * **Next: backlog item 3 (bigger test set: 30 trap sessions per type) to check whether the per-button + screen-hash gain holds with
   less noisy numbers.**
+
+## 2026-12-08 21:35 UTC: backlog item "bigger test set" on unseen site B [continuous run 10]
+
+* New site-B recording with 3× the test data: `node agentsim/record.js --out runs/agent_raw_b2 --clean 90 --trap 180 --steps 40 --workers 4 --seed 4 --style varied --look 1 --theme b`,
+  then `to_npz.py runs/agent_raw_b2 runs/agent_npz_b2` (270 sessions: 90 clean, 30 per trap type; no label problems).
+* `agentsim/big_test_b.py`: scores screen-hash and the per-button click-effect rule (run 9) with the settings fixed in run 9; per-button
+  warm-up = the 30 normal sessions 0–29 of the *earlier* site-B recording, so no test data sets anything. Adds 95% intervals from 2,000
+  bootstrap resamples of whole sessions (paired for the difference). Command:
+  `PYTHONPATH=.:agentsim python agentsim/big_test_b.py runs/agent_npz_b runs/agent_raw_b runs/agent_npz_b2 runs/agent_raw_b2 reports/agent-big-test-b`.
+
+| Detector (site B, 30 per trap) | dead_button | blocking_modal | infinite_spinner | silent_fail_toast | bounce_back | busy_but_stuck | All | Hard 3 | Precision | False alarms /100 steps |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Screen-hash | 83% | 100% | 63% | 67% | 60% | 93% | 78% | 73% | 81% | 0.86 |
+| Per-button click effect | 60% | 90% | 60% | 63% | 30% | 80% | 64% | 58% | 83% | 0.97 |
+| **Per-button + screen-hash** | 90% | 100% | 90% | 90% | 70% | 97% | **89%** | **86%** | 76% | 1.61 |
+
+* 95% intervals: hard-case recall screen-hash 64–82%, per-button + screen-hash 78–93%; **gain +6 to +19 points**. False alarms
+  0.58–1.14 vs 1.25–2.00 per 100 steps; **extra false alarms +0.50 to +1.06 per 100 steps**.
+* **What this means:** run 9's result holds on fresh, larger data. Adding the per-button check to screen-hash reliably catches more
+  stuck cases on the unseen website (+13 points), but nearly doubles false alarms (about one every 1.6 normal sessions instead of one every 2.9).
+  It is a real trade-off, not a free win. Neither detector uses a world model.
+* Disk: `runs/` had reached 2.7 GB (plan limit ~3 GB). Deleted the raw screenshot PNGs in `runs/agent_raw*/` (no script reads them after
+  conversion; the converted `.npz` files and every `meta.json` are kept). `runs/` is now 480 MB. Re-ran the script afterwards: identical report.
+* Reviewer: re-ran the script into a separate folder (identical, before and after the cleanup). `pytest` 10 passed.
+* **Next: backlog item 5 (new trap types), the remaining test of whether these rules generalise. Item 1 (pretrained encoder) is still
+  blocked on the owner.**

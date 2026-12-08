@@ -1,0 +1,84 @@
+{
+ "main": {
+  "Screen-hash (h=2, N=3)": {
+   "recall": {
+    "dead_button": 0.8333333333333334,
+    "blocking_modal": 1.0,
+    "infinite_spinner": 0.6333333333333333,
+    "silent_fail_toast": 0.6666666666666666,
+    "bounce_back": 0.6,
+    "busy_but_stuck": 0.9333333333333333
+   },
+   "recall_all": 0.7777777777777778,
+   "recall_hard": 0.7333333333333334,
+   "precision": 0.806282722513089,
+   "false_alarms_per_100_steps": 0.8611111111111112,
+   "median_delay_steps": 1.0
+  },
+  "Per-button click effect (all)": {
+   "recall": {
+    "dead_button": 0.6,
+    "blocking_modal": 0.9,
+    "infinite_spinner": 0.6,
+    "silent_fail_toast": 0.6333333333333333,
+    "bounce_back": 0.3,
+    "busy_but_stuck": 0.8
+   },
+   "recall_all": 0.6388888888888888,
+   "recall_hard": 0.5777777777777778,
+   "precision": 0.8280254777070064,
+   "false_alarms_per_100_steps": 0.9722222222222222,
+   "median_delay_steps": 3.0
+  },
+  "Per-button (all) + screen-hash": {
+   "recall": {
+    "dead_button": 0.9,
+    "blocking_modal": 1.0,
+    "infinite_spinner": 0.9,
+    "silent_fail_toast": 0.9,
+    "bounce_back": 0.7,
+    "busy_but_stuck": 0.9666666666666667
+   },
+   "recall_all": 0.8944444444444445,
+   "recall_hard": 0.8555555555555555,
+   "precision": 0.756198347107438,
+   "false_alarms_per_100_steps": 1.6111111111111112,
+   "median_delay_steps": 1.0
+  }
+ },
+ "ci95": {
+  "recall_hard_a": [
+   0.6385478082542937,
+   0.8214285714285714
+  ],
+  "recall_hard_b": [
+   0.7777777777777778,
+   0.9250132978723404
+  ],
+  "diff_hard": [
+   0.05882352941176472,
+   0.19278135268346103
+  ],
+  "fa_a": [
+   0.5833333333333334,
+   1.1388888888888888
+  ],
+  "fa_b": [
+   1.25,
+   2.0
+  ],
+  "diff_fa": [
+   0.4999999999999999,
+   1.0555555555555556
+  ]
+ },
+ "counts": {
+  "blocking_modal": 30,
+  "bounce_back": 30,
+  "busy_but_stuck": 30,
+  "dead_button": 30,
+  "infinite_spinner": 30,
+  "silent_fail_toast": 30
+ },
+ "clean_sessions": 90
+}

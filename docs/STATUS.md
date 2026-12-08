@@ -1,20 +1,24 @@
 # Status (plain English)
 
-*Updated by every research run. Last update: 2026-12-08 ~19:15 UTC (continuous run 9).*
+*Updated by every research run. Last update: 2026-12-08 ~21:40 UTC (continuous run 10).*
 
-**Summary of everything so far:** `docs/AGENT_STUCK_RESULTS.md`. Short version: our small AI model
-does not beat the simplest check ("the screen stopped changing") on a website it has never seen.
+**Summary of everything so far:** `docs/AGENT_STUCK_RESULTS.md`.
 
-**This run, a small step forward without AI:** a check that learns, for each button, how much the page
-normally changes when you click it, and flags clicks that change much less. Combined with the simple
-screen check, it catches **80%** of the tricky stuck cases on the unseen website, against 67% for the
-screen check alone. The cost is more false alarms: about one in every 2.3 normal sessions instead of
-one in 3.3. The next run checks whether this holds up on 3 times more test data.
+**This run:** re-tested last run's best idea on 3 times more data from the unseen website. It holds:
+- **The idea:** a check that knows how much each button normally changes the page, added to the
+  simple "screen stopped changing" check.
+- **Catches:** it finds **86%** of the tricky stuck cases, against 73% for the simple check alone.
+  With this much data we can say the gain is real: somewhere between 6 and 19 points.
+- **The price:** about twice as many false alarms, roughly one in every 1.6 normal sessions
+  instead of one in 2.9.
 
-**Still blocked and still the most important step:** testing a pretrained model that already
+**Important:** this progress uses simple rules, not our AI world model. The world model still does
+not beat these rules.
+
+**Still blocked and still the deciding step:** testing a pretrained model that already
 understands screens. That needs you to do one of these:
 1. **Allow downloads from huggingface.co for this cloud environment.** It's a single approval:
    ask me "allow huggingface downloads" in the chat. It's free.
 2. **Or run the V-JEPA 2 test on free Google Colab** (`notebooks/colab_train_vjepa2.ipynb`).
 
-**Problems for the owner:** none besides the blocked download.
+**Next run:** new kinds of traps the rules were not designed for, to see whether they still work.
