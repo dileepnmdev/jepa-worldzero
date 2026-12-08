@@ -279,4 +279,6 @@ Newest entries at the bottom. Each entry: date/time (UTC), step, what was done, 
 * **Conclusion so far:** a world model trained from scratch on one small website is not a product. To have any chance it must
   understand screens in general, i.e. a pretrained encoder trained on many different screens (V-JEPA 2 or a pretrained image
   model), and/or training data from many different websites. This is now the top of the backlog.
-* Reviewer: full re-run of `cross_site.py` in progress at commit time; result below.
+* Reviewer: re-ran `cross_site.py` from scratch (training included): every number identical. `pytest` 10 passed;
+  `check_site.js` all checks passed (site A unchanged by the theme code).
+* **Next: backlog item 1 (pretrained encoder on CPU).**
