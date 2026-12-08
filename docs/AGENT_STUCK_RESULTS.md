@@ -1,0 +1,85 @@
+# Can our world model tell when an AI agent is stuck? Results so far
+
+*Plain-English summary of all experiments up to 2026-12-08 (plan steps 1–4 and continuous runs 1–7).
+Every number comes from a saved report in `reports/` that a script in `agentsim/` can recreate; the
+details and commands are in `docs/RESEARCH_LOG.md`.*
+
+## The question
+
+AI agents that use websites by themselves often get stuck: a button does nothing, a popup blocks the
+page, a page loads forever, an error appears, or the page jumps back. A product that spots this early
+would save companies money. We wanted to know whether **our world model** (an AI that learns what a
+screen normally does next) spots stuck agents **better than simple tricks** anyone could build in an
+afternoon.
+
+The simple tricks we compared against:
+* **Screen check:** "the screen hasn't changed for 3 steps".
+* **Repeat check:** "the agent keeps doing the same thing".
+* **Memory check:** "this screen looks like nothing I saw during normal use" (added later as a fairness test).
+
+The "hard cases" are the ones simple tricks were expected to miss: a page that keeps moving but
+nothing works, a small error message instead of the next page, and a page that jumps away and back.
+
+## How we tested
+
+* A practice website with 6 kinds of trap, a robot agent that uses it, a screenshot after every action.
+* Hundreds of recorded sessions: normal ones (to learn from and to count false alarms) and stuck ones
+  (to count how many stuck moments each detector catches).
+* We made the test harder step by step, each time removing a shortcut that made something look
+  better than it really is.
+* Each set has only 10 stuck sessions per trap type, so every percentage moves in steps of about 10 points.
+
+## What happened, stage by stage
+
+"Caught" = share of the hard stuck cases detected. "False alarms" = alarms per 100 normal steps
+(1.0 means about one false alarm in every two to three normal sessions).
+
+| Stage | Best simple trick | Our world model | Verdict |
+|---|---|---|---|
+| 1. First test (robot repeats the same click when stuck) | screen + repeat checks: 93% caught, 0.58 false alarms | 93% caught, 0.08 false alarms | Tie. The repeat check was flattered by the robot's unrealistic habit. |
+| 2. More realistic robot (tries different things when stuck) | screen + repeat checks: 50% caught, 0.75 false alarms | **73% caught, 0.33 false alarms** | World model clearly ahead of the screen and repeat checks... |
+| 2b. Same data, memory check added | **memory check: 87% caught, 0.50 false alarms** | 73% caught, 0.33 false alarms | ...but a simple memory check does even better. The traps simply looked new. |
+| 3. Harmless popups, spinners and messages also appear in normal use | memory check: 90% caught, 0.75 false alarms | 17% caught, 0.25 false alarms | World model collapses. Memory check still works on this one website. |
+| 4. Train on website A, test on a website B it has never seen | **screen check: 67% caught, 0.75 false alarms** | 7% caught after a warm-up (or alarms almost constantly without one) | Nothing that learned from website A works on B. Only the screen check, which learns nothing, still works. |
+| 5. Train on 4 websites, test on the unseen one | screen check: 67% caught, 0.75 false alarms | 23% caught, 0.25 false alarms | Slightly better, still far behind. |
+
+We also tried three no-training ideas (runs 5 and 7): "did the page react to the click?", and two
+ways of making the screen check ignore clocks and moving banners. None beat the plain screen check
+reliably: each either raised several times more false alarms or caught fewer stuck cases on the new
+website.
+
+## What works
+
+* **The plain screen check** ("nothing changed for 3 steps") is the most dependable detector we have:
+  it works on a website it has never seen, catching about two-thirds of the hard cases with few false alarms.
+* **The testing setup itself** works well. It caught two misleading results before we believed them
+  (the robot's repeat habit, and traps that simply looked new), and every result reproduced exactly on re-runs.
+
+## What doesn't work (yet)
+
+* **Our small world model, trained from scratch, is not a product.** Its early win came from noticing
+  "something new appeared on screen". That stops working once normal pages also show popups and messages,
+  and it does not carry over to a new website at all: there, its guesses about the next screen are worse
+  than "nothing will change".
+* Training it on 4 hand-made websites instead of 1 barely helped.
+
+## Limits of these results
+
+* One scripted robot on hand-made practice websites, not real AI agents on real websites.
+* Small numbers: 10 stuck sessions per trap type.
+* All websites share the same pages and buttons; real websites differ far more.
+
+## Recommended decision
+
+1. **Do not build a product on the current small model.** It does not beat the simple screen check.
+2. **The one test that could change the answer** is a world model built on a *pretrained* vision model:
+   one that has already seen huge amounts of images or video, such as V-JEPA 2. Such a model may understand
+   screens in general and so work on websites it has never seen, which is exactly where ours fails.
+   That test is blocked in this cloud environment (model downloads are not allowed). It needs the owner to
+   either allow downloads from huggingface.co here (one approval, free) or run the Colab notebook
+   `notebooks/colab_train_vjepa2.ipynb`.
+3. **If the pretrained model also fails to beat the screen check on an unseen website**, stop this product
+   direction. At that point a "stuck detector" is better built from simple rules, with no world model, and
+   the world-model effort should move to a different problem.
+4. **If it succeeds**, the next steps are: more varied websites, real AI agents instead of the scripted
+   robot, and larger test sets.

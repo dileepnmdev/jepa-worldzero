@@ -387,3 +387,14 @@ Newest entries at the bottom. Each entry: date/time (UTC), step, what was done, 
   mode was added to its title line; regenerated, now byte-identical.) `pytest` 10 passed.
 * **Next: backlog item 2 (write the plain-English results summary). Item 1 (pretrained encoder) is
   still blocked: it needs the owner to allow huggingface.co or run the Colab notebook.**
+
+## 2026-12-08 17:05 UTC: plan step 6 / backlog item "results summary" done [continuous run 8]
+
+* Wrote `docs/AGENT_STUCK_RESULTS.md`: plain-English summary of steps 1–4 and continuous runs 1–7. It has a stage-by-stage table
+  (best simple trick vs world model), what works, what doesn't, limits, and the recommended decision: don't build on the current
+  small model; the deciding test is a pretrained encoder (blocked here, needs the owner); stop this product direction if that
+  also fails on an unseen website.
+* No new experiments; no new numbers. Reviewer: every figure in the summary was checked against the saved report files
+  (`reports/agent-baselines*`, `agent-world-model*`, `agent-novelty-v2/v3`, `agent-cross-site*`) by reading them with a short
+  script; all match. `pytest` 10 passed.
+* **Next: backlog item 3 ("did the page react?" rule, precise version) or 4 (bigger test set). Item 1 still blocked on the owner.**
