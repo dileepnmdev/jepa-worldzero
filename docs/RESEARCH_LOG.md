@@ -172,3 +172,35 @@ Newest entries at the bottom. Each entry: date/time (UTC), step, what was done, 
 * Reviewer: re-ran the baselines (identical file) and the full world-model script from scratch, training included
   (every results table identical). `pytest`: 10 passed.
 * **Next: backlog item 1 ("never-seen-before screen" baseline).**
+
+## 2026-12-08 05:20 UTC: backlog item "never-seen-before screen" baseline done [continuous run 2]
+
+* `agentsim/novelty.py`: memorise every 8×8-pixel patch of the clean training screenshots (per grid position); a step's
+  novelty = mean of its 2 most unfamiliar patches (distance to the nearest remembered patch). Threshold from clean
+  calibration sessions at quantile 0.995, the same rule as the world model. No training, runs in 30 s.
+* Command: `PYTHONPATH=.:agentsim python agentsim/novelty.py runs/agent_npz_v2 runs/agent_raw_v2 reports/agent-novelty-v2`
+  (v1 data: same script with `runs/agent_npz runs/agent_raw`).
+
+| Detector (v2 data) | dead_button | blocking_modal | infinite_spinner | silent_fail_toast | bounce_back | busy_but_stuck | All | Hard 3 | Precision | False alarms /100 steps |
+|---|---|---|---|---|---|---|---|---|---|---|
+| **Novelty only** | 80% | 100% | 100% | 90% | 70% | 100% | **90%** | **87%** | 91% | 0.50 |
+| World model + actions (run 1) | 50% | 100% | 30% | 80% | 50% | 90% | 67% | 73% | 96% | 0.33 |
+| World model, screen only (run 1) | 30% | 100% | 30% | 80% | 30% | 90% | 60% | 67% | 98% | 0.00 |
+| Screen-hash + repetition | 80% | 100% | 80% | 30% | 80% | 40% | 68% | 50% | 74% | 0.75 |
+
+  At the strictest setting (q=0.999) novelty still gets 80% on hard cases with 0 false alarms (world model screen only:
+  73% / 0.00 on the step-4 data, 67% / 0.00 on v2). On the v1 data novelty gets 100% on every trap (0.58 false alarms).
+* **What this means (important):** the doubt from step 4 is confirmed. On our practice site, a simple "have I seen this
+  screen before?" check **beats the world model** on the hard cases (87% vs 73%) at a similar false-alarm rate. So the
+  world model's earlier win over the simple checks does **not** show that it understands anything about cause and effect.
+  The practice site is too easy: every trap shows something that never appears in normal use.
+* Why even dead buttons look "new" is not certain: the trap draws nothing. A likely cause is that after clicking a button
+  that does nothing, the page stays in a state normal sessions never show (e.g. a highlighted button on a filled form,
+  because in normal use the page moves on). UNVERIFIED.
+* **Why this does not kill the idea:** a real agent visits websites it has never seen, so in the real world nearly every
+  screen is "new" and a novelty check would raise constant false alarms. The fair test is one where novelty cannot work:
+  (a) normal sessions also contain harmless popups, spinners that finish, success toasts and moving carousels, and
+  (b) the model is tested on a website it never saw in training. Only then can the world model show whether it predicts
+  *what an action should do*, which is the real product claim. These are now the top backlog items.
+* Reviewer: re-ran the script (identical output); `pytest` 10 passed.
+* **Next: backlog item 1 (harmless look-alikes in normal sessions).**

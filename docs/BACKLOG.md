@@ -5,27 +5,31 @@ Ordered: top item = next. Each run takes the top open item, then updates this li
 
 ## Open
 
-1. [ ] **"Never-seen-before screen" baseline (most important now).** Flag steps where some screen region looks unlike
-   anything in clean training sessions (nearest-neighbour distance of 8×8 patches). *Why: the world
-   model now beats the simple checks on hard cases (+23 points, 2026-12-08), but its wins may be plain novelty
-   detection. If a simple novelty check matches it, the advantage is not the world model.* Use the v2 data.
-2. [ ] **Ignore clocks and animations.** Make "screen stopped changing" robust to small moving
+1. [ ] **Harmless look-alikes in normal sessions.** Add a site option so normal (clean) sessions also show harmless
+   popups that close, spinners that finish, success/info toasts, and moving carousels with working controls. Re-record
+   (`--style varied`), re-score novelty, screen-hash, repetition and world model. *Why: novelty beats the world model
+   (87% vs 73% on hard cases, 2026-12-08) only because traps look new; this removes that shortcut.*
+2. [ ] **Held-out website (moved up).** Build a second small site with a different look and layout; train on site A,
+   test on site B (both clean and traps). *Why: real agents visit unseen sites, where "new" is normal; this is the
+   test that matters for a product.*
+3. [ ] **Ignore clocks and animations.** Make "screen stopped changing" robust to small moving
    regions (per-region stagnation, or mask regions that always move in clean data). *Why: the world
    model catches only 30% of dead buttons vs 100% for screen-hash (step 4).*
-3. [ ] **Bigger test set.** 30 trap sessions per type instead of 10, so results move in steps of
+4. [ ] **Bigger test set.** 30 trap sessions per type instead of 10, so results move in steps of
    ~3 points instead of 10. *Why: current numbers are too coarse to trust small differences.*
-4. [ ] **Effect-of-action signal for web.** Retune the "unresponsive" signal for web sessions
+5. [ ] **Effect-of-action signal for web.** Retune the "unresponsive" signal for web sessions
    (compare predicted change after a click vs after wait), and report it alone. *Why: it fires on only
    15% of traps now; it is the signal that should catch busy-but-stuck and wrong-effect cases.*
-5. [ ] **New trap types.** Add harder traps: a click that opens the wrong page, a form that clears
+6. [ ] **New trap types.** Add harder traps: a click that opens the wrong page, a form that clears
    itself, a page that loads forever with a progress bar that moves. *Why: test whether the world
    model generalises to traps it was not tuned on.*
-6. [ ] **Held-out website.** Build a second small site with a different look and test the model
-   trained on the first one. *Why: a real product must work on websites it has never seen.*
-7. [ ] **Repeat the v2 result with a second recording seed.** *Why: one dataset of 10 sessions per trap; check
+7. [ ] **Repeat key results with a second recording seed.** *Why: one dataset of 10 sessions per trap; check
    the +23-point gap holds on fresh data before trusting it.*
 
 ## Done
+
+* [x] Never-seen-before screen baseline (2026-12-08): `agentsim/novelty.py`. Beats the world model on
+  the current site (87% vs 73% hard cases): the site is too easy.
 
 * [x] Less repetitive stuck agent (2026-12-08): `--style varied`, v2 data in `runs/agent_*_v2`. Simple
   checks drop to 50% on hard cases; world model 73%.
