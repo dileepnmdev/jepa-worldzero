@@ -87,6 +87,57 @@ async function visibleTargets(page) {
     .map((el) => ({ id: "#" + el.id, tag: el.tagName.toLowerCase(), type: el.type || "" }))).catch(() => []);
 }
 
+
+// --style reader: a less scripted agent. It has a goal, reads the visible page (element texts and empty fields) and picks
+// its next action by keyword rules; the same rules run whether or not the page is broken (no separate "stuck script").
+async function readPage(page) {
+  return page.evaluate(() => {
+    const vis = (el) => { const r = el.getBoundingClientRect(); return r.width > 0 && r.height > 0 && getComputedStyle(el).visibility !== "hidden"; };
+    const ov = document.getElementById("overlay");
+    return {
+      overlay: !!ov && getComputedStyle(ov).display !== "none",
+      els: [...document.querySelectorAll("a[id],button[id],input[id],select[id]")].filter(vis).map((el) => ({
+        id: "#" + el.id, tag: el.tagName.toLowerCase(), text: (el.innerText || "").trim().toLowerCase(),
+        value: el.value || "", options: el.tagName === "SELECT" ? [...el.options].map((o) => o.value) : [] })),
+    };
+  }).catch(() => ({ overlay: false, els: [] }));
+}
+const GOAL_LINK = { form: /contact/, shop: /buy/, wizard: /account|setup/ };
+const PROGRESS = /next|send|submit|add to|checkout|place|order|create|finish|view|back to/;
+function fieldValue(id, r) {
+  if (/email/.test(id)) return pick(r, NAMES).toLowerCase() + "@example.com";
+  if (/qty/.test(id)) return String(1 + Math.floor(r() * 3));
+  if (/addr/.test(id)) return `${1 + Math.floor(r() * 99)} Main St`;
+  return pick(r, NAMES).toLowerCase();
+}
+async function readerAction(page, st, r) {
+  const v = await readPage(page);
+  const sig = page.url() + "|" + v.els.map((e) => e.id).join(",");
+  const unchanged = st.lastSig === sig && st.lastKind === "click";
+  st.lastSig = sig;
+  if (unchanged && st.lastClick) {                         // my last click did nothing visible: what now?
+    const u = r();
+    if (u < 0.4) return ["click", st.lastClick, null];
+    if (u < 0.55) return ["wait", null, null];
+    if (u < 0.7) return ["scroll", null, 200];
+    if (u < 0.85) { const others = v.els.filter((e) => (e.tag === "a" || e.tag === "button") && e.id !== st.lastClick && e.id !== "#overlay-close");
+      if (others.length) return ["click", pick(r, others).id, null]; }
+    return ["key", null, "Escape"];
+  }
+  if (v.overlay && v.els.some((e) => e.id === "#overlay-close")) return ["click", "#overlay-close", null];
+  if (r() < 0.08) return r() < 0.5 ? ["wait", null, null] : ["scroll", null, r() < 0.5 ? 150 : -150];   // pauses / looks around
+  const goalLink = v.els.find((e) => e.tag === "a" && GOAL_LINK[st.goal].test(e.text));
+  if (goalLink) return ["click", goalLink.id, null];
+  const empty = v.els.find((e) => (e.tag === "input" && !e.value) || (e.tag === "select" && !st.selected.has(page.url() + e.id)));
+  if (empty && empty.tag === "select") { st.selected.add(page.url() + empty.id); return ["select", empty.id, pick(r, empty.options)]; }
+  if (empty) return ["type", empty.id, fieldValue(empty.id, r)];
+  const go = v.els.filter((e) => (e.tag === "a" || e.tag === "button") && e.id !== "#overlay-close" && e.id !== "#home" && PROGRESS.test(e.text));
+  if (go.length) { const c = go.length > 1 && go.every((e) => /view/.test(e.text)) ? pick(r, go) : go[0];
+    if (/back to/.test(c.text)) st.goal = pick(r, Object.keys(GOAL_LINK));
+    return ["click", c.id, null]; }
+  return r() < 0.5 ? ["scroll", null, 200] : ["wait", null, null];
+}
+
 async function doAction(page, kind, sel, val) {
   const t = { timeout: 700 };
   try {
@@ -123,6 +174,7 @@ async function episode(browser, idx, trap) {
   let steps = [], stuckStart = -1, stuckSteps = 0, giveUpAfter = 6 + Math.floor(r() * 7);
   let lastFailed = null;
   const labels = [];
+  const rst = { goal: pick(r, Object.keys(GOAL_LINK)), selected: new Set(), lastSig: null, lastKind: null, lastClick: null };
 
   while (frame < STEPS) {
     const step = frame;               // the frame this action produces
@@ -133,6 +185,11 @@ async function episode(browser, idx, trap) {
       kind = "navigate"; val = "/index.html?trap=none"; steps = [];       // give up and recover
       labels.push({ type: trap, start: stuckStart, end: step + 1 });
       stuckStart = -1; stuckSteps = 0; // site trap is off after recovery (?trap=none)
+    } else if (STYLE === "reader") {
+      [kind, sel, val] = await readerAction(page, rst, r);
+      if (stuckStart >= 0) stuckSteps++;
+      if (kind === "click") { const sig0 = rst.lastSig; expect = async (p) => (p.url() + "|" + (await readPage(p)).els.map((e) => e.id).join(",")) !== sig0; }
+      rst.lastKind = kind; if (kind === "click") rst.lastClick = sel;
     } else if (stuckStart >= 0) {
       const u = r();                                                       // stuck behaviour
       if (STYLE === "varied") {
