@@ -22,13 +22,19 @@ Ordered: top item = next. Each run takes the top open item, then updates this li
 4. [~] **Repeat key results with a second recording seed.** Done for the per-button result (site B, seed 4, 2026-12-08). *Why: check
    that any future win holds on fresh data before trusting it.*
 
-5. [ ] **Robustness of the rules (next).** Re-run screen-hash and per-button + screen-hash on site B with a different window size
-   (e.g. 800x600 instead of 512x512) and with the browser zoomed to 125%. *Why: a product will see many screen sizes; the rules'
-   thresholds (patch counts) may depend on them.*
+5. [ ] **Why does 125% zoom halve screen-hash's catches? (next)** Run 15: at 125% zoom screen-hash caught 38% of hard
+   cases (vs 73% at normal size), e.g. busy_but_stuck 25% vs 93%. Find out what keeps changing on the screen while stuck
+   (bigger clock / carousel / toast taking more of the 16x16 hash?) by looking at hash-bit changes per screen region in stuck
+   stretches of `runs/agent_npz_bz`; then decide whether a fixed fix (e.g. ignore regions that change in normal warm-up sessions,
+   chosen on site A) is worth testing. Also note: 800x600 doubled screen-hash false alarms (1.69 vs 0.86).
 6. [ ] **Less scripted agent.** An agent that reads the visible page text and picks buttons by simple keyword rules (closer to how
    an LLM agent behaves) instead of following a fixed plan; re-test the rules. *Why: all results so far use one scripted robot.*
 
 ## Done
+
+* [x] Robustness to window size and zoom (2026-12-09): `agentsim/robustness.py`, `reports/agent-robustness/`, new recordings
+  `runs/agent_*_bw` (800x600) and `runs/agent_*_bz` (125% zoom). Rules change a lot: 800x600 doubles false alarms; 125% zoom halves
+  screen-hash's catches; per-button + screen-hash holds up better (77% of hard cases at zoom).
 
 * [x] Action-aware rules (2026-12-09): `agentsim/action_aware.py`, `reports/agent-action-aware/`. Ignoring Escape/Close/wait/
   scroll/select/typing steps, or per-page button statistics, does not cut false alarms for free: the setting chosen on site A

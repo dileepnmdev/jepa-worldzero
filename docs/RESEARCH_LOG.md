@@ -553,3 +553,35 @@ Newest entries at the bottom. Each entry: date/time (UTC), step, what was done, 
   Not pursuing further variants of this (loop rule: no repeated failures).
 * Reviewer: re-ran into a separate folder: `.md` and `.json` identical (cmp). `pytest` 10 passed.
 * **Next: robustness of the rules to window size and zoom (backlog).**
+
+## 2026-12-09 06:50 UTC: backlog item "robustness of the rules (window size, zoom)" [continuous run 15]
+
+* Recorder: new flags `--width/--height` (window size) and `--zoom` (CSS zoom on every page, like browser zoom); `meta.json` records
+  them. `to_npz.py`: screenshots that are not 512x512 are area-resized (PIL BOX) to 64x64 / 256x256 (the 512x512 path is unchanged).
+  Checked one zoomed frame by eye: the page is visibly enlarged.
+* Recordings (site B, same robot settings as b2, 120 normal + 120 trap sessions = 20 per trap each):
+  `node agentsim/record.js --out runs/agent_raw_bw --clean 120 --trap 120 --steps 40 --workers 4 --seed 5 --style varied --look 1 --theme b --width 800 --height 600`
+  and `... --out runs/agent_raw_bz ... --seed 6 ... --zoom 1.25`, each followed by `to_npz.py`. No trap session without a stuck label.
+  (The first zoom attempt failed because my shell command ran it outside the repo folder; re-run, not a code problem.)
+* `agentsim/robustness.py` (fixed settings, nothing tuned; per-button warm-up = first 30 normal sessions of the same condition, or the
+  old 512x512 warm-up). Command:
+  `PYTHONPATH=.:agentsim python agentsim/robustness.py runs/agent_npz_b runs/agent_raw_b runs/agent_npz_b2 runs/agent_raw_b2 runs/agent_npz_bw runs/agent_raw_bw runs/agent_npz_bz runs/agent_raw_bz reports/agent-robustness`
+
+| Condition | Screen-hash: hard 3 / false alarms | Per-button + screen-hash (own warm-up): hard 3 / false alarms |
+|---|---|---|
+| 512x512 (b2, reference) | 73% / 0.86 | 86% / 1.61 |
+| 800x600 window | 80% / 1.69 | 92% / 2.75 |
+| 125% zoom | 38% / 0.39 | 77% / 1.25 |
+
+* With the old 512x512 warm-up: 800x600 98% at 4.42 false alarms; zoom 73% at 1.53. So a per-button warm-up from another window size
+  costs extra false alarms; warming up again on the new size is better.
+* **What this means:** the fixed thresholds are not robust. A larger window doubles screen-hash's false alarms; 125% zoom halves its
+  catches (busy_but_stuck 25% vs 93%, dead_button 30% vs 83%). Per-button + screen-hash degrades less (77% at zoom). Bootstrap 95%
+  intervals in the report: zoom screen-hash hard recall 26–51% vs 64–82% at 512x512, so the drop is not noise. Caveats: new seeds,
+  20 sessions per trap; reason for the zoom drop not checked (UNVERIFIED guess: the enlarged clock / moving parts flip more hash
+  bits while stuck, so runs of "unchanged" screens are broken).
+* For a product, this means each simple rule needs re-tuning or a warm-up per screen setup, which a model that understands the
+  screen should not need; a useful target for the pretrained-encoder test once unblocked.
+* Reviewer: re-ran into a separate folder: `.md` and `.json` identical (cmp). `pytest` 10 passed. Raw PNGs of bw/bz deleted after
+  conversion (meta.json kept); `runs/` 685 MB.
+* **Next: why zoom breaks screen-hash (backlog).**

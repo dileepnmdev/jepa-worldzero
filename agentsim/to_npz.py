@@ -23,12 +23,21 @@ def downsample(img: np.ndarray, f: int) -> np.ndarray:
     return img[: H - H % f, : W - W % f].reshape(H // f, f, W // f, f, C).mean((1, 3))
 
 
+def resize(full: np.ndarray, size: int) -> np.ndarray:
+    from PIL import Image
+    return np.stack([np.asarray(Image.fromarray(np.clip(np.rint(x * 255), 0, 255).astype(np.uint8)).resize((size, size), Image.BOX),
+                                np.float32) / 255 for x in full])
+
+
 def convert(ep_dir: Path, out_path: Path) -> dict:
     meta = json.loads((ep_dir / "meta.json").read_text())
     pngs = sorted(ep_dir.glob("f_*.png"))
     full = np.stack([mpimg.imread(p)[..., :3] for p in pngs])  # float [T, 512, 512, 3] in [0, 1]
-    f256 = np.stack([downsample(x, full.shape[1] // 256) for x in full])
-    f64 = np.stack([downsample(x, full.shape[1] // 64) for x in full])
+    if full.shape[1:3] == (512, 512):
+        f256 = np.stack([downsample(x, full.shape[1] // 256) for x in full])
+        f64 = np.stack([downsample(x, full.shape[1] // 64) for x in full])
+    else:  # other window sizes (robustness test): area-resize the whole screenshot to a square
+        f256, f64 = resize(full, 256), resize(full, 64)
     to8 = lambda a: np.clip(np.rint(a * 255), 0, 255).astype(np.uint8)  # noqa: E731
     actions = np.asarray(meta["actions"], np.int64)
     assert len(actions) == len(pngs), (ep_dir, len(actions), len(pngs))

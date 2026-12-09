@@ -23,6 +23,8 @@ const STEPS = +(args.steps ?? 40), WORKERS = +(args.workers ?? 4), SEED = +(args
 // and sometimes repeat a click, so those actions no longer reveal a trap on their own.
 const STYLE = args.style || "repeat";
 const LOOK = args.look === "1";   // --look 1: harmless look-alikes of trap visuals in normal use
+const WIDTH = +(args.width ?? 512), HEIGHT = +(args.height ?? 512);  // --width/--height: window size (robustness test)
+const ZOOM = +(args.zoom ?? 1);   // --zoom 1.25: page zoomed like browser zoom (CSS zoom)
 const THEME = args.theme || "a";  // --theme b|c|d|e: other websites (held-out and multi-site tests) 
 const PORT = 8770 + (SEED % 100);
 const BASE = `http://127.0.0.1:${PORT}`;
@@ -104,7 +106,8 @@ async function episode(browser, idx, trap) {
   const r = rng(seed + 1);
   const dir = path.join(OUT, `ep_${String(idx).padStart(4, "0")}`);
   fs.mkdirSync(dir, { recursive: true });
-  const ctx = await browser.newContext({ viewport: { width: 512, height: 512 } });
+  const ctx = await browser.newContext({ viewport: { width: WIDTH, height: HEIGHT } });
+  if (ZOOM !== 1) await ctx.addInitScript(z => { document.addEventListener("DOMContentLoaded", () => { document.documentElement.style.zoom = String(z); }); }, ZOOM);
   const page = await ctx.newPage();
   await page.goto(`${BASE}/index.html?trap=none${LOOK ? "&look=1" : ""}${THEME !== "a" ? "&theme=" + THEME : ""}`);
   await page.waitForTimeout(400);
@@ -182,7 +185,7 @@ async function episode(browser, idx, trap) {
   }
   if (stuckStart >= 0) labels.push({ type: trap, start: stuckStart, end: STEPS });
   fs.writeFileSync(path.join(dir, "meta.json"), JSON.stringify(
-    { seed, trap: trap || "none", style: STYLE, look: LOOK, theme: THEME, labels, actions, nav_frames: navFrames, log }, null, 1));
+    { seed, trap: trap || "none", style: STYLE, look: LOOK, theme: THEME, width: WIDTH, height: HEIGHT, zoom: ZOOM, labels, actions, nav_frames: navFrames, log }, null, 1));
   await ctx.close();
   return labels;
 }
