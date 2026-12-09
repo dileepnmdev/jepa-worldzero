@@ -1,19 +1,18 @@
 # Status (plain English)
 
-*Updated by every research run. Last update: 2026-12-09 ~22:00 UTC (continuous run 22).*
+*Updated by every research run. Last update: 2026-12-09 ~23:30 UTC (continuous run 23).*
 
 **Summary of everything so far:** `docs/AGENT_STUCK_RESULTS.md`.
 
-**This run:** repeated the latest tests on two other practice websites.
-- **The three simple rules together** reach the same level there: 77–78% of hard stuck cases,
-  with no extra false alarms from the third rule.
-- **The "going round in circles" rule** helped much less on those sites, and on one of them it
-  raised false alarms about 28-fold. So it shouldn't be switched on by default.
-- False alarm levels differ a lot from site to site (0.06 vs 1.08 per 100 steps). The reason
-  isn't checked yet.
+**This run:** packaged the best simple stuck detector (the three rules together) as one small
+piece of code, `agentsim/stuck_detector.py`. You feed it each screenshot and action as the agent
+works, and it says "stuck" with a reason, such as "clicks did nothing" or "same action repeated".
+- It catches exactly the same cases as the research version, one step later on average
+  (it can't look back in time).
+- It takes about half a millisecond per step and has 6 new automated tests.
 
-**Best simple detector:** the three rules together. Next I'll package it as one small,
-tested piece of code, as the baseline any AI model has to beat.
+This is now the baseline any AI world model has to beat. It's also something that could be
+tried on real AI agents.
 
 **Overall picture:** simple rules are still the best detectors in our tests. Our AI world model
 doesn't beat them yet, and the test that could change that (a pretrained model) is blocked.
@@ -22,3 +21,5 @@ doesn't beat them yet, and the test that could change that (a pretrained model) 
 1. **Allow downloads from huggingface.co for this cloud environment.** It's a single approval:
    ask me "allow huggingface downloads" in the chat. It's free.
 2. **Or run the V-JEPA 2 test on free Google Colab** (`notebooks/colab_train_vjepa2.ipynb`).
+
+**Next run:** find out why false alarms differ so much between websites.

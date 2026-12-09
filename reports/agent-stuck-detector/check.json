@@ -1,0 +1,78 @@
+{
+ "rows": {
+  "reader zoom r25: offline three rules (combo3)": {
+   "recall": {
+    "dead_button": 0.95,
+    "blocking_modal": 1.0,
+    "infinite_spinner": 0.75,
+    "silent_fail_toast": 0.75,
+    "bounce_back": 0.4,
+    "busy_but_stuck": 0.95
+   },
+   "recall_all": 0.8,
+   "recall_hard": 0.7000000000000001,
+   "precision": 0.8849557522123894,
+   "false_alarms_per_100_steps": 0.5,
+   "median_delay_steps": 1.0
+  },
+  "reader zoom r25: online StuckDetector": {
+   "recall": {
+    "dead_button": 0.95,
+    "blocking_modal": 1.0,
+    "infinite_spinner": 0.75,
+    "silent_fail_toast": 0.75,
+    "bounce_back": 0.4,
+    "busy_but_stuck": 0.95
+   },
+   "recall_all": 0.8,
+   "recall_hard": 0.7000000000000001,
+   "precision": 0.8869565217391304,
+   "false_alarms_per_100_steps": 0.5,
+   "median_delay_steps": 2.0
+  },
+  "reader 512x512 r40: offline three rules (combo3)": {
+   "recall": {
+    "dead_button": 1.0,
+    "blocking_modal": 1.0,
+    "infinite_spinner": 1.0,
+    "silent_fail_toast": 0.95,
+    "bounce_back": 0.55,
+    "busy_but_stuck": 1.0
+   },
+   "recall_all": 0.9166666666666666,
+   "recall_hard": 0.8333333333333334,
+   "precision": 0.7837837837837838,
+   "false_alarms_per_100_steps": 0.8055555555555556,
+   "median_delay_steps": 1.0
+  },
+  "reader 512x512 r40: online StuckDetector": {
+   "recall": {
+    "dead_button": 1.0,
+    "blocking_modal": 1.0,
+    "infinite_spinner": 1.0,
+    "silent_fail_toast": 0.95,
+    "bounce_back": 0.55,
+    "busy_but_stuck": 1.0
+   },
+   "recall_all": 0.9166666666666666,
+   "recall_hard": 0.8333333333333334,
+   "precision": 0.78,
+   "false_alarms_per_100_steps": 0.8055555555555556,
+   "median_delay_steps": 2.0
+  }
+ },
+ "checks": {
+  "reader zoom r25": {
+   "warm_up_stats_identical": true,
+   "online_alarm_steps_not_flagged_offline": 0,
+   "offline_steps_flagged_only_retroactively": 109,
+   "steps": 8400
+  },
+  "reader 512x512 r40": {
+   "warm_up_stats_identical": true,
+   "online_alarm_steps_not_flagged_offline": 0,
+   "offline_steps_flagged_only_retroactively": 151,
+   "steps": 8400
+  }
+ }
+}

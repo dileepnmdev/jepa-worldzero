@@ -22,14 +22,14 @@ Ordered: top item = next. Each run takes the top open item, then updates this li
 4. [~] **Repeat key results with a second recording seed.** Done for the per-button result (site B, seed 4, 2026-12-08). *Why: check
    that any future win holds on fresh data before trusting it.*
 
-5. [ ] **Package the best simple detector (next).** One small module (`agentsim/stuck_detector.py`) with the three rules
-   (screen-hash, per-button with a warm-up, action repetition) behind a step-by-step API (`update(screenshot, action) -> alarm`),
-   unit tests, and a check that it gives the same alarms as `combo3.py` on `brzf`. *Why: a usable baseline that any future world
-   model must beat, and something the owner could try on real agents.*
-6. [ ] **Why do false alarms differ so much between sites?** Per-button + screen-hash: 0.06 per 100 steps on site C vs 1.08 on E
+5. [ ] **Why do false alarms differ so much between sites? (next)** Per-button + screen-hash: 0.06 per 100 steps on site C vs 1.08 on E
    (run 22). Use `false_alarms.py`-style listing on `erzf` normal sessions.
 
 ## Done
+
+* [x] Packaged detector (2026-12-09): `agentsim/stuck_detector.py` (online, step by step), `tests/test_stuck_detector.py`,
+  `agentsim/check_stuck_detector.py`, `reports/agent-stuck-detector`. Same recall and false alarms as the offline three-rule
+  detector on brzf and brf; alarms one step later (median); ~0.5 ms per step on CPU.
 
 * [x] Reader tests on sites C and E (2026-12-09): `runs/agent_*_crzf`, `erzf`; `reports/agent-sites-ce-combo3`,
   `reports/agent-sites-ce-bounce`. Three rules: 77-78% of hard cases, +3 to +7 over two rules, no extra false alarms. Bounce

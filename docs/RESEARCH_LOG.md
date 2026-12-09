@@ -769,3 +769,26 @@ Newest entries at the bottom. Each entry: date/time (UTC), step, what was done, 
   site (0.06 to 1.08); reason not checked (backlog). C and E share pages and buttons with B, only the look differs.
 * Reviewer: re-ran both scripts into a separate folder: identical JSON (cmp). `pytest` 10 passed. `runs/` 1.5 GB.
 * **Next: package the three-rule detector as one small module with tests.**
+
+## 2026-12-09 22:50 UTC: backlog item "package the best simple detector" [continuous run 23]
+
+* `agentsim/stuck_detector.py`: `StuckDetector` with `warm_up(sessions)`, `reset()`, `update(screenshot, action) -> {alarm,
+  reasons, effect}`; the three rules with the fixed settings (screen-hash 2 bits / 3 steps; per-button ratio 0.5, 2 of last 5;
+  repetition 3 of last 4 or A,B,A,B). Screenshots of any size are area-resized to 64x64. No dependency beyond numpy (PIL only
+  for resizing).
+* `tests/test_stuck_detector.py`: 6 unit tests on synthetic screens (changing screen: no alarm; frozen screen: alarm at the 3rd
+  unchanged step; repeated click; repeated typing not flagged; per-button rule needs a warm-up and flags weak clicks; resizing).
+* `agentsim/check_stuck_detector.py`: feeds every test session step by step and compares with the offline three-rule detector.
+  Command: `PYTHONPATH=.:agentsim python agentsim/check_stuck_detector.py reports/agent-stuck-detector "reader zoom r25=runs/agent_npz_brzf:runs/agent_raw_brzf" "reader 512x512 r40=runs/agent_npz_brf:runs/agent_raw_brf"`
+
+| | Hard 3 | All | False alarms /100 steps | Median delay |
+|---|---|---|---|---|
+| brzf offline / online | 70% / 70% | 80% / 80% | 0.50 / 0.50 | 1 / 2 |
+| brf offline / online | 83% / 83% | 92% / 92% | 0.81 / 0.81 | 1 / 2 |
+
+* Checks: warm-up button statistics identical to `effect_rule2.button_stats`; 0 online alarm steps that the offline version does
+  not flag; 109 / 151 offline steps are flagged only retroactively (the start of a screen-hash run or of an oscillation), which an
+  online detector cannot do, hence the one-step-later median delay. Speed: ~0.5 ms per step (CPU, 64x64 input; timing not in the
+  JSON since it varies).
+* Reviewer: re-ran into a separate folder: identical JSON (cmp). `pytest` 16 passed (10 old + 6 new).
+* **Next: why false alarms differ between sites (C 0.06 vs E 1.08).**

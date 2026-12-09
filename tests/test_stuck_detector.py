@@ -1,0 +1,62 @@
+import sys
+from pathlib import Path
+
+import numpy as np
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "agentsim"))
+from stuck_detector import StuckDetector  # noqa: E402
+
+
+def frame(seed: int, size: int = 64) -> np.ndarray:
+    return np.random.default_rng(seed).integers(0, 256, (size, size, 3), dtype=np.uint8)
+
+
+def run(det, frames, actions):
+    det.reset()
+    return [det.update(f, a) for f, a in zip(frames, actions)]
+
+
+def test_changing_screen_and_varied_actions_never_alarm():
+    acts = [{"kind": "start"}] + [{"kind": "click", "sel": f"#b{i}"} for i in range(9)]
+    out = run(StuckDetector(), [frame(i) for i in range(10)], acts)
+    assert not any(o["alarm"] for o in out)
+
+
+def test_frozen_screen_alarms_after_three_unchanged_steps():
+    frames = [frame(0)] + [frame(1)] * 5
+    acts = [{"kind": "start"}] + [{"kind": "click", "sel": f"#b{i}"} for i in range(5)]
+    out = run(StuckDetector(), frames, acts)
+    assert [o["alarm"] for o in out] == [False, False, False, False, True, True]
+    assert "screen unchanged" in out[-1]["reasons"]
+
+
+def test_repeated_action_alarms_even_if_screen_changes():
+    acts = [{"kind": "start"}] + [{"kind": "click", "sel": "#pay"}] * 3
+    out = run(StuckDetector(), [frame(i) for i in range(4)], acts)
+    assert out[-1]["alarm"] and "same action repeated" in out[-1]["reasons"]
+
+
+def test_typing_repeated_is_not_an_alarm():
+    acts = [{"kind": "start"}] + [{"kind": "type", "sel": "#q", "val": "a"}] * 3
+    out = run(StuckDetector(), [frame(i) for i in range(4)], acts)
+    assert not out[-1]["alarm"]
+
+
+def test_per_button_rule_needs_warm_up_and_flags_weak_clicks():
+    det = StuckDetector()
+    base = frame(0)
+    small = base.copy()
+    small[:8, :8] = 255 - small[:8, :8]  # changes 1 of 64 patches
+    # warm-up: clicking #go normally changes the whole screen
+    warm = [([frame(10 + i), frame(20 + i)], [{"kind": "start"}, {"kind": "click", "sel": "#go"}]) for i in range(3)]
+    assert det.warm_up(warm) == {"#go": 1.0}
+    frames = [base, small, base, small]
+    acts = [{"kind": "start"}, {"kind": "click", "sel": "#go"}, {"kind": "scroll", "val": 200}, {"kind": "click", "sel": "#go"}]
+    out = run(det, frames, acts)
+    assert out[-1]["alarm"] and any("clicks did nothing" in r for r in out[-1]["reasons"])
+    assert not run(StuckDetector(), frames, acts)[-1]["alarm"]  # without warm-up the rule is off
+
+
+def test_large_screenshots_are_resized():
+    out = run(StuckDetector(), [frame(0, 512), frame(1, 512)], [{"kind": "start"}, {"kind": "wait"}])
+    assert len(out) == 2 and 0 <= out[1]["effect"] <= 1
