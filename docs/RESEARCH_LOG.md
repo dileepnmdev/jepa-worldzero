@@ -526,3 +526,30 @@ Newest entries at the bottom. Each entry: date/time (UTC), step, what was done, 
 * Caveat: the Escape/Close-with-nothing-open behaviour is part of the scripted robot; a real agent may do it less or more.
 * Reviewer: re-ran the script into a separate folder: `false_alarms.md` and `.json` identical (cmp). `pytest` 10 passed.
 * **Next: backlog item 3, rules that ignore actions which should not change the screen (settings on site A only).**
+
+## 2026-12-09 04:50 UTC: backlog item "rules that know which actions should not change the screen" [continuous run 14]
+
+* `agentsim/action_aware.py`: 57 candidates = screen-hash (plain, or "action-aware": steps whose action is in a quiet set are
+  skipped ("neutral") or end the run ("break"); quiet sets Q1 Escape/Close, Q2 + wait/scroll/select, Q3 + typing; run length
+  n 2/3/4) combined with no / global / per-page per-button rule (ratio 0.5, k 2, W 5). Selection rule fixed in advance, site A
+  only: highest hard-case recall with false alarms <= plain screen-hash on A (0.75). Uses only the action kind/target, not the
+  recorder's `ok`/`progressed` fields. Command:
+  `PYTHONPATH=.:agentsim python agentsim/action_aware.py runs/agent_npz_v3 runs/agent_raw_v3 runs/agent_npz_b runs/agent_raw_b runs/agent_npz_b2 runs/agent_raw_b2 runs/agent_npz_b3 runs/agent_raw_b3 reports/agent-action-aware` (75 s).
+* Chosen on A: action-aware Q2 neutral n=2 + global per-button (A: 53% vs 30% of hard cases at 0.67 vs 0.75 false alarms).
+
+| Site B (unseen) | Hard 3 (30/trap) | Held-out traps | False alarms /100 steps |
+|---|---|---|---|
+| Screen-hash | 73% | 64% | 0.86 |
+| Run-9 combination | 86% | 78% | 1.61 |
+| Chosen on site A (action-aware) | 70% | 56% | 1.22 |
+
+* 95% bootstrap, chosen minus screen-hash on B: hard-case recall -14 to +8 points; false alarms +0.03 to +0.72 per 100 steps.
+  So on the unseen site it catches no more and raises more false alarms: a failure.
+* For orientation only (B's test data): ignoring quiet actions does remove false alarms, but removes catches at the same pace,
+  e.g. Q1 neutral n=3: 63% at 0.61; Q2 neutral n=2: 50% at 0.36 (plain: 73% at 0.86). Per-page button statistics change
+  almost nothing (86% at 1.56 vs 1.61). Likely reason (UNVERIFIED): the stuck robot uses the same "quiet" actions (Escape, Close,
+  wait, scroll) while stuck, so ignoring them hides real stuck time as much as harmless time.
+* Conclusion: three runs in a row (12, 13, 14) say the false alarms of these simple rules cannot be removed without losing catches.
+  Not pursuing further variants of this (loop rule: no repeated failures).
+* Reviewer: re-ran into a separate folder: `.md` and `.json` identical (cmp). `pytest` 10 passed.
+* **Next: robustness of the rules to window size and zoom (backlog).**
