@@ -746,3 +746,26 @@ Newest entries at the bottom. Each entry: date/time (UTC), step, what was done, 
   bounce rule it is 70–90%.
 * Reviewer: re-ran both scripts into a separate folder: identical JSON (cmp). `pytest` 10 passed. `runs/` 1.3 GB.
 * **Next: same tests with the reader on other sites (C, E).**
+
+## 2026-12-09 20:50 UTC: backlog item "same tests on other sites (C, E)" [continuous run 22]
+
+* Recordings (reader agent, retry 0.4, `--label-reload 1`, 125% zoom, 120 + 120 sessions each, in parallel, ~30 min), via a
+  small shell function: `node agentsim/record.js --out runs/agent_raw_crzf --clean 120 --trap 120 --steps 40 --workers 4 --seed 33 --style reader --retry 0.4 --label-reload 1 --look 1 --theme c --zoom 1.25`
+  and the same with `erzf`, `--seed 34`, `--theme e`; then `to_npz.py`; PNGs deleted. 0 unlabelled trap sessions.
+* Scores: `PYTHONPATH=.:agentsim python agentsim/combo3.py reports/agent-sites-ce-combo3 "reader site C zoom r40=runs/agent_npz_crzf:runs/agent_raw_crzf" "reader site E zoom r40=runs/agent_npz_erzf:runs/agent_raw_erzf"`
+  and `PYTHONPATH=.:agentsim python agentsim/bounce_rule.py runs/agent_npz_v3 runs/agent_raw_v3 reports/agent-sites-ce-bounce` with the same two sets.
+
+| Hard 3 / false alarms per 100 steps | Per-button + screen-hash | All three | All three + bounce rule | bounce_back: three / + bounce |
+|---|---|---|---|---|
+| Site C (reader, zoom) | 70% / 0.06 | 77% / 0.06 | 83% / 1.67 | 40% / 50% |
+| Site E (reader, zoom) | 75% / 1.08 | 78% / 1.08 | 85% / 1.28 | 35% / 55% |
+| Site B, same settings (brz40f, run 21) | 62% / 0.50 | 77% / 0.50 | 90% / 0.94 | 55% / 85% |
+
+* 95% CI of the three-rule gain: C 2 to 14, E 0 to 8 points, false-alarm difference 0.00 on both.
+* **What this means:** the three-rule combination reaches the same level on the two other sites (77–78% of hard cases) and adding
+  repetition is again free, though the gain is smaller (+3 to +7). The bounce rule helps bounce_back much less on C and E
+  (+10 to +20 points vs +30 on B) and on site C it multiplies false alarms by ~28 (0.06 → 1.67). So the bounce rule's
+  value is site-dependent and it should not be part of a default detector. False alarms of the two-rule detector vary a lot by
+  site (0.06 to 1.08); reason not checked (backlog). C and E share pages and buttons with B, only the look differs.
+* Reviewer: re-ran both scripts into a separate folder: identical JSON (cmp). `pytest` 10 passed. `runs/` 1.5 GB.
+* **Next: package the three-rule detector as one small module with tests.**

@@ -22,11 +22,18 @@ Ordered: top item = next. Each run takes the top open item, then updates this li
 4. [~] **Repeat key results with a second recording seed.** Done for the per-button result (site B, seed 4, 2026-12-08). *Why: check
    that any future win holds on fresh data before trusting it.*
 
-5. [ ] **Same tests on other sites (next).** Record the reader agent with fixed labels at 125% zoom on sites C and E
-   (`--theme c`, `--theme e`, retry 0.4, `--label-reload 1`) and re-run `combo3.py` and `bounce_rule.py`. *Why: every reader result
-   so far is on site B; check the three-rule gain and the bounce-rule trade-off hold elsewhere.*
+5. [ ] **Package the best simple detector (next).** One small module (`agentsim/stuck_detector.py`) with the three rules
+   (screen-hash, per-button with a warm-up, action repetition) behind a step-by-step API (`update(screenshot, action) -> alarm`),
+   unit tests, and a check that it gives the same alarms as `combo3.py` on `brzf`. *Why: a usable baseline that any future world
+   model must beat, and something the owner could try on real agents.*
+6. [ ] **Why do false alarms differ so much between sites?** Per-button + screen-hash: 0.06 per 100 steps on site C vs 1.08 on E
+   (run 22). Use `false_alarms.py`-style listing on `erzf` normal sessions.
 
 ## Done
+
+* [x] Reader tests on sites C and E (2026-12-09): `runs/agent_*_crzf`, `erzf`; `reports/agent-sites-ce-combo3`,
+  `reports/agent-sites-ce-bounce`. Three rules: 77-78% of hard cases, +3 to +7 over two rules, no extra false alarms. Bounce
+  rule: +4 to +7 points, bounce_back only 50-55%, and on site C false alarms go from 0.06 to 1.67.
 
 * [x] Standard reader test set with correct labels (2026-12-09): `runs/agent_*_brf` (512x512), `brz40f` (zoom, retry 0.4), `brzf`
   (zoom, retry 0.25); `reports/agent-standard-combo3`, `reports/agent-standard-bounce`. Three rules: 70-83% of hard cases at

@@ -1,0 +1,218 @@
+{
+ "rows": {
+  "reader site C zoom r40: per-button + screen-hash": {
+   "recall": {
+    "dead_button": 0.85,
+    "blocking_modal": 1.0,
+    "infinite_spinner": 0.95,
+    "silent_fail_toast": 0.9,
+    "bounce_back": 0.2,
+    "busy_but_stuck": 1.0
+   },
+   "recall_all": 0.8166666666666667,
+   "recall_hard": 0.7000000000000001,
+   "precision": 1.0,
+   "false_alarms_per_100_steps": 0.05555555555555555,
+   "median_delay_steps": 2.0
+  },
+  "reader site C zoom r40: action repetition (k 3, W 4)": {
+   "recall": {
+    "dead_button": 0.75,
+    "blocking_modal": 0.95,
+    "infinite_spinner": 0.9,
+    "silent_fail_toast": 0.7,
+    "bounce_back": 0.4,
+    "busy_but_stuck": 0.85
+   },
+   "recall_all": 0.7583333333333333,
+   "recall_hard": 0.6499999999999999,
+   "precision": 1.0,
+   "false_alarms_per_100_steps": 0.0,
+   "median_delay_steps": 3.0
+  },
+  "reader site C zoom r40: all three (repetition k 3, W 4)": {
+   "recall": {
+    "dead_button": 0.9,
+    "blocking_modal": 1.0,
+    "infinite_spinner": 1.0,
+    "silent_fail_toast": 0.9,
+    "bounce_back": 0.4,
+    "busy_but_stuck": 1.0
+   },
+   "recall_all": 0.8666666666666667,
+   "recall_hard": 0.7666666666666666,
+   "precision": 1.0,
+   "false_alarms_per_100_steps": 0.05555555555555555,
+   "median_delay_steps": 2.0
+  },
+  "reader site C zoom r40: all three (repetition k 4, W 5)": {
+   "recall": {
+    "dead_button": 0.9,
+    "blocking_modal": 1.0,
+    "infinite_spinner": 0.95,
+    "silent_fail_toast": 0.9,
+    "bounce_back": 0.35,
+    "busy_but_stuck": 1.0
+   },
+   "recall_all": 0.85,
+   "recall_hard": 0.75,
+   "precision": 1.0,
+   "false_alarms_per_100_steps": 0.05555555555555555,
+   "median_delay_steps": 2.0
+  },
+  "reader site E zoom r40: per-button + screen-hash": {
+   "recall": {
+    "dead_button": 0.95,
+    "blocking_modal": 1.0,
+    "infinite_spinner": 0.95,
+    "silent_fail_toast": 1.0,
+    "bounce_back": 0.25,
+    "busy_but_stuck": 1.0
+   },
+   "recall_all": 0.8583333333333333,
+   "recall_hard": 0.75,
+   "precision": 0.8394160583941606,
+   "false_alarms_per_100_steps": 1.0833333333333333,
+   "median_delay_steps": 1.0
+  },
+  "reader site E zoom r40: action repetition (k 3, W 4)": {
+   "recall": {
+    "dead_button": 0.7,
+    "blocking_modal": 0.8,
+    "infinite_spinner": 0.65,
+    "silent_fail_toast": 0.8,
+    "bounce_back": 0.3,
+    "busy_but_stuck": 0.9
+   },
+   "recall_all": 0.6916666666666667,
+   "recall_hard": 0.6666666666666666,
+   "precision": 1.0,
+   "false_alarms_per_100_steps": 0.0,
+   "median_delay_steps": 3.0
+  },
+  "reader site E zoom r40: all three (repetition k 3, W 4)": {
+   "recall": {
+    "dead_button": 0.95,
+    "blocking_modal": 1.0,
+    "infinite_spinner": 0.95,
+    "silent_fail_toast": 1.0,
+    "bounce_back": 0.35,
+    "busy_but_stuck": 1.0
+   },
+   "recall_all": 0.875,
+   "recall_hard": 0.7833333333333333,
+   "precision": 0.8428571428571429,
+   "false_alarms_per_100_steps": 1.0833333333333333,
+   "median_delay_steps": 1.0
+  },
+  "reader site E zoom r40: all three (repetition k 4, W 5)": {
+   "recall": {
+    "dead_button": 0.95,
+    "blocking_modal": 1.0,
+    "infinite_spinner": 0.95,
+    "silent_fail_toast": 1.0,
+    "bounce_back": 0.25,
+    "busy_but_stuck": 1.0
+   },
+   "recall_all": 0.8583333333333333,
+   "recall_hard": 0.75,
+   "precision": 0.8394160583941606,
+   "false_alarms_per_100_steps": 1.0833333333333333,
+   "median_delay_steps": 1.0
+  }
+ },
+ "summary": {
+  "reader site C zoom r40": {
+   "per-button + screen-hash": [
+    70,
+    0.06
+   ],
+   "action repetition (k 3, W 4)": [
+    65,
+    0.0
+   ],
+   "all three (repetition k 3, W 4)": [
+    77,
+    0.06
+   ],
+   "all three (repetition k 4, W 5)": [
+    75,
+    0.06
+   ],
+   "unlabelled trap sessions left out": 0
+  },
+  "reader site E zoom r40": {
+   "per-button + screen-hash": [
+    75,
+    1.08
+   ],
+   "action repetition (k 3, W 4)": [
+    67,
+    0.0
+   ],
+   "all three (repetition k 3, W 4)": [
+    78,
+    1.08
+   ],
+   "all three (repetition k 4, W 5)": [
+    75,
+    1.08
+   ],
+   "unlabelled trap sessions left out": 0
+  }
+ },
+ "ci95": {
+  "reader site C zoom r40": {
+   "recall_hard_a": [
+    0.5849056603773585,
+    0.8125264830508473
+   ],
+   "recall_hard_b": [
+    0.6562371926229508,
+    0.8666666666666667
+   ],
+   "diff_hard": [
+    0.015625,
+    0.13793103448275856
+   ],
+   "fa_a": [
+    0.0,
+    0.1388888888888889
+   ],
+   "fa_b": [
+    0.0,
+    0.1388888888888889
+   ],
+   "diff_fa": [
+    0.0,
+    0.0
+   ]
+  },
+  "reader site E zoom r40": {
+   "recall_hard_a": [
+    0.6333333333333333,
+    0.8551242236024842
+   ],
+   "recall_hard_b": [
+    0.67795243302351,
+    0.882377450980392
+   ],
+   "diff_hard": [
+    0.0,
+    0.0847457627118644
+   ],
+   "fa_a": [
+    0.7777777777777778,
+    1.3888888888888888
+   ],
+   "fa_b": [
+    0.7777777777777778,
+    1.3888888888888888
+   ],
+   "diff_fa": [
+    0.0,
+    0.0
+   ]
+  }
+ }
+}
