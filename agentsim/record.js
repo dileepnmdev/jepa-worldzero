@@ -25,6 +25,8 @@ const STYLE = args.style || "repeat";
 const LOOK = args.look === "1";   // --look 1: harmless look-alikes of trap visuals in normal use
 const WIDTH = +(args.width ?? 512), HEIGHT = +(args.height ?? 512);  // --width/--height: window size (robustness test)
 const ZOOM = +(args.zoom ?? 1);   // --zoom 1.25: page zoomed like browser zoom (CSS zoom)
+const RETRY = +(args.retry ?? 0.4);
+const LABEL_RELOAD = args["label-reload"] === "1";  // reader: fixed stuck labels for bounce_back (run 18)
 const THEME = args.theme || "a";  // --theme b|c|d|e: other websites (held-out and multi-site tests) 
 const PORT = 8770 + (SEED % 100);
 const BASE = `http://127.0.0.1:${PORT}`;
@@ -116,11 +118,11 @@ async function readerAction(page, st, r) {
   const unchanged = st.lastSig === sig && st.lastKind === "click";
   st.lastSig = sig;
   if (unchanged && st.lastClick) {                         // my last click did nothing visible: what now?
-    const u = r();
-    if (u < 0.4) return ["click", st.lastClick, null];
-    if (u < 0.55) return ["wait", null, null];
-    if (u < 0.7) return ["scroll", null, 200];
-    if (u < 0.85) { const others = v.els.filter((e) => (e.tag === "a" || e.tag === "button") && e.id !== st.lastClick && e.id !== "#overlay-close");
+    const u = r(), q = (1 - RETRY) / 4;      // --retry: share of retries after a click that did nothing (default 0.4)
+    if (u < RETRY) return ["click", st.lastClick, null];
+    if (u < RETRY + q) return ["wait", null, null];
+    if (u < RETRY + 2 * q) return ["scroll", null, 200];
+    if (u < RETRY + 3 * q) { const others = v.els.filter((e) => (e.tag === "a" || e.tag === "button") && e.id !== st.lastClick && e.id !== "#overlay-close");
       if (others.length) return ["click", pick(r, others).id, null]; }
     return ["key", null, "Escape"];
   }
@@ -188,7 +190,12 @@ async function episode(browser, idx, trap) {
     } else if (STYLE === "reader") {
       [kind, sel, val] = await readerAction(page, rst, r);
       if (stuckStart >= 0) stuckSteps++;
-      if (kind === "click") { const sig0 = rst.lastSig; expect = async (p) => (p.url() + "|" + (await readPage(p)).els.map((e) => e.id).join(",")) !== sig0; }
+      if (kind === "click") { const sig0 = rst.lastSig, url0 = page.url();
+        if (LABEL_RELOAD) await page.evaluate(() => { window.__mark = 1; }).catch(() => {});
+        expect = async (p) => {
+          // --label-reload 1: a click that only reloads the same page (bounce_back) is not progress
+          if (LABEL_RELOAD && p.url() === url0 && !(await p.evaluate(() => window.__mark === 1).catch(() => true))) return false;
+          return (p.url() + "|" + (await readPage(p)).els.map((e) => e.id).join(",")) !== sig0; }; }
       rst.lastKind = kind; if (kind === "click") rst.lastClick = sel;
     } else if (stuckStart >= 0) {
       const u = r();                                                       // stuck behaviour
@@ -242,7 +249,7 @@ async function episode(browser, idx, trap) {
   }
   if (stuckStart >= 0) labels.push({ type: trap, start: stuckStart, end: STEPS });
   fs.writeFileSync(path.join(dir, "meta.json"), JSON.stringify(
-    { seed, trap: trap || "none", style: STYLE, look: LOOK, theme: THEME, width: WIDTH, height: HEIGHT, zoom: ZOOM, labels, actions, nav_frames: navFrames, log }, null, 1));
+    { seed, trap: trap || "none", style: STYLE, look: LOOK, theme: THEME, width: WIDTH, height: HEIGHT, zoom: ZOOM, retry: RETRY, labels, actions, nav_frames: navFrames, log }, null, 1));
   await ctx.close();
   return labels;
 }
