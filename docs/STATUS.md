@@ -1,25 +1,23 @@
 # Status (plain English)
 
-*Updated by every research run. Last update: 2026-12-09 ~09:20 UTC (continuous run 16).*
+*Updated by every research run. Last update: 2026-12-09 ~12:10 UTC (continuous run 17).*
 
 **Summary of everything so far:** `docs/AGENT_STUCK_RESULTS.md`.
 
-**This run:** found out why zooming the page to 125% broke the plain "screen stopped changing"
-check. Our practice site's pages are short and fit inside the window, so when the stuck test
-robot scrolled, nothing moved and it looked frozen, which made it easy to catch. Zoomed in, the
-pages are taller than the window, scrolling really moves the screen, and the check misses many
-stuck cases.
+**This run:** built a less scripted test agent that reads the page (button labels, empty
+fields) and decides what to do, more like an AI agent, then re-tested the simple rules.
+- **The "button did nothing" + "screen stopped changing" combination** was good with both
+  agents: about 78–86% of hard stuck cases caught.
+- **The simple "same action repeated" check** was useless with the old robot (11%) but excellent
+  with the reading agent (80%, almost no false alarms), because it keeps retrying a dead button.
 
-**What that means:** our earlier tests made the simple check look better than it is, because
-real websites are usually taller than the window. Future tests will use taller pages.
+**What that means:** which rule wins depends on the agent's habits. Only the combination held
+up everywhere. The reading agent's retry habit is my own guess, so the next run varies it.
 
-**Overall picture:** simple rules are still the best detectors in our tests, but they look more
-fragile now. Our AI world model doesn't beat them yet, and the test that could change that (a
-pretrained model) is blocked.
+**Overall picture:** simple rules are still the best detectors in our tests. Our AI world model
+doesn't beat them yet, and the test that could change that (a pretrained model) is blocked.
 
 **Needs you (one of these):**
 1. **Allow downloads from huggingface.co for this cloud environment.** It's a single approval:
    ask me "allow huggingface downloads" in the chat. It's free.
 2. **Or run the V-JEPA 2 test on free Google Colab** (`notebooks/colab_train_vjepa2.ipynb`).
-
-**Next run:** a less scripted test agent, recorded with taller pages.

@@ -610,3 +610,34 @@ Newest entries at the bottom. Each entry: date/time (UTC), step, what was done, 
   backlog). This also argues for detectors that judge *what* changed, not *whether* pixels changed.
 * Reviewer: re-ran into a separate folder: `.md` and `.json` identical (cmp). Looked at the flip-map picture. `pytest` 10 passed.
 * **Next: less scripted agent, recorded with taller pages (backlog).**
+
+## 2026-12-09 10:50 UTC: backlog item "less scripted agent" [continuous run 17]
+
+* Recorder: `--style reader`. The agent has a goal (contact form, buy an item, account setup), reads the visible page (link and
+  button texts, empty fields, whether a popup is open) and picks the next action by keyword rules: click the link matching its goal,
+  fill empty fields (value guessed from the field name), then click the button whose text says next/send/add to/checkout/place
+  order/create/back to; close an open popup; 8% pauses (wait/scroll). If its last click changed nothing visible (same URL and same
+  visible controls), it retries (40%), waits (15%), scrolls (15%), clicks another button (15%) or presses Escape. The same rules run
+  on broken and working pages: no separate stuck script. Give-up and trap switching as before. `check_site.js` passes.
+* Recordings (site B, 120 normal + 120 trap sessions each, ~29 min each, run in parallel):
+  `node agentsim/record.js --out runs/agent_raw_br --clean 120 --trap 120 --steps 40 --workers 4 --seed 7 --style reader --look 1 --theme b`
+  and `... --out runs/agent_raw_brz ... --seed 8 ... --zoom 1.25`, then `to_npz.py`. **6 and 7 trap sessions have no stuck label**
+  (not checked why; backlog). Raw PNGs deleted after conversion; `runs/` 871 MB.
+* `agentsim/reader_test.py`, fixed settings, nothing tuned (per-button warm-up = first 30 normal sessions of the same recording):
+  `PYTHONPATH=.:agentsim python agentsim/reader_test.py reports/agent-reader "scripted 512x512=runs/agent_npz_b2:runs/agent_raw_b2:runs/agent_npz_b:runs/agent_raw_b" "scripted zoom 125%=runs/agent_npz_bz:runs/agent_raw_bz" "reader 512x512=runs/agent_npz_br:runs/agent_raw_br" "reader zoom 125%=runs/agent_npz_brz:runs/agent_raw_brz"`
+
+| Hard 3 / false alarms per 100 steps | Screen-hash | Per-button + screen-hash | Action repetition |
+|---|---|---|---|
+| Scripted robot, 512x512 | 73% / 0.86 | 86% / 1.61 | 11% / 0.00 |
+| Scripted robot, 125% zoom | 38% / 0.39 | 77% / 1.25 | 17% / 0.17 |
+| Reader agent, 512x512 | 63% / 0.19 | 82% / 0.56 | 80% / 0.00 |
+| Reader agent, 125% zoom | 34% / 0.11 | 78% / 1.06 | 82% / 0.03 |
+
+* **What this means:** which simple rule looks best depends on the agent's habits. With the scripted robot (whose stuck behaviour
+  was deliberately varied), action repetition was useless; with the reader, which retries the same button after a dead click,
+  it is the best rule (80–82% of hard cases, almost no false alarms). Per-button + screen-hash is the only rule that is good in all
+  four conditions (77–86%). bounce_back is the weak spot for the reader (14% screen-hash, 38–50% per-button), because the page
+  visibly reloads. Caveat: the reader's 40% retry rate is my choice, not measured from real LLM agents (UNVERIFIED how real agents
+  retry); 20 sessions per trap.
+* Reviewer: re-ran into a separate folder: `.md` and `.json` identical (cmp). `pytest` 10 passed.
+* **Next: vary the reader's retry habit to see which rule is stable (backlog).**

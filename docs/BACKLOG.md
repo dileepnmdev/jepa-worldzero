@@ -22,11 +22,18 @@ Ordered: top item = next. Each run takes the top open item, then updates this li
 4. [~] **Repeat key results with a second recording seed.** Done for the per-button result (site B, seed 4, 2026-12-08). *Why: check
    that any future win holds on fresh data before trusting it.*
 
-5. [ ] **Less scripted agent (next).** Also record with pages taller than the window (e.g. `--zoom 1.25` as default),
-   since run 16 showed that at 512x512 the robot's scrolling while stuck often changed nothing and made stuck look frozen. An agent that reads the visible page text and picks buttons by simple keyword rules (closer to how
-   an LLM agent behaves) instead of following a fixed plan; re-test the rules. *Why: all results so far use one scripted robot.*
+5. [ ] **How much do the results depend on the agent's habits? (next)** Run 17 showed the ranking of the simple rules flips
+   with the agent: with the reader agent, action repetition catches 80% of hard cases at ~0 false alarms (11% with the scripted
+   robot). The reader's retry rate (40% after a click that did nothing) was my choice. Re-record the reader with retry rates
+   of 10% and 25% (rest spread over wait/scroll/other button/Escape) at 125% zoom and report all three rules vs retry rate.
+   *Why: a detector a product can trust must work across agent habits; find the rule (or combination) that is stable.*
+6. [ ] **Fix reader sessions without a stuck label** (6-7 of 120 per recording): check why (e.g. the agent left the page
+   before clicking the broken button) and whether that is correct.
 
 ## Done
+
+* [x] Less scripted agent (2026-12-09): `record.js --style reader`, `agentsim/reader_test.py`, `reports/agent-reader/`.
+  Reader agent: per-button + screen-hash 82% of hard cases at 0.56 false alarms (512x512); action repetition 80% at 0.00.
 
 * [x] Why zoom breaks screen-hash (2026-12-09): `agentsim/zoom_why.py`, `reports/agent-zoom-why/`. At 125% zoom stuck steps count
   as 'unchanged' 37% of the time vs 55% at 512x512; scroll steps 33% vs 68%. Pages fit the 512x512 window, so scrolling while
