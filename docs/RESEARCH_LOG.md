@@ -669,3 +669,32 @@ Newest entries at the bottom. Each entry: date/time (UTC), step, what was done, 
   The bounce_back numbers above (8–38%) are therefore on incomplete labels (UNVERIFIED in which direction they move).
 * Reviewer: re-ran the scorer into a separate folder: identical (cmp). `pytest` 10 passed. `runs/` 1.1 GB.
 * **Next: re-record the reader with the labelling fix (backlog), then the three-rule combination.**
+
+## 2026-12-09 14:50 UTC: backlog items "re-record reader with fixed labels" + "combine all three rules" [continuous run 19]
+
+* Recording with the labelling fix: `node agentsim/record.js --out runs/agent_raw_brzf --clean 120 --trap 120 --steps 40 --workers 6 --seed 30 --style reader --retry 0.25 --label-reload 1 --look 1 --theme b --zoom 1.25`,
+  then `to_npz.py`; PNGs deleted. 0 trap sessions without a stuck label (was 3–7 per reader recording).
+* `PYTHONPATH=.:agentsim python agentsim/reader_test.py reports/agent-reader-fixed "reader zoom r25 fixed labels=runs/agent_npz_brzf:runs/agent_raw_brzf"`:
+  hard 3 screen-hash 42% / 0.06, per-button + screen-hash 57% / 0.50, action repetition 60% / 0.00. **bounce_back with correct
+  labels: 0%, 10%, 30%** (it was 8–38% on the incomplete labels), so bounce_back is the trap the simple rules handle worst.
+* `agentsim/combo3.py`: OR of all three rules, fixed settings (screen-hash h 2 N 3; per-button 0.5/2/5; repetition k 3 W 4, and a
+  stricter k 4 W 5). Trap sessions without labels are left out (they add no labels anyway). Command (7 recordings):
+  `PYTHONPATH=.:agentsim python agentsim/combo3.py reports/agent-combo3 "scripted 512x512=runs/agent_npz_b2:runs/agent_raw_b2:runs/agent_npz_b:runs/agent_raw_b" "scripted zoom=runs/agent_npz_bz:runs/agent_raw_bz" "reader 512x512 r40=runs/agent_npz_br:runs/agent_raw_br" "reader zoom r40=runs/agent_npz_brz:runs/agent_raw_brz" "reader zoom r25=runs/agent_npz_brz25:runs/agent_raw_brz25" "reader zoom r10=runs/agent_npz_brz10:runs/agent_raw_brz10" "reader zoom r25 fixed labels=runs/agent_npz_brzf:runs/agent_raw_brzf"`
+
+| Hard 3 / false alarms per 100 steps | Per-button + screen-hash | All three (k 3, W 4) | 95% CI of the gain (points) |
+|---|---|---|---|
+| Scripted 512x512 | 86% / 1.61 | 86% / 1.61 | 0 to 0 |
+| Scripted zoom | 77% / 1.25 | 80% / 1.28 | 0 to 9 |
+| Reader 512x512, retry 40% | 82% / 0.56 | 88% / 0.56 | 0 to 13 |
+| Reader zoom, retry 40% | 78% / 1.06 | 91% / 1.08 | 2 to 18 |
+| Reader zoom, retry 25% | 69% / 0.42 | 80% / 0.44 | 2 to 18 |
+| Reader zoom, retry 10% | 70% / 0.94 | 75% / 0.94 | 0 to 12 |
+| Reader zoom, retry 25%, fixed labels | 57% / 0.50 | 70% / 0.50 | 5 to 22 |
+
+* **What this means:** adding the repetition rule never hurts and helps for every reader agent, at almost no extra false alarms
+  (≤ 0.03 per 100 steps). This is the first change in these runs that is close to free. The stricter repetition (k 4, W 5) gains
+  less. Caveat: settings were not tuned, but repetition k 3 W 4 was the default chosen on the scripted robot long ago, not
+  checked against other agents; 20 sessions per trap.
+* Same run: `docs/AGENT_STUCK_RESULTS.md` got a section on runs 13–19 (numbers copied from the reports listed there).
+* Reviewer: re-ran `combo3.py` into a separate folder: identical (cmp). `pytest` 10 passed.
+* **Next: a rule for bounce_back (screen returns to an earlier state); then make reader recordings with fixed labels standard.**

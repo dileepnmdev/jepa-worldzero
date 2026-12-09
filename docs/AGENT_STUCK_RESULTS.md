@@ -75,6 +75,23 @@ practice sites it recognises a button by its id, which real websites would make 
 * **The testing setup itself** works well. It caught two misleading results before we believed them
   (the robot's repeat habit, and traps that simply looked new), and every result reproduced exactly on re-runs.
 
+## More tests of the simple rules (runs 13-19, 2026-12-09)
+
+* **False alarms can't be removed for free.** Most come from the agent doing things that shouldn't change the
+  screen (pressing Escape, waiting, scrolling). Teaching the rules to ignore those actions removed real stuck
+  moments just as fast (`reports/agent-false-alarms`, `reports/agent-action-aware`).
+* **The rules are fragile.** A bigger window doubled the screen check's false alarms. Zooming the page to 125%
+  cut its catch rate on hard cases from 73% to 38% (`reports/agent-robustness`). The reason: the practice pages
+  were short. A stuck agent's scrolling moved nothing and looked frozen, so the earlier tests flattered the screen check
+  (`reports/agent-zoom-why`).
+* **Results depend on the agent's habits.** We added a less scripted agent that reads the page. The
+  "same action repeated" check went from useless with the old robot (11%) to the best rule (80%) with an agent that
+  retries a lot, then down to 55% when it retries rarely (`reports/agent-reader`, `reports/agent-reader-retry`).
+* **Best simple detector so far: all three rules together** (screen check OR per-button check OR repeated action),
+  with fixed settings. It catches 5-13 points more hard cases than the two-rule version in every reader test at
+  almost no extra false alarms; scores are 70-91% of hard cases (`reports/agent-combo3`).
+* **Weak spot: "bounce back"** (the page quietly resets). After fixing its labels, the rules catch only 0-30% of it.
+
 ## What doesn't work (yet)
 
 * **Our small world model, trained from scratch, is not a product.** Its early win came from noticing
@@ -99,7 +116,7 @@ practice sites it recognises a button by its id, which real websites would make 
    either allow downloads from huggingface.co here (one approval, free) or run the Colab notebook
    `notebooks/colab_train_vjepa2.ipynb`.
 3. **If the pretrained model also fails to beat the simple rules on an unseen website** (now: screen check +
-   per-button check), stop the world-model version of this product. A "stuck detector" could still be built
+   per-button check + repeated action), stop the world-model version of this product. A "stuck detector" could still be built
    from those simple rules, but it would be easy for others to copy, and the world-model effort should move to
    a different problem.
 4. **If it succeeds**, the next steps are: more varied websites, real AI agents instead of the scripted

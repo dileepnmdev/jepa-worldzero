@@ -22,14 +22,18 @@ Ordered: top item = next. Each run takes the top open item, then updates this li
 4. [~] **Repeat key results with a second recording seed.** Done for the per-button result (site B, seed 4, 2026-12-08). *Why: check
    that any future win holds on fresh data before trusting it.*
 
-5. [ ] **Re-record the reader with fixed labels (next).** `--label-reload 1` (run 18) fixes the missing stuck labels in
-   wizard bounce_back sessions (12/12 labelled in a test). Re-record the reader at 125% zoom with retry 0.25 and the fix
-   (`runs/agent_*_brzf`), re-score with `reader_test.py`, and check bounce_back numbers. Then make this the standard test set.
-6. [ ] **Combine all three rules** (screen-hash, per-button, action repetition) with an OR and fixed settings; chosen on the
-   scripted site-A data only, tested on all reader recordings. *Why: repetition is nearly free of false alarms and catches
-   different cases.*
+5. [ ] **"Bounce back" detection (next).** With correct labels the rules catch 0-30% of bounce_back (the page reloads to an
+   earlier state). Idea: a rule that notices the screen returning to a state seen a few steps ago (hash close to one from
+   2-8 steps back) after an action meant to move forward; settings fixed in advance or chosen on scripted site A, tested on
+   `brzf`. *Why: the one trap no rule handles; also a natural job for a world model ("I expected to move on").*
+6. [ ] **Make `brzf`-style recordings (reader, zoom, fixed labels) the standard test set**: add a 512x512 and a retry-0.4
+   version with `--label-reload 1`, so all reader numbers use correct labels.
 
 ## Done
+
+* [x] Reader with fixed labels + all three rules combined (2026-12-09): `runs/agent_*_brzf`, `agentsim/combo3.py`,
+  `reports/agent-combo3`, `reports/agent-reader-fixed`. Three-rule OR: +5 to +13 points of hard cases over per-button +
+  screen-hash at ~no extra false alarms on every reader recording; brzf: 70% at 0.50. bounce_back 0-30% with correct labels.
 
 * [x] Agent habits (2026-12-09): `record.js --retry`, `reports/agent-reader-retry/`. As the reader retries less (40% → 25% → 10%),
   action repetition drops (82% → 61% → 55% of hard cases); per-button + screen-hash stays at 69–78%. Unlabelled reader
