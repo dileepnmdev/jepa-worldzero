@@ -16,9 +16,13 @@ Ordered: top item = next. Each run takes the top open item, then updates this li
 2. [~] **"After an action" signal.** No-training rules done (`effect_rule.py`, `effect_rule2.py`, 2026-12-08). Best so far:
    per-button click effect + screen-hash, 80% vs 67% of hard cases on unseen site B (warm-up on B), at ~1.4x the false alarms.
    Remaining: the same idea inside a world model once a pretrained encoder is available; identifying buttons without ids.
-3. [ ] **What causes the false alarms? (next)** For screen-hash and per-button + screen-hash on site B (b2 normal sessions),
-   list every false alarm with the actions and page around it, group them (e.g. waiting on a page, typing, harmless spinner,
-   double-click habit), with small example images from the 64x64 frames in the `.npz` files. *Why: no simple setting removes them (2026-12-09); knowing their causes tells whether any rule or model could.*
+3. [ ] **Rules that know which actions should not change the screen (next).** Run 13 found that most screen-hash false
+   alarms on site B are runs where the agent pressed Escape/Close with nothing to close, waited, scrolled or picked from a list,
+   none of which visibly changes the page; most of the per-button extras are clicks on `#back`/`#pay` that changed the screen less
+   than usual. Try: screen-hash ignores steps whose action is Escape/Close/wait/scroll/select (the detector sees the agent's actions,
+   so this is fair); per-button compares a button's effect per page rather than overall. Settings chosen on site A only, then one
+   run on B (b2 + held-out traps b3), with the same bootstrap as `big_test_b.py`. *Why: tells whether the false alarms can be
+   avoided by a rule at all; check that it does not also hide real stuck cases (the robot also presses Escape when stuck).*
 4. [~] **Many websites for training.** First slice done (2026-12-08): sites C, D, E (different layouts, same pages); training on
    4 sites barely helps on unseen site B (23% vs 7% of hard cases; screen-hash 67%). Remaining: sites with different page
    *structure and tasks* (not only CSS), and more of them. Worth doing mainly together with a pretrained encoder.
@@ -32,6 +36,10 @@ Ordered: top item = next. Each run takes the top open item, then updates this li
    an LLM agent behaves) instead of following a fixed plan; re-test the rules. *Why: all results so far use one scripted robot.*
 
 ## Done
+
+* [x] What causes the false alarms (2026-12-09): `agentsim/false_alarms.py`, `reports/agent-false-alarms/`. Screen-hash: 31
+  false alarms in 90 normal sessions, about half after Escape/Close with nothing open, the rest mostly waiting/scrolling/typing
+  without a visible change. Per-button extras: 33, mostly `#back`/`#pay` clicks with a smaller change than usual.
 
 * [x] Fewer false alarms (2026-12-09): `agentsim/fewer_alarms.py`. Setting chosen on site A gives +4 points at 1.17 vs 0.86 false
   alarms on B; at equal false alarms no setting gains more than 4 points. The per-button gain is a trade-off, not free.

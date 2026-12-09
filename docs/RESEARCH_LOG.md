@@ -503,3 +503,26 @@ Newest entries at the bottom. Each entry: date/time (UTC), step, what was done, 
   false alarms), not a free improvement. The summary is updated to say so.
 * Reviewer: re-ran the script into a separate folder: identical report. `pytest` 10 passed.
 * **Next: look at what actually causes the false alarms (backlog), since that decides whether a cleverer rule can avoid them.**
+
+## 2026-12-09 02:50 UTC: backlog item "what causes the false alarms?" [continuous run 13]
+
+* `agentsim/false_alarms.py`: same settings and data as `big_test_b.py` (warm-up on site B sessions 0–29, 90 normal sessions of
+  b2 = 3,600 steps). Lists every false alarm with the agent's actions, the page (from the logged URL), a rough cause label, and a
+  contact sheet of 64x64 frames. Command:
+  `PYTHONPATH=.:agentsim python agentsim/false_alarms.py runs/agent_npz_b runs/agent_raw_b runs/agent_npz_b2 runs/agent_raw_b2 reports/agent-false-alarms`
+
+| Detector | False alarms | Cause labels | Pages |
+|---|---|---|---|
+| Screen-hash | 31 | popup close 15, other 13, repeat click 3 | wizard 9, form 6, product 5, index 5, done 4, cart 2 |
+| Per-button only (extras added by the combination) | 33 | other 13, typing 8, popup close 7, repeat click 5 | index 12, shop 6, form 5, done 3, checkout 3, wizard 2, cart 1, product 1 |
+
+* Reading the full lists (in `false_alarms.md`): the screen-hash "popup close" alarms are Escape / `#overlay-close` presses when no
+  popup is open (the robot's clean-session detours), and its "other" alarms are stretches of wait / scroll / select / typing that
+  leave the 512x512 view unchanged (e.g. scrolling a short page, choosing from a dropdown). So screen-hash false alarms are mostly
+  "the agent did something that should not change the screen". The per-button "other" alarms are almost all `#pay` → `#back` →
+  next-task clicks or `#back` → `#task-shop` → `#item-*`: real navigations whose change is smaller than that button's typical change
+  in the warm-up (UNVERIFIED reason: likely because pages look similar, e.g. index after done; not measured per page).
+* The cause labels are a heuristic from the action log, not hand-checked one by one; counts are exact, labels approximate.
+* Caveat: the Escape/Close-with-nothing-open behaviour is part of the scripted robot; a real agent may do it less or more.
+* Reviewer: re-ran the script into a separate folder: `false_alarms.md` and `.json` identical (cmp). `pytest` 10 passed.
+* **Next: backlog item 3, rules that ignore actions which should not change the screen (settings on site A only).**

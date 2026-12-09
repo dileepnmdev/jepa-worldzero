@@ -1,0 +1,1721 @@
+{
+ "summary": {
+  "screen-hash": {
+   "total": 31,
+   "causes": {
+    "popup close": 15,
+    "other": 13,
+    "repeat click": 3
+   },
+   "pages": {
+    "wizard.html": 9,
+    "form.html": 6,
+    "product.html": 5,
+    "index.html": 5,
+    "done.html": 4,
+    "cart.html": 2
+   }
+  },
+  "per-button only (added by the combination)": {
+   "total": 33,
+   "causes": {
+    "other": 13,
+    "typing": 8,
+    "popup close": 7,
+    "repeat click": 5
+   },
+   "pages": {
+    "index.html": 12,
+    "shop.html": 6,
+    "form.html": 5,
+    "done.html": 3,
+    "checkout.html": 3,
+    "wizard.html": 2,
+    "cart.html": 1,
+    "product.html": 1
+   }
+  }
+ },
+ "alarms": [
+  {
+   "detector": "screen-hash",
+   "session": 7,
+   "start": 21,
+   "end": 25,
+   "cause": "popup close",
+   "page": "product.html",
+   "actions": [
+    [
+     "click",
+     "#overlay-close"
+    ],
+    [
+     "scroll",
+     150
+    ],
+    [
+     "click",
+     "#item-red"
+    ],
+    [
+     "click",
+     "#item-red"
+    ],
+    [
+     "type",
+     "#qty"
+    ]
+   ]
+  },
+  {
+   "detector": "screen-hash",
+   "session": 13,
+   "start": 5,
+   "end": 8,
+   "cause": "popup close",
+   "page": "product.html",
+   "actions": [
+    [
+     "click",
+     "#overlay-close"
+    ],
+    [
+     "wait",
+     null
+    ],
+    [
+     "scroll",
+     -150
+    ],
+    [
+     "type",
+     "#qty"
+    ]
+   ]
+  },
+  {
+   "detector": "screen-hash",
+   "session": 16,
+   "start": 32,
+   "end": 35,
+   "cause": "repeat click",
+   "page": "done.html",
+   "actions": [
+    [
+     "click",
+     "#pay"
+    ],
+    [
+     "click",
+     "#pay"
+    ],
+    [
+     "scroll",
+     -150
+    ],
+    [
+     "click",
+     "#back"
+    ]
+   ]
+  },
+  {
+   "detector": "screen-hash",
+   "session": 18,
+   "start": 4,
+   "end": 7,
+   "cause": "other",
+   "page": "wizard.html",
+   "actions": [
+    [
+     "click",
+     "#next1"
+    ],
+    [
+     "scroll",
+     -150
+    ],
+    [
+     "select",
+     "#plan"
+    ],
+    [
+     "wait",
+     null
+    ]
+   ]
+  },
+  {
+   "detector": "screen-hash",
+   "session": 20,
+   "start": 23,
+   "end": 26,
+   "cause": "popup close",
+   "page": "wizard.html",
+   "actions": [
+    [
+     "click",
+     "#next2"
+    ],
+    [
+     "scroll",
+     150
+    ],
+    [
+     "key",
+     "Escape"
+    ],
+    [
+     "scroll",
+     150
+    ]
+   ]
+  },
+  {
+   "detector": "screen-hash",
+   "session": 25,
+   "start": 26,
+   "end": 29,
+   "cause": "other",
+   "page": "form.html",
+   "actions": [
+    [
+     "type",
+     "#email"
+    ],
+    [
+     "scroll",
+     -150
+    ],
+    [
+     "scroll",
+     -150
+    ],
+    [
+     "select",
+     "#topic"
+    ]
+   ]
+  },
+  {
+   "detector": "screen-hash",
+   "session": 27,
+   "start": 33,
+   "end": 36,
+   "cause": "other",
+   "page": "form.html",
+   "actions": [
+    [
+     "type",
+     "#email"
+    ],
+    [
+     "scroll",
+     -150
+    ],
+    [
+     "select",
+     "#topic"
+    ],
+    [
+     "scroll",
+     -150
+    ]
+   ]
+  },
+  {
+   "detector": "screen-hash",
+   "session": 28,
+   "start": 28,
+   "end": 31,
+   "cause": "other",
+   "page": "done.html",
+   "actions": [
+    [
+     "click",
+     "#finish"
+    ],
+    [
+     "wait",
+     null
+    ],
+    [
+     "click",
+     "#back"
+    ],
+    [
+     "click",
+     "#task-form"
+    ]
+   ]
+  },
+  {
+   "detector": "screen-hash",
+   "session": 31,
+   "start": 3,
+   "end": 6,
+   "cause": "popup close",
+   "page": "wizard.html",
+   "actions": [
+    [
+     "click",
+     "#overlay-close"
+    ],
+    [
+     "click",
+     "#overlay-close"
+    ],
+    [
+     "type",
+     "#user"
+    ],
+    [
+     "wait",
+     null
+    ]
+   ]
+  },
+  {
+   "detector": "screen-hash",
+   "session": 33,
+   "start": 16,
+   "end": 19,
+   "cause": "popup close",
+   "page": "wizard.html",
+   "actions": [
+    [
+     "click",
+     "#overlay-close"
+    ],
+    [
+     "scroll",
+     -150
+    ],
+    [
+     "type",
+     "#user"
+    ],
+    [
+     "scroll",
+     -150
+    ]
+   ]
+  },
+  {
+   "detector": "screen-hash",
+   "session": 34,
+   "start": 37,
+   "end": 40,
+   "cause": "other",
+   "page": "product.html",
+   "actions": [
+    [
+     "click",
+     "#item-blue"
+    ],
+    [
+     "scroll",
+     150
+    ],
+    [
+     "type",
+     "#qty"
+    ],
+    [
+     "wait",
+     null
+    ]
+   ]
+  },
+  {
+   "detector": "screen-hash",
+   "session": 36,
+   "start": 32,
+   "end": 35,
+   "cause": "popup close",
+   "page": "wizard.html",
+   "actions": [
+    [
+     "click",
+     "#task-wizard"
+    ],
+    [
+     "key",
+     "Escape"
+    ],
+    [
+     "wait",
+     null
+    ],
+    [
+     "type",
+     "#user"
+    ]
+   ]
+  },
+  {
+   "detector": "screen-hash",
+   "session": 38,
+   "start": 36,
+   "end": 40,
+   "cause": "popup close",
+   "page": "wizard.html",
+   "actions": [
+    [
+     "click",
+     "#task-wizard"
+    ],
+    [
+     "wait",
+     null
+    ],
+    [
+     "click",
+     "#overlay-close"
+    ],
+    [
+     "wait",
+     null
+    ],
+    [
+     "type",
+     "#user"
+    ]
+   ]
+  },
+  {
+   "detector": "screen-hash",
+   "session": 42,
+   "start": 18,
+   "end": 22,
+   "cause": "popup close",
+   "page": "product.html",
+   "actions": [
+    [
+     "click",
+     "#overlay-close"
+    ],
+    [
+     "scroll",
+     -150
+    ],
+    [
+     "click",
+     "#overlay-close"
+    ],
+    [
+     "type",
+     "#qty"
+    ],
+    [
+     "wait",
+     null
+    ]
+   ]
+  },
+  {
+   "detector": "screen-hash",
+   "session": 43,
+   "start": 37,
+   "end": 40,
+   "cause": "other",
+   "page": "form.html",
+   "actions": [
+    [
+     "type",
+     "#email"
+    ],
+    [
+     "wait",
+     null
+    ],
+    [
+     "wait",
+     null
+    ],
+    [
+     "select",
+     "#topic"
+    ]
+   ]
+  },
+  {
+   "detector": "screen-hash",
+   "session": 49,
+   "start": 3,
+   "end": 6,
+   "cause": "popup close",
+   "page": "wizard.html",
+   "actions": [
+    [
+     "click",
+     "#overlay-close"
+    ],
+    [
+     "click",
+     "#task-wizard"
+    ],
+    [
+     "type",
+     "#user"
+    ],
+    [
+     "wait",
+     null
+    ]
+   ]
+  },
+  {
+   "detector": "screen-hash",
+   "session": 49,
+   "start": 14,
+   "end": 17,
+   "cause": "popup close",
+   "page": "form.html",
+   "actions": [
+    [
+     "type",
+     "#email"
+    ],
+    [
+     "select",
+     "#topic"
+    ],
+    [
+     "wait",
+     null
+    ],
+    [
+     "key",
+     "Escape"
+    ]
+   ]
+  },
+  {
+   "detector": "screen-hash",
+   "session": 51,
+   "start": 11,
+   "end": 14,
+   "cause": "repeat click",
+   "page": "product.html",
+   "actions": [
+    [
+     "click",
+     "#item-green"
+    ],
+    [
+     "click",
+     "#item-green"
+    ],
+    [
+     "scroll",
+     -150
+    ],
+    [
+     "type",
+     "#qty"
+    ]
+   ]
+  },
+  {
+   "detector": "screen-hash",
+   "session": 52,
+   "start": 23,
+   "end": 26,
+   "cause": "other",
+   "page": "wizard.html",
+   "actions": [
+    [
+     "click",
+     "#task-wizard"
+    ],
+    [
+     "type",
+     "#user"
+    ],
+    [
+     "scroll",
+     -150
+    ],
+    [
+     "scroll",
+     -150
+    ]
+   ]
+  },
+  {
+   "detector": "screen-hash",
+   "session": 53,
+   "start": 36,
+   "end": 40,
+   "cause": "popup close",
+   "page": "cart.html",
+   "actions": [
+    [
+     "click",
+     "#overlay-close"
+    ],
+    [
+     "click",
+     "#overlay-close"
+    ],
+    [
+     "click",
+     "#checkout"
+    ],
+    [
+     "scroll",
+     -150
+    ],
+    [
+     "click",
+     "#overlay-close"
+    ]
+   ]
+  },
+  {
+   "detector": "screen-hash",
+   "session": 56,
+   "start": 6,
+   "end": 9,
+   "cause": "popup close",
+   "page": "index.html",
+   "actions": [
+    [
+     "click",
+     "#submit"
+    ],
+    [
+     "navigate",
+     "/index.html?trap=none"
+    ],
+    [
+     "click",
+     "#task-form"
+    ],
+    [
+     "click",
+     "#overlay-close"
+    ]
+   ]
+  },
+  {
+   "detector": "screen-hash",
+   "session": 57,
+   "start": 7,
+   "end": 10,
+   "cause": "popup close",
+   "page": "cart.html",
+   "actions": [
+    [
+     "click",
+     "#add"
+    ],
+    [
+     "key",
+     "Escape"
+    ],
+    [
+     "click",
+     "#overlay-close"
+    ],
+    [
+     "wait",
+     null
+    ]
+   ]
+  },
+  {
+   "detector": "screen-hash",
+   "session": 57,
+   "start": 14,
+   "end": 17,
+   "cause": "other",
+   "page": "index.html",
+   "actions": [
+    [
+     "click",
+     "#back"
+    ],
+    [
+     "scroll",
+     150
+    ],
+    [
+     "click",
+     "#task-form"
+    ],
+    [
+     "scroll",
+     -150
+    ]
+   ]
+  },
+  {
+   "detector": "screen-hash",
+   "session": 60,
+   "start": 26,
+   "end": 29,
+   "cause": "popup close",
+   "page": "wizard.html",
+   "actions": [
+    [
+     "click",
+     "#overlay-close"
+    ],
+    [
+     "type",
+     "#user"
+    ],
+    [
+     "key",
+     "Escape"
+    ],
+    [
+     "key",
+     "Escape"
+    ]
+   ]
+  },
+  {
+   "detector": "screen-hash",
+   "session": 64,
+   "start": 5,
+   "end": 8,
+   "cause": "other",
+   "page": "form.html",
+   "actions": [
+    [
+     "type",
+     "#email"
+    ],
+    [
+     "wait",
+     null
+    ],
+    [
+     "select",
+     "#topic"
+    ],
+    [
+     "wait",
+     null
+    ]
+   ]
+  },
+  {
+   "detector": "screen-hash",
+   "session": 82,
+   "start": 20,
+   "end": 23,
+   "cause": "popup close",
+   "page": "index.html",
+   "actions": [
+    [
+     "click",
+     "#back"
+    ],
+    [
+     "wait",
+     null
+    ],
+    [
+     "click",
+     "#overlay-close"
+    ],
+    [
+     "key",
+     "Escape"
+    ]
+   ]
+  },
+  {
+   "detector": "screen-hash",
+   "session": 83,
+   "start": 29,
+   "end": 32,
+   "cause": "other",
+   "page": "form.html",
+   "actions": [
+    [
+     "type",
+     "#email"
+    ],
+    [
+     "wait",
+     null
+    ],
+    [
+     "select",
+     "#topic"
+    ],
+    [
+     "scroll",
+     150
+    ]
+   ]
+  },
+  {
+   "detector": "screen-hash",
+   "session": 84,
+   "start": 10,
+   "end": 13,
+   "cause": "other",
+   "page": "index.html",
+   "actions": [
+    [
+     "click",
+     "#pay"
+    ],
+    [
+     "click",
+     "#back"
+    ],
+    [
+     "navigate",
+     "/index.html?trap=none"
+    ],
+    [
+     "click",
+     "#task-form"
+    ]
+   ]
+  },
+  {
+   "detector": "screen-hash",
+   "session": 84,
+   "start": 34,
+   "end": 37,
+   "cause": "other",
+   "page": "done.html",
+   "actions": [
+    [
+     "click",
+     "#finish"
+    ],
+    [
+     "scroll",
+     -150
+    ],
+    [
+     "click",
+     "#back"
+    ],
+    [
+     "scroll",
+     150
+    ]
+   ]
+  },
+  {
+   "detector": "screen-hash",
+   "session": 85,
+   "start": 27,
+   "end": 30,
+   "cause": "repeat click",
+   "page": "index.html",
+   "actions": [
+    [
+     "click",
+     "#submit"
+    ],
+    [
+     "click",
+     "#back"
+    ],
+    [
+     "click",
+     "#back"
+    ],
+    [
+     "wait",
+     null
+    ]
+   ]
+  },
+  {
+   "detector": "screen-hash",
+   "session": 86,
+   "start": 10,
+   "end": 13,
+   "cause": "other",
+   "page": "done.html",
+   "actions": [
+    [
+     "click",
+     "#pay"
+    ],
+    [
+     "scroll",
+     150
+    ],
+    [
+     "click",
+     "#back"
+    ],
+    [
+     "wait",
+     null
+    ]
+   ]
+  },
+  {
+   "detector": "per-button only (added by the combination)",
+   "session": 7,
+   "start": 25,
+   "end": 27,
+   "cause": "typing",
+   "page": "cart.html",
+   "actions": [
+    [
+     "type",
+     "#qty"
+    ],
+    [
+     "click",
+     "#add"
+    ],
+    [
+     "click",
+     "#checkout"
+    ]
+   ]
+  },
+  {
+   "detector": "per-button only (added by the combination)",
+   "session": 8,
+   "start": 18,
+   "end": 22,
+   "cause": "other",
+   "page": "shop.html",
+   "actions": [
+    [
+     "click",
+     "#back"
+    ],
+    [
+     "click",
+     "#task-shop"
+    ],
+    [
+     "navigate",
+     "/index.html?trap=none"
+    ],
+    [
+     "scroll",
+     150
+    ],
+    [
+     "click",
+     "#task-form"
+    ]
+   ]
+  },
+  {
+   "detector": "per-button only (added by the combination)",
+   "session": 9,
+   "start": 12,
+   "end": 15,
+   "cause": "popup close",
+   "page": "product.html",
+   "actions": [
+    [
+     "click",
+     "#item-green"
+    ],
+    [
+     "click",
+     "#overlay-close"
+    ],
+    [
+     "type",
+     "#qty"
+    ],
+    [
+     "click",
+     "#add"
+    ]
+   ]
+  },
+  {
+   "detector": "per-button only (added by the combination)",
+   "session": 11,
+   "start": 38,
+   "end": 40,
+   "cause": "repeat click",
+   "page": "index.html",
+   "actions": [
+    [
+     "click",
+     "#submit"
+    ],
+    [
+     "click",
+     "#back"
+    ],
+    [
+     "click",
+     "#task-wizard"
+    ]
+   ]
+  },
+  {
+   "detector": "per-button only (added by the combination)",
+   "session": 18,
+   "start": 17,
+   "end": 21,
+   "cause": "popup close",
+   "page": "index.html",
+   "actions": [
+    [
+     "click",
+     "#back"
+    ],
+    [
+     "click",
+     "#overlay-close"
+    ],
+    [
+     "click",
+     "#task-shop"
+    ],
+    [
+     "key",
+     "Escape"
+    ],
+    [
+     "click",
+     "#item-green"
+    ]
+   ]
+  },
+  {
+   "detector": "per-button only (added by the combination)",
+   "session": 20,
+   "start": 38,
+   "end": 40,
+   "cause": "other",
+   "page": "index.html",
+   "actions": [
+    [
+     "click",
+     "#pay"
+    ],
+    [
+     "click",
+     "#back"
+    ],
+    [
+     "click",
+     "#task-wizard"
+    ]
+   ]
+  },
+  {
+   "detector": "per-button only (added by the combination)",
+   "session": 23,
+   "start": 10,
+   "end": 12,
+   "cause": "typing",
+   "page": "wizard.html",
+   "actions": [
+    [
+     "click",
+     "#task-wizard"
+    ],
+    [
+     "click",
+     "#task-wizard"
+    ],
+    [
+     "type",
+     "#user"
+    ]
+   ]
+  },
+  {
+   "detector": "per-button only (added by the combination)",
+   "session": 23,
+   "start": 18,
+   "end": 22,
+   "cause": "popup close",
+   "page": "index.html",
+   "actions": [
+    [
+     "click",
+     "#back"
+    ],
+    [
+     "click",
+     "#overlay-close"
+    ],
+    [
+     "click",
+     "#task-form"
+    ],
+    [
+     "type",
+     "#name"
+    ],
+    [
+     "navigate",
+     "/index.html?trap=none"
+    ]
+   ]
+  },
+  {
+   "detector": "per-button only (added by the combination)",
+   "session": 26,
+   "start": 9,
+   "end": 13,
+   "cause": "popup close",
+   "page": "shop.html",
+   "actions": [
+    [
+     "click",
+     "#back"
+    ],
+    [
+     "click",
+     "#task-shop"
+    ],
+    [
+     "click",
+     "#item-red"
+    ],
+    [
+     "click",
+     "#overlay-close"
+    ],
+    [
+     "type",
+     "#qty"
+    ]
+   ]
+  },
+  {
+   "detector": "per-button only (added by the combination)",
+   "session": 30,
+   "start": 8,
+   "end": 13,
+   "cause": "popup close",
+   "page": "done.html",
+   "actions": [
+    [
+     "click",
+     "#pay"
+    ],
+    [
+     "click",
+     "#overlay-close"
+    ],
+    [
+     "wait",
+     null
+    ],
+    [
+     "click",
+     "#back"
+    ],
+    [
+     "click",
+     "#task-form"
+    ],
+    [
+     "type",
+     "#name"
+    ]
+   ]
+  },
+  {
+   "detector": "per-button only (added by the combination)",
+   "session": 32,
+   "start": 13,
+   "end": 17,
+   "cause": "other",
+   "page": "shop.html",
+   "actions": [
+    [
+     "click",
+     "#back"
+    ],
+    [
+     "click",
+     "#task-shop"
+    ],
+    [
+     "click",
+     "#item-green"
+    ],
+    [
+     "type",
+     "#qty"
+    ],
+    [
+     "click",
+     "#add"
+    ]
+   ]
+  },
+  {
+   "detector": "per-button only (added by the combination)",
+   "session": 34,
+   "start": 7,
+   "end": 9,
+   "cause": "other",
+   "page": "checkout.html",
+   "actions": [
+    [
+     "click",
+     "#add"
+    ],
+    [
+     "click",
+     "#checkout"
+    ],
+    [
+     "wait",
+     null
+    ]
+   ]
+  },
+  {
+   "detector": "per-button only (added by the combination)",
+   "session": 34,
+   "start": 20,
+   "end": 23,
+   "cause": "repeat click",
+   "page": "index.html",
+   "actions": [
+    [
+     "click",
+     "#back"
+    ],
+    [
+     "click",
+     "#back"
+    ],
+    [
+     "click",
+     "#task-form"
+    ],
+    [
+     "wait",
+     null
+    ]
+   ]
+  },
+  {
+   "detector": "per-button only (added by the combination)",
+   "session": 34,
+   "start": 30,
+   "end": 32,
+   "cause": "typing",
+   "page": "form.html",
+   "actions": [
+    [
+     "type",
+     "#name"
+    ],
+    [
+     "click",
+     "#overlay-close"
+    ],
+    [
+     "type",
+     "#email"
+    ]
+   ]
+  },
+  {
+   "detector": "per-button only (added by the combination)",
+   "session": 36,
+   "start": 16,
+   "end": 21,
+   "cause": "repeat click",
+   "page": "done.html",
+   "actions": [
+    [
+     "click",
+     "#next2"
+    ],
+    [
+     "click",
+     "#finish"
+    ],
+    [
+     "click",
+     "#back"
+    ],
+    [
+     "click",
+     "#task-form"
+    ],
+    [
+     "type",
+     "#name"
+    ],
+    [
+     "type",
+     "#email"
+    ]
+   ]
+  },
+  {
+   "detector": "per-button only (added by the combination)",
+   "session": 37,
+   "start": 27,
+   "end": 29,
+   "cause": "other",
+   "page": "index.html",
+   "actions": [
+    [
+     "click",
+     "#pay"
+    ],
+    [
+     "click",
+     "#back"
+    ],
+    [
+     "click",
+     "#task-wizard"
+    ]
+   ]
+  },
+  {
+   "detector": "per-button only (added by the combination)",
+   "session": 38,
+   "start": 34,
+   "end": 36,
+   "cause": "other",
+   "page": "index.html",
+   "actions": [
+    [
+     "click",
+     "#pay"
+    ],
+    [
+     "click",
+     "#back"
+    ],
+    [
+     "click",
+     "#task-wizard"
+    ]
+   ]
+  },
+  {
+   "detector": "per-button only (added by the combination)",
+   "session": 39,
+   "start": 10,
+   "end": 14,
+   "cause": "other",
+   "page": "shop.html",
+   "actions": [
+    [
+     "click",
+     "#back"
+    ],
+    [
+     "click",
+     "#task-shop"
+    ],
+    [
+     "scroll",
+     -150
+    ],
+    [
+     "click",
+     "#item-green"
+    ],
+    [
+     "type",
+     "#qty"
+    ]
+   ]
+  },
+  {
+   "detector": "per-button only (added by the combination)",
+   "session": 51,
+   "start": 15,
+   "end": 16,
+   "cause": "other",
+   "page": "checkout.html",
+   "actions": [
+    [
+     "click",
+     "#add"
+    ],
+    [
+     "click",
+     "#checkout"
+    ]
+   ]
+  },
+  {
+   "detector": "per-button only (added by the combination)",
+   "session": 52,
+   "start": 21,
+   "end": 23,
+   "cause": "other",
+   "page": "index.html",
+   "actions": [
+    [
+     "click",
+     "#pay"
+    ],
+    [
+     "click",
+     "#back"
+    ],
+    [
+     "click",
+     "#task-wizard"
+    ]
+   ]
+  },
+  {
+   "detector": "per-button only (added by the combination)",
+   "session": 53,
+   "start": 8,
+   "end": 10,
+   "cause": "other",
+   "page": "index.html",
+   "actions": [
+    [
+     "click",
+     "#pay"
+    ],
+    [
+     "click",
+     "#back"
+    ],
+    [
+     "click",
+     "#task-shop"
+    ]
+   ]
+  },
+  {
+   "detector": "per-button only (added by the combination)",
+   "session": 59,
+   "start": 15,
+   "end": 17,
+   "cause": "other",
+   "page": "index.html",
+   "actions": [
+    [
+     "click",
+     "#pay"
+    ],
+    [
+     "click",
+     "#back"
+    ],
+    [
+     "navigate",
+     "/index.html?trap=none"
+    ]
+   ]
+  },
+  {
+   "detector": "per-button only (added by the combination)",
+   "session": 67,
+   "start": 9,
+   "end": 11,
+   "cause": "popup close",
+   "page": "done.html",
+   "actions": [
+    [
+     "click",
+     "#pay"
+    ],
+    [
+     "click",
+     "#overlay-close"
+    ],
+    [
+     "scroll",
+     150
+    ]
+   ]
+  },
+  {
+   "detector": "per-button only (added by the combination)",
+   "session": 69,
+   "start": 37,
+   "end": 40,
+   "cause": "repeat click",
+   "page": "index.html",
+   "actions": [
+    [
+     "click",
+     "#back"
+    ],
+    [
+     "click",
+     "#back"
+    ],
+    [
+     "click",
+     "#task-shop"
+    ],
+    [
+     "click",
+     "#item-blue"
+    ]
+   ]
+  },
+  {
+   "detector": "per-button only (added by the combination)",
+   "session": 70,
+   "start": 34,
+   "end": 39,
+   "cause": "repeat click",
+   "page": "shop.html",
+   "actions": [
+    [
+     "click",
+     "#back"
+    ],
+    [
+     "click",
+     "#task-shop"
+    ],
+    [
+     "click",
+     "#task-shop"
+    ],
+    [
+     "click",
+     "#item-red"
+    ],
+    [
+     "type",
+     "#qty"
+    ],
+    [
+     "click",
+     "#add"
+    ]
+   ]
+  },
+  {
+   "detector": "per-button only (added by the combination)",
+   "session": 71,
+   "start": 36,
+   "end": 38,
+   "cause": "other",
+   "page": "index.html",
+   "actions": [
+    [
+     "click",
+     "#pay"
+    ],
+    [
+     "click",
+     "#back"
+    ],
+    [
+     "click",
+     "#task-form"
+    ]
+   ]
+  },
+  {
+   "detector": "per-button only (added by the combination)",
+   "session": 76,
+   "start": 22,
+   "end": 26,
+   "cause": "typing",
+   "page": "form.html",
+   "actions": [
+    [
+     "click",
+     "#task-form"
+    ],
+    [
+     "click",
+     "#overlay-close"
+    ],
+    [
+     "type",
+     "#name"
+    ],
+    [
+     "type",
+     "#email"
+    ],
+    [
+     "select",
+     "#topic"
+    ]
+   ]
+  },
+  {
+   "detector": "per-button only (added by the combination)",
+   "session": 80,
+   "start": 37,
+   "end": 40,
+   "cause": "typing",
+   "page": "form.html",
+   "actions": [
+    [
+     "click",
+     "#back"
+    ],
+    [
+     "click",
+     "#task-form"
+    ],
+    [
+     "type",
+     "#name"
+    ],
+    [
+     "type",
+     "#email"
+    ]
+   ]
+  },
+  {
+   "detector": "per-button only (added by the combination)",
+   "session": 83,
+   "start": 16,
+   "end": 20,
+   "cause": "other",
+   "page": "shop.html",
+   "actions": [
+    [
+     "click",
+     "#back"
+    ],
+    [
+     "click",
+     "#task-shop"
+    ],
+    [
+     "click",
+     "#item-blue"
+    ],
+    [
+     "type",
+     "#qty"
+    ],
+    [
+     "click",
+     "#add"
+    ]
+   ]
+  },
+  {
+   "detector": "per-button only (added by the combination)",
+   "session": 85,
+   "start": 30,
+   "end": 32,
+   "cause": "typing",
+   "page": "wizard.html",
+   "actions": [
+    [
+     "wait",
+     null
+    ],
+    [
+     "click",
+     "#task-wizard"
+    ],
+    [
+     "type",
+     "#user"
+    ]
+   ]
+  },
+  {
+   "detector": "per-button only (added by the combination)",
+   "session": 86,
+   "start": 7,
+   "end": 10,
+   "cause": "popup close",
+   "page": "checkout.html",
+   "actions": [
+    [
+     "click",
+     "#overlay-close"
+    ],
+    [
+     "click",
+     "#checkout"
+    ],
+    [
+     "type",
+     "#addr"
+    ],
+    [
+     "click",
+     "#pay"
+    ]
+   ]
+  },
+  {
+   "detector": "per-button only (added by the combination)",
+   "session": 87,
+   "start": 30,
+   "end": 34,
+   "cause": "typing",
+   "page": "form.html",
+   "actions": [
+    [
+     "click",
+     "#back"
+    ],
+    [
+     "click",
+     "#task-form"
+    ],
+    [
+     "type",
+     "#name"
+    ],
+    [
+     "type",
+     "#email"
+    ],
+    [
+     "select",
+     "#topic"
+    ]
+   ]
+  },
+  {
+   "detector": "per-button only (added by the combination)",
+   "session": 88,
+   "start": 29,
+   "end": 33,
+   "cause": "typing",
+   "page": "form.html",
+   "actions": [
+    [
+     "click",
+     "#back"
+    ],
+    [
+     "click",
+     "#task-form"
+    ],
+    [
+     "type",
+     "#name"
+    ],
+    [
+     "wait",
+     null
+    ],
+    [
+     "type",
+     "#email"
+    ]
+   ]
+  }
+ ]
+}
