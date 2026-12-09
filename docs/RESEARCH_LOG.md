@@ -721,3 +721,28 @@ Newest entries at the bottom. Each entry: date/time (UTC), step, what was done, 
   many false alarms a product can afford. Small samples (20–30 sessions per trap; 10 bounce_back sessions on A for selection).
 * Reviewer: re-ran into a separate folder: identical (cmp). `pytest` 10 passed.
 * **Next: a standard test set of reader recordings with correct labels (512x512 and zoom, two retry rates).**
+
+## 2026-12-09 18:50 UTC: backlog item "standard reader test set with correct labels" [continuous run 21]
+
+* Recordings (site B, reader agent, `--label-reload 1`, 120 + 120 sessions each, run in parallel, ~30 min):
+  `node agentsim/record.js --out runs/agent_raw_brf --clean 120 --trap 120 --steps 40 --workers 4 --seed 31 --style reader --retry 0.4 --label-reload 1 --look 1 --theme b`
+  and `--out runs/agent_raw_brz40f --seed 32 ... --zoom 1.25` (same otherwise), then `to_npz.py`; PNGs deleted. 0 trap sessions
+  without labels in both. Together with `brzf` (run 19) this is the standard reader test set. (My background command wrote one log
+  to the wrong path and reported exit 1; both recordings had finished correctly, checked by the converter's counts.)
+* Scores (fixed settings; bounce rule as chosen on scripted site A in run 20):
+  `PYTHONPATH=.:agentsim python agentsim/combo3.py reports/agent-standard-combo3 "reader 512x512 r40=runs/agent_npz_brf:runs/agent_raw_brf" "reader zoom r40=runs/agent_npz_brz40f:runs/agent_raw_brz40f" "reader zoom r25=runs/agent_npz_brzf:runs/agent_raw_brzf"`
+  and `PYTHONPATH=.:agentsim python agentsim/bounce_rule.py runs/agent_npz_v3 runs/agent_raw_v3 reports/agent-standard-bounce` with the same three sets.
+
+| Hard 3 / false alarms per 100 steps | Per-button + screen-hash | All three | All three + bounce rule |
+|---|---|---|---|
+| Reader 512x512, retry 40% (brf) | 78% / 0.78 | 83% / 0.81 | 95% / 2.83 |
+| Reader zoom, retry 40% (brz40f) | 62% / 0.50 | 77% / 0.50 | 90% / 0.94 |
+| Reader zoom, retry 25% (brzf) | 57% / 0.50 | 70% / 0.50 | 82% / 0.92 |
+
+* 95% CI of the gains: all three vs per-button + screen-hash: 0 to 11, 6 to 25, 5 to 22 points, with false-alarm differences
+  0.00 to 0.08. Adding the bounce rule: +5 to +23 points, but +0.25 to +2.39 false alarms per 100 steps (at 512x512 it triples them).
+* **What this means:** on fresh recordings with correct labels, the run-19 result holds. Adding the repetition rule is a free gain.
+  The bounce rule is a real trade-off, and at 512x512 an expensive one. bounce_back recall with all three is 40–55%; with the
+  bounce rule it is 70–90%.
+* Reviewer: re-ran both scripts into a separate folder: identical JSON (cmp). `pytest` 10 passed. `runs/` 1.3 GB.
+* **Next: same tests with the reader on other sites (C, E).**

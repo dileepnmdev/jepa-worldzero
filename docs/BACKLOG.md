@@ -22,10 +22,16 @@ Ordered: top item = next. Each run takes the top open item, then updates this li
 4. [~] **Repeat key results with a second recording seed.** Done for the per-button result (site B, seed 4, 2026-12-08). *Why: check
    that any future win holds on fresh data before trusting it.*
 
-5. [ ] **Make `brzf`-style recordings (reader, zoom, fixed labels) the standard test set (next)**: add a 512x512 and a retry-0.4
-   version with `--label-reload 1`, so all reader numbers use correct labels.
+5. [ ] **Same tests on other sites (next).** Record the reader agent with fixed labels at 125% zoom on sites C and E
+   (`--theme c`, `--theme e`, retry 0.4, `--label-reload 1`) and re-run `combo3.py` and `bounce_rule.py`. *Why: every reader result
+   so far is on site B; check the three-rule gain and the bounce-rule trade-off hold elsewhere.*
 
 ## Done
+
+* [x] Standard reader test set with correct labels (2026-12-09): `runs/agent_*_brf` (512x512), `brz40f` (zoom, retry 0.4), `brzf`
+  (zoom, retry 0.25); `reports/agent-standard-combo3`, `reports/agent-standard-bounce`. Three rules: 70-83% of hard cases at
+  0.50-0.81 false alarms (+5 to +15 over per-button + screen-hash, no extra false alarms). Bounce rule adds +12 to +13 points
+  at 1.8-3.5x the false alarms.
 
 * [x] Bounce-back rule (2026-12-09): `agentsim/bounce_rule.py`, `reports/agent-bounce-rule/`. "Screen returns to one from 2-4
   steps ago after a click, twice in 10 steps", chosen on scripted site A. Added to the three rules on the reader set: bounce_back
