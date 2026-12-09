@@ -585,3 +585,28 @@ Newest entries at the bottom. Each entry: date/time (UTC), step, what was done, 
 * Reviewer: re-ran into a separate folder: `.md` and `.json` identical (cmp). `pytest` 10 passed. Raw PNGs of bw/bz deleted after
   conversion (meta.json kept); `runs/` 685 MB.
 * **Next: why zoom breaks screen-hash (backlog).**
+
+## 2026-12-09 08:50 UTC: backlog item "why does 125% zoom halve screen-hash's catches?" [continuous run 16]
+
+* `agentsim/zoom_why.py` (diagnosis only): for every step inside a labelled stuck stretch of the site-B trap sessions, whether
+  screen-hash counts it "unchanged" (<= 2 of 256 bits), by trap and by the agent's action, and a map of which hash cells flip.
+  Command: `PYTHONPATH=.:agentsim python agentsim/zoom_why.py reports/agent-zoom-why b2 bw bz`.
+
+| Stuck steps counted "unchanged" | All | Scroll steps | Wait steps | Click steps | busy_but_stuck |
+|---|---|---|---|---|---|
+| 512x512 (b2) | 55% | 68% | 80% | 50% | 58% |
+| 800x600 (bw) | 63% | 91% | 93% | 55% | 96% |
+| 125% zoom (bz) | 37% | 33% | 63% | 35% | 21% |
+
+* Flip maps (`zoom_why.png`): at 512x512 and 800x600 the lower part of the hash grid almost never changes (page content ends
+  above it), while at 125% zoom the content fills the whole window and flips are spread over rows 0–11, plus the bottom rows
+  (0.15 while stuck vs 0.06 in normal steps; what sits there was not checked: UNVERIFIED).
+* **Reading:** site B's pages fit inside a 512x512 or 800x600 window, so the stuck robot's scrolling (about 18–20% of its stuck
+  steps) usually changes nothing and looks frozen. At 125% zoom the pages are taller than the window, so the same scrolling moves
+  the screen and breaks screen-hash's "unchanged" runs. The bigger 800x600 window is the opposite case: even more empty space,
+  even more no-op scrolls and waits, so stuck looks more frozen (and normal waiting does too, hence the doubled false alarms).
+* **Consequence:** the earlier 512x512 tests flattered screen-hash, because short pages made a busy stuck agent look still. Real
+  websites are usually taller than the window. Future recordings should include pages taller than the window (added to the
+  backlog). This also argues for detectors that judge *what* changed, not *whether* pixels changed.
+* Reviewer: re-ran into a separate folder: `.md` and `.json` identical (cmp). Looked at the flip-map picture. `pytest` 10 passed.
+* **Next: less scripted agent, recorded with taller pages (backlog).**
