@@ -641,3 +641,31 @@ Newest entries at the bottom. Each entry: date/time (UTC), step, what was done, 
   retry); 20 sessions per trap.
 * Reviewer: re-ran into a separate folder: `.md` and `.json` identical (cmp). `pytest` 10 passed.
 * **Next: vary the reader's retry habit to see which rule is stable (backlog).**
+
+## 2026-12-09 12:50 UTC: backlog item "how much do results depend on the agent's habits?" [continuous run 18]
+
+* Recorder: `--retry` (reader only; share of retries after a click that changed nothing; the rest is split evenly over wait,
+  scroll, another button, Escape; default 0.4 as in run 17). Recordings at 125% zoom, site B, 120 + 120 sessions each:
+  `node agentsim/record.js --out runs/agent_raw_brz10 --clean 120 --trap 120 --steps 40 --workers 4 --seed 110 --style reader --retry 0.10 --look 1 --theme b --zoom 1.25`
+  and the same with `brz25`, `--seed 125`, `--retry 0.25`; then `to_npz.py`; PNGs deleted. (Recorded before the labelling fix
+  below, like `brz`, so the three are comparable.) Score:
+  `PYTHONPATH=.:agentsim python agentsim/reader_test.py reports/agent-reader-retry "reader retry 10%=runs/agent_npz_brz10:runs/agent_raw_brz10" "reader retry 25%=runs/agent_npz_brz25:runs/agent_raw_brz25" "reader retry 40%=runs/agent_npz_brz:runs/agent_raw_brz"`
+
+| Reader at 125% zoom: hard 3 / false alarms per 100 steps | Screen-hash | Per-button + screen-hash | Action repetition |
+|---|---|---|---|
+| Retries 10% | 41% / 0.00 | 70% / 0.94 | 55% / 0.00 |
+| Retries 25% | 44% / 0.03 | 69% / 0.42 | 61% / 0.03 |
+| Retries 40% (run 17) | 34% / 0.11 | 78% / 1.06 | 82% / 0.03 |
+
+* **What this means:** action repetition depends strongly on how often the agent retries (82% → 55%); per-button + screen-hash is
+  the most stable (69–78%) but always has the most false alarms. No single rule is best everywhere; a combination of
+  repetition (almost no false alarms) with per-button + screen-hash is the obvious next test (backlog). 20 sessions per trap; the
+  95% intervals in the report overlap for neighbouring retry rates.
+* Missing stuck labels (run 17 backlog item): all 13 unlabelled reader trap sessions in br/brz are bounce_back in the wizard. The
+  wizard reloads to step 1 after "Create account", the visible controls change, and my progress check counted that as progress,
+  although the agent loops forever. So these stuck stretches were missing from the test (they count as trap sessions without
+  labels). Fix behind a flag, `--label-reload 1` (a click that only reloads the same page is not progress), so earlier commands
+  still reproduce. Test: `--traps bounce_back --clean 0 --trap 12 --seed 21 --label-reload 1`: 12 of 12 labelled.
+  The bounce_back numbers above (8–38%) are therefore on incomplete labels (UNVERIFIED in which direction they move).
+* Reviewer: re-ran the scorer into a separate folder: identical (cmp). `pytest` 10 passed. `runs/` 1.1 GB.
+* **Next: re-record the reader with the labelling fix (backlog), then the three-rule combination.**

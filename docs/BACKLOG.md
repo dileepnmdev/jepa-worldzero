@@ -22,15 +22,18 @@ Ordered: top item = next. Each run takes the top open item, then updates this li
 4. [~] **Repeat key results with a second recording seed.** Done for the per-button result (site B, seed 4, 2026-12-08). *Why: check
    that any future win holds on fresh data before trusting it.*
 
-5. [ ] **How much do the results depend on the agent's habits? (next)** Run 17 showed the ranking of the simple rules flips
-   with the agent: with the reader agent, action repetition catches 80% of hard cases at ~0 false alarms (11% with the scripted
-   robot). The reader's retry rate (40% after a click that did nothing) was my choice. Re-record the reader with retry rates
-   of 10% and 25% (rest spread over wait/scroll/other button/Escape) at 125% zoom and report all three rules vs retry rate.
-   *Why: a detector a product can trust must work across agent habits; find the rule (or combination) that is stable.*
-6. [ ] **Fix reader sessions without a stuck label** (6-7 of 120 per recording): check why (e.g. the agent left the page
-   before clicking the broken button) and whether that is correct.
+5. [ ] **Re-record the reader with fixed labels (next).** `--label-reload 1` (run 18) fixes the missing stuck labels in
+   wizard bounce_back sessions (12/12 labelled in a test). Re-record the reader at 125% zoom with retry 0.25 and the fix
+   (`runs/agent_*_brzf`), re-score with `reader_test.py`, and check bounce_back numbers. Then make this the standard test set.
+6. [ ] **Combine all three rules** (screen-hash, per-button, action repetition) with an OR and fixed settings; chosen on the
+   scripted site-A data only, tested on all reader recordings. *Why: repetition is nearly free of false alarms and catches
+   different cases.*
 
 ## Done
+
+* [x] Agent habits (2026-12-09): `record.js --retry`, `reports/agent-reader-retry/`. As the reader retries less (40% → 25% → 10%),
+  action repetition drops (82% → 61% → 55% of hard cases); per-button + screen-hash stays at 69–78%. Unlabelled reader
+  sessions are all wizard bounce_back (page reload counted as progress); fixed behind `--label-reload 1`.
 
 * [x] Less scripted agent (2026-12-09): `record.js --style reader`, `agentsim/reader_test.py`, `reports/agent-reader/`.
   Reader agent: per-button + screen-hash 82% of hard cases at 0.56 false alarms (512x512); action repetition 80% at 0.00.

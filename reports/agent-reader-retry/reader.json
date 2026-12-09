@@ -1,0 +1,236 @@
+{
+ "rows": {
+  "reader retry 10%: screen-hash": {
+   "recall": {
+    "dead_button": 0.45,
+    "blocking_modal": 0.9,
+    "infinite_spinner": 0.55,
+    "silent_fail_toast": 0.5,
+    "bounce_back": 0.17647058823529413,
+    "busy_but_stuck": 0.55
+   },
+   "recall_all": 0.5299145299145299,
+   "recall_hard": 0.40882352941176475,
+   "precision": 0.984375,
+   "false_alarms_per_100_steps": 0.0,
+   "median_delay_steps": 2.0
+  },
+  "reader retry 10%: per-button + screen-hash": {
+   "recall": {
+    "dead_button": 0.65,
+    "blocking_modal": 1.0,
+    "infinite_spinner": 0.8,
+    "silent_fail_toast": 0.8,
+    "bounce_back": 0.29411764705882354,
+    "busy_but_stuck": 1.0
+   },
+   "recall_all": 0.7692307692307693,
+   "recall_hard": 0.6980392156862746,
+   "precision": 0.768595041322314,
+   "false_alarms_per_100_steps": 0.9444444444444444,
+   "median_delay_steps": 2.0
+  },
+  "reader retry 10%: action repetition (k 3, W 4)": {
+   "recall": {
+    "dead_button": 0.7,
+    "blocking_modal": 0.7,
+    "infinite_spinner": 0.45,
+    "silent_fail_toast": 0.55,
+    "bounce_back": 0.35294117647058826,
+    "busy_but_stuck": 0.75
+   },
+   "recall_all": 0.5897435897435898,
+   "recall_hard": 0.5509803921568628,
+   "precision": 0.987012987012987,
+   "false_alarms_per_100_steps": 0.0,
+   "median_delay_steps": 3.0
+  },
+  "reader retry 25%: screen-hash": {
+   "recall": {
+    "dead_button": 0.8,
+    "blocking_modal": 0.85,
+    "infinite_spinner": 0.55,
+    "silent_fail_toast": 0.4,
+    "bounce_back": 0.13333333333333333,
+    "busy_but_stuck": 0.8
+   },
+   "recall_all": 0.6086956521739131,
+   "recall_hard": 0.4444444444444445,
+   "precision": 0.9722222222222222,
+   "false_alarms_per_100_steps": 0.027777777777777776,
+   "median_delay_steps": 2.0
+  },
+  "reader retry 25%: per-button + screen-hash": {
+   "recall": {
+    "dead_button": 0.9,
+    "blocking_modal": 1.0,
+    "infinite_spinner": 0.75,
+    "silent_fail_toast": 0.75,
+    "bounce_back": 0.3333333333333333,
+    "busy_but_stuck": 1.0
+   },
+   "recall_all": 0.808695652173913,
+   "recall_hard": 0.6944444444444445,
+   "precision": 0.9065420560747663,
+   "false_alarms_per_100_steps": 0.4166666666666667,
+   "median_delay_steps": 2.0
+  },
+  "reader retry 25%: action repetition (k 3, W 4)": {
+   "recall": {
+    "dead_button": 0.6,
+    "blocking_modal": 0.8,
+    "infinite_spinner": 0.75,
+    "silent_fail_toast": 0.6,
+    "bounce_back": 0.5333333333333333,
+    "busy_but_stuck": 0.7
+   },
+   "recall_all": 0.6695652173913044,
+   "recall_hard": 0.611111111111111,
+   "precision": 0.9782608695652174,
+   "false_alarms_per_100_steps": 0.027777777777777776,
+   "median_delay_steps": 3.0
+  },
+  "reader retry 40%: screen-hash": {
+   "recall": {
+    "dead_button": 0.75,
+    "blocking_modal": 0.8,
+    "infinite_spinner": 0.5,
+    "silent_fail_toast": 0.45,
+    "bounce_back": 0.07692307692307693,
+    "busy_but_stuck": 0.5
+   },
+   "recall_all": 0.5398230088495575,
+   "recall_hard": 0.34230769230769226,
+   "precision": 0.96875,
+   "false_alarms_per_100_steps": 0.1111111111111111,
+   "median_delay_steps": 1.0
+  },
+  "reader retry 40%: per-button + screen-hash": {
+   "recall": {
+    "dead_button": 0.95,
+    "blocking_modal": 1.0,
+    "infinite_spinner": 0.85,
+    "silent_fail_toast": 0.95,
+    "bounce_back": 0.38461538461538464,
+    "busy_but_stuck": 1.0
+   },
+   "recall_all": 0.8849557522123894,
+   "recall_hard": 0.7782051282051282,
+   "precision": 0.7867647058823529,
+   "false_alarms_per_100_steps": 1.0555555555555556,
+   "median_delay_steps": 1.0
+  },
+  "reader retry 40%: action repetition (k 3, W 4)": {
+   "recall": {
+    "dead_button": 0.9,
+    "blocking_modal": 0.8,
+    "infinite_spinner": 0.85,
+    "silent_fail_toast": 0.75,
+    "bounce_back": 0.7692307692307693,
+    "busy_but_stuck": 0.95
+   },
+   "recall_all": 0.8407079646017699,
+   "recall_hard": 0.8230769230769232,
+   "precision": 1.0,
+   "false_alarms_per_100_steps": 0.027777777777777776,
+   "median_delay_steps": 3.0
+  }
+ },
+ "ci95": {
+  "reader retry 10%": {
+   "recall_hard_a": [
+    0.2909090909090909,
+    0.5454545454545454
+   ],
+   "recall_hard_b": [
+    0.5964912280701754,
+    0.8269230769230769
+   ],
+   "diff_hard": [
+    0.1864092906465788,
+    0.423728813559322
+   ],
+   "fa_a": [
+    0.0,
+    0.0
+   ],
+   "fa_b": [
+    0.6388888888888888,
+    1.25
+   ],
+   "diff_fa": [
+    0.6388888888888888,
+    1.25
+   ]
+  },
+  "reader retry 25%": {
+   "recall_hard_a": [
+    0.3441784649776453,
+    0.6065720140515222
+   ],
+   "recall_hard_b": [
+    0.603095238095238,
+    0.8393353174603172
+   ],
+   "diff_hard": [
+    0.1454545454545455,
+    0.3725490196078431
+   ],
+   "fa_a": [
+    0.0,
+    0.08333333333333333
+   ],
+   "fa_b": [
+    0.2222222222222222,
+    0.6388888888888888
+   ],
+   "diff_fa": [
+    0.19444444444444445,
+    0.6111111111111112
+   ]
+  },
+  "reader retry 40%": {
+   "recall_hard_a": [
+    0.2549019607843137,
+    0.5094339622641509
+   ],
+   "recall_hard_b": [
+    0.7222222222222222,
+    0.9245283018867925
+   ],
+   "diff_hard": [
+    0.3255499685732244,
+    0.5909090909090908
+   ],
+   "fa_a": [
+    0.027777777777777776,
+    0.2222222222222222
+   ],
+   "fa_b": [
+    0.7777777777777778,
+    1.3888888888888888
+   ],
+   "diff_fa": [
+    0.6666666666666666,
+    1.25
+   ]
+  }
+ },
+ "info": {
+  "reader retry 10%": {
+   "clean": 90,
+   "trap": 120,
+   "stuck_steps": 1286
+  },
+  "reader retry 25%": {
+   "clean": 90,
+   "trap": 120,
+   "stuck_steps": 1237
+  },
+  "reader retry 40%": {
+   "clean": 90,
+   "trap": 120,
+   "stuck_steps": 1271
+  }
+ }
+}

@@ -1,23 +1,26 @@
 # Status (plain English)
 
-*Updated by every research run. Last update: 2026-12-09 ~12:10 UTC (continuous run 17).*
+*Updated by every research run. Last update: 2026-12-09 ~14:10 UTC (continuous run 18).*
 
 **Summary of everything so far:** `docs/AGENT_STUCK_RESULTS.md`.
 
-**This run:** built a less scripted test agent that reads the page (button labels, empty
-fields) and decides what to do, more like an AI agent, then re-tested the simple rules.
-- **The "button did nothing" + "screen stopped changing" combination** was good with both
-  agents: about 78–86% of hard stuck cases caught.
-- **The simple "same action repeated" check** was useless with the old robot (11%) but excellent
-  with the reading agent (80%, almost no false alarms), because it keeps retrying a dead button.
+**This run:** changed how often the reading test agent retries a button that did nothing (10%,
+25%, 40%) and re-tested the rules.
+- **"Same action repeated" check:** strong when the agent retries a lot (82% of hard stuck
+  cases), much weaker when it doesn't (55%).
+- **"Button did nothing" + "screen stopped changing" combination:** steady at 69–78%, but with
+  the most false alarms.
 
-**What that means:** which rule wins depends on the agent's habits. Only the combination held
-up everywhere. The reading agent's retry habit is my own guess, so the next run varies it.
+**Also fixed:** a labelling bug. In one trap, the page silently resets to step 1. Our checker
+counted that as progress, so some genuinely stuck sessions weren't marked as stuck. It's fixed
+for future recordings.
 
-**Overall picture:** simple rules are still the best detectors in our tests. Our AI world model
+**Overall picture:** no single simple rule is best for every kind of agent. Our AI world model
 doesn't beat them yet, and the test that could change that (a pretrained model) is blocked.
 
 **Needs you (one of these):**
 1. **Allow downloads from huggingface.co for this cloud environment.** It's a single approval:
    ask me "allow huggingface downloads" in the chat. It's free.
 2. **Or run the V-JEPA 2 test on free Google Colab** (`notebooks/colab_train_vjepa2.ipynb`).
+
+**Next run:** re-record with the labelling fix, then try all three rules together.
