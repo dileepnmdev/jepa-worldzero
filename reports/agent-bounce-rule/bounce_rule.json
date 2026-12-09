@@ -1,0 +1,957 @@
+{
+ "chosen": "{\"h\": 2, \"J\": 4, \"k\": 2, \"w\": 10, \"need_change\": false}",
+ "rows": {
+  "Site A (selection): bounce rule {\"h\": 2, \"J\": 4, \"k\": 2, \"w\": 10, \"need_change\": false}": {
+   "recall": {
+    "dead_button": 0.5,
+    "blocking_modal": 1.0,
+    "infinite_spinner": 0.4,
+    "silent_fail_toast": 0.3,
+    "bounce_back": 0.3,
+    "busy_but_stuck": 0.7
+   },
+   "recall_all": 0.5333333333333333,
+   "recall_hard": 0.43333333333333335,
+   "precision": 0.9166666666666666,
+   "false_alarms_per_100_steps": 0.25,
+   "median_delay_steps": 5.0
+  },
+  "scripted 512x512: bounce rule alone": {
+   "recall": {
+    "dead_button": 0.8,
+    "blocking_modal": 1.0,
+    "infinite_spinner": 0.5,
+    "silent_fail_toast": 0.26666666666666666,
+    "bounce_back": 0.36666666666666664,
+    "busy_but_stuck": 1.0
+   },
+   "recall_all": 0.6555555555555556,
+   "recall_hard": 0.5444444444444444,
+   "precision": 0.7590361445783133,
+   "false_alarms_per_100_steps": 1.7777777777777777,
+   "median_delay_steps": 3.0
+  },
+  "scripted 512x512: all three": {
+   "recall": {
+    "dead_button": 0.9333333333333333,
+    "blocking_modal": 1.0,
+    "infinite_spinner": 0.9,
+    "silent_fail_toast": 0.9,
+    "bounce_back": 0.7,
+    "busy_but_stuck": 0.9666666666666667
+   },
+   "recall_all": 0.9,
+   "recall_hard": 0.8555555555555555,
+   "precision": 0.7529880478087649,
+   "false_alarms_per_100_steps": 1.6111111111111112,
+   "median_delay_steps": 1.0
+  },
+  "scripted 512x512: all three + bounce rule": {
+   "recall": {
+    "dead_button": 1.0,
+    "blocking_modal": 1.0,
+    "infinite_spinner": 0.9333333333333333,
+    "silent_fail_toast": 0.9,
+    "bounce_back": 0.7666666666666667,
+    "busy_but_stuck": 1.0
+   },
+   "recall_all": 0.9333333333333333,
+   "recall_hard": 0.8888888888888888,
+   "precision": 0.7054545454545454,
+   "false_alarms_per_100_steps": 2.861111111111111,
+   "median_delay_steps": 1.0
+  },
+  "scripted zoom: bounce rule alone": {
+   "recall": {
+    "dead_button": 0.25,
+    "blocking_modal": 0.9,
+    "infinite_spinner": 0.2,
+    "silent_fail_toast": 0.4,
+    "bounce_back": 0.4,
+    "busy_but_stuck": 0.65
+   },
+   "recall_all": 0.4666666666666667,
+   "recall_hard": 0.4833333333333334,
+   "precision": 0.90625,
+   "false_alarms_per_100_steps": 0.1388888888888889,
+   "median_delay_steps": 5.0
+  },
+  "scripted zoom: all three": {
+   "recall": {
+    "dead_button": 0.55,
+    "blocking_modal": 1.0,
+    "infinite_spinner": 0.75,
+    "silent_fail_toast": 0.7,
+    "bounce_back": 0.8,
+    "busy_but_stuck": 0.9
+   },
+   "recall_all": 0.7833333333333333,
+   "recall_hard": 0.8000000000000002,
+   "precision": 0.726027397260274,
+   "false_alarms_per_100_steps": 1.2777777777777777,
+   "median_delay_steps": 2.0
+  },
+  "scripted zoom: all three + bounce rule": {
+   "recall": {
+    "dead_button": 0.55,
+    "blocking_modal": 1.0,
+    "infinite_spinner": 0.75,
+    "silent_fail_toast": 0.7,
+    "bounce_back": 0.8,
+    "busy_but_stuck": 0.95
+   },
+   "recall_all": 0.7916666666666666,
+   "recall_hard": 0.8166666666666668,
+   "precision": 0.726027397260274,
+   "false_alarms_per_100_steps": 1.3611111111111112,
+   "median_delay_steps": 2.0
+  },
+  "reader zoom r25 fixed labels: bounce rule alone": {
+   "recall": {
+    "dead_button": 0.65,
+    "blocking_modal": 1.0,
+    "infinite_spinner": 0.75,
+    "silent_fail_toast": 0.75,
+    "bounce_back": 0.65,
+    "busy_but_stuck": 0.95
+   },
+   "recall_all": 0.7916666666666666,
+   "recall_hard": 0.7833333333333333,
+   "precision": 0.9405940594059405,
+   "false_alarms_per_100_steps": 0.4444444444444444,
+   "median_delay_steps": 4.0
+  },
+  "reader zoom r25 fixed labels: all three": {
+   "recall": {
+    "dead_button": 0.95,
+    "blocking_modal": 1.0,
+    "infinite_spinner": 0.75,
+    "silent_fail_toast": 0.75,
+    "bounce_back": 0.4,
+    "busy_but_stuck": 0.95
+   },
+   "recall_all": 0.8,
+   "recall_hard": 0.7000000000000001,
+   "precision": 0.8849557522123894,
+   "false_alarms_per_100_steps": 0.5,
+   "median_delay_steps": 1.0
+  },
+  "reader zoom r25 fixed labels: all three + bounce rule": {
+   "recall": {
+    "dead_button": 0.95,
+    "blocking_modal": 1.0,
+    "infinite_spinner": 0.8,
+    "silent_fail_toast": 0.8,
+    "bounce_back": 0.7,
+    "busy_but_stuck": 0.95
+   },
+   "recall_all": 0.8666666666666667,
+   "recall_hard": 0.8166666666666668,
+   "precision": 0.8823529411764706,
+   "false_alarms_per_100_steps": 0.9166666666666666,
+   "median_delay_steps": 1.0
+  }
+ },
+ "ci95": {
+  "scripted 512x512": {
+   "recall_hard_a": [
+    0.7777777777777778,
+    0.9250132978723404
+   ],
+   "recall_hard_b": [
+    0.8191489361702128,
+    0.9487244897959183
+   ],
+   "diff_hard": [
+    0.0,
+    0.07777777777777772
+   ],
+   "fa_a": [
+    1.25,
+    2.0
+   ],
+   "fa_b": [
+    2.4166666666666665,
+    3.3055555555555554
+   ],
+   "diff_fa": [
+    0.9444444444444444,
+    1.5562499999999964
+   ]
+  },
+  "scripted zoom": {
+   "recall_hard_a": [
+    0.6938693219223173,
+    0.8965955581531266
+   ],
+   "recall_hard_b": [
+    0.7142857142857143,
+    0.910753446115288
+   ],
+   "diff_hard": [
+    0.0,
+    0.05558176100628919
+   ],
+   "fa_a": [
+    0.9444444444444444,
+    1.6388888888888888
+   ],
+   "fa_b": [
+    1.0277777777777777,
+    1.7222222222222223
+   ],
+   "diff_fa": [
+    0.0,
+    0.19444444444444442
+   ]
+  },
+  "reader zoom r25 fixed labels": {
+   "recall_hard_a": [
+    0.578125,
+    0.8103692257644761
+   ],
+   "recall_hard_b": [
+    0.7121147919876734,
+    0.9090909090909091
+   ],
+   "diff_hard": [
+    0.03998039215686267,
+    0.21277467736309724
+   ],
+   "fa_a": [
+    0.2777777777777778,
+    0.75
+   ],
+   "fa_b": [
+    0.6388888888888888,
+    1.2222222222222223
+   ],
+   "diff_fa": [
+    0.24999999999999994,
+    0.6111111111111112
+   ]
+  }
+ },
+ "grid_site_a": {
+  "{\"h\": 2, \"J\": 4, \"k\": 1, \"w\": 6, \"need_change\": true}": {
+   "recall": {
+    "dead_button": 0.5,
+    "blocking_modal": 0.4,
+    "infinite_spinner": 0.8,
+    "silent_fail_toast": 0.5,
+    "bounce_back": 0.5,
+    "busy_but_stuck": 0.9
+   },
+   "recall_all": 0.6,
+   "recall_hard": 0.6333333333333333,
+   "precision": 0.6610169491525424,
+   "false_alarms_per_100_steps": 1.25,
+   "median_delay_steps": 2.5
+  },
+  "{\"h\": 2, \"J\": 4, \"k\": 1, \"w\": 6, \"need_change\": false}": {
+   "recall": {
+    "dead_button": 0.8,
+    "blocking_modal": 1.0,
+    "infinite_spinner": 0.9,
+    "silent_fail_toast": 0.6,
+    "bounce_back": 0.6,
+    "busy_but_stuck": 1.0
+   },
+   "recall_all": 0.8166666666666667,
+   "recall_hard": 0.7333333333333334,
+   "precision": 0.6842105263157895,
+   "false_alarms_per_100_steps": 1.4166666666666667,
+   "median_delay_steps": 2.0
+  },
+  "{\"h\": 2, \"J\": 4, \"k\": 1, \"w\": 10, \"need_change\": true}": {
+   "recall": {
+    "dead_button": 0.5,
+    "blocking_modal": 0.4,
+    "infinite_spinner": 0.8,
+    "silent_fail_toast": 0.5,
+    "bounce_back": 0.5,
+    "busy_but_stuck": 0.9
+   },
+   "recall_all": 0.6,
+   "recall_hard": 0.6333333333333333,
+   "precision": 0.6851851851851852,
+   "false_alarms_per_100_steps": 1.0833333333333333,
+   "median_delay_steps": 2.5
+  },
+  "{\"h\": 2, \"J\": 4, \"k\": 1, \"w\": 10, \"need_change\": false}": {
+   "recall": {
+    "dead_button": 0.8,
+    "blocking_modal": 1.0,
+    "infinite_spinner": 0.9,
+    "silent_fail_toast": 0.6,
+    "bounce_back": 0.6,
+    "busy_but_stuck": 1.0
+   },
+   "recall_all": 0.8166666666666667,
+   "recall_hard": 0.7333333333333334,
+   "precision": 0.746268656716418,
+   "false_alarms_per_100_steps": 1.25,
+   "median_delay_steps": 2.0
+  },
+  "{\"h\": 2, \"J\": 4, \"k\": 2, \"w\": 6, \"need_change\": true}": {
+   "recall": {
+    "dead_button": 0.3,
+    "blocking_modal": 0.1,
+    "infinite_spinner": 0.3,
+    "silent_fail_toast": 0.2,
+    "bounce_back": 0.1,
+    "busy_but_stuck": 0.4
+   },
+   "recall_all": 0.23333333333333334,
+   "recall_hard": 0.23333333333333336,
+   "precision": 0.9333333333333333,
+   "false_alarms_per_100_steps": 0.16666666666666666,
+   "median_delay_steps": 5.0
+  },
+  "{\"h\": 2, \"J\": 4, \"k\": 2, \"w\": 6, \"need_change\": false}": {
+   "recall": {
+    "dead_button": 0.4,
+    "blocking_modal": 1.0,
+    "infinite_spinner": 0.3,
+    "silent_fail_toast": 0.3,
+    "bounce_back": 0.3,
+    "busy_but_stuck": 0.5
+   },
+   "recall_all": 0.4666666666666667,
+   "recall_hard": 0.3666666666666667,
+   "precision": 0.9666666666666667,
+   "false_alarms_per_100_steps": 0.25,
+   "median_delay_steps": 5.0
+  },
+  "{\"h\": 2, \"J\": 4, \"k\": 2, \"w\": 10, \"need_change\": true}": {
+   "recall": {
+    "dead_button": 0.4,
+    "blocking_modal": 0.1,
+    "infinite_spinner": 0.3,
+    "silent_fail_toast": 0.2,
+    "bounce_back": 0.1,
+    "busy_but_stuck": 0.4
+   },
+   "recall_all": 0.25,
+   "recall_hard": 0.23333333333333336,
+   "precision": 0.8823529411764706,
+   "false_alarms_per_100_steps": 0.16666666666666666,
+   "median_delay_steps": 5.0
+  },
+  "{\"h\": 2, \"J\": 4, \"k\": 2, \"w\": 10, \"need_change\": false}": {
+   "recall": {
+    "dead_button": 0.5,
+    "blocking_modal": 1.0,
+    "infinite_spinner": 0.4,
+    "silent_fail_toast": 0.3,
+    "bounce_back": 0.3,
+    "busy_but_stuck": 0.7
+   },
+   "recall_all": 0.5333333333333333,
+   "recall_hard": 0.43333333333333335,
+   "precision": 0.9166666666666666,
+   "false_alarms_per_100_steps": 0.25,
+   "median_delay_steps": 5.0
+  },
+  "{\"h\": 2, \"J\": 8, \"k\": 1, \"w\": 6, \"need_change\": true}": {
+   "recall": {
+    "dead_button": 0.9,
+    "blocking_modal": 0.5,
+    "infinite_spinner": 1.0,
+    "silent_fail_toast": 0.6,
+    "bounce_back": 0.6,
+    "busy_but_stuck": 0.9
+   },
+   "recall_all": 0.75,
+   "recall_hard": 0.7000000000000001,
+   "precision": 0.6162790697674418,
+   "false_alarms_per_100_steps": 3.1666666666666665,
+   "median_delay_steps": 0.0
+  },
+  "{\"h\": 2, \"J\": 8, \"k\": 1, \"w\": 6, \"need_change\": false}": {
+   "recall": {
+    "dead_button": 1.0,
+    "blocking_modal": 1.0,
+    "infinite_spinner": 1.0,
+    "silent_fail_toast": 0.6,
+    "bounce_back": 0.6,
+    "busy_but_stuck": 1.0
+   },
+   "recall_all": 0.8666666666666667,
+   "recall_hard": 0.7333333333333334,
+   "precision": 0.6344086021505376,
+   "false_alarms_per_100_steps": 3.3333333333333335,
+   "median_delay_steps": 0.0
+  },
+  "{\"h\": 2, \"J\": 8, \"k\": 1, \"w\": 10, \"need_change\": true}": {
+   "recall": {
+    "dead_button": 0.9,
+    "blocking_modal": 0.7,
+    "infinite_spinner": 1.0,
+    "silent_fail_toast": 0.6,
+    "bounce_back": 0.6,
+    "busy_but_stuck": 0.9
+   },
+   "recall_all": 0.7833333333333333,
+   "recall_hard": 0.7000000000000001,
+   "precision": 0.6578947368421053,
+   "false_alarms_per_100_steps": 2.4166666666666665,
+   "median_delay_steps": 0.0
+  },
+  "{\"h\": 2, \"J\": 8, \"k\": 1, \"w\": 10, \"need_change\": false}": {
+   "recall": {
+    "dead_button": 1.0,
+    "blocking_modal": 1.0,
+    "infinite_spinner": 1.0,
+    "silent_fail_toast": 0.6,
+    "bounce_back": 0.6,
+    "busy_but_stuck": 1.0
+   },
+   "recall_all": 0.8666666666666667,
+   "recall_hard": 0.7333333333333334,
+   "precision": 0.7333333333333333,
+   "false_alarms_per_100_steps": 2.5,
+   "median_delay_steps": 0.0
+  },
+  "{\"h\": 2, \"J\": 8, \"k\": 2, \"w\": 6, \"need_change\": true}": {
+   "recall": {
+    "dead_button": 0.3,
+    "blocking_modal": 0.2,
+    "infinite_spinner": 0.3,
+    "silent_fail_toast": 0.2,
+    "bounce_back": 0.1,
+    "busy_but_stuck": 0.5
+   },
+   "recall_all": 0.26666666666666666,
+   "recall_hard": 0.26666666666666666,
+   "precision": 0.6071428571428571,
+   "false_alarms_per_100_steps": 1.5833333333333333,
+   "median_delay_steps": 4.0
+  },
+  "{\"h\": 2, \"J\": 8, \"k\": 2, \"w\": 6, \"need_change\": false}": {
+   "recall": {
+    "dead_button": 0.6,
+    "blocking_modal": 1.0,
+    "infinite_spinner": 0.3,
+    "silent_fail_toast": 0.4,
+    "bounce_back": 0.3,
+    "busy_but_stuck": 0.6
+   },
+   "recall_all": 0.5333333333333333,
+   "recall_hard": 0.43333333333333335,
+   "precision": 0.7083333333333334,
+   "false_alarms_per_100_steps": 1.6666666666666667,
+   "median_delay_steps": 4.0
+  },
+  "{\"h\": 2, \"J\": 8, \"k\": 2, \"w\": 10, \"need_change\": true}": {
+   "recall": {
+    "dead_button": 0.8,
+    "blocking_modal": 0.2,
+    "infinite_spinner": 0.3,
+    "silent_fail_toast": 0.2,
+    "bounce_back": 0.1,
+    "busy_but_stuck": 0.5
+   },
+   "recall_all": 0.35,
+   "recall_hard": 0.26666666666666666,
+   "precision": 0.6363636363636364,
+   "false_alarms_per_100_steps": 1.9166666666666667,
+   "median_delay_steps": 4.0
+  },
+  "{\"h\": 2, \"J\": 8, \"k\": 2, \"w\": 10, \"need_change\": false}": {
+   "recall": {
+    "dead_button": 0.8,
+    "blocking_modal": 1.0,
+    "infinite_spinner": 0.4,
+    "silent_fail_toast": 0.4,
+    "bounce_back": 0.3,
+    "busy_but_stuck": 0.7
+   },
+   "recall_all": 0.6,
+   "recall_hard": 0.46666666666666673,
+   "precision": 0.7115384615384616,
+   "false_alarms_per_100_steps": 2.0,
+   "median_delay_steps": 4.0
+  },
+  "{\"h\": 4, \"J\": 4, \"k\": 1, \"w\": 6, \"need_change\": true}": {
+   "recall": {
+    "dead_button": 0.8,
+    "blocking_modal": 0.4,
+    "infinite_spinner": 0.5,
+    "silent_fail_toast": 0.5,
+    "bounce_back": 0.4,
+    "busy_but_stuck": 0.9
+   },
+   "recall_all": 0.5833333333333334,
+   "recall_hard": 0.6,
+   "precision": 0.6190476190476191,
+   "false_alarms_per_100_steps": 1.4166666666666667,
+   "median_delay_steps": 0.0
+  },
+  "{\"h\": 4, \"J\": 4, \"k\": 1, \"w\": 6, \"need_change\": false}": {
+   "recall": {
+    "dead_button": 1.0,
+    "blocking_modal": 1.0,
+    "infinite_spinner": 1.0,
+    "silent_fail_toast": 0.6,
+    "bounce_back": 0.8,
+    "busy_but_stuck": 1.0
+   },
+   "recall_all": 0.9,
+   "recall_hard": 0.8000000000000002,
+   "precision": 0.6987951807228916,
+   "false_alarms_per_100_steps": 1.6666666666666667,
+   "median_delay_steps": 0.0
+  },
+  "{\"h\": 4, \"J\": 4, \"k\": 1, \"w\": 10, \"need_change\": true}": {
+   "recall": {
+    "dead_button": 0.8,
+    "blocking_modal": 0.4,
+    "infinite_spinner": 0.5,
+    "silent_fail_toast": 0.5,
+    "bounce_back": 0.4,
+    "busy_but_stuck": 0.9
+   },
+   "recall_all": 0.5833333333333334,
+   "recall_hard": 0.6,
+   "precision": 0.6491228070175439,
+   "false_alarms_per_100_steps": 1.25,
+   "median_delay_steps": 0.0
+  },
+  "{\"h\": 4, \"J\": 4, \"k\": 1, \"w\": 10, \"need_change\": false}": {
+   "recall": {
+    "dead_button": 1.0,
+    "blocking_modal": 1.0,
+    "infinite_spinner": 1.0,
+    "silent_fail_toast": 0.6,
+    "bounce_back": 0.8,
+    "busy_but_stuck": 1.0
+   },
+   "recall_all": 0.9,
+   "recall_hard": 0.8000000000000002,
+   "precision": 0.7857142857142857,
+   "false_alarms_per_100_steps": 1.5,
+   "median_delay_steps": 0.0
+  },
+  "{\"h\": 4, \"J\": 4, \"k\": 2, \"w\": 6, \"need_change\": true}": {
+   "recall": {
+    "dead_button": 0.4,
+    "blocking_modal": 0.1,
+    "infinite_spinner": 0.1,
+    "silent_fail_toast": 0.0,
+    "bounce_back": 0.1,
+    "busy_but_stuck": 0.7
+   },
+   "recall_all": 0.23333333333333334,
+   "recall_hard": 0.26666666666666666,
+   "precision": 0.8823529411764706,
+   "false_alarms_per_100_steps": 0.16666666666666666,
+   "median_delay_steps": 3.0
+  },
+  "{\"h\": 4, \"J\": 4, \"k\": 2, \"w\": 6, \"need_change\": false}": {
+   "recall": {
+    "dead_button": 0.6,
+    "blocking_modal": 1.0,
+    "infinite_spinner": 0.3,
+    "silent_fail_toast": 0.3,
+    "bounce_back": 0.4,
+    "busy_but_stuck": 0.9
+   },
+   "recall_all": 0.5833333333333334,
+   "recall_hard": 0.5333333333333333,
+   "precision": 0.9069767441860465,
+   "false_alarms_per_100_steps": 0.3333333333333333,
+   "median_delay_steps": 4.0
+  },
+  "{\"h\": 4, \"J\": 4, \"k\": 2, \"w\": 10, \"need_change\": true}": {
+   "recall": {
+    "dead_button": 0.4,
+    "blocking_modal": 0.1,
+    "infinite_spinner": 0.2,
+    "silent_fail_toast": 0.0,
+    "bounce_back": 0.1,
+    "busy_but_stuck": 0.8
+   },
+   "recall_all": 0.26666666666666666,
+   "recall_hard": 0.3,
+   "precision": 0.7619047619047619,
+   "false_alarms_per_100_steps": 0.16666666666666666,
+   "median_delay_steps": 3.0
+  },
+  "{\"h\": 4, \"J\": 4, \"k\": 2, \"w\": 10, \"need_change\": false}": {
+   "recall": {
+    "dead_button": 0.6,
+    "blocking_modal": 1.0,
+    "infinite_spinner": 0.4,
+    "silent_fail_toast": 0.3,
+    "bounce_back": 0.4,
+    "busy_but_stuck": 1.0
+   },
+   "recall_all": 0.6166666666666667,
+   "recall_hard": 0.5666666666666668,
+   "precision": 0.8444444444444444,
+   "false_alarms_per_100_steps": 0.3333333333333333,
+   "median_delay_steps": 4.0
+  },
+  "{\"h\": 4, \"J\": 8, \"k\": 1, \"w\": 6, \"need_change\": true}": {
+   "recall": {
+    "dead_button": 1.0,
+    "blocking_modal": 0.6,
+    "infinite_spinner": 0.6,
+    "silent_fail_toast": 0.6,
+    "bounce_back": 0.5,
+    "busy_but_stuck": 0.9
+   },
+   "recall_all": 0.7,
+   "recall_hard": 0.6666666666666666,
+   "precision": 0.5730337078651685,
+   "false_alarms_per_100_steps": 3.25,
+   "median_delay_steps": 0.0
+  },
+  "{\"h\": 4, \"J\": 8, \"k\": 1, \"w\": 6, \"need_change\": false}": {
+   "recall": {
+    "dead_button": 1.0,
+    "blocking_modal": 1.0,
+    "infinite_spinner": 1.0,
+    "silent_fail_toast": 0.6,
+    "bounce_back": 0.8,
+    "busy_but_stuck": 1.0
+   },
+   "recall_all": 0.9,
+   "recall_hard": 0.8000000000000002,
+   "precision": 0.6224489795918368,
+   "false_alarms_per_100_steps": 3.5,
+   "median_delay_steps": 0.0
+  },
+  "{\"h\": 4, \"J\": 8, \"k\": 1, \"w\": 10, \"need_change\": true}": {
+   "recall": {
+    "dead_button": 1.0,
+    "blocking_modal": 0.7,
+    "infinite_spinner": 0.6,
+    "silent_fail_toast": 0.6,
+    "bounce_back": 0.5,
+    "busy_but_stuck": 0.9
+   },
+   "recall_all": 0.7166666666666667,
+   "recall_hard": 0.6666666666666666,
+   "precision": 0.5974025974025974,
+   "false_alarms_per_100_steps": 2.5833333333333335,
+   "median_delay_steps": 0.0
+  },
+  "{\"h\": 4, \"J\": 8, \"k\": 1, \"w\": 10, \"need_change\": false}": {
+   "recall": {
+    "dead_button": 1.0,
+    "blocking_modal": 1.0,
+    "infinite_spinner": 1.0,
+    "silent_fail_toast": 0.6,
+    "bounce_back": 0.8,
+    "busy_but_stuck": 1.0
+   },
+   "recall_all": 0.9,
+   "recall_hard": 0.8000000000000002,
+   "precision": 0.717948717948718,
+   "false_alarms_per_100_steps": 2.75,
+   "median_delay_steps": 0.0
+  },
+  "{\"h\": 4, \"J\": 8, \"k\": 2, \"w\": 6, \"need_change\": true}": {
+   "recall": {
+    "dead_button": 0.6,
+    "blocking_modal": 0.2,
+    "infinite_spinner": 0.1,
+    "silent_fail_toast": 0.1,
+    "bounce_back": 0.1,
+    "busy_but_stuck": 0.7
+   },
+   "recall_all": 0.3,
+   "recall_hard": 0.3,
+   "precision": 0.5714285714285714,
+   "false_alarms_per_100_steps": 1.5833333333333333,
+   "median_delay_steps": 1.5
+  },
+  "{\"h\": 4, \"J\": 8, \"k\": 2, \"w\": 6, \"need_change\": false}": {
+   "recall": {
+    "dead_button": 1.0,
+    "blocking_modal": 1.0,
+    "infinite_spinner": 0.3,
+    "silent_fail_toast": 0.4,
+    "bounce_back": 0.4,
+    "busy_but_stuck": 0.9
+   },
+   "recall_all": 0.6666666666666666,
+   "recall_hard": 0.5666666666666668,
+   "precision": 0.7258064516129032,
+   "false_alarms_per_100_steps": 1.6666666666666667,
+   "median_delay_steps": 3.5
+  },
+  "{\"h\": 4, \"J\": 8, \"k\": 2, \"w\": 10, \"need_change\": true}": {
+   "recall": {
+    "dead_button": 0.9,
+    "blocking_modal": 0.3,
+    "infinite_spinner": 0.3,
+    "silent_fail_toast": 0.2,
+    "bounce_back": 0.2,
+    "busy_but_stuck": 0.8
+   },
+   "recall_all": 0.45,
+   "recall_hard": 0.39999999999999997,
+   "precision": 0.6,
+   "false_alarms_per_100_steps": 1.9166666666666667,
+   "median_delay_steps": 3.0
+  },
+  "{\"h\": 4, \"J\": 8, \"k\": 2, \"w\": 10, \"need_change\": false}": {
+   "recall": {
+    "dead_button": 1.0,
+    "blocking_modal": 1.0,
+    "infinite_spinner": 0.5,
+    "silent_fail_toast": 0.4,
+    "bounce_back": 0.4,
+    "busy_but_stuck": 1.0
+   },
+   "recall_all": 0.7166666666666667,
+   "recall_hard": 0.6,
+   "precision": 0.7142857142857143,
+   "false_alarms_per_100_steps": 1.9166666666666667,
+   "median_delay_steps": 2.0
+  },
+  "{\"h\": 8, \"J\": 4, \"k\": 1, \"w\": 6, \"need_change\": true}": {
+   "recall": {
+    "dead_button": 0.7,
+    "blocking_modal": 0.6,
+    "infinite_spinner": 0.5,
+    "silent_fail_toast": 0.2,
+    "bounce_back": 0.4,
+    "busy_but_stuck": 0.8
+   },
+   "recall_all": 0.5333333333333333,
+   "recall_hard": 0.4666666666666666,
+   "precision": 0.5932203389830508,
+   "false_alarms_per_100_steps": 1.75,
+   "median_delay_steps": 0.0
+  },
+  "{\"h\": 8, \"J\": 4, \"k\": 1, \"w\": 6, \"need_change\": false}": {
+   "recall": {
+    "dead_button": 1.0,
+    "blocking_modal": 1.0,
+    "infinite_spinner": 1.0,
+    "silent_fail_toast": 0.7,
+    "bounce_back": 0.9,
+    "busy_but_stuck": 1.0
+   },
+   "recall_all": 0.9333333333333333,
+   "recall_hard": 0.8666666666666667,
+   "precision": 0.7045454545454546,
+   "false_alarms_per_100_steps": 2.0833333333333335,
+   "median_delay_steps": 0.0
+  },
+  "{\"h\": 8, \"J\": 4, \"k\": 1, \"w\": 10, \"need_change\": true}": {
+   "recall": {
+    "dead_button": 0.7,
+    "blocking_modal": 0.6,
+    "infinite_spinner": 0.5,
+    "silent_fail_toast": 0.2,
+    "bounce_back": 0.4,
+    "busy_but_stuck": 0.8
+   },
+   "recall_all": 0.5333333333333333,
+   "recall_hard": 0.4666666666666666,
+   "precision": 0.6296296296296297,
+   "false_alarms_per_100_steps": 1.6666666666666667,
+   "median_delay_steps": 0.0
+  },
+  "{\"h\": 8, \"J\": 4, \"k\": 1, \"w\": 10, \"need_change\": false}": {
+   "recall": {
+    "dead_button": 1.0,
+    "blocking_modal": 1.0,
+    "infinite_spinner": 1.0,
+    "silent_fail_toast": 0.7,
+    "bounce_back": 0.9,
+    "busy_but_stuck": 1.0
+   },
+   "recall_all": 0.9333333333333333,
+   "recall_hard": 0.8666666666666667,
+   "precision": 0.7916666666666666,
+   "false_alarms_per_100_steps": 1.9166666666666667,
+   "median_delay_steps": 0.0
+  },
+  "{\"h\": 8, \"J\": 4, \"k\": 2, \"w\": 6, \"need_change\": true}": {
+   "recall": {
+    "dead_button": 0.4,
+    "blocking_modal": 0.1,
+    "infinite_spinner": 0.2,
+    "silent_fail_toast": 0.0,
+    "bounce_back": 0.1,
+    "busy_but_stuck": 0.5
+   },
+   "recall_all": 0.21666666666666667,
+   "recall_hard": 0.19999999999999998,
+   "precision": 0.9333333333333333,
+   "false_alarms_per_100_steps": 0.4166666666666667,
+   "median_delay_steps": 2.0
+  },
+  "{\"h\": 8, \"J\": 4, \"k\": 2, \"w\": 6, \"need_change\": false}": {
+   "recall": {
+    "dead_button": 0.7,
+    "blocking_modal": 1.0,
+    "infinite_spinner": 0.5,
+    "silent_fail_toast": 0.3,
+    "bounce_back": 0.4,
+    "busy_but_stuck": 1.0
+   },
+   "recall_all": 0.65,
+   "recall_hard": 0.5666666666666668,
+   "precision": 0.86,
+   "false_alarms_per_100_steps": 0.5,
+   "median_delay_steps": 4.0
+  },
+  "{\"h\": 8, \"J\": 4, \"k\": 2, \"w\": 10, \"need_change\": true}": {
+   "recall": {
+    "dead_button": 0.5,
+    "blocking_modal": 0.1,
+    "infinite_spinner": 0.2,
+    "silent_fail_toast": 0.0,
+    "bounce_back": 0.1,
+    "busy_but_stuck": 0.6
+   },
+   "recall_all": 0.25,
+   "recall_hard": 0.2333333333333333,
+   "precision": 0.8333333333333334,
+   "false_alarms_per_100_steps": 0.4166666666666667,
+   "median_delay_steps": 4.0
+  },
+  "{\"h\": 8, \"J\": 4, \"k\": 2, \"w\": 10, \"need_change\": false}": {
+   "recall": {
+    "dead_button": 0.7,
+    "blocking_modal": 1.0,
+    "infinite_spinner": 0.8,
+    "silent_fail_toast": 0.3,
+    "bounce_back": 0.4,
+    "busy_but_stuck": 1.0
+   },
+   "recall_all": 0.7,
+   "recall_hard": 0.5666666666666668,
+   "precision": 0.8431372549019608,
+   "false_alarms_per_100_steps": 0.5,
+   "median_delay_steps": 4.0
+  },
+  "{\"h\": 8, \"J\": 8, \"k\": 1, \"w\": 6, \"need_change\": true}": {
+   "recall": {
+    "dead_button": 1.0,
+    "blocking_modal": 0.7,
+    "infinite_spinner": 0.6,
+    "silent_fail_toast": 0.6,
+    "bounce_back": 0.6,
+    "busy_but_stuck": 0.9
+   },
+   "recall_all": 0.7333333333333333,
+   "recall_hard": 0.7000000000000001,
+   "precision": 0.5591397849462365,
+   "false_alarms_per_100_steps": 3.8333333333333335,
+   "median_delay_steps": 0.0
+  },
+  "{\"h\": 8, \"J\": 8, \"k\": 1, \"w\": 6, \"need_change\": false}": {
+   "recall": {
+    "dead_button": 1.0,
+    "blocking_modal": 1.0,
+    "infinite_spinner": 1.0,
+    "silent_fail_toast": 0.8,
+    "bounce_back": 0.9,
+    "busy_but_stuck": 1.0
+   },
+   "recall_all": 0.95,
+   "recall_hard": 0.9,
+   "precision": 0.6111111111111112,
+   "false_alarms_per_100_steps": 4.083333333333333,
+   "median_delay_steps": 0.0
+  },
+  "{\"h\": 8, \"J\": 8, \"k\": 1, \"w\": 10, \"need_change\": true}": {
+   "recall": {
+    "dead_button": 1.0,
+    "blocking_modal": 0.8,
+    "infinite_spinner": 0.6,
+    "silent_fail_toast": 0.6,
+    "bounce_back": 0.6,
+    "busy_but_stuck": 0.9
+   },
+   "recall_all": 0.75,
+   "recall_hard": 0.7000000000000001,
+   "precision": 0.6,
+   "false_alarms_per_100_steps": 3.0,
+   "median_delay_steps": 0.0
+  },
+  "{\"h\": 8, \"J\": 8, \"k\": 1, \"w\": 10, \"need_change\": false}": {
+   "recall": {
+    "dead_button": 1.0,
+    "blocking_modal": 1.0,
+    "infinite_spinner": 1.0,
+    "silent_fail_toast": 0.8,
+    "bounce_back": 0.9,
+    "busy_but_stuck": 1.0
+   },
+   "recall_all": 0.95,
+   "recall_hard": 0.9,
+   "precision": 0.7341772151898734,
+   "false_alarms_per_100_steps": 3.1666666666666665,
+   "median_delay_steps": 0.0
+  },
+  "{\"h\": 8, \"J\": 8, \"k\": 2, \"w\": 6, \"need_change\": true}": {
+   "recall": {
+    "dead_button": 0.5,
+    "blocking_modal": 0.3,
+    "infinite_spinner": 0.2,
+    "silent_fail_toast": 0.1,
+    "bounce_back": 0.2,
+    "busy_but_stuck": 0.5
+   },
+   "recall_all": 0.3,
+   "recall_hard": 0.26666666666666666,
+   "precision": 0.5384615384615384,
+   "false_alarms_per_100_steps": 2.0,
+   "median_delay_steps": 0.5
+  },
+  "{\"h\": 8, \"J\": 8, \"k\": 2, \"w\": 6, \"need_change\": false}": {
+   "recall": {
+    "dead_button": 1.0,
+    "blocking_modal": 1.0,
+    "infinite_spinner": 0.6,
+    "silent_fail_toast": 0.4,
+    "bounce_back": 0.4,
+    "busy_but_stuck": 1.0
+   },
+   "recall_all": 0.7333333333333333,
+   "recall_hard": 0.6,
+   "precision": 0.6944444444444444,
+   "false_alarms_per_100_steps": 2.0833333333333335,
+   "median_delay_steps": 2.5
+  },
+  "{\"h\": 8, \"J\": 8, \"k\": 2, \"w\": 10, \"need_change\": true}": {
+   "recall": {
+    "dead_button": 0.8,
+    "blocking_modal": 0.3,
+    "infinite_spinner": 0.3,
+    "silent_fail_toast": 0.1,
+    "bounce_back": 0.2,
+    "busy_but_stuck": 0.6
+   },
+   "recall_all": 0.38333333333333336,
+   "recall_hard": 0.3,
+   "precision": 0.5333333333333333,
+   "false_alarms_per_100_steps": 2.25,
+   "median_delay_steps": 1.0
+  },
+  "{\"h\": 8, \"J\": 8, \"k\": 2, \"w\": 10, \"need_change\": false}": {
+   "recall": {
+    "dead_button": 1.0,
+    "blocking_modal": 1.0,
+    "infinite_spinner": 0.9,
+    "silent_fail_toast": 0.4,
+    "bounce_back": 0.5,
+    "busy_but_stuck": 1.0
+   },
+   "recall_all": 0.8,
+   "recall_hard": 0.6333333333333333,
+   "precision": 0.6578947368421053,
+   "false_alarms_per_100_steps": 2.25,
+   "median_delay_steps": 2.0
+  }
+ }
+}

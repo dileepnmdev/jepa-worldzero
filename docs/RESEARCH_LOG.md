@@ -698,3 +698,26 @@ Newest entries at the bottom. Each entry: date/time (UTC), step, what was done, 
 * Same run: `docs/AGENT_STUCK_RESULTS.md` got a section on runs 13–19 (numbers copied from the reports listed there).
 * Reviewer: re-ran `combo3.py` into a separate folder: identical (cmp). `pytest` 10 passed.
 * **Next: a rule for bounce_back (screen returns to an earlier state); then make reader recordings with fixed labels standard.**
+
+## 2026-12-09 16:50 UTC: backlog item "bounce back detection" [continuous run 20]
+
+* `agentsim/bounce_rule.py`: a click "returns" if the screen after it is within h hash bits of a screen 2..J steps earlier
+  (optionally only if the screen also changed from the step before); alarm when >= k returns in the last W steps. 48 candidates.
+  Selection rule fixed in advance, **scripted site A only**: highest bounce_back recall with false alarms <= 0.25 per 100 steps on A.
+  Chosen: h 2, J 4, k 2, W 10, no change required (on A: bounce_back 30%, 0.25 false alarms). Then OR'd with the three-rule
+  detector (combo3) and run once on site B. Command:
+  `PYTHONPATH=.:agentsim python agentsim/bounce_rule.py runs/agent_npz_v3 runs/agent_raw_v3 reports/agent-bounce-rule "scripted 512x512=runs/agent_npz_b2:runs/agent_raw_b2:runs/agent_npz_b:runs/agent_raw_b" "scripted zoom=runs/agent_npz_bz:runs/agent_raw_bz" "reader zoom r25 fixed labels=runs/agent_npz_brzf:runs/agent_raw_brzf"` (90 s)
+
+| Site B | bounce_back: three / + bounce | Hard 3: three / + bounce | False alarms: three / + bounce | 95% CI gain hard (points) |
+|---|---|---|---|---|
+| Scripted 512x512 | 70% / 77% | 86% / 89% | 1.61 / 2.86 | 0 to 8 |
+| Scripted zoom | 80% / 80% | 80% / 82% | 1.28 / 1.36 | 0 to 6 |
+| Reader zoom, fixed labels | 40% / 70% | 70% / 82% | 0.50 / 0.92 | 4 to 21 |
+
+* **What this means:** on the reader agent with correct labels, the new rule lifts bounce_back from 40% to 70% and hard cases
+  from 70% to 82% (CI 4–21 points), but almost doubles false alarms (0.50 → 0.92). On the scripted 512x512 set it adds 1.25 false
+  alarms per 100 steps for +3 points. It is not specific to bounce_back: alone it also catches dead buttons and busy_but_stuck
+  (it is really a "going round in circles" detector). So again a trade-off, not a free gain; whether to include it depends on how
+  many false alarms a product can afford. Small samples (20–30 sessions per trap; 10 bounce_back sessions on A for selection).
+* Reviewer: re-ran into a separate folder: identical (cmp). `pytest` 10 passed.
+* **Next: a standard test set of reader recordings with correct labels (512x512 and zoom, two retry rates).**

@@ -22,14 +22,15 @@ Ordered: top item = next. Each run takes the top open item, then updates this li
 4. [~] **Repeat key results with a second recording seed.** Done for the per-button result (site B, seed 4, 2026-12-08). *Why: check
    that any future win holds on fresh data before trusting it.*
 
-5. [ ] **"Bounce back" detection (next).** With correct labels the rules catch 0-30% of bounce_back (the page reloads to an
-   earlier state). Idea: a rule that notices the screen returning to a state seen a few steps ago (hash close to one from
-   2-8 steps back) after an action meant to move forward; settings fixed in advance or chosen on scripted site A, tested on
-   `brzf`. *Why: the one trap no rule handles; also a natural job for a world model ("I expected to move on").*
-6. [ ] **Make `brzf`-style recordings (reader, zoom, fixed labels) the standard test set**: add a 512x512 and a retry-0.4
+5. [ ] **Make `brzf`-style recordings (reader, zoom, fixed labels) the standard test set (next)**: add a 512x512 and a retry-0.4
    version with `--label-reload 1`, so all reader numbers use correct labels.
 
 ## Done
+
+* [x] Bounce-back rule (2026-12-09): `agentsim/bounce_rule.py`, `reports/agent-bounce-rule/`. "Screen returns to one from 2-4
+  steps ago after a click, twice in 10 steps", chosen on scripted site A. Added to the three rules on the reader set: bounce_back
+  40% -> 70%, hard cases 70% -> 82%, false alarms 0.50 -> 0.92. On the scripted 512x512 set false alarms nearly double for +3
+  points. A trade-off, not free.
 
 * [x] Reader with fixed labels + all three rules combined (2026-12-09): `runs/agent_*_brzf`, `agentsim/combo3.py`,
   `reports/agent-combo3`, `reports/agent-reader-fixed`. Three-rule OR: +5 to +13 points of hard cases over per-button +
