@@ -1,6 +1,6 @@
 # Can our world model tell when an AI agent is stuck? Results so far
 
-*Plain-English summary of all experiments up to 2026-12-08 (plan steps 1–4 and continuous runs 1–11; updated after run 11).
+*Plain-English summary of all experiments up to 2026-12-09 (plan steps 1–4 and continuous runs 1–12; updated after run 12).
 Every number comes from a saved report in `reports/` that a script in `agentsim/` can recreate; the
 details and commands are in `docs/RESEARCH_LOG.md`.*
 
@@ -61,7 +61,9 @@ and flags clicks that change much less, added to the plain screen check:
 
 With 30 sessions per trap, the gain is clearly real (95% range: +6 to +19 points on the original traps,
 +7 to +20 on the new ones). The price is about twice as many false alarms: roughly one in every 1.6 normal
-sessions instead of one in 2.9. It needs a short warm-up of normal sessions on each website, and on these
+sessions instead of one in 2.9. A follow-up (run 12) found no setting that keeps most of the gain without the
+extra false alarms: at the same false-alarm rate as the screen check, the best gain is about 4 points. So it
+is a trade (catch more, accept more false alarms), not a free improvement. It needs a short warm-up of normal sessions on each website, and on these
 practice sites it recognises a button by its id, which real websites would make harder.
 
 ## What works

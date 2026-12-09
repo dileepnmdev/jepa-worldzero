@@ -479,3 +479,27 @@ Newest entries at the bottom. Each entry: date/time (UTC), step, what was done, 
 * Same run: updated `docs/AGENT_STUCK_RESULTS.md` with runs 9–11 (new section "a better simple rule", numbers copied from
   `reports/agent-big-test-b` and `reports/agent-new-traps-b`, checked against those files).
 * **Next: backlog item 3 (fewer false alarms for per-button + screen-hash). Item 1 still blocked on the owner.**
+
+## 2026-12-09 01:15 UTC: backlog item "fewer false alarms for per-button + screen-hash" [continuous run 12]
+
+* `agentsim/fewer_alarms.py`: 68 candidate combinations of screen-hash and the per-button rule ("OR" with longer screen-hash runs and
+  stricter per-button settings; "AND": a short screen-hash run must coincide with an ineffective click, or a long run alone). Selection
+  rule fixed in advance and applied on **site A only**: highest hard-case recall with false alarms ≤ plain screen-hash on A (0.75 per
+  100 steps). The chosen setting was then run once on unseen site B. Command:
+  `PYTHONPATH=.:agentsim python agentsim/fewer_alarms.py runs/agent_npz_v3 runs/agent_raw_v3 runs/agent_npz_b runs/agent_raw_b runs/agent_npz_b2 runs/agent_raw_b2 runs/agent_npz_b3 runs/agent_raw_b3 reports/agent-fewer-alarms` (2 min).
+* Chosen on A: OR with screen-hash run ≥ 4 and per-button (ratio 0.5, ≥ 2 ineffective clicks in last 6). On A: 50% vs 30% of hard
+  cases at 0.67 vs 0.75 false alarms (an improvement on A, as expected since it was selected there).
+
+| Site B (unseen) | Hard 3 (30/trap) | Held-out traps | False alarms /100 steps |
+|---|---|---|---|
+| Screen-hash | 73% | 64% | 0.86 |
+| Run-9 combination | 86% | 78% | 1.61 |
+| Chosen on site A | 77% | 68% | 1.17 |
+
+* **What this means:** the setting chosen on site A does not keep its promise on site B: more false alarms than plain screen-hash
+  (1.17 vs 0.86) and only +4 points (+4 on held-out traps). It sits between the two existing options on the same trade-off line.
+  For orientation only (uses B's test data): **no candidate on B beats screen-hash by more than 4 points of hard-case recall
+  at the same false-alarm rate** (best: 77% vs 73% at 0.86). So the per-button rule's gain is mostly a trade (catch more, accept more
+  false alarms), not a free improvement. The summary is updated to say so.
+* Reviewer: re-ran the script into a separate folder: identical report. `pytest` 10 passed.
+* **Next: look at what actually causes the false alarms (backlog), since that decides whether a cleverer rule can avoid them.**

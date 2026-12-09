@@ -16,17 +16,25 @@ Ordered: top item = next. Each run takes the top open item, then updates this li
 2. [~] **"After an action" signal.** No-training rules done (`effect_rule.py`, `effect_rule2.py`, 2026-12-08). Best so far:
    per-button click effect + screen-hash, 80% vs 67% of hard cases on unseen site B (warm-up on B), at ~1.4x the false alarms.
    Remaining: the same idea inside a world model once a pretrained encoder is available; identifying buttons without ids.
-3. [ ] **Fewer false alarms for per-button + screen-hash (next).** The combination catches +13–14 points more on the unseen site
-   (original and held-out traps) but nearly doubles false alarms (1.61 vs 0.86 per 100 steps). Try, with settings fixed on the
-   warm-up/calibration data only: require both signals to agree within a few steps for short alarms, or a longer run for
-   either alone; report the trade-off curve. *Why: false alarms are what would make a real product annoying.*
+3. [ ] **What causes the false alarms? (next)** For screen-hash and per-button + screen-hash on site B (b2 normal sessions),
+   list every false alarm with the actions and page around it, group them (e.g. waiting on a page, typing, harmless spinner,
+   double-click habit), with small example images from the 64x64 frames in the `.npz` files. *Why: no simple setting removes them (2026-12-09); knowing their causes tells whether any rule or model could.*
 4. [~] **Many websites for training.** First slice done (2026-12-08): sites C, D, E (different layouts, same pages); training on
    4 sites barely helps on unseen site B (23% vs 7% of hard cases; screen-hash 67%). Remaining: sites with different page
    *structure and tasks* (not only CSS), and more of them. Worth doing mainly together with a pretrained encoder.
 5. [~] **Repeat key results with a second recording seed.** Done for the per-button result (site B, seed 4, 2026-12-08). *Why: check
    that any future win holds on fresh data before trusting it.*
 
+6. [ ] **Robustness of the rules.** Re-run screen-hash and per-button + screen-hash on site B with a different window size
+   (e.g. 800x600 instead of 512x512) and with the browser zoomed to 125%. *Why: a product will see many screen sizes; the rules'
+   thresholds (patch counts) may depend on them.*
+7. [ ] **Less scripted agent.** An agent that reads the visible page text and picks buttons by simple keyword rules (closer to how
+   an LLM agent behaves) instead of following a fixed plan; re-test the rules. *Why: all results so far use one scripted robot.*
+
 ## Done
+
+* [x] Fewer false alarms (2026-12-09): `agentsim/fewer_alarms.py`. Setting chosen on site A gives +4 points at 1.17 vs 0.86 false
+  alarms on B; at equal false alarms no setting gains more than 4 points. The per-button gain is a trade-off, not free.
 
 * [x] Results summary updated with runs 8–11 (2026-12-08).
 
