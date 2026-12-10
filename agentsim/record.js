@@ -104,8 +104,11 @@ async function readPage(page) {
     };
   }).catch(() => ({ overlay: false, els: [] }));
 }
-const GOAL_LINK = { form: /contact/, shop: /buy/, wizard: /account|setup/ };
-const PROGRESS = /next|send|submit|add to|checkout|place|order|create|finish|view|back to/;
+const SITE = args.site || "site";   // --site site2: a second practice site with different pages and tasks (run 28)
+const GOAL_LINK = SITE === "site2" ? { find: /find/, settings: /settings/, export: /export/ }
+  : { form: /contact/, shop: /buy/, wizard: /account|setup/ };
+const PROGRESS = SITE === "site2" ? /search|open|save|export|back to/
+  : /next|send|submit|add to|checkout|place|order|create|finish|view|back to/;
 function fieldValue(id, r) {
   if (/email/.test(id)) return pick(r, NAMES).toLowerCase() + "@example.com";
   if (/qty/.test(id)) return String(1 + Math.floor(r() * 3));
@@ -134,7 +137,9 @@ async function readerAction(page, st, r) {
   if (empty && empty.tag === "select") { st.selected.add(page.url() + empty.id); return ["select", empty.id, pick(r, empty.options)]; }
   if (empty) return ["type", empty.id, fieldValue(empty.id, r)];
   const go = v.els.filter((e) => (e.tag === "a" || e.tag === "button") && e.id !== "#overlay-close" && e.id !== "#home" && PROGRESS.test(e.text));
-  if (go.length) { const c = go.length > 1 && go.every((e) => /view/.test(e.text)) ? pick(r, go) : go[0];
+  if (go.length) { const c = SITE === "site2" ? (go.filter((e) => /^open$/.test(e.text)).length > 1 ? pick(r, go.filter((e) => /^open$/.test(e.text)))
+      : go[go.length - 1])                                  // site2: the newest option on the page (results, export after a tab)
+      : go.length > 1 && go.every((e) => /view/.test(e.text)) ? pick(r, go) : go[0];
     if (/back to/.test(c.text)) st.goal = pick(r, Object.keys(GOAL_LINK));
     return ["click", c.id, null]; }
   return r() < 0.5 ? ["scroll", null, 200] : ["wait", null, null];
@@ -257,7 +262,7 @@ async function episode(browser, idx, trap) {
 (async () => {
   fs.mkdirSync(OUT, { recursive: true });
   const server = spawn("python3", ["-m", "http.server", String(PORT), "--bind", "127.0.0.1",
-    "--directory", path.join(__dirname, "site")], { stdio: "ignore" });
+    "--directory", path.join(__dirname, SITE)], { stdio: "ignore" });
   await new Promise((res) => setTimeout(res, 800));
   const browser = await chromium.launch();
   const jobs = [];
