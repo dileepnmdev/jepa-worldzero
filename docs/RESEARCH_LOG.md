@@ -975,3 +975,32 @@ Newest entries at the bottom. Each entry: date/time (UTC), step, what was done, 
   offline one exactly. The remaining weak spot everywhere is bounce_back.
 * Reviewer: re-ran all three scripts into a separate folder: identical JSON (cmp). `pytest` 18 passed. `runs/` 1.7 GB.
 * **Next: a "where should this button lead?" rule aimed at bounce_back.**
+
+## 2026-12-10 14:50 UTC: backlog item "where should this button lead?" rule [continuous run 31]
+
+* `agentsim/dest_rule.py`: from the 30 warm-up normal sessions, remember for each button (>= 3 clicks) the 16x16 hashes of the
+  screens its clicks led to. A test click "did not arrive" if the screen after it is more than T bits from every remembered
+  destination; T per site = 95th percentile of the leave-one-session-out distance of warm-up clicks (from normal sessions only).
+  Alarm when >= 2 of the last 6 actions did not arrive. All settings fixed before running; no labels used. Command:
+  `PYTHONPATH=.:agentsim python agentsim/dest_rule.py reports/agent-dest-rule "B zoom r40=runs/agent_npz_brz40f:runs/agent_raw_brz40f" "B zoom r25=runs/agent_npz_brzf:runs/agent_raw_brzf" "B 512=runs/agent_npz_brf:runs/agent_raw_brf" "C=runs/agent_npz_crzf:runs/agent_raw_crzf" "E=runs/agent_npz_erzf:runs/agent_raw_erzf" "site2 hard=runs/agent_npz_s2hrzf:runs/agent_raw_s2hrzf"`
+
+| Hard 3 / false alarms per 100 steps (bounce_back) | Three rules | Destination rule alone | Three + destination |
+|---|---|---|---|
+| B zoom r40 | 77% / 0.50 (55%) | 98% / 0.28 (100%) | 98% / 0.75 |
+| B zoom r25 | 70% / 0.50 (40%) | 97% / 0.19 (95%) | 97% / 0.69 |
+| B 512x512 | 83% / 0.81 (55%) | 97% / 0.42 (100%) | 100% / 1.19 |
+| C zoom | 77% / 0.06 (40%) | 98% / 0.39 (95%) | 98% / 0.44 |
+| E zoom | 78% / 1.08 (35%) | 100% / 0.83 (100%) | 100% / 1.86 |
+| site2 hard | 72% / 0.25 (30%) | 98% / 0.36 (95%) | 98% / 0.61 |
+
+* 95% CI of the gain (three + destination minus three): +8 to +39 points of hard cases on every recording; false alarms +0.08
+  to +1.06 per 100 steps.
+* **What this means, with care:** a rule that has learned where each button normally leads catches nearly every hard stuck case,
+  including bounce_back, on every practice site, with false alarms similar to or lower than the three rules. This is the
+  strongest result so far, and it is a (very small) learned model of "what should happen after this action", the idea a world
+  model builds on.
+* **Big caveat (why not to trust it yet):** the per-site thresholds are only 1–3 of 256 hash bits, so the practice pages look
+  almost identical on every visit. Real websites change content (search results, numbers, ads, layout shifts), which may break
+  an exact "remembered destination" rule. That is the next test. UNVERIFIED on anything but these deterministic practice sites.
+* Reviewer: re-ran into a separate folder: identical JSON (cmp). Checked the code uses only warm-up normal sessions and the
+  action log + frames (no labels, no trap names, no `ok`/`progressed` fields). `pytest` 18 passed.

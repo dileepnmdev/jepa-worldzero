@@ -1,0 +1,458 @@
+{
+ "rows": {
+  "B zoom r40: destination rule alone": {
+   "recall": {
+    "dead_button": 1.0,
+    "blocking_modal": 1.0,
+    "infinite_spinner": 1.0,
+    "silent_fail_toast": 0.95,
+    "bounce_back": 1.0,
+    "busy_but_stuck": 1.0
+   },
+   "recall_all": 0.9916666666666667,
+   "recall_hard": 0.9833333333333334,
+   "precision": 0.9214285714285714,
+   "false_alarms_per_100_steps": 0.2777777777777778,
+   "median_delay_steps": 2.0
+  },
+  "B zoom r40: three rules": {
+   "recall": {
+    "dead_button": 0.95,
+    "blocking_modal": 1.0,
+    "infinite_spinner": 0.85,
+    "silent_fail_toast": 0.75,
+    "bounce_back": 0.55,
+    "busy_but_stuck": 1.0
+   },
+   "recall_all": 0.85,
+   "recall_hard": 0.7666666666666666,
+   "precision": 0.889763779527559,
+   "false_alarms_per_100_steps": 0.5,
+   "median_delay_steps": 2.0
+  },
+  "B zoom r40: three rules + destination rule": {
+   "recall": {
+    "dead_button": 1.0,
+    "blocking_modal": 1.0,
+    "infinite_spinner": 1.0,
+    "silent_fail_toast": 0.95,
+    "bounce_back": 1.0,
+    "busy_but_stuck": 1.0
+   },
+   "recall_all": 0.9916666666666667,
+   "recall_hard": 0.9833333333333334,
+   "precision": 0.8466666666666667,
+   "false_alarms_per_100_steps": 0.75,
+   "median_delay_steps": 1.0
+  },
+  "B zoom r25: destination rule alone": {
+   "recall": {
+    "dead_button": 1.0,
+    "blocking_modal": 1.0,
+    "infinite_spinner": 0.95,
+    "silent_fail_toast": 0.95,
+    "bounce_back": 0.95,
+    "busy_but_stuck": 1.0
+   },
+   "recall_all": 0.975,
+   "recall_hard": 0.9666666666666667,
+   "precision": 0.9558823529411765,
+   "false_alarms_per_100_steps": 0.19444444444444445,
+   "median_delay_steps": 2.0
+  },
+  "B zoom r25: three rules": {
+   "recall": {
+    "dead_button": 0.95,
+    "blocking_modal": 1.0,
+    "infinite_spinner": 0.75,
+    "silent_fail_toast": 0.75,
+    "bounce_back": 0.4,
+    "busy_but_stuck": 0.95
+   },
+   "recall_all": 0.8,
+   "recall_hard": 0.7000000000000001,
+   "precision": 0.8849557522123894,
+   "false_alarms_per_100_steps": 0.5,
+   "median_delay_steps": 1.0
+  },
+  "B zoom r25: three rules + destination rule": {
+   "recall": {
+    "dead_button": 1.0,
+    "blocking_modal": 1.0,
+    "infinite_spinner": 0.95,
+    "silent_fail_toast": 0.95,
+    "bounce_back": 0.95,
+    "busy_but_stuck": 1.0
+   },
+   "recall_all": 0.975,
+   "recall_hard": 0.9666666666666667,
+   "precision": 0.8783783783783784,
+   "false_alarms_per_100_steps": 0.6944444444444444,
+   "median_delay_steps": 1.0
+  },
+  "B 512: destination rule alone": {
+   "recall": {
+    "dead_button": 1.0,
+    "blocking_modal": 1.0,
+    "infinite_spinner": 1.0,
+    "silent_fail_toast": 1.0,
+    "bounce_back": 1.0,
+    "busy_but_stuck": 0.9
+   },
+   "recall_all": 0.9833333333333333,
+   "recall_hard": 0.9666666666666667,
+   "precision": 0.9545454545454546,
+   "false_alarms_per_100_steps": 0.4166666666666667,
+   "median_delay_steps": 2.0
+  },
+  "B 512: three rules": {
+   "recall": {
+    "dead_button": 1.0,
+    "blocking_modal": 1.0,
+    "infinite_spinner": 1.0,
+    "silent_fail_toast": 0.95,
+    "bounce_back": 0.55,
+    "busy_but_stuck": 1.0
+   },
+   "recall_all": 0.9166666666666666,
+   "recall_hard": 0.8333333333333334,
+   "precision": 0.7837837837837838,
+   "false_alarms_per_100_steps": 0.8055555555555556,
+   "median_delay_steps": 1.0
+  },
+  "B 512: three rules + destination rule": {
+   "recall": {
+    "dead_button": 1.0,
+    "blocking_modal": 1.0,
+    "infinite_spinner": 1.0,
+    "silent_fail_toast": 1.0,
+    "bounce_back": 1.0,
+    "busy_but_stuck": 1.0
+   },
+   "recall_all": 1.0,
+   "recall_hard": 1.0,
+   "precision": 0.7730061349693251,
+   "false_alarms_per_100_steps": 1.1944444444444444,
+   "median_delay_steps": 1.0
+  },
+  "C: destination rule alone": {
+   "recall": {
+    "dead_button": 0.9,
+    "blocking_modal": 1.0,
+    "infinite_spinner": 1.0,
+    "silent_fail_toast": 1.0,
+    "bounce_back": 0.95,
+    "busy_but_stuck": 1.0
+   },
+   "recall_all": 0.975,
+   "recall_hard": 0.9833333333333334,
+   "precision": 0.9603174603174603,
+   "false_alarms_per_100_steps": 0.3888888888888889,
+   "median_delay_steps": 2.0
+  },
+  "C: three rules": {
+   "recall": {
+    "dead_button": 0.9,
+    "blocking_modal": 1.0,
+    "infinite_spinner": 1.0,
+    "silent_fail_toast": 0.9,
+    "bounce_back": 0.4,
+    "busy_but_stuck": 1.0
+   },
+   "recall_all": 0.8666666666666667,
+   "recall_hard": 0.7666666666666666,
+   "precision": 1.0,
+   "false_alarms_per_100_steps": 0.05555555555555555,
+   "median_delay_steps": 2.0
+  },
+  "C: three rules + destination rule": {
+   "recall": {
+    "dead_button": 1.0,
+    "blocking_modal": 1.0,
+    "infinite_spinner": 1.0,
+    "silent_fail_toast": 1.0,
+    "bounce_back": 0.95,
+    "busy_but_stuck": 1.0
+   },
+   "recall_all": 0.9916666666666667,
+   "recall_hard": 0.9833333333333334,
+   "precision": 0.9609375,
+   "false_alarms_per_100_steps": 0.4444444444444444,
+   "median_delay_steps": 1.0
+  },
+  "E: destination rule alone": {
+   "recall": {
+    "dead_button": 1.0,
+    "blocking_modal": 1.0,
+    "infinite_spinner": 1.0,
+    "silent_fail_toast": 1.0,
+    "bounce_back": 1.0,
+    "busy_but_stuck": 1.0
+   },
+   "recall_all": 1.0,
+   "recall_hard": 1.0,
+   "precision": 0.8835616438356164,
+   "false_alarms_per_100_steps": 0.8333333333333334,
+   "median_delay_steps": 2.0
+  },
+  "E: three rules": {
+   "recall": {
+    "dead_button": 0.95,
+    "blocking_modal": 1.0,
+    "infinite_spinner": 0.95,
+    "silent_fail_toast": 1.0,
+    "bounce_back": 0.35,
+    "busy_but_stuck": 1.0
+   },
+   "recall_all": 0.875,
+   "recall_hard": 0.7833333333333333,
+   "precision": 0.8428571428571429,
+   "false_alarms_per_100_steps": 1.0833333333333333,
+   "median_delay_steps": 1.0
+  },
+  "E: three rules + destination rule": {
+   "recall": {
+    "dead_button": 1.0,
+    "blocking_modal": 1.0,
+    "infinite_spinner": 1.0,
+    "silent_fail_toast": 1.0,
+    "bounce_back": 1.0,
+    "busy_but_stuck": 1.0
+   },
+   "recall_all": 1.0,
+   "recall_hard": 1.0,
+   "precision": 0.7738095238095238,
+   "false_alarms_per_100_steps": 1.8611111111111112,
+   "median_delay_steps": 1.0
+  },
+  "site2 hard: destination rule alone": {
+   "recall": {
+    "dead_button": 0.95,
+    "blocking_modal": 1.0,
+    "infinite_spinner": 0.95,
+    "silent_fail_toast": 1.0,
+    "bounce_back": 0.95,
+    "busy_but_stuck": 1.0
+   },
+   "recall_all": 0.975,
+   "recall_hard": 0.9833333333333334,
+   "precision": 0.9236641221374046,
+   "false_alarms_per_100_steps": 0.3611111111111111,
+   "median_delay_steps": 2.0
+  },
+  "site2 hard: three rules": {
+   "recall": {
+    "dead_button": 0.8,
+    "blocking_modal": 1.0,
+    "infinite_spinner": 0.9,
+    "silent_fail_toast": 0.85,
+    "bounce_back": 0.3,
+    "busy_but_stuck": 1.0
+   },
+   "recall_all": 0.8083333333333333,
+   "recall_hard": 0.7166666666666667,
+   "precision": 0.9428571428571428,
+   "false_alarms_per_100_steps": 0.25,
+   "median_delay_steps": 1.0
+  },
+  "site2 hard: three rules + destination rule": {
+   "recall": {
+    "dead_button": 0.95,
+    "blocking_modal": 1.0,
+    "infinite_spinner": 1.0,
+    "silent_fail_toast": 1.0,
+    "bounce_back": 0.95,
+    "busy_but_stuck": 1.0
+   },
+   "recall_all": 0.9833333333333333,
+   "recall_hard": 0.9833333333333334,
+   "precision": 0.8840579710144928,
+   "false_alarms_per_100_steps": 0.6111111111111112,
+   "median_delay_steps": 1.0
+  }
+ },
+ "ci95": {
+  "B zoom r40": {
+   "recall_hard_a": [
+    0.6481209150326798,
+    0.8709677419354839
+   ],
+   "recall_hard_b": [
+    0.9423076923076923,
+    1.0
+   ],
+   "diff_hard": [
+    0.11471543458088465,
+    0.32858082706766906
+   ],
+   "fa_a": [
+    0.2777777777777778,
+    0.75
+   ],
+   "fa_b": [
+    0.5,
+    1.0277777777777777
+   ],
+   "diff_fa": [
+    0.11111111111111105,
+    0.4166666666666667
+   ]
+  },
+  "B zoom r25": {
+   "recall_hard_a": [
+    0.578125,
+    0.8103692257644761
+   ],
+   "recall_hard_b": [
+    0.9166666666666666,
+    1.0
+   ],
+   "diff_hard": [
+    0.15622306034482758,
+    0.3877627170271093
+   ],
+   "fa_a": [
+    0.2777777777777778,
+    0.75
+   ],
+   "fa_b": [
+    0.4444444444444444,
+    0.9722222222222222
+   ],
+   "diff_fa": [
+    0.08333333333333326,
+    0.33333333333333337
+   ]
+  },
+  "B 512": {
+   "recall_hard_a": [
+    0.7333035714285714,
+    0.9215686274509803
+   ],
+   "recall_hard_b": [
+    1.0,
+    1.0
+   ],
+   "diff_hard": [
+    0.07843137254901966,
+    0.26669642857142845
+   ],
+   "fa_a": [
+    0.5277777777777778,
+    1.1388888888888888
+   ],
+   "fa_b": [
+    0.8333333333333334,
+    1.6111111111111112
+   ],
+   "diff_fa": [
+    0.19444444444444442,
+    0.6111111111111112
+   ]
+  },
+  "C": {
+   "recall_hard_a": [
+    0.6562371926229508,
+    0.8666666666666667
+   ],
+   "recall_hard_b": [
+    0.9464042207792207,
+    1.0
+   ],
+   "diff_hard": [
+    0.12068965517241381,
+    0.32692307692307687
+   ],
+   "fa_a": [
+    0.0,
+    0.1388888888888889
+   ],
+   "fa_b": [
+    0.25,
+    0.6944444444444444
+   ],
+   "diff_fa": [
+    0.19444444444444445,
+    0.6388888888888888
+   ]
+  },
+  "E": {
+   "recall_hard_a": [
+    0.67795243302351,
+    0.882377450980392
+   ],
+   "recall_hard_b": [
+    1.0,
+    1.0
+   ],
+   "diff_hard": [
+    0.11762254901960788,
+    0.32204756697648984
+   ],
+   "fa_a": [
+    0.7777777777777778,
+    1.3888888888888888
+   ],
+   "fa_b": [
+    1.4444444444444444,
+    2.2777777777777777
+   ],
+   "diff_fa": [
+    0.5,
+    1.0562499999999964
+   ]
+  },
+  "site2 hard": {
+   "recall_hard_a": [
+    0.5970089070775156,
+    0.8214573732718892
+   ],
+   "recall_hard_b": [
+    0.9454545454545454,
+    1.0
+   ],
+   "diff_hard": [
+    0.16066468253968252,
+    0.38097402597402585
+   ],
+   "fa_a": [
+    0.1111111111111111,
+    0.4166666666666667
+   ],
+   "fa_b": [
+    0.3888888888888889,
+    0.8611111111111112
+   ],
+   "diff_fa": [
+    0.19444444444444445,
+    0.5555555555555556
+   ]
+  }
+ },
+ "info": {
+  "B zoom r40": {
+   "T_bits": 2.0,
+   "buttons": 15
+  },
+  "B zoom r25": {
+   "T_bits": 2.0,
+   "buttons": 15
+  },
+  "B 512": {
+   "T_bits": 1.0,
+   "buttons": 15
+  },
+  "C": {
+   "T_bits": 1.0,
+   "buttons": 15
+  },
+  "E": {
+   "T_bits": 2.949999999999932,
+   "buttons": 15
+  },
+  "site2 hard": {
+   "T_bits": 3.0,
+   "buttons": 13
+  }
+ }
+}

@@ -22,13 +22,18 @@ Ordered: top item = next. Each run takes the top open item, then updates this li
 4. [~] **Repeat key results with a second recording seed.** Done for the per-button result (site B, seed 4, 2026-12-08). *Why: check
    that any future win holds on fresh data before trusting it.*
 
-5. [ ] **"Where should this button lead?" rule (next).** A small learned transition rule (closest thing to a world model
-   without a pretrained encoder): from warm-up normal sessions, store for each button the screens it usually leads to (hashes);
-   after a click, flag it when the new screen matches the screen from before the click/task instead of an expected
-   destination. Target: bounce_back, still 30-55% on B and site2-hard. Settings fixed in advance, chosen on scripted site A if
-   any are needed; test on brz40f, brzf, s2hrzf, crzf, erzf in the three-rule detector.
+5. [ ] **Stress the destination rule with changing content (next).** Run 31's rule relies on each button's result page
+   looking almost the same every time (per-site threshold 1-3 of 256 hash bits). Add `?dynamic=1` to site2: per page load,
+   random result titles and numbers, a random banner text, random order of results, a random-height notice above the main
+   content (shifts the layout). Re-record (`s2hdrzf`, hard + dynamic) and re-run `dest_rule.py` and `check_stuck_detector.py`.
+   *Why: real sites change content all the time; if the rule collapses, a model that understands "same page, new content" is
+   needed (the world-model case).*
 
 ## Done
+
+* [x] Destination rule (2026-12-10): `agentsim/dest_rule.py`, `reports/agent-dest-rule`. Alone: 97-100% of hard cases
+  (bounce_back 95-100%) at 0.19-0.83 false alarms on 6 recordings; added to the three rules: +8 to +39 points (CI), +0.1 to
+  +1.1 false alarms. Relies on pages looking the same every visit (threshold 1-3 bits); to be stress-tested.
 
 * [x] Harder tasks on site2 (2026-12-10): `site2 ?hard=1` / `record.js --hard 1`, `runs/agent_*_s2hrzf`,
   `reports/agent-site2-hard`, `reports/agent-site2-hard-combo3`, `reports/agent-why-easy-hard`. Packaged detector 97% -> 72% of
