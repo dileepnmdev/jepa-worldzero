@@ -21,6 +21,9 @@ window.TRAP = TRAP;
 // carry the class "harmless" so the recorder does not label them as traps.
 if (params.has("look")) sessionStorage.setItem("look", params.get("look"));
 const LOOK = sessionStorage.getItem("look") === "1";
+// Hard mode (?hard=1, site2 only, run 30): extra fields before each primary button, so a reset forces the agent to refill them.
+if (params.has("hard")) sessionStorage.setItem("hard", params.get("hard"));
+const HARD = sessionStorage.getItem("hard") === "1";
 // Theme (?theme=b|c|d|e, kept for the session): other websites with a different look and layout
 // (style_<theme>.css + texts). Same pages and element ids, so the scripted agent works on all of them.
 if (params.has("theme")) sessionStorage.setItem("theme", params.get("theme"));
@@ -119,5 +122,6 @@ document.addEventListener("DOMContentLoaded", () => {
       setTimeout(() => { if (t.classList.contains("harmless")) { t.style.display = "none"; t.classList.remove("harmless"); } }, 1500);
     }
   }
+  if (HARD) document.querySelectorAll(".hard").forEach((el) => (el.style.display = "block"));
   if (window.initPage) window.initPage();
 });
