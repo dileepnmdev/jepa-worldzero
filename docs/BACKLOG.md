@@ -22,11 +22,16 @@ Ordered: top item = next. Each run takes the top open item, then updates this li
 4. [~] **Repeat key results with a second recording seed.** Done for the per-button result (site B, seed 4, 2026-12-08). *Why: check
    that any future win holds on fresh data before trusting it.*
 
-5. [ ] **Put the per-site mode choice into `stuck_detector.py` (next).** `warm_up` should pick all/masked/new by
-   leave-one-out alarms on the warm-up sessions (as in `pick_mode.py`); add a unit test and re-run `check_stuck_detector.py`
-   (extend it to compare with `pick_mode.py`'s chosen rows).
+5. [ ] **A third website structure (next).** All sites so far share the same pages and buttons (only the look differs).
+   Build one practice site with different pages and tasks (e.g. a search-and-filter page, a settings page with toggles, a
+   multi-tab dashboard), add the six traps, record the reader agent with fixed labels at 125% zoom, and run the packaged
+   `StuckDetector` (automatic mode) on it. *Why: the strongest test of whether the simple detector generalises.*
 
 ## Done
+
+* [x] Automatic effect mode in the packaged detector (2026-12-10): `stuck_detector.py` (`StuckDetector(mode=None)` picks
+  all/masked/new in `warm_up`), 2 new tests, `check_stuck_detector.py` on 5 recordings: identical to `pick_mode.py`'s
+  choice everywhere; brzf 0.50 -> 0.06 false alarms and 70% -> 75% hard cases; brz40f 0.50 -> 0.03.
 
 * [x] Per-site effect mode from normal sessions only (2026-12-10): `agentsim/pick_mode.py`, `reports/agent-pick-mode`. Chosen
   mode = lowest-false-alarm mode on all 4 test sets, no recall lost; B zoom 0.50 -> 0.03. Summary doc updated with runs 20-26.

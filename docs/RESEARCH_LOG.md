@@ -866,3 +866,25 @@ Newest entries at the bottom. Each entry: date/time (UTC), step, what was done, 
 * Same run: `docs/AGENT_STUCK_RESULTS.md` got a section on runs 20–26 (numbers copied from the listed reports).
 * Reviewer: re-ran into a separate folder: identical JSON (cmp). `pytest` 16 passed.
 * **Next: build this choice into `stuck_detector.py`.**
+
+## 2026-12-10 06:50 UTC: backlog item "per-site mode choice inside stuck_detector.py" [continuous run 27]
+
+* `agentsim/stuck_detector.py`: `StuckDetector(mode=None)` now picks the click-effect mode (all / masked / new) in `warm_up` by
+  leave-one-out alarms on the warm-up sessions (as `pick_mode.py`), and keeps the moving-area mask; `mode="all"` etc. fixes it.
+  2 new unit tests (mode chosen unless fixed; an always-animated corner is masked). `pytest` 18 passed.
+* `agentsim/check_stuck_detector.py` extended: also compares the automatic online detector with `pick_mode.py`'s offline choice.
+  Command: `PYTHONPATH=.:agentsim python agentsim/check_stuck_detector.py reports/agent-stuck-detector "reader zoom r25=runs/agent_npz_brzf:runs/agent_raw_brzf" "reader 512x512 r40=runs/agent_npz_brf:runs/agent_raw_brf" "reader zoom r40=runs/agent_npz_brz40f:runs/agent_raw_brz40f" "site C=runs/agent_npz_crzf:runs/agent_raw_crzf" "site E=runs/agent_npz_erzf:runs/agent_raw_erzf"` (overwrites the run-23 report; its two recordings give the same numbers as before)
+
+| Online detector, hard 3 / false alarms per 100 steps | mode "all" | automatic (chosen mode) |
+|---|---|---|
+| B reader zoom r25 (brzf) | 70% / 0.50 | 75% / 0.06 (masked) |
+| B reader 512x512 (brf) | 83% / 0.81 | 83% / 0.81 (all) |
+| B reader zoom r40 (brz40f) | 77% / 0.50 | 77% / 0.03 (masked) |
+| Site C | 77% / 0.06 | 77% / 0.06 (all) |
+| Site E | 78% / 1.08 | 78% / 1.08 (all) |
+
+* Checks: the warm-up leave-one-out alarm counts equal `pick_mode.py`'s on all 5 recordings; 0 online alarm steps not flagged by
+  the offline version with the same mode; ~0.4 ms per step. brzf was not part of run 26's choice test, so it is a new (small)
+  confirmation: lower false alarms and +5 points.
+* Reviewer: re-ran into a separate folder: identical JSON (cmp).
+* **Next: a practice website with different page structure and tasks (backlog).**

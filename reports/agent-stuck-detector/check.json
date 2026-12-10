@@ -30,6 +30,36 @@
    "false_alarms_per_100_steps": 0.5,
    "median_delay_steps": 2.0
   },
+  "reader zoom r25: offline, mode chosen by pick_mode (masked)": {
+   "recall": {
+    "dead_button": 0.9,
+    "blocking_modal": 1.0,
+    "infinite_spinner": 0.65,
+    "silent_fail_toast": 0.9,
+    "bounce_back": 0.4,
+    "busy_but_stuck": 0.95
+   },
+   "recall_all": 0.8,
+   "recall_hard": 0.75,
+   "precision": 0.970873786407767,
+   "false_alarms_per_100_steps": 0.05555555555555555,
+   "median_delay_steps": 1.0
+  },
+  "reader zoom r25: online StuckDetector, automatic mode (masked)": {
+   "recall": {
+    "dead_button": 0.9,
+    "blocking_modal": 1.0,
+    "infinite_spinner": 0.65,
+    "silent_fail_toast": 0.9,
+    "bounce_back": 0.4,
+    "busy_but_stuck": 0.95
+   },
+   "recall_all": 0.8,
+   "recall_hard": 0.75,
+   "precision": 0.9716981132075472,
+   "false_alarms_per_100_steps": 0.05555555555555555,
+   "median_delay_steps": 2.0
+  },
   "reader 512x512 r40: offline three rules (combo3)": {
    "recall": {
     "dead_button": 1.0,
@@ -59,19 +89,307 @@
    "precision": 0.78,
    "false_alarms_per_100_steps": 0.8055555555555556,
    "median_delay_steps": 2.0
+  },
+  "reader 512x512 r40: offline, mode chosen by pick_mode (all)": {
+   "recall": {
+    "dead_button": 1.0,
+    "blocking_modal": 1.0,
+    "infinite_spinner": 1.0,
+    "silent_fail_toast": 0.95,
+    "bounce_back": 0.55,
+    "busy_but_stuck": 1.0
+   },
+   "recall_all": 0.9166666666666666,
+   "recall_hard": 0.8333333333333334,
+   "precision": 0.7837837837837838,
+   "false_alarms_per_100_steps": 0.8055555555555556,
+   "median_delay_steps": 1.0
+  },
+  "reader 512x512 r40: online StuckDetector, automatic mode (all)": {
+   "recall": {
+    "dead_button": 1.0,
+    "blocking_modal": 1.0,
+    "infinite_spinner": 1.0,
+    "silent_fail_toast": 0.95,
+    "bounce_back": 0.55,
+    "busy_but_stuck": 1.0
+   },
+   "recall_all": 0.9166666666666666,
+   "recall_hard": 0.8333333333333334,
+   "precision": 0.78,
+   "false_alarms_per_100_steps": 0.8055555555555556,
+   "median_delay_steps": 2.0
+  },
+  "reader zoom r40: offline three rules (combo3)": {
+   "recall": {
+    "dead_button": 0.95,
+    "blocking_modal": 1.0,
+    "infinite_spinner": 0.85,
+    "silent_fail_toast": 0.75,
+    "bounce_back": 0.55,
+    "busy_but_stuck": 1.0
+   },
+   "recall_all": 0.85,
+   "recall_hard": 0.7666666666666666,
+   "precision": 0.889763779527559,
+   "false_alarms_per_100_steps": 0.5,
+   "median_delay_steps": 2.0
+  },
+  "reader zoom r40: online StuckDetector": {
+   "recall": {
+    "dead_button": 0.95,
+    "blocking_modal": 1.0,
+    "infinite_spinner": 0.85,
+    "silent_fail_toast": 0.75,
+    "bounce_back": 0.55,
+    "busy_but_stuck": 1.0
+   },
+   "recall_all": 0.85,
+   "recall_hard": 0.7666666666666666,
+   "precision": 0.8914728682170543,
+   "false_alarms_per_100_steps": 0.5,
+   "median_delay_steps": 2.5
+  },
+  "reader zoom r40: offline, mode chosen by pick_mode (masked)": {
+   "recall": {
+    "dead_button": 0.95,
+    "blocking_modal": 1.0,
+    "infinite_spinner": 0.85,
+    "silent_fail_toast": 0.8,
+    "bounce_back": 0.55,
+    "busy_but_stuck": 0.95
+   },
+   "recall_all": 0.85,
+   "recall_hard": 0.7666666666666666,
+   "precision": 1.0,
+   "false_alarms_per_100_steps": 0.027777777777777776,
+   "median_delay_steps": 2.0
+  },
+  "reader zoom r40: online StuckDetector, automatic mode (masked)": {
+   "recall": {
+    "dead_button": 0.95,
+    "blocking_modal": 1.0,
+    "infinite_spinner": 0.85,
+    "silent_fail_toast": 0.8,
+    "bounce_back": 0.55,
+    "busy_but_stuck": 0.95
+   },
+   "recall_all": 0.85,
+   "recall_hard": 0.7666666666666666,
+   "precision": 1.0,
+   "false_alarms_per_100_steps": 0.027777777777777776,
+   "median_delay_steps": 2.0
+  },
+  "site C: offline three rules (combo3)": {
+   "recall": {
+    "dead_button": 0.9,
+    "blocking_modal": 1.0,
+    "infinite_spinner": 1.0,
+    "silent_fail_toast": 0.9,
+    "bounce_back": 0.4,
+    "busy_but_stuck": 1.0
+   },
+   "recall_all": 0.8666666666666667,
+   "recall_hard": 0.7666666666666666,
+   "precision": 1.0,
+   "false_alarms_per_100_steps": 0.05555555555555555,
+   "median_delay_steps": 2.0
+  },
+  "site C: online StuckDetector": {
+   "recall": {
+    "dead_button": 0.9,
+    "blocking_modal": 1.0,
+    "infinite_spinner": 1.0,
+    "silent_fail_toast": 0.9,
+    "bounce_back": 0.4,
+    "busy_but_stuck": 1.0
+   },
+   "recall_all": 0.8666666666666667,
+   "recall_hard": 0.7666666666666666,
+   "precision": 1.0,
+   "false_alarms_per_100_steps": 0.05555555555555555,
+   "median_delay_steps": 2.0
+  },
+  "site C: offline, mode chosen by pick_mode (all)": {
+   "recall": {
+    "dead_button": 0.9,
+    "blocking_modal": 1.0,
+    "infinite_spinner": 1.0,
+    "silent_fail_toast": 0.9,
+    "bounce_back": 0.4,
+    "busy_but_stuck": 1.0
+   },
+   "recall_all": 0.8666666666666667,
+   "recall_hard": 0.7666666666666666,
+   "precision": 1.0,
+   "false_alarms_per_100_steps": 0.05555555555555555,
+   "median_delay_steps": 2.0
+  },
+  "site C: online StuckDetector, automatic mode (all)": {
+   "recall": {
+    "dead_button": 0.9,
+    "blocking_modal": 1.0,
+    "infinite_spinner": 1.0,
+    "silent_fail_toast": 0.9,
+    "bounce_back": 0.4,
+    "busy_but_stuck": 1.0
+   },
+   "recall_all": 0.8666666666666667,
+   "recall_hard": 0.7666666666666666,
+   "precision": 1.0,
+   "false_alarms_per_100_steps": 0.05555555555555555,
+   "median_delay_steps": 2.0
+  },
+  "site E: offline three rules (combo3)": {
+   "recall": {
+    "dead_button": 0.95,
+    "blocking_modal": 1.0,
+    "infinite_spinner": 0.95,
+    "silent_fail_toast": 1.0,
+    "bounce_back": 0.35,
+    "busy_but_stuck": 1.0
+   },
+   "recall_all": 0.875,
+   "recall_hard": 0.7833333333333333,
+   "precision": 0.8428571428571429,
+   "false_alarms_per_100_steps": 1.0833333333333333,
+   "median_delay_steps": 1.0
+  },
+  "site E: online StuckDetector": {
+   "recall": {
+    "dead_button": 0.95,
+    "blocking_modal": 1.0,
+    "infinite_spinner": 0.95,
+    "silent_fail_toast": 1.0,
+    "bounce_back": 0.35,
+    "busy_but_stuck": 1.0
+   },
+   "recall_all": 0.875,
+   "recall_hard": 0.7833333333333333,
+   "precision": 0.8461538461538461,
+   "false_alarms_per_100_steps": 1.0833333333333333,
+   "median_delay_steps": 2.0
+  },
+  "site E: offline, mode chosen by pick_mode (all)": {
+   "recall": {
+    "dead_button": 0.95,
+    "blocking_modal": 1.0,
+    "infinite_spinner": 0.95,
+    "silent_fail_toast": 1.0,
+    "bounce_back": 0.35,
+    "busy_but_stuck": 1.0
+   },
+   "recall_all": 0.875,
+   "recall_hard": 0.7833333333333333,
+   "precision": 0.8428571428571429,
+   "false_alarms_per_100_steps": 1.0833333333333333,
+   "median_delay_steps": 1.0
+  },
+  "site E: online StuckDetector, automatic mode (all)": {
+   "recall": {
+    "dead_button": 0.95,
+    "blocking_modal": 1.0,
+    "infinite_spinner": 0.95,
+    "silent_fail_toast": 1.0,
+    "bounce_back": 0.35,
+    "busy_but_stuck": 1.0
+   },
+   "recall_all": 0.875,
+   "recall_hard": 0.7833333333333333,
+   "precision": 0.8461538461538461,
+   "false_alarms_per_100_steps": 1.0833333333333333,
+   "median_delay_steps": 2.0
   }
  },
  "checks": {
   "reader zoom r25": {
+   "auto_mode": "masked",
+   "auto_warm_up_alarms": {
+    "all": 1,
+    "masked": 0,
+    "new": 20
+   },
+   "pick_mode_alarms": {
+    "all": 1,
+    "masked": 0,
+    "new": 20
+   },
+   "auto_online_alarm_steps_not_flagged_offline": 0,
    "warm_up_stats_identical": true,
    "online_alarm_steps_not_flagged_offline": 0,
    "offline_steps_flagged_only_retroactively": 109,
    "steps": 8400
   },
   "reader 512x512 r40": {
+   "auto_mode": "all",
+   "auto_warm_up_alarms": {
+    "all": 6,
+    "masked": 22,
+    "new": 54
+   },
+   "pick_mode_alarms": {
+    "all": 6,
+    "masked": 22,
+    "new": 54
+   },
+   "auto_online_alarm_steps_not_flagged_offline": 0,
    "warm_up_stats_identical": true,
    "online_alarm_steps_not_flagged_offline": 0,
    "offline_steps_flagged_only_retroactively": 151,
+   "steps": 8400
+  },
+  "reader zoom r40": {
+   "auto_mode": "masked",
+   "auto_warm_up_alarms": {
+    "all": 11,
+    "masked": 0,
+    "new": 34
+   },
+   "pick_mode_alarms": {
+    "all": 11,
+    "masked": 0,
+    "new": 34
+   },
+   "auto_online_alarm_steps_not_flagged_offline": 0,
+   "warm_up_stats_identical": true,
+   "online_alarm_steps_not_flagged_offline": 0,
+   "offline_steps_flagged_only_retroactively": 78,
+   "steps": 8400
+  },
+  "site C": {
+   "auto_mode": "all",
+   "auto_warm_up_alarms": {
+    "all": 0,
+    "masked": 31,
+    "new": 34
+   },
+   "pick_mode_alarms": {
+    "all": 0,
+    "masked": 31,
+    "new": 34
+   },
+   "auto_online_alarm_steps_not_flagged_offline": 0,
+   "warm_up_stats_identical": true,
+   "online_alarm_steps_not_flagged_offline": 0,
+   "offline_steps_flagged_only_retroactively": 49,
+   "steps": 8400
+  },
+  "site E": {
+   "auto_mode": "all",
+   "auto_warm_up_alarms": {
+    "all": 11,
+    "masked": 25,
+    "new": 16
+   },
+   "pick_mode_alarms": {
+    "all": 11,
+    "masked": 25,
+    "new": 16
+   },
+   "auto_online_alarm_steps_not_flagged_offline": 0,
+   "warm_up_stats_identical": true,
+   "online_alarm_steps_not_flagged_offline": 0,
+   "offline_steps_flagged_only_retroactively": 100,
    "steps": 8400
   }
  }

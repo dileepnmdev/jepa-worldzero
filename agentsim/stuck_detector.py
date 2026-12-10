@@ -11,7 +11,9 @@ Three rules, OR'd, with the settings fixed in the research runs (nothing tuned o
 Online use (one call per agent step, after the action's screenshot is taken):
 
     det = StuckDetector()
-    det.warm_up(normal_sessions)              # optional; list of (screenshots, actions); without it rule 2 is off
+    det.warm_up(normal_sessions)              # optional; list of (screenshots, actions); without it rule 2 is off.
+                                              # It also picks how click effects are measured (all / masked / new, run 26)
+                                              # unless StuckDetector(mode=...) fixes it.
     det.reset()                               # start of a session
     out = det.update(screenshot, action)      # action: {"kind": "click", "sel": "#pay", "val": None}
     if out["alarm"]: ...                      # out["reasons"] says which rules fired
@@ -44,12 +46,43 @@ def ahash(f64: np.ndarray) -> np.ndarray:
     return g > g.mean()
 
 
+def changed_patches(prev: np.ndarray | None, cur: np.ndarray) -> np.ndarray:
+    """8x8 grid: which 8x8-pixel patches changed by more than 8/255 (all True for the first screen)."""
+    if prev is None:
+        return np.ones((8, 8), bool)
+    d = np.abs(cur.astype(np.float32) / 255 - prev.astype(np.float32) / 255).mean(-1)
+    return d.reshape(8, 8, 8, 8).mean((1, 3)) > 8 / 255
+
+
 def effect(prev: np.ndarray | None, cur: np.ndarray) -> float:
     """Fraction of 8x8 patches whose mean absolute colour change exceeds 8/255 (1.0 for the first screen)."""
-    if prev is None:
-        return 1.0
-    d = np.abs(cur.astype(np.float32) / 255 - prev.astype(np.float32) / 255).mean(-1)
-    return float((d.reshape(8, 8, 8, 8).mean((1, 3)) > 8 / 255).mean())
+    return float(changed_patches(prev, cur).mean())
+
+
+def mode_effect(d: np.ndarray, d_prev: np.ndarray | None, mode: str, keep: np.ndarray | None) -> float:
+    """Click effect from the changed-patch grid: "all" patches, "new" ones (not changing the step before) or "masked"
+    (patches that move in most normal steps are left out)."""
+    if mode == "new" and d_prev is not None:
+        d = d & ~d_prev
+    if mode == "masked":
+        return float(d[keep].mean()) if keep.any() else 0.0
+    return float(d.mean())
+
+
+def count_runs(mask: list[bool], merge_gap: int = 1) -> int:
+    """Number of alarm events in a per-step mask (runs closer than merge_gap+1 steps count as one, as in common.py)."""
+    n, last_end, t = 0, None, 0
+    while t < len(mask):
+        if mask[t]:
+            b = t
+            while t < len(mask) and mask[t]:
+                t += 1
+            if last_end is None or b - last_end > merge_gap:
+                n += 1
+            last_end = t
+        else:
+            t += 1
+    return n
 
 
 def key(action: dict) -> tuple:
@@ -57,27 +90,67 @@ def key(action: dict) -> tuple:
 
 
 class StuckDetector:
-    def __init__(self, **settings):
+    MODES = ("all", "masked", "new")
+
+    def __init__(self, mode: str | None = None, **settings):
+        """mode: how to measure a click's effect ("all", "masked", "new"); None = choose it in warm_up."""
         self.s = {**SETTINGS, **settings}
+        self.fixed_mode = mode
+        self.mode = mode or "all"
+        self.keep = np.ones((8, 8), bool)
         self.button_typical: dict[str, float] = {}
+        self.warm_up_alarms: dict[str, int] = {}
         self.reset()
 
-    def warm_up(self, sessions) -> dict:
-        """sessions: iterable of (screenshots, actions). Learns each button's typical click effect."""
+    def _stats(self, grids, actions_list, mode, keep):
         per = defaultdict(list)
-        for frames, actions in sessions:
-            prev = None
-            for img, a in zip(frames, actions):
-                cur = to64(img)
-                e = effect(prev, cur)
+        for g, acts in zip(grids, actions_list):
+            for t, a in enumerate(acts):
                 if a.get("kind") == "click" and a.get("sel"):
-                    per[a["sel"]].append(e)
+                    per[a["sel"]].append(mode_effect(g[t], g[t - 1] if t >= 2 else None, mode, keep))
+        return {b: float(np.median(v)) for b, v in per.items() if len(v) >= 3}
+
+    def _button_mask(self, g, acts, typical, mode, keep):
+        s, bad, out = self.s, deque(maxlen=self.s["click_window"]), []
+        for t, a in enumerate(acts):
+            typ = typical.get(a.get("sel"))
+            e = mode_effect(g[t], g[t - 1] if t >= 2 else None, mode, keep)
+            bad.append(bool(a.get("kind") == "click" and typ and e < s["ratio"] * typ))
+            out.append(sum(bad) >= s["bad_clicks"])
+        return out
+
+    @staticmethod
+    def _keep(grids):
+        return np.concatenate([g[1:] for g in grids]).mean(0) <= 0.5
+
+    def warm_up(self, sessions) -> dict:
+        """sessions: iterable of (screenshots, actions) from normal use. Learns each button's typical click effect and, unless
+        a mode was given, picks the effect mode with the fewest alarms on these normal sessions (leave-one-out; ties in the
+        order all, masked, new). Returns the typical effects."""
+        grids, acts = [], []
+        for frames, actions in sessions:
+            prev, g = None, []
+            for img in frames:
+                cur = to64(img)
+                g.append(changed_patches(prev, cur))
                 prev = cur
-        self.button_typical = {b: float(np.median(v)) for b, v in per.items() if len(v) >= 3}
+            grids.append(np.array(g))
+            acts.append(list(actions))
+        if self.fixed_mode is None and len(grids) >= 2:
+            for m in self.MODES:
+                n = 0
+                for i in range(len(grids)):
+                    rg, ra = grids[:i] + grids[i + 1:], acts[:i] + acts[i + 1:]
+                    keep = self._keep(rg)
+                    n += count_runs(self._button_mask(grids[i], acts[i], self._stats(rg, ra, m, keep), m, keep))
+                self.warm_up_alarms[m] = n
+            self.mode = min(self.MODES, key=lambda m: (self.warm_up_alarms[m], self.MODES.index(m)))
+        self.keep = self._keep(grids) if grids else np.ones((8, 8), bool)
+        self.button_typical = self._stats(grids, acts, self.mode, self.keep)
         return self.button_typical
 
     def reset(self):
-        self.prev, self.prev_hash, self.run = None, None, 0
+        self.prev, self.prev_hash, self.run, self.prev_grid, self.t = None, None, 0, None, 0
         self.bad = deque(maxlen=self.s["click_window"])
         self.keys = deque(maxlen=max(self.s["rep_w"], 4))
 
@@ -86,7 +159,8 @@ class StuckDetector:
         h = ahash(cur)
         same = self.prev_hash is not None and int((h != self.prev_hash).sum()) <= s["hash_bits"]
         self.run = self.run + 1 if same else 0
-        e = effect(self.prev, cur)
+        g = changed_patches(self.prev, cur)
+        e = mode_effect(g, self.prev_grid if self.t >= 2 else None, self.mode, self.keep)
         sel, typ = action.get("sel"), self.button_typical.get(action.get("sel"))
         self.bad.append(bool(action.get("kind") == "click" and typ and e < s["ratio"] * typ))
         k = key(action)
@@ -101,5 +175,5 @@ class StuckDetector:
             reasons.append(f"clicks did nothing (last: {sel})" if sel else "clicks did nothing")
         if repeat or osc:
             reasons.append("same action repeated" if repeat else "going back and forth")
-        self.prev, self.prev_hash = cur, h
+        self.prev, self.prev_hash, self.prev_grid, self.t = cur, h, g, self.t + 1
         return {"alarm": bool(reasons), "reasons": reasons, "effect": e}

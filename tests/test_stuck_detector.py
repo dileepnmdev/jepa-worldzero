@@ -60,3 +60,31 @@ def test_per_button_rule_needs_warm_up_and_flags_weak_clicks():
 def test_large_screenshots_are_resized():
     out = run(StuckDetector(), [frame(0, 512), frame(1, 512)], [{"kind": "start"}, {"kind": "wait"}])
     assert len(out) == 2 and 0 <= out[1]["effect"] <= 1
+
+
+def test_warm_up_picks_a_mode_unless_fixed():
+    warm = [([frame(10 + i), frame(20 + i), frame(30 + i)], [{"kind": "start"}, {"kind": "click", "sel": "#go"},
+             {"kind": "click", "sel": "#go"}]) for i in range(3)]
+    auto = StuckDetector()
+    auto.warm_up(warm)
+    assert auto.mode in StuckDetector.MODES and set(auto.warm_up_alarms) == set(StuckDetector.MODES)
+    fixed = StuckDetector(mode="new")
+    fixed.warm_up(warm)
+    assert fixed.mode == "new" and fixed.warm_up_alarms == {}
+
+
+def test_masked_mode_ignores_an_always_moving_corner():
+    def session(seed):
+        rng = np.random.default_rng(seed)
+        base = rng.integers(0, 256, (64, 64, 3), dtype=np.uint8)
+        frames, acts = [], [{"kind": "start"}]
+        for t in range(6):
+            f = base.copy()
+            f[:8, :32] = rng.integers(0, 256, (8, 32, 3), dtype=np.uint8)  # animated banner: 4 of 64 patches, every step
+            frames.append(f)
+            if t:
+                acts.append({"kind": "wait"})
+        return frames, acts
+    det = StuckDetector(mode="masked")
+    det.warm_up([session(s) for s in range(4)])
+    assert (~det.keep).sum() == 4 and not det.keep[0, :4].any()
