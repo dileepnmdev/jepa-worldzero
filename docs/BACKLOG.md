@@ -22,14 +22,17 @@ Ordered: top item = next. Each run takes the top open item, then updates this li
 4. [~] **Repeat key results with a second recording seed.** Done for the per-button result (site B, seed 4, 2026-12-08). *Why: check
    that any future win holds on fresh data before trusting it.*
 
-5. [ ] **Add the destination rule to the packaged detector (next).** `StuckDetector` option `destination=True`:
-   remember destinations and the per-site threshold in `warm_up`, flag clicks that did not arrive in `update` (reason "click
-   did not lead anywhere expected"); unit test; extend `check_stuck_detector.py` to compare with `dest_rule.py` on all reader
-   recordings including `s2hdrzf`.
-6. [ ] **Harsher changing content.** Run 32's dynamic mode is mild (banner text, a notice up to 80 px, shuffled results, numbers).
+5. [ ] **Harsher changing content (next).** Run 32's dynamic mode is mild (banner text, a notice up to 80 px, shuffled results, numbers).
    Try stronger changes (rotating hero images, long random lists, ads of random size) and see where the destination rule breaks.
+6. [ ] **Cut the destination rule's extra false alarms.** It adds +0.2 to +0.8 false alarms per 100 steps on static sites
+   (C 0.06 -> 0.44, E 1.08 -> 1.86). Look at which normal clicks it flags (`check_dest_online.py` masks) and try a fix set on
+   warm-up only (e.g. need 2 misses on the same button, or more warm-up sessions).
 
 ## Done
+
+* [x] Destination rule in the packaged detector (2026-12-10): `StuckDetector(destination=True)`, unit test,
+  `agentsim/check_dest_online.py`, `reports/agent-dest-online`. Matches `dest_rule.py` on 7 recordings (same destinations and T,
+  0 online alarms not flagged offline).
 
 * [x] Destination rule with changing content (2026-12-10): site2 `?dynamic=1`, `record.js --dynamic 1`, `runs/agent_*_s2hdrzf`,
   `reports/agent-dest-rule-dynamic`, `reports/agent-site2-dynamic`. Threshold 3 -> 20 bits; destination rule alone 98% -> 88% of

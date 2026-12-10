@@ -88,3 +88,19 @@ def test_masked_mode_ignores_an_always_moving_corner():
     det = StuckDetector(mode="masked")
     det.warm_up([session(s) for s in range(4)])
     assert (~det.keep).sum() == 4 and not det.keep[0, :4].any()
+
+
+def test_destination_rule_flags_clicks_that_land_somewhere_new():
+    dest = frame(100)
+    warm = [([frame(10 + i), dest], [{"kind": "start"}, {"kind": "click", "sel": "#next"}]) for i in range(4)]
+    det = StuckDetector(destination=True)
+    det.warm_up(warm)
+    assert set(det.dest_known) == {"#next"} and det.dest_T == 0.0
+    acts = [{"kind": "start"}, {"kind": "click", "sel": "#next"}, {"kind": "scroll", "val": 200}, {"kind": "click", "sel": "#next"}]
+    out = run(det, [frame(0), frame(1), frame(2), frame(3)], acts)
+    assert out[-1]["alarm"] and any("did not lead anywhere expected" in r for r in out[-1]["reasons"])
+    ok = run(det, [frame(0), dest, frame(2), dest], acts)
+    assert not any("did not lead anywhere expected" in r for o in ok for r in o["reasons"])
+    plain = StuckDetector()
+    plain.warm_up(warm)
+    assert not any("did not lead" in r for o in run(plain, [frame(0), frame(1), frame(2), frame(3)], acts) for r in o["reasons"])

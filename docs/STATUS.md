@@ -1,19 +1,17 @@
 # Status (plain English)
 
-*Updated by every research run. Last update: 2026-12-10 ~18:00 UTC (continuous run 32).*
+*Updated by every research run. Last update: 2026-12-10 ~19:30 UTC (continuous run 33).*
 
 **Summary of everything so far:** `docs/AGENT_STUCK_RESULTS.md`.
 
-**This run:** stress-tested last run's best rule ("remember which screen each button leads to")
-on a website whose content changes on every visit: different banner text, different search
-results and numbers, and a box that pushes the layout up or down.
-- **It still works, a bit weaker:** on its own it catches **88%** of hard stuck cases (was 98%)
-  with almost no false alarms.
-- **Together with the other three rules:** 90%, compared with 67% for those three rules alone.
+**This run:** added the "remember where each button leads" rule to the packaged stuck detector
+(you switch it on with one setting). I checked it against the research version on 7 practice
+recordings and it gives the same answers.
+- **Catches more:** 90–100% of the hard stuck cases on every recording, against 67–83% without it.
+- **Cost:** more false alarms on sites whose pages never change (up to about 1 extra per 100
+  agent steps). That's why it is off by default, and reducing this cost is on the to-do list.
 
-The changes I added are milder than on real websites, so harsher tests come later.
-
-**Next run:** add this rule to the packaged detector.
+**Next run:** test it on websites whose content changes more than in the last test.
 
 **Needs you (one of these):**
 1. **Allow downloads from huggingface.co for this cloud environment.** It's a single approval:

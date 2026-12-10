@@ -1031,3 +1031,31 @@ Newest entries at the bottom. Each entry: date/time (UTC), step, what was done, 
   version exactly.
 * Reviewer: re-ran both scripts into a separate folder: identical JSON (cmp). `pytest` 18 passed. `runs/` 1.8 GB.
 * **Next: add the destination rule to the packaged detector.**
+
+## 2026-12-10 18:50 UTC: backlog item "add the destination rule to the packaged detector" [continuous run 33]
+
+* `agentsim/stuck_detector.py`: new option `StuckDetector(destination=True)` (off by default, so old behaviour is unchanged).
+  `warm_up` also remembers each button's destination screens (hashes) and the per-site threshold T (95th percentile,
+  leave-one-session-out, as `dest_rule.py`); `update` adds the reason "clicks did not lead anywhere expected" when >= 2 of the
+  last 6 actions were clicks that landed farther than T bits from every remembered destination.
+* New unit test `test_destination_rule_flags_clicks_that_land_somewhere_new`; `pytest` 19 passed.
+* New check `agentsim/check_dest_online.py`:
+  `PYTHONPATH=.:agentsim python agentsim/check_dest_online.py reports/agent-dest-online "B zoom r40=runs/agent_npz_brz40f:runs/agent_raw_brz40f" "B zoom r25=runs/agent_npz_brzf:runs/agent_raw_brzf" "B 512=runs/agent_npz_brf:runs/agent_raw_brf" "C=runs/agent_npz_crzf:runs/agent_raw_crzf" "E=runs/agent_npz_erzf:runs/agent_raw_erzf" "site2 hard=runs/agent_npz_s2hrzf:runs/agent_raw_s2hrzf" "site2 hard dynamic=runs/agent_npz_s2hdrzf:runs/agent_raw_s2hdrzf"`
+  On all 7 recordings: same destinations and same T as offline, 0 online alarm steps that offline did not flag.
+
+| Hard 3 / false alarms per 100 steps | three rules (run 31/32) | online detector with destination=True |
+|---|---|---|
+| B zoom r40 | 77% / 0.50 | 98% / 0.75 |
+| B zoom r25 | 70% / 0.50 | 97% / 0.69 |
+| B 512 | 83% / 0.81 | 100% / 1.22 (offline 1.19) |
+| C | 77% / 0.06 | 98% / 0.44 |
+| E | 78% / 1.08 | 100% / 1.86 |
+| site2 hard | 72% / 0.25 | 98% / 0.61 |
+| site2 hard dynamic | 67% / 0.19 | 90% / 0.22 |
+
+* Online scores equal offline except median delay (2 steps instead of 1, as alarms can't be back-dated) and B 512 false
+  alarms 1.22 vs 1.19 (an offline run that is back-dated merges with a neighbour; online it counts twice).
+* **What this means:** the packaged detector can now catch 90–100% of the hard cases on every recording, but costs extra false
+  alarms on the static sites (up to +0.8 per 100 steps on E). It stays off by default; the false-alarm cost is a new backlog item.
+* Reviewer: re-ran the check into a separate folder: identical JSON (cmp). `runs/` 1.8 GB.
+* **Next: harsher changing content.**

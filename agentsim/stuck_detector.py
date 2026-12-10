@@ -7,6 +7,10 @@ Three rules, OR'd, with the settings fixed in the research runs (nothing tuned o
      actions were ineffective clicks.
   3. Action repetition: the same action (kind, target, value) >= 3 times in the last 4 actions (typing/selecting excluded),
      or an A,B,A,B oscillation.
+  4. Optional (StuckDetector(destination=True), runs 31-33): "where should this button lead?". Warm-up remembers the screens
+     (hashes) each button's clicks led to; a click "did not arrive" when the screen after it is more than T bits from all of
+     them, T = 95th percentile of the leave-one-session-out distance on the warm-up clicks (set per site). Alarm when >= 2 of
+     the last 6 actions were such clicks. Needs warm-up; buttons with < 3 warm-up clicks are ignored. Same as dest_rule.py.
 
 Online use (one call per agent step, after the action's screenshot is taken):
 
@@ -29,7 +33,8 @@ from collections import defaultdict, deque
 
 import numpy as np
 
-SETTINGS = {"hash_bits": 2, "hash_run": 3, "ratio": 0.5, "bad_clicks": 2, "click_window": 5, "rep_k": 3, "rep_w": 4}
+SETTINGS = {"hash_bits": 2, "hash_run": 3, "ratio": 0.5, "bad_clicks": 2, "click_window": 5, "rep_k": 3, "rep_w": 4,
+            "dest_pct": 95, "dest_misses": 2, "dest_window": 6}
 NO_REPEAT = ("type", "select", "start")
 
 
@@ -92,9 +97,13 @@ def key(action: dict) -> tuple:
 class StuckDetector:
     MODES = ("all", "masked", "new")
 
-    def __init__(self, mode: str | None = None, **settings):
-        """mode: how to measure a click's effect ("all", "masked", "new"); None = choose it in warm_up."""
+    def __init__(self, mode: str | None = None, destination: bool = False, **settings):
+        """mode: how to measure a click's effect ("all", "masked", "new"); None = choose it in warm_up.
+        destination: also use rule 4 (where each button usually leads)."""
         self.s = {**SETTINGS, **settings}
+        self.destination = destination
+        self.dest_known: dict[str, np.ndarray] = {}
+        self.dest_T = 0.0
         self.fixed_mode = mode
         self.mode = mode or "all"
         self.keep = np.ones((8, 8), bool)
@@ -127,15 +136,19 @@ class StuckDetector:
         """sessions: iterable of (screenshots, actions) from normal use. Learns each button's typical click effect and, unless
         a mode was given, picks the effect mode with the fewest alarms on these normal sessions (leave-one-out; ties in the
         order all, masked, new). Returns the typical effects."""
-        grids, acts = [], []
+        grids, acts, hashes = [], [], []
         for frames, actions in sessions:
-            prev, g = None, []
+            prev, g, hs = None, [], []
             for img in frames:
                 cur = to64(img)
                 g.append(changed_patches(prev, cur))
+                hs.append(ahash(cur))
                 prev = cur
             grids.append(np.array(g))
+            hashes.append(hs)
             acts.append(list(actions))
+        if self.destination:
+            self._learn_destinations(hashes, acts)
         if self.fixed_mode is None and len(grids) >= 2:
             for m in self.MODES:
                 n = 0
@@ -149,10 +162,28 @@ class StuckDetector:
         self.button_typical = self._stats(grids, acts, self.mode, self.keep)
         return self.button_typical
 
+    def _learn_destinations(self, hashes, acts):
+        per = defaultdict(list)
+        for i, (hs, a_s) in enumerate(zip(hashes, acts)):
+            for t, a in enumerate(a_s):
+                if a.get("kind") == "click" and a.get("sel") and t < len(hs):
+                    per[a["sel"]].append((i, hs[t]))
+        self.dest_known = {b: np.array([h for _, h in v]) for b, v in per.items() if len(v) >= 3}
+        loo = []
+        for b, v in per.items():
+            if b not in self.dest_known:
+                continue
+            for i, h in v:
+                others = [g for j, g in v if j != i]
+                if others:
+                    loo.append(int((np.array(others) != h).sum(1).min()))
+        self.dest_T = float(np.percentile(loo, self.s["dest_pct"])) if loo else 0.0
+
     def reset(self):
         self.prev, self.prev_hash, self.run, self.prev_grid, self.t = None, None, 0, None, 0
         self.bad = deque(maxlen=self.s["click_window"])
         self.keys = deque(maxlen=max(self.s["rep_w"], 4))
+        self.miss = deque(maxlen=self.s["dest_window"])
 
     def update(self, screenshot, action: dict) -> dict:
         s, cur = self.s, to64(screenshot)
@@ -163,6 +194,8 @@ class StuckDetector:
         e = mode_effect(g, self.prev_grid if self.t >= 2 else None, self.mode, self.keep)
         sel, typ = action.get("sel"), self.button_typical.get(action.get("sel"))
         self.bad.append(bool(action.get("kind") == "click" and typ and e < s["ratio"] * typ))
+        known = self.dest_known.get(sel) if self.destination and action.get("kind") == "click" else None
+        self.miss.append(bool(known is not None and (known != h).sum(1).min() > self.dest_T))
         k = key(action)
         self.keys.append(k)
         ks = list(self.keys)
@@ -175,5 +208,7 @@ class StuckDetector:
             reasons.append(f"clicks did nothing (last: {sel})" if sel else "clicks did nothing")
         if repeat or osc:
             reasons.append("same action repeated" if repeat else "going back and forth")
+        if sum(self.miss) >= s["dest_misses"]:
+            reasons.append(f"clicks did not lead anywhere expected (last: {sel})" if sel else "clicks did not lead anywhere expected")
         self.prev, self.prev_hash, self.prev_grid, self.t = cur, h, g, self.t + 1
         return {"alarm": bool(reasons), "reasons": reasons, "effect": e}
