@@ -27,7 +27,10 @@ const HARD = sessionStorage.getItem("hard") === "1";
 // Dynamic mode (?dynamic=1, site2 only, run 32): content changes on every page load (random banner text, a notice of random
 // height that shifts the layout, shuffled and renamed search results, random numbers), like real sites.
 if (params.has("dynamic")) sessionStorage.setItem("dynamic", params.get("dynamic"));
-const DYNAMIC = sessionStorage.getItem("dynamic") === "1";
+// ?dynamic=2 (run 34): harsher, adds a coloured "hero" picture of random colour and height (60-200 px), a "recent activity"
+// list of 0-8 random lines and an ad box of random size, colour and side on every page load.
+const DYNAMIC_LEVEL = Number(sessionStorage.getItem("dynamic") || 0);
+const DYNAMIC = DYNAMIC_LEVEL >= 1;
 function dynamicContent() {
   const rnd = (xs) => xs[Math.floor(Math.random() * xs.length)];
   const num = () => String(1000 + Math.floor(Math.random() * 9000));
@@ -44,6 +47,16 @@ function dynamicContent() {
   }
   document.querySelectorAll("td:nth-child(2)").forEach((td) => (td.textContent = num().slice(0, 1) + "," + num().slice(1)));
   document.querySelectorAll("main p").forEach((p) => { if (!p.id) p.textContent = p.textContent.replace(/\d+/g, () => String(1 + Math.floor(Math.random() * 30))); });
+  if (DYNAMIC_LEVEL >= 2 && main) {
+    const hue = () => Math.floor(Math.random() * 360);
+    const h = 60 + Math.floor(Math.random() * 140);
+    main.insertAdjacentHTML("afterbegin", `<div class="hero" style="height:${h}px;background:linear-gradient(${hue()}deg,hsl(${hue()},70%,55%),hsl(${hue()},70%,35%))"></div>`);
+    const n = Math.floor(Math.random() * 9);
+    const lines = Array.from({ length: n }, () => `<li>${rnd(["Ana", "Ben", "Chen", "Dev", "Eli"])} ${rnd(["edited", "shared", "commented on", "opened"])} ${rnd(["Budget 2027", "Team handbook", "Q3 roadmap", "Office map"])} - ${1 + Math.floor(Math.random() * 59)} min ago</li>`).join("");
+    main.insertAdjacentHTML("beforeend", `<ul class="activity" style="font-size:12px;color:#555">${lines}</ul>`);
+    const w = 80 + Math.floor(Math.random() * 160), ah = 60 + Math.floor(Math.random() * 200);
+    document.body.insertAdjacentHTML("beforeend", `<div class="ad harmless" style="position:fixed;${Math.random() < 0.5 ? "left" : "right"}:4px;top:${60 + Math.floor(Math.random() * 200)}px;width:${w}px;height:${ah}px;background:hsl(${hue()},60%,70%);pointer-events:none;font:bold 14px sans-serif;padding:6px">${rnd(["Ad: Try Cloudbox", "Sale -40%", "Webinar today", "Upgrade to Pro"])}</div>`);
+  }
 }
 // Theme (?theme=b|c|d|e, kept for the session): other websites with a different look and layout
 // (style_<theme>.css + texts). Same pages and element ids, so the scripted agent works on all of them.

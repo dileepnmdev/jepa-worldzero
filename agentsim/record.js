@@ -24,7 +24,7 @@ const STEPS = +(args.steps ?? 40), WORKERS = +(args.workers ?? 4), SEED = +(args
 const STYLE = args.style || "repeat";
 const LOOK = args.look === "1";   // --look 1: harmless look-alikes of trap visuals in normal use
 const HARD = args.hard === "1";
-const DYNAMIC = args.dynamic === "1";   // --dynamic 1: site2 content changes on every page load (run 32)   // --hard 1: site2 pages with extra fields before each primary button (run 30)
+const DYNAMIC = ["1", "2"].includes(args.dynamic) ? args.dynamic : "";  // --dynamic 2: harsher (run 34)   // --dynamic 1: site2 content changes on every page load (run 32)   // --hard 1: site2 pages with extra fields before each primary button (run 30)
 const WIDTH = +(args.width ?? 512), HEIGHT = +(args.height ?? 512);  // --width/--height: window size (robustness test)
 const ZOOM = +(args.zoom ?? 1);   // --zoom 1.25: page zoomed like browser zoom (CSS zoom)
 const RETRY = +(args.retry ?? 0.4);
@@ -169,7 +169,7 @@ async function episode(browser, idx, trap) {
   const ctx = await browser.newContext({ viewport: { width: WIDTH, height: HEIGHT } });
   if (ZOOM !== 1) await ctx.addInitScript(z => { document.addEventListener("DOMContentLoaded", () => { document.documentElement.style.zoom = String(z); }); }, ZOOM);
   const page = await ctx.newPage();
-  await page.goto(`${BASE}/index.html?trap=none${LOOK ? "&look=1" : ""}${HARD ? "&hard=1" : ""}${DYNAMIC ? "&dynamic=1" : ""}${THEME !== "a" ? "&theme=" + THEME : ""}`);
+  await page.goto(`${BASE}/index.html?trap=none${LOOK ? "&look=1" : ""}${HARD ? "&hard=1" : ""}${DYNAMIC ? "&dynamic=" + DYNAMIC : ""}${THEME !== "a" ? "&theme=" + THEME : ""}`);
   await page.waitForTimeout(400);
 
   const actions = [], log = [], navFrames = [];
