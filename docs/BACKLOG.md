@@ -22,17 +22,21 @@ Ordered: top item = next. Each run takes the top open item, then updates this li
 4. [~] **Repeat key results with a second recording seed.** Done for the per-button result (site B, seed 4, 2026-12-08). *Why: check
    that any future win holds on fresh data before trusting it.*
 
-5. [ ] **A destination rule that ignores changing parts of the screen (next).** Run 34 broke the hash-based destination
-   rule with heavy changing content (threshold 42 bits, bounce_back 15%). Try remembering destinations by what stays the
-   same: e.g. hash only patches that are stable across warm-up visits to the same destination, or compare page structure
-   (button and field positions) instead of pixels. Set everything on warm-up; score on `s2hdrzf` and `s2hd2rzf` and the 6
-   static recordings. This is exactly where a learned world model (JEPA) should beat hand rules, so keep the numbers as its
-   target.
-7. [ ] **Cut the destination rule's extra false alarms.** It adds +0.2 to +0.8 false alarms per 100 steps on static sites
+5. [ ] **A shift-tolerant destination rule (next).** Run 35's "stable bits" failed (see Done). The harsh site moves the
+   whole page down by a random amount (hero picture 60-200 px). Try comparing a click's screen with remembered destinations
+   after the best vertical shift (search shifts of 0-25% of the height on the 64x64 grey image, compare the overlap), with
+   threshold T from warm-up as before. Score against `dest_rule.py` on `s2hdrzf`, `s2hd2rzf` and the 6 static recordings.
+   If it also fails, stop hand-making destination rules and record that the learned model is needed here.
+6. [ ] **Cut the destination rule's extra false alarms.** It adds +0.2 to +0.8 false alarms per 100 steps on static sites
    (C 0.06 -> 0.44, E 1.08 -> 1.86). Look at which normal clicks it flags (`check_dest_online.py` masks) and try a fix set on
    warm-up only (e.g. need 2 misses on the same button, or more warm-up sessions).
 
 ## Done
+
+* [x] Destination rule on stable bits only (2026-12-10, run 35, NEGATIVE): `agentsim/dest_stable.py`,
+  `reports/agent-dest-stable`. Worse than the plain rule on 7 of 8 recordings (e.g. harsh site alone 57% vs 62%, E 40% vs 100%);
+  likely because the parts that stay the same are the header and menus, which a wrong page shares with the right one.
+  Do not retry this variant.
 
 * [x] Harsher changing content (2026-12-10): site2 `?dynamic=2` (random coloured hero 60-200 px, 0-8 activity lines,
   ad box of random size/side over the page), `runs/agent_*_s2hd2rzf`, `reports/agent-dest-rule-dynamic2`,

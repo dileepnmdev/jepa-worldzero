@@ -1089,3 +1089,32 @@ Newest entries at the bottom. Each entry: date/time (UTC), step, what was done, 
   model should handle. Caveat (UNVERIFIED): my ad boxes cover content, which is harsher than most real sites.
 * Reviewer: re-ran `dest_rule.py` into a separate folder: identical JSON (cmp). `pytest` 19 passed. `runs/` 2.0 GB.
 * **Next: a destination rule that ignores changing parts of the screen.**
+
+## 2026-12-10 22:50 UTC: backlog item "a destination rule that ignores changing parts of the screen" [continuous run 35]
+
+* `agentsim/dest_stable.py`: for each button, the "stable bits" are the 16x16 average-hash bits with the same value in >= 90%
+  of that button's warm-up destination screens. A click did not arrive when the screen after it disagrees with more than T of
+  those bits; T = 95th percentile, leave-one-session-out on warm-up. Buttons need >= 3 warm-up clicks and >= 8 stable bits.
+  Alarm: >= 2 misses in the last 6 actions. All settings fixed before the run.
+* `PYTHONPATH=.:agentsim python agentsim/dest_stable.py reports/agent-dest-stable "site2 hard dynamic=runs/agent_npz_s2hdrzf:runs/agent_raw_s2hdrzf" "site2 hard dynamic2=runs/agent_npz_s2hd2rzf:runs/agent_raw_s2hd2rzf" "B zoom r40=runs/agent_npz_brz40f:runs/agent_raw_brz40f" "B zoom r25=runs/agent_npz_brzf:runs/agent_raw_brzf" "B 512=runs/agent_npz_brf:runs/agent_raw_brf" "C=runs/agent_npz_crzf:runs/agent_raw_crzf" "E=runs/agent_npz_erzf:runs/agent_raw_erzf" "site2 hard=runs/agent_npz_s2hrzf:runs/agent_raw_s2hrzf"`
+
+| Hard 3 / false alarms per 100 steps | plain destination rule alone | stable-bits rule alone | three rules + plain | three rules + stable-bits |
+|---|---|---|---|---|
+| site2 hard dynamic (mild) | 88% / 0.03 | 65% / 0.03 | 90% / 0.22 | 75% / 0.22 |
+| site2 hard dynamic2 (harsh) | 62% / 0.19 | 57% / 0.25 | 78% / 0.81 | 78% / 0.89 |
+| B zoom r40 | 98% / 0.28 | 75% / 0.56 | 98% / 0.75 | 90% / 1.00 |
+| B zoom r25 | 97% / 0.19 | 75% / 0.83 | 97% / 0.69 | 95% / 1.33 |
+| B 512 | 97% / 0.42 | 70% / 0.03 | 100% / 1.19 | 90% / 0.83 |
+| C | 98% / 0.39 | 88% / 1.00 | 98% / 0.44 | 93% / 1.06 |
+| E | 100% / 0.83 | 40% / 0.14 | 100% / 1.86 | 83% / 1.22 |
+| site2 hard (static) | 98% / 0.36 | 97% / 0.19 | 98% / 0.61 | 97% / 0.44 |
+
+* 95% CIs (paired bootstrap, stable minus plain, alone): hard-case recall -37 to -10 points on mild dynamic, -14 to +3 on
+  harsh dynamic, -72 to -47 on E; the stable-bits rule is never better on hard cases. Full list in `reports/agent-dest-stable`.
+* Stable bits per button: 82–140 of 256 on average; threshold T 1–14 bits (plain rule: 1–42).
+* **What this means (NEGATIVE):** ignoring the parts of the screen that change makes the rule worse, even on the harsh site
+  it was meant for. My guess (UNVERIFIED): what stays the same between visits is mostly the header, menu and frame, and a wrong
+  page (e.g. bounce_back's previous page) shares those with the right one; the distinguishing content is exactly what got
+  thrown away. Also the harsh site shifts the whole page down by a random amount, so few content bits line up. Not retrying
+  this variant. Next: compare screens after the best vertical shift.
+* Reviewer: re-ran into a separate folder: identical JSON (cmp). `pytest` 19 passed. `runs/` 2.0 GB.
