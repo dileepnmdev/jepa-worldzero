@@ -22,12 +22,16 @@ Ordered: top item = next. Each run takes the top open item, then updates this li
 4. [~] **Repeat key results with a second recording seed.** Done for the per-button result (site B, seed 4, 2026-12-08). *Why: check
    that any future win holds on fresh data before trusting it.*
 
-5. [ ] **Why is the new site (site2) so easy? (next)** Run 28: three rules catch 97% of hard cases at 0 false alarms on
-   `site2`, far above sites B/C/E (70-83%). Before trusting it, look for a shortcut: per-rule recall per trap (`combo3.py` rows),
-   how the reader behaves when stuck there (repeats, page length, whether pages fit the window), and whether normal sessions
-   have fewer weak clicks. If the site is simply too easy, add harder parts (longer pages, more buttons per page, a live feed).
+5. [ ] **Harder tasks on site2 (next).** Run 29: site2 is easy mainly because each page has one obvious button, so a
+   stuck agent (and bounce_back) produces the same click again and again. Add a multi-field step before each primary button
+   (e.g. search needs a filter + a date; settings needs two fields; export needs a format choice) as `?hard=1`, re-record
+   (`s2hrzf`), and re-run `check_stuck_detector.py`. *Why: tells whether the 97% survives realistic multi-step pages.*
 
 ## Done
+
+* [x] Why site2 is easy (2026-12-10): `agentsim/why_easy.py`, `reports/agent-why-easy`. No screen shortcut (stuck screens
+  unchanged 35% vs 34% on B); the difference is the repetition rule (bounce_back 95% vs 50% on B) and per-button on spinner/toast
+  (95% vs 70-75%): single-button pages make stuck behaviour repetitive.
 
 * [x] Second site structure (2026-12-10): `agentsim/site2/` (search + open document + save; settings with select + save;
   dashboard with tabs + export), `record.js --site site2`, `runs/agent_*_s2rzf`, `reports/agent-site2`,

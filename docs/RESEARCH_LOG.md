@@ -918,3 +918,35 @@ Newest entries at the bottom. Each entry: date/time (UTC), step, what was done, 
   offline version exactly (0 differing alarm steps; warm-up choice identical).
 * Reviewer: re-ran both scripts into a separate folder: identical JSON (cmp). `check_site.js` passes. `pytest` 18 passed.
 * **Next: why is site2 so easy (look for a shortcut).**
+
+## 2026-12-10 10:50 UTC: backlog item "why is site2 so easy?" [continuous run 29]
+
+* `agentsim/why_easy.py`: from logs and frames, for stuck steps and normal steps of four reader recordings (all 125% zoom,
+  retry 0.4, fixed labels). Command:
+  `PYTHONPATH=.:agentsim python agentsim/why_easy.py reports/agent-why-easy "site2=runs/agent_npz_s2rzf:runs/agent_raw_s2rzf" "site B=runs/agent_npz_brz40f:runs/agent_raw_brz40f" "site C=runs/agent_npz_crzf:runs/agent_raw_crzf" "site E=runs/agent_npz_erzf:runs/agent_raw_erzf"`
+
+| Measure | site2 | B | C | E |
+|---|---|---|---|---|
+| Stuck steps with screen unchanged | 35% | 34% | 19% | 47% |
+| Stuck scroll steps with screen unchanged | 49% | 26% | 15% | 78% |
+| Stuck steps repeating the previous action exactly | 18% | 18% | 17% | 17% |
+| Different buttons clicked per stuck stretch | 2.3 | 2.7 | 2.6 | 2.6 |
+| Normal steps with screen unchanged | 6% | 8% | 3% | 12% |
+
+* Per-trap recall (from `reports/agent-site2-combo3` and `reports/agent-standard-combo3`, site B = brz40f):
+
+| Trap | site2: per-button + hash / repetition / three | B: per-button + hash / repetition / three |
+|---|---|---|
+| bounce_back | 40% / 95% / 95% | 15% / 50% / 55% |
+| infinite_spinner | 95% / 85% / 95% | 75% / 65% / 85% |
+| silent_fail_toast | 95% / 80% / 95% | 70% / 65% / 75% |
+
+* **Reading:** there is no screen-level shortcut: stuck screens on site2 look "unchanged" about as often as on B (35% vs 34%).
+  The gap comes from task structure. Each site2 page has one obvious next button and no fields to refill after a reset, so
+  a stuck agent keeps pressing the same few buttons (2.3 different ones per stuck stretch vs 2.6–2.7). bounce_back in particular
+  becomes "Save, Save, Save", which the repetition rule catches 95% of the time (vs 50% on B, where the wizard reset makes the
+  agent retype fields in between). Per-button also does better on spinner/toast traps, probably because site2's primary
+  buttons cause large, consistent changes when they work (UNVERIFIED: typical effects not compared in this run).
+  So the 97% is real for this kind of simple page but should not be read as "the detector generalises": it reflects simpler
+  tasks. Next: give site2 multi-field steps and re-test.
+* Reviewer: re-ran into a separate folder: identical JSON (cmp). `pytest` 18 passed.
