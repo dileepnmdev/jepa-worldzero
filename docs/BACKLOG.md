@@ -22,13 +22,22 @@ Ordered: top item = next. Each run takes the top open item, then updates this li
 4. [~] **Repeat key results with a second recording seed.** Done for the per-button result (site B, seed 4, 2026-12-08). *Why: check
    that any future win holds on fresh data before trusting it.*
 
-5. [ ] **Harsher changing content (next).** Run 32's dynamic mode is mild (banner text, a notice up to 80 px, shuffled results, numbers).
-   Try stronger changes (rotating hero images, long random lists, ads of random size) and see where the destination rule breaks.
-6. [ ] **Cut the destination rule's extra false alarms.** It adds +0.2 to +0.8 false alarms per 100 steps on static sites
+5. [ ] **A destination rule that ignores changing parts of the screen (next).** Run 34 broke the hash-based destination
+   rule with heavy changing content (threshold 42 bits, bounce_back 15%). Try remembering destinations by what stays the
+   same: e.g. hash only patches that are stable across warm-up visits to the same destination, or compare page structure
+   (button and field positions) instead of pixels. Set everything on warm-up; score on `s2hdrzf` and `s2hd2rzf` and the 6
+   static recordings. This is exactly where a learned world model (JEPA) should beat hand rules, so keep the numbers as its
+   target.
+7. [ ] **Cut the destination rule's extra false alarms.** It adds +0.2 to +0.8 false alarms per 100 steps on static sites
    (C 0.06 -> 0.44, E 1.08 -> 1.86). Look at which normal clicks it flags (`check_dest_online.py` masks) and try a fix set on
    warm-up only (e.g. need 2 misses on the same button, or more warm-up sessions).
 
 ## Done
+
+* [x] Harsher changing content (2026-12-10): site2 `?dynamic=2` (random coloured hero 60-200 px, 0-8 activity lines,
+  ad box of random size/side over the page), `runs/agent_*_s2hd2rzf`, `reports/agent-dest-rule-dynamic2`,
+  `reports/agent-dest-online-dynamic2`, `reports/agent-site2-dynamic2`. Destination rule alone 62% hard (bounce_back 15%),
+  T 42 bits; three rules 72% / 0.64 FA; both 78% / 0.81.
 
 * [x] Destination rule in the packaged detector (2026-12-10): `StuckDetector(destination=True)`, unit test,
   `agentsim/check_dest_online.py`, `reports/agent-dest-online`. Matches `dest_rule.py` on 7 recordings (same destinations and T,

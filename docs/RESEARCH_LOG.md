@@ -1059,3 +1059,33 @@ Newest entries at the bottom. Each entry: date/time (UTC), step, what was done, 
   alarms on the static sites (up to +0.8 per 100 steps on E). It stays off by default; the false-alarm cost is a new backlog item.
 * Reviewer: re-ran the check into a separate folder: identical JSON (cmp). `runs/` 1.8 GB.
 * **Next: harsher changing content.**
+
+## 2026-12-10 20:50 UTC: backlog item "harsher changing content" [continuous run 34]
+
+* `agentsim/site2`: `?dynamic=2` = level 1 plus, on every page load, a coloured "hero" picture of random colours and height
+  (60–200 px) at the top, a "recent activity" list of 0–8 random lines at the bottom, and an ad box of random size, colour and
+  side floating over the page (it does not take clicks). Checked by eye on two screenshots. `record.js --dynamic 2`.
+* Recording: `node agentsim/record.js --out runs/agent_raw_s2hd2rzf --clean 120 --trap 120 --steps 40 --workers 6 --seed 46 --style reader --retry 0.4 --label-reload 1 --look 1 --zoom 1.25 --site site2 --hard 1 --dynamic 2`,
+  then `to_npz.py`; PNGs deleted. 0 unlabelled trap sessions.
+* Scores: `PYTHONPATH=.:agentsim python agentsim/dest_rule.py reports/agent-dest-rule-dynamic2 "site2 hard dynamic=runs/agent_npz_s2hdrzf:runs/agent_raw_s2hdrzf" "site2 hard dynamic2=runs/agent_npz_s2hd2rzf:runs/agent_raw_s2hd2rzf"`,
+  `PYTHONPATH=.:agentsim python agentsim/check_dest_online.py reports/agent-dest-online-dynamic2 "site2 hard dynamic2=runs/agent_npz_s2hd2rzf:runs/agent_raw_s2hd2rzf"`,
+  `PYTHONPATH=.:agentsim python agentsim/check_stuck_detector.py reports/agent-site2-dynamic2 "site2 hard dynamic2=runs/agent_npz_s2hd2rzf:runs/agent_raw_s2hd2rzf"`
+
+| Hard 3 / false alarms per 100 steps (bounce_back) | mild changes (run 32) | harsh changes (this run) |
+|---|---|---|
+| Destination threshold T (from warm-up) | 20 bits | 42 bits |
+| Three rules (= packaged detector) | 67% / 0.19 (15%) | 72% / 0.64 (25%) |
+| Destination rule alone | 88% / 0.03 (75%) | 62% / 0.19 (15%) |
+| Three rules + destination | 90% / 0.22 (75%) | 78% / 0.81 (40%) |
+
+* 95% CI of the gain from adding the destination rule on the harsh site: +2 to +13 points of hard cases, false alarms +0.06
+  to +0.31 per 100 steps (run 32: +14 to +34, +0.00 to +0.08).
+* Packaged detector: automatic mode chose "all"; online = offline (0 online alarm steps not flagged offline) for both the
+  three rules and `destination=True`.
+* **What this means:** with heavy changing content (pictures, ads, lists of random length), "remember which screen a button
+  leads to" mostly stops working: normal destinations differ so much that the rule's own threshold rises to 42 of 256 bits,
+  and it misses most bounce_backs. The three older rules also get more false alarms (0.19 → 0.64). Pixel-hash memory is the
+  weak point; the next step is to remember only what stays the same about a destination. This is the case a learned world
+  model should handle. Caveat (UNVERIFIED): my ad boxes cover content, which is harsher than most real sites.
+* Reviewer: re-ran `dest_rule.py` into a separate folder: identical JSON (cmp). `pytest` 19 passed. `runs/` 2.0 GB.
+* **Next: a destination rule that ignores changing parts of the screen.**
