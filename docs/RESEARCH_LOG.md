@@ -888,3 +888,33 @@ Newest entries at the bottom. Each entry: date/time (UTC), step, what was done, 
   confirmation: lower false alarms and +5 points.
 * Reviewer: re-ran into a separate folder: identical JSON (cmp).
 * **Next: a practice website with different page structure and tasks (backlog).**
+
+## 2026-12-10 08:50 UTC: backlog item "a website with different page structure" [continuous run 28]
+
+* New practice site `agentsim/site2/` ("Team Portal"): different pages and tasks from all earlier sites. (1) Search documents:
+  type a query, click Search (primary), open one of three results, click "Save to my list" (primary). (2) Notification
+  settings: pick a frequency, click "Save settings" (primary). (3) Monthly report: open a tab, click "Export report" (primary).
+  Done page with "Back to portal". Same `app.js` (copied), so the six traps, look-alikes and popups behave as before.
+  (`wrong_page` would point to pages that do not exist here; it is not used.)
+* Recorder: `--site site2` serves that folder and gives the reader agent site-specific goal words (find / settings / export) and
+  button words (search / open / save / export / back to); on site2 it clicks the last matching button on the page (results
+  and Export appear after an earlier click), or a random "Open" result. Site 1 behaviour is unchanged; `check_site.js` passes.
+* Recording: `node agentsim/record.js --out runs/agent_raw_s2rzf --clean 120 --trap 120 --steps 40 --workers 6 --seed 41 --style reader --retry 0.4 --label-reload 1 --look 1 --zoom 1.25 --site site2`,
+  then `to_npz.py`; PNGs deleted. 0 unlabelled trap sessions.
+* Scores: `PYTHONPATH=.:agentsim python agentsim/check_stuck_detector.py reports/agent-site2 "site2 reader zoom r40=runs/agent_npz_s2rzf:runs/agent_raw_s2rzf"`
+  and `PYTHONPATH=.:agentsim python agentsim/combo3.py reports/agent-site2-combo3 "site2 reader zoom r40=runs/agent_npz_s2rzf:runs/agent_raw_s2rzf"`
+
+| site2, reader, zoom | Hard 3 | All | False alarms /100 steps |
+|---|---|---|---|
+| Per-button + screen-hash | 78% | | 0.00 |
+| Action repetition | 85% | | 0.00 |
+| Three rules (offline) | 97% | 98% | 0.00 |
+| Packaged `StuckDetector`, automatic mode (chose "all") | 97% | 98% | 0.00 |
+
+* **What this means, with care:** on a site with different pages and tasks, the packaged detector catches 97% of hard stuck
+  cases with no false alarms, much better than on sites B/C/E (70–83%). That is suspicious rather than reassuring: I built
+  this site and its agent rules in one run, the pages are short, and each page has few buttons, which may make stuck behaviour
+  easy to spot. Not trusted until the next run looks for a shortcut (UNVERIFIED). The online detector again matches the
+  offline version exactly (0 differing alarm steps; warm-up choice identical).
+* Reviewer: re-ran both scripts into a separate folder: identical JSON (cmp). `check_site.js` passes. `pytest` 18 passed.
+* **Next: why is site2 so easy (look for a shortcut).**

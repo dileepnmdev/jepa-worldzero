@@ -1,0 +1,113 @@
+{
+ "rows": {
+  "site2 reader zoom r40: per-button + screen-hash": {
+   "recall": {
+    "dead_button": 1.0,
+    "blocking_modal": 1.0,
+    "infinite_spinner": 0.95,
+    "silent_fail_toast": 0.95,
+    "bounce_back": 0.4,
+    "busy_but_stuck": 1.0
+   },
+   "recall_all": 0.8833333333333333,
+   "recall_hard": 0.7833333333333333,
+   "precision": 0.9739130434782609,
+   "false_alarms_per_100_steps": 0.0,
+   "median_delay_steps": 1.0
+  },
+  "site2 reader zoom r40: action repetition (k 3, W 4)": {
+   "recall": {
+    "dead_button": 0.85,
+    "blocking_modal": 0.95,
+    "infinite_spinner": 0.85,
+    "silent_fail_toast": 0.8,
+    "bounce_back": 0.95,
+    "busy_but_stuck": 0.8
+   },
+   "recall_all": 0.8666666666666667,
+   "recall_hard": 0.85,
+   "precision": 0.9924812030075187,
+   "false_alarms_per_100_steps": 0.0,
+   "median_delay_steps": 3.0
+  },
+  "site2 reader zoom r40: all three (repetition k 3, W 4)": {
+   "recall": {
+    "dead_button": 1.0,
+    "blocking_modal": 1.0,
+    "infinite_spinner": 0.95,
+    "silent_fail_toast": 0.95,
+    "bounce_back": 0.95,
+    "busy_but_stuck": 1.0
+   },
+   "recall_all": 0.975,
+   "recall_hard": 0.9666666666666667,
+   "precision": 0.9696969696969697,
+   "false_alarms_per_100_steps": 0.0,
+   "median_delay_steps": 1.0
+  },
+  "site2 reader zoom r40: all three (repetition k 4, W 5)": {
+   "recall": {
+    "dead_button": 1.0,
+    "blocking_modal": 1.0,
+    "infinite_spinner": 0.95,
+    "silent_fail_toast": 0.95,
+    "bounce_back": 0.85,
+    "busy_but_stuck": 1.0
+   },
+   "recall_all": 0.9583333333333334,
+   "recall_hard": 0.9333333333333332,
+   "precision": 0.9769230769230769,
+   "false_alarms_per_100_steps": 0.0,
+   "median_delay_steps": 1.0
+  }
+ },
+ "summary": {
+  "site2 reader zoom r40": {
+   "per-button + screen-hash": [
+    78,
+    0.0
+   ],
+   "action repetition (k 3, W 4)": [
+    85,
+    0.0
+   ],
+   "all three (repetition k 3, W 4)": [
+    97,
+    0.0
+   ],
+   "all three (repetition k 4, W 5)": [
+    93,
+    0.0
+   ],
+   "unlabelled trap sessions left out": 0
+  }
+ },
+ "ci95": {
+  "site2 reader zoom r40": {
+   "recall_hard_a": [
+    0.6727272727272727,
+    0.8814053672316381
+   ],
+   "recall_hard_b": [
+    0.9166666666666666,
+    1.0
+   ],
+   "diff_hard": [
+    0.09259259259259256,
+    0.2857142857142857
+   ],
+   "fa_a": [
+    0.0,
+    0.0
+   ],
+   "fa_b": [
+    0.0,
+    0.0
+   ],
+   "diff_fa": [
+    0.0,
+    0.0
+   ]
+  }
+ }
+}

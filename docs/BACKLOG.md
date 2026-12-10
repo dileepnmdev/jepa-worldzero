@@ -22,12 +22,16 @@ Ordered: top item = next. Each run takes the top open item, then updates this li
 4. [~] **Repeat key results with a second recording seed.** Done for the per-button result (site B, seed 4, 2026-12-08). *Why: check
    that any future win holds on fresh data before trusting it.*
 
-5. [ ] **A third website structure (next).** All sites so far share the same pages and buttons (only the look differs).
-   Build one practice site with different pages and tasks (e.g. a search-and-filter page, a settings page with toggles, a
-   multi-tab dashboard), add the six traps, record the reader agent with fixed labels at 125% zoom, and run the packaged
-   `StuckDetector` (automatic mode) on it. *Why: the strongest test of whether the simple detector generalises.*
+5. [ ] **Why is the new site (site2) so easy? (next)** Run 28: three rules catch 97% of hard cases at 0 false alarms on
+   `site2`, far above sites B/C/E (70-83%). Before trusting it, look for a shortcut: per-rule recall per trap (`combo3.py` rows),
+   how the reader behaves when stuck there (repeats, page length, whether pages fit the window), and whether normal sessions
+   have fewer weak clicks. If the site is simply too easy, add harder parts (longer pages, more buttons per page, a live feed).
 
 ## Done
+
+* [x] Second site structure (2026-12-10): `agentsim/site2/` (search + open document + save; settings with select + save;
+  dashboard with tabs + export), `record.js --site site2`, `runs/agent_*_s2rzf`, `reports/agent-site2`,
+  `reports/agent-site2-combo3`. Packaged detector: 97% of hard cases, 0.00 false alarms (suspiciously easy, see open item).
 
 * [x] Automatic effect mode in the packaged detector (2026-12-10): `stuck_detector.py` (`StuckDetector(mode=None)` picks
   all/masked/new in `warm_up`), 2 new tests, `check_stuck_detector.py` on 5 recordings: identical to `pick_mode.py`'s

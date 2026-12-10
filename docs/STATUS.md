@@ -1,19 +1,17 @@
 # Status (plain English)
 
-*Updated by every research run. Last update: 2026-12-10 ~07:40 UTC (continuous run 27).*
+*Updated by every research run. Last update: 2026-12-10 ~10:00 UTC (continuous run 28).*
 
 **Summary of everything so far:** `docs/AGENT_STUCK_RESULTS.md`.
 
-**This run:** built last run's self-tuning into the packaged stuck detector
-(`agentsim/stuck_detector.py`). Given about 30 normal sessions from a website, it now picks for
-itself how to judge whether a click did anything.
-- It matches the research version exactly on 5 test sets.
-- On one new set, false alarms dropped from 0.50 to 0.06 per 100 steps while catches went up
-  from 70% to 75% of hard stuck cases.
-- 18 automated tests pass.
+**This run:** built a second practice website with completely different pages and tasks:
+searching documents, changing settings, and exporting a report from a dashboard. It has the
+same six kinds of traps. Then I ran the packaged stuck detector on it.
+- It caught **97%** of the hard stuck cases with **no false alarms**.
 
-**Next:** a practice website with genuinely different pages and tasks, to see whether the
-detector still works when more than the look changes.
+That's far better than on the other sites (70–83%), which makes me suspicious rather than happy.
+The new site may simply be too easy (short pages, few buttons). The next run looks for a
+shortcut before I trust this number.
 
 **Overall picture:** simple rules are still the best detectors in our tests. Our AI world model
 doesn't beat them yet, and the test that could change that (a pretrained model) is blocked.
