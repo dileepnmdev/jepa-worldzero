@@ -22,10 +22,17 @@ Ordered: top item = next. Each run takes the top open item, then updates this li
 4. [~] **Repeat key results with a second recording seed.** Done for the per-button result (site B, seed 4, 2026-12-08). *Why: check
    that any future win holds on fresh data before trusting it.*
 
-5. [ ] **Why do false alarms differ so much between sites? (next)** Per-button + screen-hash: 0.06 per 100 steps on site C vs 1.08 on E
-   (run 22). Use `false_alarms.py`-style listing on `erzf` normal sessions.
+5. [ ] **Ignore always-moving screen areas (next).** Run 24: on site C a full-height animated banner changes every step, so
+   every click looks effective and the per-button rule never fires (0.2% of normal clicks look weak vs 7-8% on B and E). Test
+   the per-button rule with the "new" effect mode (ignore patches that were already changing the step before; exists in
+   `effect_rule.py`) and with a mask of patches that change in most warm-up steps, on brz40f, crzf, erzf; settings fixed in
+   advance, compare hard recall and false alarms per site. *Why: real sites have animations, ads, videos.*
 
 ## Done
+
+* [x] Why false alarms differ by site (2026-12-10): `agentsim/sites_fa.py`, `reports/agent-sites-fa`. Almost all false alarms
+  come from the per-button rule; their rate follows how often a normal click looks weak (C 0.2%, B 7.0%, E 8.4%). Site C's
+  animated banner makes every click look effective; site E has buttons with small typical effects (`#next1` 11% of the screen).
 
 * [x] Packaged detector (2026-12-09): `agentsim/stuck_detector.py` (online, step by step), `tests/test_stuck_detector.py`,
   `agentsim/check_stuck_detector.py`, `reports/agent-stuck-detector`. Same recall and false alarms as the offline three-rule

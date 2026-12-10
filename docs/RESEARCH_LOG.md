@@ -792,3 +792,32 @@ Newest entries at the bottom. Each entry: date/time (UTC), step, what was done, 
   JSON since it varies).
 * Reviewer: re-ran into a separate folder: identical JSON (cmp). `pytest` 16 passed (10 old + 6 new).
 * **Next: why false alarms differ between sites (C 0.06 vs E 1.08).**
+
+## 2026-12-10 00:50 UTC: backlog item "why do false alarms differ between sites?" [continuous run 24]
+
+* `agentsim/sites_fa.py`: for each reader recording (warm-up = first 30 normal sessions, test = other 90), false alarms per rule on
+  its own (screen-hash; per-button and not screen-hash; repetition and neither of the others) with cause labels and pages
+  (`false_alarms.py`); how lively the site is; per-button typical effects; share of normal clicks that the per-button rule sees as
+  weak. Command:
+  `PYTHONPATH=.:agentsim python agentsim/sites_fa.py reports/agent-sites-fa "site B=runs/agent_npz_brz40f:runs/agent_raw_brz40f" "site C=runs/agent_npz_crzf:runs/agent_raw_crzf" "site E=runs/agent_npz_erzf:runs/agent_raw_erzf"`
+
+| Reader, 125% zoom, 90 normal sessions | B | C | E |
+|---|---|---|---|
+| Screen-hash false alarms | 1 | 2 | 5 |
+| Per-button-only false alarms | 17 | 0 | 34 |
+| Repetition-only false alarms | 0 | 0 | 0 |
+| Normal steps with screen unchanged (<= 2 bits) | 8% | 3% | 12% |
+| Normal steps changing < 5% of the screen | 11% | 1% | 17% |
+| Normal clicks that look weak to the per-button rule | 7.0% | 0.2% | 8.4% |
+
+* **Reading:** almost all false alarms of the three-rule detector come from the per-button rule, and their number follows the
+  share of normal clicks that change less than half of that button's usual amount. Site C has a full-height animated gradient
+  banner (`style_c.css`, `.banner`, 7 s loop) that changes many patches every step, so every click "has an effect": the
+  per-button rule is effectively switched off there (0 false alarms, but it also cannot catch dead clicks; C's hard-case recall
+  relies on the other rules). Site E is calm (a small blinking banner) and several of its buttons change little of the screen
+  (`#next1` 11%, `#next2` 13% of patches typically), so normal variation often falls below half of that. Per-button-only false
+  alarms on E are mostly on index/done/form pages, causes mostly "other" and typing.
+* Consequence: the pixel-based rules depend on the site's design (animation, button size). An "ignore areas that are always
+  moving" step is the obvious next test (backlog); a model that understands what changed should not need it.
+* Reviewer: re-ran into a separate folder: identical JSON (cmp). Checked the banner animation in the CSS. `pytest` 16 passed.
+* **Next: per-button rule that ignores always-moving areas.**
