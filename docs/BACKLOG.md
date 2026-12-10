@@ -22,13 +22,17 @@ Ordered: top item = next. Each run takes the top open item, then updates this li
 4. [~] **Repeat key results with a second recording seed.** Done for the per-button result (site B, seed 4, 2026-12-08). *Why: check
    that any future win holds on fresh data before trusting it.*
 
-5. [ ] **Ignore always-moving screen areas (next).** Run 24: on site C a full-height animated banner changes every step, so
-   every click looks effective and the per-button rule never fires (0.2% of normal clicks look weak vs 7-8% on B and E). Test
-   the per-button rule with the "new" effect mode (ignore patches that were already changing the step before; exists in
-   `effect_rule.py`) and with a mask of patches that change in most warm-up steps, on brz40f, crzf, erzf; settings fixed in
-   advance, compare hard recall and false alarms per site. *Why: real sites have animations, ads, videos.*
+5. [ ] **Pick the effect mode per site from normal sessions only (next).** Run 25: masking always-moving areas cuts false
+   alarms on B from 0.50 to 0.03 at the same recall, but raises them on C (0.06 -> 2.83) and E. Try choosing per site, using
+   only the 30 warm-up normal sessions (e.g. the mode with the fewest alarms on warm-up sessions, scored leave-one-out), and
+   test once on brz40f, crzf, erzf. Fair: a product only has normal sessions from a new site.
+6. [ ] **Update `docs/AGENT_STUCK_RESULTS.md` with runs 20-25** (bounce rule trade-off, standard test set, sites C/E, packaged
+   detector, site design effects).
 
 ## Done
+
+* [x] Ignore always-moving areas (2026-12-10): `agentsim/moving_areas.py`, `reports/agent-moving-areas`. No mode wins everywhere:
+  "masked" cuts B's false alarms 0.50 -> 0.03 at equal recall but raises C's to 2.83; "new" raises false alarms on all sites.
 
 * [x] Why false alarms differ by site (2026-12-10): `agentsim/sites_fa.py`, `reports/agent-sites-fa`. Almost all false alarms
   come from the per-button rule; their rate follows how often a normal click looks weak (C 0.2%, B 7.0%, E 8.4%). Site C's

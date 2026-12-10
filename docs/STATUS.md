@@ -1,22 +1,24 @@
 # Status (plain English)
 
-*Updated by every research run. Last update: 2026-12-10 ~01:30 UTC (continuous run 24).*
+*Updated by every research run. Last update: 2026-12-10 ~03:30 UTC (continuous run 25).*
 
 **Summary of everything so far:** `docs/AGENT_STUCK_RESULTS.md`.
 
-**This run:** found out why false alarms vary so much between our practice websites. Almost all
-of them come from the "button did nothing" rule, and it depends on the site's design:
-- **A site with a big moving banner** (site C): something on screen always changes, so every
-  click looks like it worked. The rule never raises false alarms there, but it also can't catch
-  a dead button.
-- **A calm site with small buttons** (site E): many normal clicks change only a little of the
-  screen, so the rule often thinks a click failed.
+**This run:** tried two ways to make the "button did nothing" rule ignore parts of the screen
+that are always moving.
+- **Ignoring always-moving areas:** on one website false alarms almost vanished (0.50 → 0.03 per
+  100 steps) with the same catch rate. On the other two, false alarms went up 2–40 times.
+- **The other way** raised false alarms everywhere.
 
-**Next run:** try making the rule ignore parts of the screen that are always moving.
+So nothing wins on every site. The default stays as it was, and next I'll test choosing the
+method per website using only normal sessions.
 
-**Overall picture:** simple rules are still the best detectors in our tests, but they depend a
-lot on how a website looks. Our AI world model doesn't beat them yet, and the test that could
-change that (a pretrained model) is blocked.
+**Correction:** last run I said that on the site with the moving banner the rule can't catch
+dead buttons. That was a guess I hadn't checked, and it's wrong: it still catches 85% of them.
+
+**Overall picture:** simple rules are still the best detectors in our tests, but they depend on
+how a website looks. Our AI world model doesn't beat them yet, and the test that could change
+that (a pretrained model) is blocked.
 
 **Needs you (one of these):**
 1. **Allow downloads from huggingface.co for this cloud environment.** It's a single approval:

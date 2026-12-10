@@ -821,3 +821,26 @@ Newest entries at the bottom. Each entry: date/time (UTC), step, what was done, 
   moving" step is the obvious next test (backlog); a model that understands what changed should not need it.
 * Reviewer: re-ran into a separate folder: identical JSON (cmp). Checked the banner animation in the CSS. `pytest` 16 passed.
 * **Next: per-button rule that ignores always-moving areas.**
+
+## 2026-12-10 02:50 UTC: backlog item "per-button rule ignoring always-moving areas" [continuous run 25]
+
+* `agentsim/moving_areas.py`: click effect measured three ways: "all" (as before), "new" (patches that also changed the step
+  before do not count), "masked" (patches changing in > 50% of warm-up steps are left out: B 30, C 29, E 13 of 64 patches).
+  Per-button rule (0.5 / 2 of 5) alone and inside the three-rule detector; all settings fixed in advance. Command:
+  `PYTHONPATH=.:agentsim python agentsim/moving_areas.py reports/agent-moving-areas "B=runs/agent_npz_brz40f:runs/agent_raw_brz40f" "C=runs/agent_npz_crzf:runs/agent_raw_crzf" "E=runs/agent_npz_erzf:runs/agent_raw_erzf"`
+
+| Three rules, hard 3 / false alarms per 100 steps | all | new | masked |
+|---|---|---|---|
+| Site B (reader, zoom) | 77% / 0.50 | 83% / 1.42 | 77% / 0.03 |
+| Site C | 77% / 0.06 | 90% / 2.64 | 85% / 2.83 |
+| Site E | 78% / 1.08 | 78% / 2.25 | 90% / 2.31 |
+
+* **What this means:** no way of measuring the effect wins on every site. "Masked" is a clear win on B (false alarms 0.50 → 0.03,
+  same recall), but on C and E it raises false alarms to ~2.3–2.8 (with more catches). "New" raises false alarms everywhere.
+  Keep "all" as the default; choosing the mode per site from normal sessions only is the next test.
+* **Correction to run 24:** I wrote that on site C the per-button rule "cannot catch dead clicks". That was an inference I did not
+  check, and it is wrong: per-button ("all") alone on C catches 85% of dead_button and 70% of hard cases at 0.00 false alarms
+  (this run's table). The animated banner makes normal clicks look effective, but a dead click on C still changes less than half
+  of the button's usual amount. Run 24's log entry and status are otherwise unchanged; this entry corrects them.
+* Reviewer: re-ran into a separate folder: identical JSON (cmp). `pytest` 16 passed.
+* **Next: choose the effect mode per site from normal sessions only.**
