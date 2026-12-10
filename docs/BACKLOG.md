@@ -22,12 +22,17 @@ Ordered: top item = next. Each run takes the top open item, then updates this li
 4. [~] **Repeat key results with a second recording seed.** Done for the per-button result (site B, seed 4, 2026-12-08). *Why: check
    that any future win holds on fresh data before trusting it.*
 
-5. [ ] **Harder tasks on site2 (next).** Run 29: site2 is easy mainly because each page has one obvious button, so a
-   stuck agent (and bounce_back) produces the same click again and again. Add a multi-field step before each primary button
-   (e.g. search needs a filter + a date; settings needs two fields; export needs a format choice) as `?hard=1`, re-record
-   (`s2hrzf`), and re-run `check_stuck_detector.py`. *Why: tells whether the 97% survives realistic multi-step pages.*
+5. [ ] **"Where should this button lead?" rule (next).** A small learned transition rule (closest thing to a world model
+   without a pretrained encoder): from warm-up normal sessions, store for each button the screens it usually leads to (hashes);
+   after a click, flag it when the new screen matches the screen from before the click/task instead of an expected
+   destination. Target: bounce_back, still 30-55% on B and site2-hard. Settings fixed in advance, chosen on scripted site A if
+   any are needed; test on brz40f, brzf, s2hrzf, crzf, erzf in the three-rule detector.
 
 ## Done
+
+* [x] Harder tasks on site2 (2026-12-10): `site2 ?hard=1` / `record.js --hard 1`, `runs/agent_*_s2hrzf`,
+  `reports/agent-site2-hard`, `reports/agent-site2-hard-combo3`, `reports/agent-why-easy-hard`. Packaged detector 97% -> 72% of
+  hard cases, false alarms 0.00 -> 0.25; bounce_back 95% -> 30%. Confirms run 29's explanation.
 
 * [x] Why site2 is easy (2026-12-10): `agentsim/why_easy.py`, `reports/agent-why-easy`. No screen shortcut (stuck screens
   unchanged 35% vs 34% on B); the difference is the repetition rule (bounce_back 95% vs 50% on B) and per-button on spinner/toast

@@ -1,0 +1,113 @@
+{
+ "rows": {
+  "site2 hard reader zoom r40: per-button + screen-hash": {
+   "recall": {
+    "dead_button": 0.8,
+    "blocking_modal": 1.0,
+    "infinite_spinner": 0.85,
+    "silent_fail_toast": 0.8,
+    "bounce_back": 0.3,
+    "busy_but_stuck": 1.0
+   },
+   "recall_all": 0.7916666666666666,
+   "recall_hard": 0.7000000000000001,
+   "precision": 0.9411764705882353,
+   "false_alarms_per_100_steps": 0.2222222222222222,
+   "median_delay_steps": 1.0
+  },
+  "site2 hard reader zoom r40: action repetition (k 3, W 4)": {
+   "recall": {
+    "dead_button": 0.75,
+    "blocking_modal": 0.85,
+    "infinite_spinner": 0.8,
+    "silent_fail_toast": 0.65,
+    "bounce_back": 0.25,
+    "busy_but_stuck": 0.85
+   },
+   "recall_all": 0.6916666666666667,
+   "recall_hard": 0.5833333333333334,
+   "precision": 1.0,
+   "false_alarms_per_100_steps": 0.05555555555555555,
+   "median_delay_steps": 3.0
+  },
+  "site2 hard reader zoom r40: all three (repetition k 3, W 4)": {
+   "recall": {
+    "dead_button": 0.8,
+    "blocking_modal": 1.0,
+    "infinite_spinner": 0.9,
+    "silent_fail_toast": 0.85,
+    "bounce_back": 0.3,
+    "busy_but_stuck": 1.0
+   },
+   "recall_all": 0.8083333333333333,
+   "recall_hard": 0.7166666666666667,
+   "precision": 0.9428571428571428,
+   "false_alarms_per_100_steps": 0.25,
+   "median_delay_steps": 1.0
+  },
+  "site2 hard reader zoom r40: all three (repetition k 4, W 5)": {
+   "recall": {
+    "dead_button": 0.8,
+    "blocking_modal": 1.0,
+    "infinite_spinner": 0.9,
+    "silent_fail_toast": 0.85,
+    "bounce_back": 0.3,
+    "busy_but_stuck": 1.0
+   },
+   "recall_all": 0.8083333333333333,
+   "recall_hard": 0.7166666666666667,
+   "precision": 0.9423076923076923,
+   "false_alarms_per_100_steps": 0.2222222222222222,
+   "median_delay_steps": 1.0
+  }
+ },
+ "summary": {
+  "site2 hard reader zoom r40": {
+   "per-button + screen-hash": [
+    70,
+    0.22
+   ],
+   "action repetition (k 3, W 4)": [
+    58,
+    0.06
+   ],
+   "all three (repetition k 3, W 4)": [
+    72,
+    0.25
+   ],
+   "all three (repetition k 4, W 5)": [
+    72,
+    0.22
+   ],
+   "unlabelled trap sessions left out": 0
+  }
+ },
+ "ci95": {
+  "site2 hard reader zoom r40": {
+   "recall_hard_a": [
+    0.5806027164685909,
+    0.8070175438596491
+   ],
+   "recall_hard_b": [
+    0.5970089070775156,
+    0.8214573732718892
+   ],
+   "diff_hard": [
+    0.0,
+    0.05357142857142849
+   ],
+   "fa_a": [
+    0.08333333333333333,
+    0.3888888888888889
+   ],
+   "fa_b": [
+    0.1111111111111111,
+    0.4166666666666667
+   ],
+   "diff_fa": [
+    0.0,
+    0.08333333333333337
+   ]
+  }
+ }
+}

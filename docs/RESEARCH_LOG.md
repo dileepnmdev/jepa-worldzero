@@ -950,3 +950,28 @@ Newest entries at the bottom. Each entry: date/time (UTC), step, what was done, 
   So the 97% is real for this kind of simple page but should not be read as "the detector generalises": it reflects simpler
   tasks. Next: give site2 multi-field steps and re-test.
 * Reviewer: re-ran into a separate folder: identical JSON (cmp). `pytest` 18 passed.
+
+## 2026-12-10 12:50 UTC: backlog item "harder tasks on site2" [continuous run 30]
+
+* `agentsim/site2`: `?hard=1` (kept for the session) shows extra fields before each primary button: search adds an owner field
+  and a date range; the document page adds a note and a folder; settings add an email and quiet hours; export adds a format and
+  a recipient. `record.js --hard 1` passes it on; `meta.json` records `site` and `hard`. `check_site.js` (site 1) still passes.
+* Recording: `node agentsim/record.js --out runs/agent_raw_s2hrzf --clean 120 --trap 120 --steps 40 --workers 6 --seed 43 --style reader --retry 0.4 --label-reload 1 --look 1 --zoom 1.25 --site site2 --hard 1`,
+  then `to_npz.py`; PNGs deleted. 0 unlabelled trap sessions.
+* Scores: `PYTHONPATH=.:agentsim python agentsim/check_stuck_detector.py reports/agent-site2-hard "site2 hard reader zoom r40=runs/agent_npz_s2hrzf:runs/agent_raw_s2hrzf"`,
+  `PYTHONPATH=.:agentsim python agentsim/combo3.py reports/agent-site2-hard-combo3 "site2 hard reader zoom r40=runs/agent_npz_s2hrzf:runs/agent_raw_s2hrzf"`,
+  `PYTHONPATH=.:agentsim python agentsim/why_easy.py reports/agent-why-easy-hard "site2=runs/agent_npz_s2rzf:runs/agent_raw_s2rzf" "site2 hard=runs/agent_npz_s2hrzf:runs/agent_raw_s2hrzf" "site B=runs/agent_npz_brz40f:runs/agent_raw_brz40f"`
+
+| Packaged detector (automatic mode) | Hard 3 | All | bounce_back | False alarms /100 steps |
+|---|---|---|---|---|
+| site2 (run 28) | 97% | 98% | 95% | 0.00 |
+| site2 hard | 72% | 81% | 30% | 0.25 |
+| site B, same agent settings (run 21, three rules) | 77% | 85% | 55% | 0.50 |
+
+* Per rule on site2 hard (hard 3 / false alarms): per-button + screen-hash 70% / 0.22; repetition 58% / 0.06; three rules 72% / 0.25.
+* **What this means:** with fields to fill before each main button, the new site drops to the same level as the old ones
+  (72% vs 70–83%), and bounce_back becomes hard again (30%). This confirms run 29's explanation: the 97% came from single-button
+  pages that make a stuck agent repetitive, not from the detector generalising better. The online detector again matches the
+  offline one exactly. The remaining weak spot everywhere is bounce_back.
+* Reviewer: re-ran all three scripts into a separate folder: identical JSON (cmp). `pytest` 18 passed. `runs/` 1.7 GB.
+* **Next: a "where should this button lead?" rule aimed at bounce_back.**

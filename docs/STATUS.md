@@ -1,20 +1,20 @@
 # Status (plain English)
 
-*Updated by every research run. Last update: 2026-12-10 ~11:30 UTC (continuous run 29).*
+*Updated by every research run. Last update: 2026-12-10 ~14:00 UTC (continuous run 30).*
 
 **Summary of everything so far:** `docs/AGENT_STUCK_RESULTS.md`.
 
-**This run:** checked why the new practice website was so easy (97% of stuck cases caught, no
-false alarms). It wasn't a trick in the screenshots. The tasks are simpler: each page has one
-obvious button, so a stuck agent keeps pressing the same button, which the "same action
-repeated" rule catches easily. For example, when the page quietly resets, the old site catches
-55% and the new one 95%, because the agent no longer has to re-type anything.
+**This run:** made the new practice website harder, with several fields to fill before each main
+button. The stuck detector's score fell from 97% to **72%** of hard stuck cases, the same level
+as on the other sites, and false alarms rose slightly (0.25 per 100 steps). That confirms the
+earlier 97% came from the site being too simple.
 
-So the 97% holds for simple pages but doesn't prove the detector works everywhere. Next I'll
-give the new site harder pages with several fields to fill and test again.
+**Where things stand:** the packaged simple detector catches about **70–85%** of hard stuck
+cases across 4 practice websites, with few false alarms. Its weak spot everywhere is the trap
+where the page quietly resets (30–55% caught).
 
-**Overall picture:** simple rules are still the best detectors in our tests. Our AI world model
-doesn't beat them yet, and the test that could change that (a pretrained model) is blocked.
+**Next run:** a small learned rule that knows where each button usually leads, so it can tell
+when a click sends the agent back instead of forward. It's a first step toward a world model.
 
 **Needs you (one of these):**
 1. **Allow downloads from huggingface.co for this cloud environment.** It's a single approval:
