@@ -1,20 +1,19 @@
 # Status (plain English)
 
-*Updated by every research run. Last update: 2026-12-10 ~15:40 UTC (continuous run 31).*
+*Updated by every research run. Last update: 2026-12-10 ~18:00 UTC (continuous run 32).*
 
 **Summary of everything so far:** `docs/AGENT_STUCK_RESULTS.md`.
 
-**This run:** tried a small learned rule that remembers, from normal sessions, which screen each
-button usually leads to. If a click doesn't lead to any of those screens, twice in a short time,
-it says "stuck".
-- **On its own** it caught **97–100%** of hard stuck cases on all 6 test sets, including the
-  page-reset trap the other rules miss. False alarms were about as low as before.
-- **It's a first, tiny version of the world-model idea:** knowing what should happen after an
-  action.
+**This run:** stress-tested last run's best rule ("remember which screen each button leads to")
+on a website whose content changes on every visit: different banner text, different search
+results and numbers, and a box that pushes the layout up or down.
+- **It still works, a bit weaker:** on its own it catches **88%** of hard stuck cases (was 98%)
+  with almost no false alarms.
+- **Together with the other three rules:** 90%, compared with 67% for those three rules alone.
 
-**But I don't trust it yet.** Our practice pages look exactly the same on every visit, and real
-websites don't. Next run makes pages change their content each time (different results,
-numbers, banners, layout) to see whether the rule survives.
+The changes I added are milder than on real websites, so harsher tests come later.
+
+**Next run:** add this rule to the packaged detector.
 
 **Needs you (one of these):**
 1. **Allow downloads from huggingface.co for this cloud environment.** It's a single approval:

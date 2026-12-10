@@ -1004,3 +1004,30 @@ Newest entries at the bottom. Each entry: date/time (UTC), step, what was done, 
   an exact "remembered destination" rule. That is the next test. UNVERIFIED on anything but these deterministic practice sites.
 * Reviewer: re-ran into a separate folder: identical JSON (cmp). Checked the code uses only warm-up normal sessions and the
   action log + frames (no labels, no trap names, no `ok`/`progressed` fields). `pytest` 18 passed.
+
+## 2026-12-10 16:50 UTC: backlog item "stress the destination rule with changing content" [continuous run 32]
+
+* `agentsim/site2`: `?dynamic=1` (kept for the session): on every page load a random banner text, a notice of random height
+  (0–80 px) at the top of the main box (shifts everything below), shuffled and renamed search results, random numbers in the
+  report table and text. Checked by eye on two screenshots of the same page. `record.js --dynamic 1` passes it on.
+* Recording: `node agentsim/record.js --out runs/agent_raw_s2hdrzf --clean 120 --trap 120 --steps 40 --workers 6 --seed 44 --style reader --retry 0.4 --label-reload 1 --look 1 --zoom 1.25 --site site2 --hard 1 --dynamic 1`,
+  then `to_npz.py`; PNGs deleted. 0 unlabelled trap sessions.
+* Scores: `PYTHONPATH=.:agentsim python agentsim/dest_rule.py reports/agent-dest-rule-dynamic "site2 hard=runs/agent_npz_s2hrzf:runs/agent_raw_s2hrzf" "site2 hard dynamic=runs/agent_npz_s2hdrzf:runs/agent_raw_s2hdrzf"`
+  and `PYTHONPATH=.:agentsim python agentsim/check_stuck_detector.py reports/agent-site2-dynamic "site2 hard dynamic=runs/agent_npz_s2hdrzf:runs/agent_raw_s2hdrzf"`
+
+| Hard 3 / false alarms per 100 steps (bounce_back) | site2 hard (static) | site2 hard + dynamic |
+|---|---|---|
+| Destination threshold T (from warm-up) | 3 bits | 20 bits |
+| Three rules (= packaged detector) | 72% / 0.25 (30%) | 67% / 0.19 (15%) |
+| Destination rule alone | 98% / 0.36 (95%) | 88% / 0.03 (75%) |
+| Three rules + destination | 98% / 0.61 (95%) | 90% / 0.22 (75%) |
+
+* 95% CI of the gain from adding the destination rule on the dynamic site: +14 to +34 points of hard cases, false alarms +0.00
+  to +0.08 per 100 steps.
+* **What this means:** with changing content, the threshold the rule sets for itself rises from 3 to 20 bits and it loses some
+  catches (bounce_back 95% → 75%), but it still adds +23 points of hard cases to the three rules at almost no extra false alarms.
+  So "remembering where a button leads" survives mild content changes. Caveat: my dynamic mode is mild compared with real sites
+  (no images, ads or big layout changes); harsher changes are in the backlog. The packaged detector again matched its offline
+  version exactly.
+* Reviewer: re-ran both scripts into a separate folder: identical JSON (cmp). `pytest` 18 passed. `runs/` 1.8 GB.
+* **Next: add the destination rule to the packaged detector.**

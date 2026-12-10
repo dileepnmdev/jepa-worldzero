@@ -22,14 +22,18 @@ Ordered: top item = next. Each run takes the top open item, then updates this li
 4. [~] **Repeat key results with a second recording seed.** Done for the per-button result (site B, seed 4, 2026-12-08). *Why: check
    that any future win holds on fresh data before trusting it.*
 
-5. [ ] **Stress the destination rule with changing content (next).** Run 31's rule relies on each button's result page
-   looking almost the same every time (per-site threshold 1-3 of 256 hash bits). Add `?dynamic=1` to site2: per page load,
-   random result titles and numbers, a random banner text, random order of results, a random-height notice above the main
-   content (shifts the layout). Re-record (`s2hdrzf`, hard + dynamic) and re-run `dest_rule.py` and `check_stuck_detector.py`.
-   *Why: real sites change content all the time; if the rule collapses, a model that understands "same page, new content" is
-   needed (the world-model case).*
+5. [ ] **Add the destination rule to the packaged detector (next).** `StuckDetector` option `destination=True`:
+   remember destinations and the per-site threshold in `warm_up`, flag clicks that did not arrive in `update` (reason "click
+   did not lead anywhere expected"); unit test; extend `check_stuck_detector.py` to compare with `dest_rule.py` on all reader
+   recordings including `s2hdrzf`.
+6. [ ] **Harsher changing content.** Run 32's dynamic mode is mild (banner text, a notice up to 80 px, shuffled results, numbers).
+   Try stronger changes (rotating hero images, long random lists, ads of random size) and see where the destination rule breaks.
 
 ## Done
+
+* [x] Destination rule with changing content (2026-12-10): site2 `?dynamic=1`, `record.js --dynamic 1`, `runs/agent_*_s2hdrzf`,
+  `reports/agent-dest-rule-dynamic`, `reports/agent-site2-dynamic`. Threshold 3 -> 20 bits; destination rule alone 98% -> 88% of
+  hard cases (bounce_back 95% -> 75%) at 0.03 false alarms; three rules + destination 90% / 0.22 vs three rules 67% / 0.19.
 
 * [x] Destination rule (2026-12-10): `agentsim/dest_rule.py`, `reports/agent-dest-rule`. Alone: 97-100% of hard cases
   (bounce_back 95-100%) at 0.19-0.83 false alarms on 6 recordings; added to the three rules: +8 to +39 points (CI), +0.1 to

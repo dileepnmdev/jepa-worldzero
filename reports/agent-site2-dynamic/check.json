@@ -1,0 +1,84 @@
+{
+ "rows": {
+  "site2 hard dynamic: offline three rules (combo3)": {
+   "recall": {
+    "dead_button": 0.9,
+    "blocking_modal": 1.0,
+    "infinite_spinner": 0.9,
+    "silent_fail_toast": 0.85,
+    "bounce_back": 0.15,
+    "busy_but_stuck": 1.0
+   },
+   "recall_all": 0.8,
+   "recall_hard": 0.6666666666666666,
+   "precision": 0.9158878504672897,
+   "false_alarms_per_100_steps": 0.19444444444444445,
+   "median_delay_steps": 1.0
+  },
+  "site2 hard dynamic: online StuckDetector": {
+   "recall": {
+    "dead_button": 0.9,
+    "blocking_modal": 1.0,
+    "infinite_spinner": 0.9,
+    "silent_fail_toast": 0.85,
+    "bounce_back": 0.15,
+    "busy_but_stuck": 1.0
+   },
+   "recall_all": 0.8,
+   "recall_hard": 0.6666666666666666,
+   "precision": 0.9158878504672897,
+   "false_alarms_per_100_steps": 0.19444444444444445,
+   "median_delay_steps": 2.0
+  },
+  "site2 hard dynamic: offline, mode chosen by pick_mode (all)": {
+   "recall": {
+    "dead_button": 0.9,
+    "blocking_modal": 1.0,
+    "infinite_spinner": 0.9,
+    "silent_fail_toast": 0.85,
+    "bounce_back": 0.15,
+    "busy_but_stuck": 1.0
+   },
+   "recall_all": 0.8,
+   "recall_hard": 0.6666666666666666,
+   "precision": 0.9158878504672897,
+   "false_alarms_per_100_steps": 0.19444444444444445,
+   "median_delay_steps": 1.0
+  },
+  "site2 hard dynamic: online StuckDetector, automatic mode (all)": {
+   "recall": {
+    "dead_button": 0.9,
+    "blocking_modal": 1.0,
+    "infinite_spinner": 0.9,
+    "silent_fail_toast": 0.85,
+    "bounce_back": 0.15,
+    "busy_but_stuck": 1.0
+   },
+   "recall_all": 0.8,
+   "recall_hard": 0.6666666666666666,
+   "precision": 0.9158878504672897,
+   "false_alarms_per_100_steps": 0.19444444444444445,
+   "median_delay_steps": 2.0
+  }
+ },
+ "checks": {
+  "site2 hard dynamic": {
+   "auto_mode": "all",
+   "auto_warm_up_alarms": {
+    "all": 2,
+    "masked": 13,
+    "new": 40
+   },
+   "pick_mode_alarms": {
+    "all": 2,
+    "masked": 13,
+    "new": 40
+   },
+   "auto_online_alarm_steps_not_flagged_offline": 0,
+   "warm_up_stats_identical": true,
+   "online_alarm_steps_not_flagged_offline": 0,
+   "offline_steps_flagged_only_retroactively": 96,
+   "steps": 8400
+  }
+ }
+}
