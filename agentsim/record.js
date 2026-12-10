@@ -22,7 +22,7 @@ const STEPS = +(args.steps ?? 40), WORKERS = +(args.workers ?? 4), SEED = +(args
 // types into fields, scrolls, waits. Clean sessions also press Escape / click Close now and then,
 // and sometimes repeat a click, so those actions no longer reveal a trap on their own.
 const STYLE = args.style || "repeat";
-const LOOK = args.look === "1";
+const LOOK = args.look === "1";   // --look 1: harmless look-alikes of trap visuals in normal use
 const HARD = args.hard === "1";   // --hard 1: site2 pages with extra fields before each primary button (run 30)
 const WIDTH = +(args.width ?? 512), HEIGHT = +(args.height ?? 512);  // --width/--height: window size (robustness test)
 const ZOOM = +(args.zoom ?? 1);   // --zoom 1.25: page zoomed like browser zoom (CSS zoom)
