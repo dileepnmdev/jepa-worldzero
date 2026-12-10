@@ -24,6 +24,27 @@ const LOOK = sessionStorage.getItem("look") === "1";
 // Hard mode (?hard=1, site2 only, run 30): extra fields before each primary button, so a reset forces the agent to refill them.
 if (params.has("hard")) sessionStorage.setItem("hard", params.get("hard"));
 const HARD = sessionStorage.getItem("hard") === "1";
+// Dynamic mode (?dynamic=1, site2 only, run 32): content changes on every page load (random banner text, a notice of random
+// height that shifts the layout, shuffled and renamed search results, random numbers), like real sites.
+if (params.has("dynamic")) sessionStorage.setItem("dynamic", params.get("dynamic"));
+const DYNAMIC = sessionStorage.getItem("dynamic") === "1";
+function dynamicContent() {
+  const rnd = (xs) => xs[Math.floor(Math.random() * xs.length)];
+  const num = () => String(1000 + Math.floor(Math.random() * 9000));
+  const b = document.querySelector(".banner");
+  if (b) b.textContent = rnd(["Maintenance window on Sunday 02:00-04:00", "3 new messages from your team", "Quarterly review starts Monday",
+    "Tip: press / to search", "Storage 72% full - consider cleaning up", "New version available, reload to update"]);
+  const main = document.querySelector("main");
+  if (main) main.insertAdjacentHTML("afterbegin", `<div class="notice" style="height:${Math.floor(Math.random() * 80)}px;overflow:hidden;background:#eef;font-size:12px">${rnd(["Welcome back", "You have 2 pending invites", "Last login: today", "Your trial ends soon"])}</div>`);
+  const ul = document.getElementById("results");
+  if (ul) {
+    const names = ["Budget 2027", "Team handbook", "Travel policy", "Q3 roadmap", "Hiring plan", "Office map", "Security guide", "Expense rules"];
+    const lis = [...ul.children].sort(() => Math.random() - 0.5);
+    lis.forEach((li) => { li.firstChild.textContent = rnd(names) + " "; ul.appendChild(li); });
+  }
+  document.querySelectorAll("td:nth-child(2)").forEach((td) => (td.textContent = num().slice(0, 1) + "," + num().slice(1)));
+  document.querySelectorAll("main p").forEach((p) => { if (!p.id) p.textContent = p.textContent.replace(/\d+/g, () => String(1 + Math.floor(Math.random() * 30))); });
+}
 // Theme (?theme=b|c|d|e, kept for the session): other websites with a different look and layout
 // (style_<theme>.css + texts). Same pages and element ids, so the scripted agent works on all of them.
 if (params.has("theme")) sessionStorage.setItem("theme", params.get("theme"));
@@ -122,6 +143,7 @@ document.addEventListener("DOMContentLoaded", () => {
       setTimeout(() => { if (t.classList.contains("harmless")) { t.style.display = "none"; t.classList.remove("harmless"); } }, 1500);
     }
   }
+  if (DYNAMIC) dynamicContent();
   if (HARD) document.querySelectorAll(".hard").forEach((el) => (el.style.display = "block"));
   if (window.initPage) window.initPage();
 });
