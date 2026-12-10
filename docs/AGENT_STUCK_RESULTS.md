@@ -92,6 +92,22 @@ practice sites it recognises a button by its id, which real websites would make 
   almost no extra false alarms; scores are 70-91% of hard cases (`reports/agent-combo3`).
 * **Weak spot: "bounce back"** (the page quietly resets). After fixing its labels, the rules catch only 0-30% of it.
 
+## Runs 20-26 (2026-12-09/10): the simple detector, packaged and checked on more sites
+
+* **A ready-to-use simple detector**: `agentsim/stuck_detector.py`. You feed it each screenshot and action and it says
+  "stuck" with a reason. It matches the research version exactly, alarms one step later on average, and takes about 0.5 ms
+  per step (`reports/agent-stuck-detector`).
+* **Standard test set** (reading agent, correct labels, three recordings) and two more websites. The three rules together
+  catch **70-83%** of hard stuck cases on site B and **77-78%** on sites C and E
+  (`reports/agent-standard-combo3`, `reports/agent-sites-ce-combo3`).
+* **"Going round in circles" rule** (for pages that quietly reset): +5 to +13 points, but 2-28x the false alarms depending
+  on the site. Not on by default (`reports/agent-standard-bounce`, `reports/agent-sites-ce-bounce`).
+* **False alarms depend on website design**: nearly all come from the "button did nothing" rule. Big moving banners hide
+  them; calm sites with small buttons cause them (`reports/agent-sites-fa`).
+* **Self-tuning per site works so far**: each site picks how to measure a click's effect using only 30 normal sessions.
+  On 4 test sets it always picked the option with the fewest false alarms and never lost catches. On one site that cut
+  false alarms from 0.50 to 0.03 per 100 steps (`reports/agent-pick-mode`).
+
 ## What doesn't work (yet)
 
 * **Our small world model, trained from scratch, is not a product.** Its early win came from noticing

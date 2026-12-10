@@ -844,3 +844,25 @@ Newest entries at the bottom. Each entry: date/time (UTC), step, what was done, 
   of the button's usual amount. Run 24's log entry and status are otherwise unchanged; this entry corrects them.
 * Reviewer: re-ran into a separate folder: identical JSON (cmp). `pytest` 16 passed.
 * **Next: choose the effect mode per site from normal sessions only.**
+
+## 2026-12-10 04:50 UTC: backlog items "pick the effect mode per site from normal sessions" + summary update [continuous run 26]
+
+* `agentsim/pick_mode.py`: for each site, the effect mode (all / masked / new, as in `moving_areas.py`) is chosen using only
+  the 30 warm-up normal sessions: leave-one-out per-button alarms (stats and moving-area mask from the other 29), fewest wins,
+  ties in the fixed order all, masked, new. Then all three modes are scored in the three-rule detector on the test sessions,
+  with the chosen one marked. Command:
+  `PYTHONPATH=.:agentsim python agentsim/pick_mode.py reports/agent-pick-mode "B=runs/agent_npz_brz40f:runs/agent_raw_brz40f" "C=runs/agent_npz_crzf:runs/agent_raw_crzf" "E=runs/agent_npz_erzf:runs/agent_raw_erzf" "B 512=runs/agent_npz_brf:runs/agent_raw_brf"` (~6 min)
+
+| Recording | Warm-up LOO alarms all / masked / new | Chosen | Three rules with chosen: hard 3 / false alarms | Default "all" |
+|---|---|---|---|---|
+| B, zoom (brz40f) | 11 / 0 / 34 | masked | 77% / 0.03 | 77% / 0.50 |
+| C, zoom (crzf) | 0 / 31 / 34 | all | 77% / 0.06 | same |
+| E, zoom (erzf) | 11 / 25 / 16 | all | 78% / 1.08 | same |
+| B, 512x512 (brf) | 6 / 22 / 54 | all | 83% / 0.81 | same |
+
+* **What this means:** on all four test sets the warm-up-only choice picked the mode with the fewest test false alarms and never
+  lost catches vs the default. A small, free improvement that needs no test data. Only 4 test sets, and the alternative modes give
+  more catches on C and E at much higher false-alarm rates; the rule optimises for few false alarms by design.
+* Same run: `docs/AGENT_STUCK_RESULTS.md` got a section on runs 20–26 (numbers copied from the listed reports).
+* Reviewer: re-ran into a separate folder: identical JSON (cmp). `pytest` 16 passed.
+* **Next: build this choice into `stuck_detector.py`.**

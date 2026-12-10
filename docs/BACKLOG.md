@@ -22,14 +22,14 @@ Ordered: top item = next. Each run takes the top open item, then updates this li
 4. [~] **Repeat key results with a second recording seed.** Done for the per-button result (site B, seed 4, 2026-12-08). *Why: check
    that any future win holds on fresh data before trusting it.*
 
-5. [ ] **Pick the effect mode per site from normal sessions only (next).** Run 25: masking always-moving areas cuts false
-   alarms on B from 0.50 to 0.03 at the same recall, but raises them on C (0.06 -> 2.83) and E. Try choosing per site, using
-   only the 30 warm-up normal sessions (e.g. the mode with the fewest alarms on warm-up sessions, scored leave-one-out), and
-   test once on brz40f, crzf, erzf. Fair: a product only has normal sessions from a new site.
-6. [ ] **Update `docs/AGENT_STUCK_RESULTS.md` with runs 20-25** (bounce rule trade-off, standard test set, sites C/E, packaged
-   detector, site design effects).
+5. [ ] **Put the per-site mode choice into `stuck_detector.py` (next).** `warm_up` should pick all/masked/new by
+   leave-one-out alarms on the warm-up sessions (as in `pick_mode.py`); add a unit test and re-run `check_stuck_detector.py`
+   (extend it to compare with `pick_mode.py`'s chosen rows).
 
 ## Done
+
+* [x] Per-site effect mode from normal sessions only (2026-12-10): `agentsim/pick_mode.py`, `reports/agent-pick-mode`. Chosen
+  mode = lowest-false-alarm mode on all 4 test sets, no recall lost; B zoom 0.50 -> 0.03. Summary doc updated with runs 20-26.
 
 * [x] Ignore always-moving areas (2026-12-10): `agentsim/moving_areas.py`, `reports/agent-moving-areas`. No mode wins everywhere:
   "masked" cuts B's false alarms 0.50 -> 0.03 at equal recall but raises C's to 2.83; "new" raises false alarms on all sites.
