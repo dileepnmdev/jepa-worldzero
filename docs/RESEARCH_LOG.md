@@ -1146,3 +1146,30 @@ Newest entries at the bottom. Each entry: date/time (UTC), step, what was done, 
   (busy pages, bounce_back) is the job for a learned model. Next: a tiny JEPA-style transition model trained on CPU on the
   site's own normal sessions.
 * Reviewer: re-ran into a separate folder: identical JSON (cmp). `pytest` 19 passed. `runs/` 2.0 GB.
+
+## 2026-12-11 02:50 UTC: backlog item "a small learned 'where does this button lead' model" [continuous run 37, first slice]
+
+* Training data (normal use only, never test sessions): `node agentsim/record.js --out runs/agent_raw_s2hd2train --clean 200 --trap 0 --steps 40 --workers 4 --seed 47 --style reader --retry 0.4 --label-reload 1 --look 1 --zoom 1.25 --site site2 --hard 1 --dynamic 2`,
+  then `to_npz.py`; PNGs deleted. 4,300 clicks on 13 buttons.
+* `agentsim/dest_learned.py` (settings fixed before the run): small CNN encoder (64x64 -> 64 numbers), target encoder =
+  slow moving average (0.99) of it, a learned vector per button, predictor MLP(before-screen embedding, button) -> after-screen
+  embedding; loss 1 - cosine + VICReg terms against collapse; 3,000 steps of 128, AdamW 1e-3, CPU (~3 min). Surprise = 1 -
+  cosine; T = 95th percentile on the test recording's 30 warm-up normal sessions; alarm >= 2 misses in 6 actions.
+* `PYTHONPATH=.:agentsim python agentsim/dest_learned.py reports/agent-dest-learned runs/agent_npz_s2hd2train:runs/agent_raw_s2hd2train "site2 hard dynamic2=runs/agent_npz_s2hd2rzf:runs/agent_raw_s2hd2rzf"`
+
+| Harsh site (s2hd2rzf), hard 3 / false alarms per 100 steps (bounce_back) | |
+|---|---|
+| Learned rule alone | 18% / 0.53 (0%) |
+| Plain destination rule alone (run 31) | 62% / 0.19 (15%) |
+| Three rules | 72% / 0.64 (25%) |
+| Three rules + plain destination | 78% / 0.81 (40%) |
+| Three rules + learned rule | 72% / 1.17 (25%) |
+
+* 95% CI, learned minus plain (alone): -57 to -30 points of hard cases, +0.11 to +0.58 false alarms.
+* **What this means (NEGATIVE, first slice):** the model did not learn to predict the next screen. Training loss ended at
+  0.59 (predictions only about 40% aligned with the real next screen), and the threshold from normal sessions is 0.96, so
+  normal clicks already look "surprising". The test therefore says nothing yet about whether a learned model can beat the
+  pixel rule; it says this training setup does not work. Next slice: make it predict well first, judged only on held-out
+  normal sessions, with "nothing changes" and "button shuffled" controls.
+* Reviewer: re-ran training and scoring from scratch into a separate folder: identical JSON (cmp; training is deterministic
+  here). `pytest` 19 passed. `runs/` 2.1 GB.

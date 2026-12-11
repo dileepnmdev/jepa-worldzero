@@ -1,0 +1,143 @@
+{
+ "rows": {
+  "site2 hard dynamic2: learned rule alone": {
+   "recall": {
+    "dead_button": 0.2,
+    "blocking_modal": 0.05,
+    "infinite_spinner": 0.0,
+    "silent_fail_toast": 0.35,
+    "bounce_back": 0.0,
+    "busy_but_stuck": 0.2
+   },
+   "recall_all": 0.13333333333333333,
+   "recall_hard": 0.18333333333333335,
+   "precision": 0.53125,
+   "false_alarms_per_100_steps": 0.5277777777777778,
+   "median_delay_steps": 3.0
+  },
+  "site2 hard dynamic2: plain destination rule alone (run 31)": {
+   "recall": {
+    "dead_button": 0.8,
+    "blocking_modal": 1.0,
+    "infinite_spinner": 0.85,
+    "silent_fail_toast": 0.9,
+    "bounce_back": 0.15,
+    "busy_but_stuck": 0.8
+   },
+   "recall_all": 0.75,
+   "recall_hard": 0.6166666666666667,
+   "precision": 0.9680851063829787,
+   "false_alarms_per_100_steps": 0.19444444444444445,
+   "median_delay_steps": 2.0
+  },
+  "site2 hard dynamic2: three rules": {
+   "recall": {
+    "dead_button": 0.9,
+    "blocking_modal": 1.0,
+    "infinite_spinner": 0.75,
+    "silent_fail_toast": 0.9,
+    "bounce_back": 0.25,
+    "busy_but_stuck": 1.0
+   },
+   "recall_all": 0.8,
+   "recall_hard": 0.7166666666666667,
+   "precision": 0.7633587786259542,
+   "false_alarms_per_100_steps": 0.6388888888888888,
+   "median_delay_steps": 1.5
+  },
+  "site2 hard dynamic2: three rules + plain destination": {
+   "recall": {
+    "dead_button": 0.95,
+    "blocking_modal": 1.0,
+    "infinite_spinner": 1.0,
+    "silent_fail_toast": 0.95,
+    "bounce_back": 0.4,
+    "busy_but_stuck": 1.0
+   },
+   "recall_all": 0.8833333333333333,
+   "recall_hard": 0.7833333333333333,
+   "precision": 0.7692307692307693,
+   "false_alarms_per_100_steps": 0.8055555555555556,
+   "median_delay_steps": 1.0
+  },
+  "site2 hard dynamic2: three rules + learned rule": {
+   "recall": {
+    "dead_button": 0.9,
+    "blocking_modal": 1.0,
+    "infinite_spinner": 0.75,
+    "silent_fail_toast": 0.9,
+    "bounce_back": 0.25,
+    "busy_but_stuck": 1.0
+   },
+   "recall_all": 0.8,
+   "recall_hard": 0.7166666666666667,
+   "precision": 0.6896551724137931,
+   "false_alarms_per_100_steps": 1.1666666666666667,
+   "median_delay_steps": 1.0
+  }
+ },
+ "ci95": {
+  "site2 hard dynamic2": {
+   "learned rule alone minus plain destination rule alone (run 31)": {
+    "recall_hard_a": [
+     0.49122807017543857,
+     0.7377238335435056
+    ],
+    "recall_hard_b": [
+     0.09259259259259259,
+     0.2833395522388059
+    ],
+    "diff_hard": [
+     -0.5714285714285714,
+     -0.29824561403508776
+    ],
+    "fa_a": [
+     0.05555555555555555,
+     0.3333333333333333
+    ],
+    "fa_b": [
+     0.3055555555555556,
+     0.7777777777777778
+    ],
+    "diff_fa": [
+     0.1111111111111111,
+     0.5833333333333333
+    ]
+   },
+   "three rules + learned rule minus three rules + plain destination": {
+    "recall_hard_a": [
+     0.6774193548387096,
+     0.8833653846153844
+    ],
+    "recall_hard_b": [
+     0.5967741935483871,
+     0.8275862068965517
+    ],
+    "diff_hard": [
+     -0.13237745098039225,
+     -0.015625
+    ],
+    "fa_a": [
+     0.5555555555555556,
+     1.0833333333333333
+    ],
+    "fa_b": [
+     0.8333333333333334,
+     1.5277777777777777
+    ],
+    "diff_fa": [
+     0.11111111111111116,
+     0.611111111111111
+    ]
+   }
+  }
+ },
+ "info": {
+  "site2 hard dynamic2": {
+   "T": 0.9624,
+   "train_sessions": 200,
+   "train_clicks": 4300,
+   "buttons": 13
+  }
+ }
+}

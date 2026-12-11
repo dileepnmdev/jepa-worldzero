@@ -22,19 +22,22 @@ Ordered: top item = next. Each run takes the top open item, then updates this li
 4. [~] **Repeat key results with a second recording seed.** Done for the per-button result (site B, seed 4, 2026-12-08). *Why: check
    that any future win holds on fresh data before trusting it.*
 
-5. [ ] **A small learned "where does this button lead" model for busy pages (next).** Hand-made destination rules are
-   done (runs 31-36): pixel memory works on calm pages but fails on the harsh site (62% hard, bounce_back 15%), and both fixes
-   tried (stable bits, vertical shift) failed. Try a tiny JEPA-style model trained on CPU on the site's own normal sessions:
-   a small image encoder plus a predictor that, given the screen before a click and the button, predicts the embedding of the
-   screen after it (stop-gradient target + variance/covariance terms against collapse). Miss = predicted vs actual embedding
-   farther than T (95th percentile on held-out warm-up clicks). Train only on normal sessions (record extra normal-only
-   sessions of `s2hd2rzf` settings with a new seed if 30 are too few; never test sessions). Score against `dest_rule.py`.
-   First slice (~90 min): the model, training on the harsh site, one score table.
+5. [~] **A small learned "where does this button lead" model for busy pages (next slice).** First slice (run 37,
+   `agentsim/dest_learned.py`) failed: the model barely learned (training loss 0.59 = predictions only ~40% aligned with the
+   real next screen), so its surprise does not separate normal from stuck (18% of hard cases). Next slice: first make it
+   *predict* well, judged only on held-out NORMAL sessions of `runs/agent_npz_s2hd2train` (split 160 train / 40 held out):
+   report mean prediction cosine, compared with two controls (predict "same as before the click"; model with the button
+   shuffled) so we know it uses the button. Try at most 3 pre-written settings (longer training; lower EMA 0.996 -> target
+   moves slower; larger embedding), pick by held-out normal prediction only, then score once on `s2hd2rzf`.
 6. [ ] **Cut the destination rule's extra false alarms.** It adds +0.2 to +0.8 false alarms per 100 steps on static sites
    (C 0.06 -> 0.44, E 1.08 -> 1.86). Look at which normal clicks it flags (`check_dest_online.py` masks) and try a fix set on
    warm-up only (e.g. need 2 misses on the same button, or more warm-up sessions).
 
 ## Done
+
+* [~] Tiny learned destination model, first slice (2026-12-11, run 37, NEGATIVE): `agentsim/dest_learned.py`,
+  `runs/agent_*_s2hd2train` (200 extra normal sessions, seed 47), `reports/agent-dest-learned`. 18% of hard cases alone vs
+  62% for the plain rule; adding it to the three rules only adds false alarms.
 
 * [x] Shift-tolerant destination rule (2026-12-11, run 36, NEGATIVE): `agentsim/dest_shift.py`, `reports/agent-dest-shift`.
   No gain on hard cases anywhere (harsh site 55% alone vs plain 62%); more false alarms on static sites (+0.3 to +0.9 per
