@@ -1118,3 +1118,31 @@ Newest entries at the bottom. Each entry: date/time (UTC), step, what was done, 
   thrown away. Also the harsh site shifts the whole page down by a random amount, so few content bits line up. Not retrying
   this variant. Next: compare screens after the best vertical shift.
 * Reviewer: re-ran into a separate folder: identical JSON (cmp). `pytest` 19 passed. `runs/` 2.0 GB.
+
+## 2026-12-11 00:50 UTC: backlog item "a shift-tolerant destination rule" [continuous run 36]
+
+* `agentsim/dest_shift.py`: screens as 32x32 grey images; distance = smallest mean absolute grey difference over the
+  overlapping rows for vertical shifts of -8..+8 rows (up to 25% of the height); otherwise as `dest_rule.py` (nearest
+  remembered destination per button, T = 95th percentile leave-one-session-out on warm-up, >= 2 misses in 6 actions).
+  Settings fixed before running; first tried on the harsh site only (17 s), then on all 8 recordings with the same settings.
+* `PYTHONPATH=.:agentsim python agentsim/dest_shift.py reports/agent-dest-shift "site2 hard dynamic=runs/agent_npz_s2hdrzf:runs/agent_raw_s2hdrzf" "site2 hard dynamic2=runs/agent_npz_s2hd2rzf:runs/agent_raw_s2hd2rzf" "B zoom r40=runs/agent_npz_brz40f:runs/agent_raw_brz40f" "B zoom r25=runs/agent_npz_brzf:runs/agent_raw_brzf" "B 512=runs/agent_npz_brf:runs/agent_raw_brf" "C=runs/agent_npz_crzf:runs/agent_raw_crzf" "E=runs/agent_npz_erzf:runs/agent_raw_erzf" "site2 hard=runs/agent_npz_s2hrzf:runs/agent_raw_s2hrzf"`
+
+| Hard 3 / false alarms per 100 steps | plain rule alone | shift-tolerant alone | three rules + plain | three rules + shift-tolerant |
+|---|---|---|---|---|
+| site2 hard dynamic (mild) | 88% / 0.03 | 90% / 0.19 | 90% / 0.22 | 90% / 0.36 |
+| site2 hard dynamic2 (harsh) | 62% / 0.19 | 55% / 0.17 | 78% / 0.81 | 75% / 0.81 |
+| B zoom r40 | 98% / 0.28 | 98% / 0.92 | 98% / 0.75 | 98% / 1.36 |
+| B zoom r25 | 97% / 0.19 | 98% / 0.50 | 97% / 0.69 | 98% / 1.00 |
+| B 512 | 97% / 0.42 | 100% / 0.53 | 100% / 1.19 | 100% / 1.31 |
+| C | 98% / 0.39 | 98% / 0.94 | 98% / 0.44 | 98% / 1.00 |
+| E | 100% / 0.83 | 100% / 1.11 | 100% / 1.86 | 100% / 2.08 |
+| site2 hard (static) | 98% / 0.36 | 98% / 0.42 | 98% / 0.61 | 98% / 0.67 |
+
+* 95% CIs (paired bootstrap, shift-tolerant minus plain, with the three rules): hard cases -10 to +3 points on the harsh site,
+  0 to +5 elsewhere; false alarms up by +0.25 to +0.89 on C and +0.33 to +0.92 on B zoom r40. Full list in the report.
+* **What this means (NEGATIVE):** allowing for the page being pushed down does not rescue the rule on the harsh site
+  (bounce_back still 15%) and costs extra false alarms on calm sites (allowing shifts makes wrong pages look closer, so the
+  warm-up threshold gets tighter). Together with run 35, hand-made "where does it lead" rules stop here; the remaining gap
+  (busy pages, bounce_back) is the job for a learned model. Next: a tiny JEPA-style transition model trained on CPU on the
+  site's own normal sessions.
+* Reviewer: re-ran into a separate folder: identical JSON (cmp). `pytest` 19 passed. `runs/` 2.0 GB.

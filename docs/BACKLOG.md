@@ -22,16 +22,23 @@ Ordered: top item = next. Each run takes the top open item, then updates this li
 4. [~] **Repeat key results with a second recording seed.** Done for the per-button result (site B, seed 4, 2026-12-08). *Why: check
    that any future win holds on fresh data before trusting it.*
 
-5. [ ] **A shift-tolerant destination rule (next).** Run 35's "stable bits" failed (see Done). The harsh site moves the
-   whole page down by a random amount (hero picture 60-200 px). Try comparing a click's screen with remembered destinations
-   after the best vertical shift (search shifts of 0-25% of the height on the 64x64 grey image, compare the overlap), with
-   threshold T from warm-up as before. Score against `dest_rule.py` on `s2hdrzf`, `s2hd2rzf` and the 6 static recordings.
-   If it also fails, stop hand-making destination rules and record that the learned model is needed here.
+5. [ ] **A small learned "where does this button lead" model for busy pages (next).** Hand-made destination rules are
+   done (runs 31-36): pixel memory works on calm pages but fails on the harsh site (62% hard, bounce_back 15%), and both fixes
+   tried (stable bits, vertical shift) failed. Try a tiny JEPA-style model trained on CPU on the site's own normal sessions:
+   a small image encoder plus a predictor that, given the screen before a click and the button, predicts the embedding of the
+   screen after it (stop-gradient target + variance/covariance terms against collapse). Miss = predicted vs actual embedding
+   farther than T (95th percentile on held-out warm-up clicks). Train only on normal sessions (record extra normal-only
+   sessions of `s2hd2rzf` settings with a new seed if 30 are too few; never test sessions). Score against `dest_rule.py`.
+   First slice (~90 min): the model, training on the harsh site, one score table.
 6. [ ] **Cut the destination rule's extra false alarms.** It adds +0.2 to +0.8 false alarms per 100 steps on static sites
    (C 0.06 -> 0.44, E 1.08 -> 1.86). Look at which normal clicks it flags (`check_dest_online.py` masks) and try a fix set on
    warm-up only (e.g. need 2 misses on the same button, or more warm-up sessions).
 
 ## Done
+
+* [x] Shift-tolerant destination rule (2026-12-11, run 36, NEGATIVE): `agentsim/dest_shift.py`, `reports/agent-dest-shift`.
+  No gain on hard cases anywhere (harsh site 55% alone vs plain 62%); more false alarms on static sites (+0.3 to +0.9 per
+  100 steps on B zoom r40, C). Hand-made destination rules stop here.
 
 * [x] Destination rule on stable bits only (2026-12-10, run 35, NEGATIVE): `agentsim/dest_stable.py`,
   `reports/agent-dest-stable`. Worse than the plain rule on 7 of 8 recordings (e.g. harsh site alone 57% vs 62%, E 40% vs 100%);
