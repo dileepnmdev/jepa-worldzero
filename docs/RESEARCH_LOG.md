@@ -1203,3 +1203,38 @@ Newest entries at the bottom. Each entry: date/time (UTC), step, what was done, 
 * Reviewer: reloaded the saved chosen model (`runs/dest_learned2_chosen.pt`) and recomputed held-out retrieval (identical) and
   the test scores (identical JSON, cmp). `pytest` 19 passed. `runs/` 2.1 GB.
 * **Next: cut the destination rule's extra false alarms on calm sites.**
+
+## 2026-12-16 06:50 UTC: backlog item "cut the destination rule's extra false alarms" [continuous run 39]
+
+* `agentsim/dest_fa.py`: 5 variants written before running, all reported: V0 plain (run 31); V1 threshold at the 99th
+  percentile; V2 >= 2 misses on the SAME button in the last 6 actions; V3 a miss counts only when the screen landed on a known
+  page (another button's destination or the screen before the click); V4 = V2 + V3.
+  `PYTHONPATH=.:agentsim python agentsim/dest_fa.py reports/agent-dest-fa "site2 hard dynamic=runs/agent_npz_s2hdrzf:runs/agent_raw_s2hdrzf" "site2 hard dynamic2=runs/agent_npz_s2hd2rzf:runs/agent_raw_s2hd2rzf" "B zoom r40=runs/agent_npz_brz40f:runs/agent_raw_brz40f" "B zoom r25=runs/agent_npz_brzf:runs/agent_raw_brzf" "B 512=runs/agent_npz_brf:runs/agent_raw_brf" "C=runs/agent_npz_crzf:runs/agent_raw_crzf" "E=runs/agent_npz_erzf:runs/agent_raw_erzf" "site2 hard=runs/agent_npz_s2hrzf:runs/agent_raw_s2hrzf"`
+
+| Three rules + ..., hard 3 / false alarms per 100 steps | nothing | V0 plain | V1 99th | V2 same button | V3 known page |
+|---|---|---|---|---|---|
+| B zoom r40 | 77% / 0.50 | 98% / 0.75 | 98% / 0.56 | 98% / 0.56 | 92% / 0.69 |
+| B zoom r25 | 70% / 0.50 | 97% / 0.69 | 97% / 0.53 | 97% / 0.50 | 88% / 0.50 |
+| B 512 | 83% / 0.81 | 100% / 1.19 | 92% / 0.89 | 98% / 0.89 | 97% / 0.94 |
+| C | 77% / 0.06 | 98% / 0.44 | 97% / 0.08 | 97% / 0.11 | 77% / 0.06 |
+| E | 78% / 1.08 | 100% / 1.86 | 92% / 1.17 | 98% / 1.22 | 85% / 1.25 |
+| site2 hard | 72% / 0.25 | 98% / 0.61 | 98% / 0.25 | 98% / 0.28 | 83% / 0.33 |
+| site2 hard dynamic | 67% / 0.19 | 90% / 0.22 | 70% / 0.19 | 85% / 0.19 | 83% / 0.22 |
+| site2 hard dynamic2 | 72% / 0.64 | 78% / 0.81 | 77% / 0.69 | 77% / 0.64 | 77% / 0.69 |
+
+* V2 alone: false alarms 0.00–0.14 per 100 steps (V0: 0.03–0.83) at nearly the same hard recall. V3 hurt badly (C alone
+  23%); V4 no better than V2.
+* **Because V2 was picked after seeing these numbers, it was confirmed on 7 recordings not used above** (reader agents br,
+  brz, brz10, brz25, s2rzf; "varied" agents bw, bz), with a decision rule written before running (adopt if pooled false alarms
+  are lower and hard recall drops by no more than 3 points):
+  `PYTHONPATH=.:agentsim python agentsim/dest_fa_confirm.py reports/agent-dest-fa-confirm "B r=runs/agent_npz_br:runs/agent_raw_br" "B zoom=runs/agent_npz_brz:runs/agent_raw_brz" "B zoom r10=runs/agent_npz_brz10:runs/agent_raw_brz10" "B zoom r25 (seed 2)=runs/agent_npz_brz25:runs/agent_raw_brz25" "site2=runs/agent_npz_s2rzf:runs/agent_raw_s2rzf" "B varied=runs/agent_npz_bw:runs/agent_raw_bw" "B varied zoom=runs/agent_npz_bz:runs/agent_raw_bz"`
+  Pooled, three rules + V0 → + V2: hard recall 96.5% → 95.7%, false alarms 1.37 → 1.04 per 100 steps. Decision: adopt.
+  Per recording, false alarms fall on 6 of 7 (95% CIs, e.g. site2 −1.11 to −0.58, B zoom r25 seed 2 −0.86 to −0.33; B r
+  unchanged); hard recall unchanged on 5, −9 to 0 points on B r (bounce_back 100% → 86%) and −6 to 0 on B varied zoom.
+* Packaged detector: `StuckDetector(destination=True)` now uses V2 by default (new setting `dest_same_button=True`; False =
+  run 33 behaviour). New unit test; `check_dest_online.py` now compares with V2 offline (so its run-33 report used the old
+  rule): `... check_dest_online.py reports/agent-dest-online-v2` on 8 recordings: same destinations and thresholds, 0 online
+  alarm steps not flagged offline. Online with destination: 97–98% hard on the 6 calm recordings at 0.11–1.22 false alarms,
+  85% / 0.19 mild changing, 77% / 0.64 harsh changing.
+* Reviewer: re-ran `dest_fa.py` and `dest_fa_confirm.py` into a separate folder: identical JSON (cmp). `pytest` 20 passed.
+* **Next: decide whether the destination rule should be on by default (one new recording, decision rule set in advance).**

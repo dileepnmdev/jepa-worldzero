@@ -1,0 +1,302 @@
+{
+ "rows": {
+  "B zoom r40: offline three rules + destination": {
+   "recall": {
+    "dead_button": 1.0,
+    "blocking_modal": 1.0,
+    "infinite_spinner": 1.0,
+    "silent_fail_toast": 0.95,
+    "bounce_back": 1.0,
+    "busy_but_stuck": 1.0
+   },
+   "recall_all": 0.9916666666666667,
+   "recall_hard": 0.9833333333333334,
+   "precision": 0.8881118881118881,
+   "false_alarms_per_100_steps": 0.5555555555555556,
+   "median_delay_steps": 2.0
+  },
+  "B zoom r40: online StuckDetector(destination=True)": {
+   "recall": {
+    "dead_button": 1.0,
+    "blocking_modal": 1.0,
+    "infinite_spinner": 1.0,
+    "silent_fail_toast": 0.95,
+    "bounce_back": 1.0,
+    "busy_but_stuck": 1.0
+   },
+   "recall_all": 0.9916666666666667,
+   "recall_hard": 0.9833333333333334,
+   "precision": 0.8896551724137931,
+   "false_alarms_per_100_steps": 0.5555555555555556,
+   "median_delay_steps": 2.0
+  },
+  "B zoom r25: offline three rules + destination": {
+   "recall": {
+    "dead_button": 1.0,
+    "blocking_modal": 1.0,
+    "infinite_spinner": 0.95,
+    "silent_fail_toast": 0.95,
+    "bounce_back": 0.95,
+    "busy_but_stuck": 1.0
+   },
+   "recall_all": 0.975,
+   "recall_hard": 0.9666666666666667,
+   "precision": 0.8992805755395683,
+   "false_alarms_per_100_steps": 0.5,
+   "median_delay_steps": 1.0
+  },
+  "B zoom r25: online StuckDetector(destination=True)": {
+   "recall": {
+    "dead_button": 1.0,
+    "blocking_modal": 1.0,
+    "infinite_spinner": 0.95,
+    "silent_fail_toast": 0.95,
+    "bounce_back": 0.95,
+    "busy_but_stuck": 1.0
+   },
+   "recall_all": 0.975,
+   "recall_hard": 0.9666666666666667,
+   "precision": 0.8992805755395683,
+   "false_alarms_per_100_steps": 0.5,
+   "median_delay_steps": 2.0
+  },
+  "B 512: offline three rules + destination": {
+   "recall": {
+    "dead_button": 1.0,
+    "blocking_modal": 1.0,
+    "infinite_spinner": 1.0,
+    "silent_fail_toast": 1.0,
+    "bounce_back": 0.95,
+    "busy_but_stuck": 1.0
+   },
+   "recall_all": 0.9916666666666667,
+   "recall_hard": 0.9833333333333334,
+   "precision": 0.7974683544303798,
+   "false_alarms_per_100_steps": 0.8888888888888888,
+   "median_delay_steps": 1.0
+  },
+  "B 512: online StuckDetector(destination=True)": {
+   "recall": {
+    "dead_button": 1.0,
+    "blocking_modal": 1.0,
+    "infinite_spinner": 1.0,
+    "silent_fail_toast": 1.0,
+    "bounce_back": 0.95,
+    "busy_but_stuck": 1.0
+   },
+   "recall_all": 0.9916666666666667,
+   "recall_hard": 0.9833333333333334,
+   "precision": 0.7950310559006211,
+   "false_alarms_per_100_steps": 0.8888888888888888,
+   "median_delay_steps": 1.0
+  },
+  "C: offline three rules + destination": {
+   "recall": {
+    "dead_button": 0.95,
+    "blocking_modal": 1.0,
+    "infinite_spinner": 1.0,
+    "silent_fail_toast": 1.0,
+    "bounce_back": 0.9,
+    "busy_but_stuck": 1.0
+   },
+   "recall_all": 0.975,
+   "recall_hard": 0.9666666666666667,
+   "precision": 0.9919354838709677,
+   "false_alarms_per_100_steps": 0.1111111111111111,
+   "median_delay_steps": 1.0
+  },
+  "C: online StuckDetector(destination=True)": {
+   "recall": {
+    "dead_button": 0.95,
+    "blocking_modal": 1.0,
+    "infinite_spinner": 1.0,
+    "silent_fail_toast": 1.0,
+    "bounce_back": 0.9,
+    "busy_but_stuck": 1.0
+   },
+   "recall_all": 0.975,
+   "recall_hard": 0.9666666666666667,
+   "precision": 0.9919354838709677,
+   "false_alarms_per_100_steps": 0.1111111111111111,
+   "median_delay_steps": 2.0
+  },
+  "E: offline three rules + destination": {
+   "recall": {
+    "dead_button": 1.0,
+    "blocking_modal": 1.0,
+    "infinite_spinner": 1.0,
+    "silent_fail_toast": 1.0,
+    "bounce_back": 0.95,
+    "busy_but_stuck": 1.0
+   },
+   "recall_all": 0.9916666666666667,
+   "recall_hard": 0.9833333333333334,
+   "precision": 0.8407643312101911,
+   "false_alarms_per_100_steps": 1.2222222222222223,
+   "median_delay_steps": 1.0
+  },
+  "E: online StuckDetector(destination=True)": {
+   "recall": {
+    "dead_button": 1.0,
+    "blocking_modal": 1.0,
+    "infinite_spinner": 1.0,
+    "silent_fail_toast": 1.0,
+    "bounce_back": 0.95,
+    "busy_but_stuck": 1.0
+   },
+   "recall_all": 0.9916666666666667,
+   "recall_hard": 0.9833333333333334,
+   "precision": 0.8417721518987342,
+   "false_alarms_per_100_steps": 1.2222222222222223,
+   "median_delay_steps": 2.0
+  },
+  "site2 hard: offline three rules + destination": {
+   "recall": {
+    "dead_button": 0.95,
+    "blocking_modal": 1.0,
+    "infinite_spinner": 1.0,
+    "silent_fail_toast": 1.0,
+    "bounce_back": 0.95,
+    "busy_but_stuck": 1.0
+   },
+   "recall_all": 0.9833333333333333,
+   "recall_hard": 0.9833333333333334,
+   "precision": 0.9545454545454546,
+   "false_alarms_per_100_steps": 0.2777777777777778,
+   "median_delay_steps": 1.0
+  },
+  "site2 hard: online StuckDetector(destination=True)": {
+   "recall": {
+    "dead_button": 0.95,
+    "blocking_modal": 1.0,
+    "infinite_spinner": 1.0,
+    "silent_fail_toast": 1.0,
+    "bounce_back": 0.95,
+    "busy_but_stuck": 1.0
+   },
+   "recall_all": 0.9833333333333333,
+   "recall_hard": 0.9833333333333334,
+   "precision": 0.9545454545454546,
+   "false_alarms_per_100_steps": 0.2777777777777778,
+   "median_delay_steps": 2.0
+  },
+  "site2 hard dynamic: offline three rules + destination": {
+   "recall": {
+    "dead_button": 0.9,
+    "blocking_modal": 1.0,
+    "infinite_spinner": 1.0,
+    "silent_fail_toast": 0.95,
+    "bounce_back": 0.6,
+    "busy_but_stuck": 1.0
+   },
+   "recall_all": 0.9083333333333333,
+   "recall_hard": 0.85,
+   "precision": 0.926829268292683,
+   "false_alarms_per_100_steps": 0.19444444444444445,
+   "median_delay_steps": 1.0
+  },
+  "site2 hard dynamic: online StuckDetector(destination=True)": {
+   "recall": {
+    "dead_button": 0.9,
+    "blocking_modal": 1.0,
+    "infinite_spinner": 1.0,
+    "silent_fail_toast": 0.95,
+    "bounce_back": 0.6,
+    "busy_but_stuck": 1.0
+   },
+   "recall_all": 0.9083333333333333,
+   "recall_hard": 0.85,
+   "precision": 0.926829268292683,
+   "false_alarms_per_100_steps": 0.19444444444444445,
+   "median_delay_steps": 2.0
+  },
+  "site2 hard dynamic2: offline three rules + destination": {
+   "recall": {
+    "dead_button": 0.95,
+    "blocking_modal": 1.0,
+    "infinite_spinner": 1.0,
+    "silent_fail_toast": 0.95,
+    "bounce_back": 0.35,
+    "busy_but_stuck": 1.0
+   },
+   "recall_all": 0.875,
+   "recall_hard": 0.7666666666666666,
+   "precision": 0.7769784172661871,
+   "false_alarms_per_100_steps": 0.6388888888888888,
+   "median_delay_steps": 1.0
+  },
+  "site2 hard dynamic2: online StuckDetector(destination=True)": {
+   "recall": {
+    "dead_button": 0.95,
+    "blocking_modal": 1.0,
+    "infinite_spinner": 1.0,
+    "silent_fail_toast": 0.95,
+    "bounce_back": 0.35,
+    "busy_but_stuck": 1.0
+   },
+   "recall_all": 0.875,
+   "recall_hard": 0.7666666666666666,
+   "precision": 0.7676056338028169,
+   "false_alarms_per_100_steps": 0.6388888888888888,
+   "median_delay_steps": 2.0
+  }
+ },
+ "checks": {
+  "B zoom r40": {
+   "T_offline": 2.0,
+   "T_online": 2.0,
+   "destinations_identical": true,
+   "online_alarm_steps_not_flagged_offline": 0,
+   "offline_steps_flagged_only_retroactively": 49
+  },
+  "B zoom r25": {
+   "T_offline": 2.0,
+   "T_online": 2.0,
+   "destinations_identical": true,
+   "online_alarm_steps_not_flagged_offline": 0,
+   "offline_steps_flagged_only_retroactively": 83
+  },
+  "B 512": {
+   "T_offline": 1.0,
+   "T_online": 1.0,
+   "destinations_identical": true,
+   "online_alarm_steps_not_flagged_offline": 0,
+   "offline_steps_flagged_only_retroactively": 134
+  },
+  "C": {
+   "T_offline": 1.0,
+   "T_online": 1.0,
+   "destinations_identical": true,
+   "online_alarm_steps_not_flagged_offline": 0,
+   "offline_steps_flagged_only_retroactively": 44
+  },
+  "E": {
+   "T_offline": 2.949999999999932,
+   "T_online": 2.949999999999932,
+   "destinations_identical": true,
+   "online_alarm_steps_not_flagged_offline": 0,
+   "offline_steps_flagged_only_retroactively": 87
+  },
+  "site2 hard": {
+   "T_offline": 3.0,
+   "T_online": 3.0,
+   "destinations_identical": true,
+   "online_alarm_steps_not_flagged_offline": 0,
+   "offline_steps_flagged_only_retroactively": 82
+  },
+  "site2 hard dynamic": {
+   "T_offline": 20.0,
+   "T_online": 20.0,
+   "destinations_identical": true,
+   "online_alarm_steps_not_flagged_offline": 0,
+   "offline_steps_flagged_only_retroactively": 70
+  },
+  "site2 hard dynamic2": {
+   "T_offline": 42.0,
+   "T_online": 42.0,
+   "destinations_identical": true,
+   "online_alarm_steps_not_flagged_offline": 0,
+   "offline_steps_flagged_only_retroactively": 171
+  }
+ }
+}

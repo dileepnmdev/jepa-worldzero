@@ -104,3 +104,17 @@ def test_destination_rule_flags_clicks_that_land_somewhere_new():
     plain = StuckDetector()
     plain.warm_up(warm)
     assert not any("did not lead" in r for o in run(plain, [frame(0), frame(1), frame(2), frame(3)], acts) for r in o["reasons"])
+
+
+def test_destination_misses_on_different_buttons_need_option():
+    da, db = frame(100), frame(101)
+    warm = [([frame(10 + i), da, db], [{"kind": "start"}, {"kind": "click", "sel": "#a"}, {"kind": "click", "sel": "#b"}])
+            for i in range(4)]
+    acts = [{"kind": "start"}, {"kind": "click", "sel": "#a"}, {"kind": "click", "sel": "#b"}]
+    frames = [frame(0), frame(1), frame(2)]
+    same = StuckDetector(destination=True)
+    same.warm_up(warm)
+    assert not any("did not lead" in r for o in run(same, frames, acts) for r in o["reasons"])
+    anyb = StuckDetector(destination=True, dest_same_button=False)
+    anyb.warm_up(warm)
+    assert any("did not lead" in r for r in run(anyb, frames, acts)[-1]["reasons"])

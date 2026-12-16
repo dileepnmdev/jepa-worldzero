@@ -22,11 +22,19 @@ Ordered: top item = next. Each run takes the top open item, then updates this li
 4. [~] **Repeat key results with a second recording seed.** Done for the per-button result (site B, seed 4, 2026-12-08). *Why: check
    that any future win holds on fresh data before trusting it.*
 
-5. [ ] **Cut the destination rule's extra false alarms (next).** It adds +0.2 to +0.8 false alarms per 100 steps on static sites
-   (C 0.06 -> 0.44, E 1.08 -> 1.86). Look at which normal clicks it flags (`check_dest_online.py` masks) and try a fix set on
-   warm-up only (e.g. need 2 misses on the same button, or more warm-up sessions).
+5. [ ] **Turn the destination rule on by default? (next).** With run 39's fix, `StuckDetector(destination=True)` beats the
+   three rules on every recording tested so far at similar false alarms. Before making it the default: check it on a new
+   recording with a NEW seed and a different agent style (record ~240 sessions, `--style varied`, site C), fixed decision rule
+   written before scoring (default on if hard-case recall +5 points or more and false alarms +0.1 per 100 steps or less).
+   Then update `docs/AGENT_STUCK_RESULTS.md` with a "current best detector" section.
 
 ## Done
+
+* [x] Cut the destination rule's false alarms (2026-12-16, run 39): `agentsim/dest_fa.py` (5 pre-written variants),
+  `agentsim/dest_fa_confirm.py` (check on 7 unused recordings), `reports/agent-dest-fa`, `reports/agent-dest-fa-confirm`,
+  `reports/agent-dest-online-v2`. "2 misses on the same button" (V2) cuts the rule's false alarms to 0.00-0.14 per 100
+  steps alone; with the three rules pooled on unused recordings 1.37 -> 1.04 false alarms at 96% -> 96% hard recall. Now the
+  packaged detector's default for `destination=True` (`dest_same_button`).
 
 * [x] Learned destination model, slice 2 (2026-12-16, run 38, NEGATIVE; parked until item 1 is unblocked):
   `agentsim/dest_learned2.py`, `reports/agent-dest-learned2`. On held-out normal sessions the best of 3 pre-written settings

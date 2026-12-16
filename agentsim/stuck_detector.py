@@ -10,7 +10,8 @@ Three rules, OR'd, with the settings fixed in the research runs (nothing tuned o
   4. Optional (StuckDetector(destination=True), runs 31-33): "where should this button lead?". Warm-up remembers the screens
      (hashes) each button's clicks led to; a click "did not arrive" when the screen after it is more than T bits from all of
      them, T = 95th percentile of the leave-one-session-out distance on the warm-up clicks (set per site). Alarm when >= 2 of
-     the last 6 actions were such clicks. Needs warm-up; buttons with < 3 warm-up clicks are ignored. Same as dest_rule.py.
+     the last 6 actions were such clicks ON THE SAME BUTTON (run 39: cuts false alarms, setting dest_same_button; False = any
+     buttons, as dest_rule.py). Needs warm-up; buttons with < 3 warm-up clicks are ignored. Same as dest_fa.py V2.
 
 Online use (one call per agent step, after the action's screenshot is taken):
 
@@ -34,7 +35,8 @@ from collections import defaultdict, deque
 import numpy as np
 
 SETTINGS = {"hash_bits": 2, "hash_run": 3, "ratio": 0.5, "bad_clicks": 2, "click_window": 5, "rep_k": 3, "rep_w": 4,
-            "dest_pct": 95, "dest_misses": 2, "dest_window": 6}
+            "dest_pct": 95, "dest_misses": 2, "dest_window": 6,
+            "dest_same_button": True}
 NO_REPEAT = ("type", "select", "start")
 
 
@@ -195,7 +197,7 @@ class StuckDetector:
         sel, typ = action.get("sel"), self.button_typical.get(action.get("sel"))
         self.bad.append(bool(action.get("kind") == "click" and typ and e < s["ratio"] * typ))
         known = self.dest_known.get(sel) if self.destination and action.get("kind") == "click" else None
-        self.miss.append(bool(known is not None and (known != h).sum(1).min() > self.dest_T))
+        self.miss.append(sel if known is not None and (known != h).sum(1).min() > self.dest_T else None)
         k = key(action)
         self.keys.append(k)
         ks = list(self.keys)
@@ -208,7 +210,9 @@ class StuckDetector:
             reasons.append(f"clicks did nothing (last: {sel})" if sel else "clicks did nothing")
         if repeat or osc:
             reasons.append("same action repeated" if repeat else "going back and forth")
-        if sum(self.miss) >= s["dest_misses"]:
+        misses = [m for m in self.miss if m is not None]
+        n_miss = max((misses.count(b) for b in set(misses)), default=0) if s["dest_same_button"] else len(misses)
+        if n_miss >= s["dest_misses"]:
             reasons.append(f"clicks did not lead anywhere expected (last: {sel})" if sel else "clicks did not lead anywhere expected")
         self.prev, self.prev_hash, self.prev_grid, self.t = cur, h, g, self.t + 1
         return {"alarm": bool(reasons), "reasons": reasons, "effect": e}

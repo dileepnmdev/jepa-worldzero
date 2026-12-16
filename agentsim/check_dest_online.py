@@ -1,4 +1,5 @@
-"""Check rule 4 of the packaged detector (StuckDetector(destination=True), run 33) against the offline dest_rule.py.
+"""Check rule 4 of the packaged detector (StuckDetector(destination=True), runs 33/39) against the offline rule
+(dest_fa.py V2 "same button" since run 39; dest_rule.py thresholds).
 
 Per recording: warm-up = first 30 normal sessions. Compares the learned destinations and threshold T, then feeds every test
 session step by step to StuckDetector(mode="all", destination=True) and to StuckDetector(mode="all") and compares with the
@@ -16,7 +17,8 @@ import numpy as np
 
 from baselines import hash_mask, repeat_mask
 from common import evaluate, load_range, runs_to_events, table
-from dest_rule import build, mask as dest_mask
+from dest_fa import mask as fa_mask
+from dest_rule import build
 from effect_rule2 import DEFAULT, button_stats, mask as button_mask
 from stuck_detector import StuckDetector
 
@@ -43,7 +45,9 @@ def main(out_dir, *specs):
         det.warm_up((e["frames"], e["log"]) for e in warm)
         same_known = set(det.dest_known) == set(known) and all(np.array_equal(det.dest_known[b], known[b]) for b in known)
         three = lambda e: button_mask(e, st, "all", R, K, W) | hash_mask(e, 2, 3) | repeat_mask(e, 3, 4)  # noqa: E731
-        off = lambda e: three(e) | dest_mask(e, known, T)  # noqa: E731
+        allk = np.concatenate(list(known.values()))
+        same = det.s["dest_same_button"]
+        off = lambda e: three(e) | fa_mask(e, known, T, same, False, allk)  # noqa: E731
         on = {id(e): online(det, e) for e in trap + clean}
         viol = sum(int((on[id(e)] & ~off(e)).sum()) for e in trap + clean)
         retro = sum(int((off(e) & ~on[id(e)]).sum()) for e in trap + clean)
