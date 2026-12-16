@@ -1310,4 +1310,5 @@ Newest entries at the bottom. Each entry: date/time (UTC), step, what was done, 
   cases per 10% contamination, and false alarms don't change. A stuck session teaches it that "this button sometimes leads
   nowhere", so it gets more tolerant. The simple clean-up can't tell which warm-up sessions were stuck. Practical advice:
   warm up on sessions that finished their task, which is cheap to check in real use.
-* Reviewer: re-ran the script from scratch into a separate folder (result filled in below). `pytest` before commit: see below.
+* Reviewer: re-ran the script from scratch into a separate folder: identical JSON (cmp). `pytest` 20 passed. `runs/` 2.2 GB.
+* **Next: a usable command-line tool and a one-page guide for the detector.**
