@@ -22,13 +22,17 @@ Ordered: top item = next. Each run takes the top open item, then updates this li
 4. [~] **Repeat key results with a second recording seed.** Done for the per-button result (site B, seed 4, 2026-12-08). *Why: check
    that any future win holds on fresh data before trusting it.*
 
-5. [ ] **A usable command-line tool (next).** `python -m agentsim.stuck_cli WARMUP_DIR SESSION_DIR` (or similar): reads
-   folders of screenshots (PNG) + an actions JSON in a simple documented format, warms up on the first, prints per-step alarms
-   and reasons for the second as JSON lines. Add a short `docs/STUCK_DETECTOR.md` (what it does, input format, the
-   recommended 20 warm-up sessions, known weak spots: busy pages, bounce-back on them). Unit test on a tiny synthetic folder;
-   check on one recording that CLI output equals `StuckDetector` output.
+5. [ ] **A third practice website with different tasks (next).** Both sites so far are "fill a form, press the button" flows.
+   Build `agentsim/site3` with other task shapes: a table with pagination and filters, a multi-step checkout with a cart and
+   validation errors that are NOT stuck (the agent fixes them), drag-free list reordering with up/down buttons, and the same
+   6 traps. Teach the reader agent its goal. Record 240 sessions, score `StuckDetector()` (via `default_dest.py`-style on/off
+   table and `warmup_size.py`). First slice (~90 min): the site, its traps and a few recorded sessions checked by eye.
 
 ## Done
+
+* [x] Command-line tool and guide (2026-12-16, run 43): `agentsim/stuck_cli.py`, `docs/STUCK_DETECTOR.md`,
+  `tests/test_stuck_cli.py`, `agentsim/check_cli.py`, `reports/agent-stuck-cli`. Same alarms as `StuckDetector` on 1,600
+  steps of `cwz48`; ~1 s for 20 warm-up sessions + 1,600 steps.
 
 * [x] Warm-up with stuck sessions mixed in (2026-12-16, run 42): `agentsim/warmup_dirty.py`, `reports/agent-warmup-dirty`.
   20 warm-up sessions with 0/2/4/6 stuck ones: hard-case catch rate falls gently (90-100% -> 80-91% at 6 of 20), false

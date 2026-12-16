@@ -1,0 +1,51 @@
+# Stuck detector for computer-use agents: one-page guide
+
+Spots the moments when an AI agent that uses a website on its own is stuck: a button that does nothing, a popup in the way,
+a page that loads forever, a small error message instead of the next page, a page that sends it back, or a page that keeps
+moving while nothing works. It only needs the agent's screenshots and the actions it took. No training, no GPU, no internet.
+
+## Try it
+
+```
+python agentsim/stuck_cli.py --warmup NORMAL_SESSIONS_DIR --session SESSION_DIR [--session ...]
+```
+
+Prints one line per step: `{"session": "...", "step": 12, "alarm": true, "reasons": ["clicks did nothing (last: #pay)"]}`.
+`--no-destination` turns off rule 4 below. From Python: `agentsim/stuck_detector.py`, `StuckDetector()`, with `warm_up`,
+`reset` and `update(screenshot, action)`.
+
+## Input format
+
+A session is a folder:
+* screenshots, any size, named so that sorting gives the order (`000.png`, `001.png`, ...);
+* `actions.json`: a list with one entry per screenshot, the action that led to it. The first is `{"kind": "start"}`. Each is
+  `{"kind": "click"|"type"|"select"|"scroll"|"key"|"navigate"|"wait", "sel": "<button or field id>", "val": <text, amount or url>}`.
+  `sel` should name the same button the same way every time (a CSS selector, an accessibility label, ...).
+
+`NORMAL_SESSIONS_DIR` holds session folders of the agent using the same website normally.
+
+## What it checks (all four; an alarm when any fires)
+
+1. The screen hasn't changed for 3 steps.
+2. A click changed much less of the screen than that button usually does (2 of the last 5 actions).
+3. The same action repeated 3 times in 4 steps, or going back and forth between two.
+4. The same button twice didn't lead to any screen it usually leads to (in the last 6 actions).
+
+Rules 2 and 4 learn from the normal sessions what each button usually does.
+
+## How well it works (practice websites; details in `docs/AGENT_STUCK_RESULTS.md`)
+
+* **Hard stuck cases caught:** 85–100% on calm websites, at 0.1–1.2 false alarms per 100 agent steps.
+* **New website, new agent style, never seen before (run 40):** 87% caught, 0.42 false alarms.
+* **Speed:** about 1 second for 20 normal sessions plus 1,600 steps on one CPU core (run 43).
+
+## Use it well
+
+* **Give it ~20 normal sessions per website.** With 5 it's unreliable; with 10, 87–96%; with 20 it's stable (run 41).
+* **Learn from sessions that finished their task.** If 30% of them were secretly stuck, it catches about 10 points fewer (run 42).
+
+## Known weak spots
+
+* **Busy pages** (random pictures, ads, lists that change on every visit): about 60–80% of hard cases. It misses most
+  "sent back to the previous page" cases there (runs 34–38). A pretrained image model is the planned fix.
+* **Only tested on our practice websites** with scripted agents, not yet on real websites or real AI agents.

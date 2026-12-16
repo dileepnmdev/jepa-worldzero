@@ -1312,3 +1312,19 @@ Newest entries at the bottom. Each entry: date/time (UTC), step, what was done, 
   warm up on sessions that finished their task, which is cheap to check in real use.
 * Reviewer: re-ran the script from scratch into a separate folder: identical JSON (cmp). `pytest` 20 passed. `runs/` 2.2 GB.
 * **Next: a usable command-line tool and a one-page guide for the detector.**
+
+## 2026-12-16 14:50 UTC: backlog item "a usable command-line tool" [continuous run 43]
+
+* `agentsim/stuck_cli.py`: `python agentsim/stuck_cli.py --warmup DIR --session DIR [...] [--no-destination]`. A session is a
+  folder of screenshots (sorted order) plus `actions.json` (one action per screenshot, first `{"kind": "start"}`). Prints one
+  JSON line per step with alarm and reasons; warm-up summary on stderr. Rejects folders whose screenshot and action counts
+  differ.
+* `tests/test_stuck_cli.py`: 2 tests (same alarms as `StuckDetector` on a synthetic folder; mismatched counts rejected).
+* `agentsim/check_cli.py`: exports `cwz48` (stored 64x64 frames as PNG; warm-up = first 20 normal sessions; check = 20 trap
+  + 20 normal test sessions) and compares the CLI with `StuckDetector` fed the same data.
+  `PYTHONPATH=.:agentsim python agentsim/check_cli.py /tmp/cli43 reports/agent-stuck-cli runs/agent_npz_cwz48 runs/agent_raw_cwz48`
+  → 1,600 steps, identical output, 85 alarm steps, 0.9 s including warm-up (one CPU core; timing not saved in the JSON).
+* `docs/STUCK_DETECTOR.md`: one-page guide (what it does, input format, the four rules, results, 20 warm-up sessions, weak
+  spots). Every number in it links back to a run in this log.
+* Reviewer: re-ran `check_cli.py` into a separate folder: identical JSON (cmp). `pytest` 22 passed. `runs/` 2.2 GB.
+* **Next: a third practice website with different kinds of tasks.**
