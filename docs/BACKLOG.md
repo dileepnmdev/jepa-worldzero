@@ -22,12 +22,17 @@ Ordered: top item = next. Each run takes the top open item, then updates this li
 4. [~] **Repeat key results with a second recording seed.** Done for the per-button result (site B, seed 4, 2026-12-08). *Why: check
    that any future win holds on fresh data before trusting it.*
 
-5. [ ] **Agents that skip warm-up: a starter memory (next).** The detector needs ~30 normal sessions per site. Test how
-   few it needs: warm up on 3, 5, 10, 20, 30 sessions (first N normal sessions; same test sessions) on 4 recordings
-   (`crzf`, `s2hrzf`, `brzf`, `cwz48`) and report the hard-case catch rate and false alarms for each N. Answers "how
-   quickly can a customer start using it on a new website".
+5. [ ] **Warm-up that includes some stuck sessions (next).** In real use nobody labels the first sessions as normal. Warm
+   up on 20 sessions of which 0, 10%, 20%, 30% are trap sessions (drawn from the trap sessions NOT used for testing: split
+   the trap sessions in half, warm-up draws from one half, test on the other half and on normal sessions 30-119), 5 random
+   draws each, on the same 4 recordings as run 41. Report hard-case catch rate and false alarms. If it hurts a lot, try one
+   pre-written fix: drop warm-up sessions that the detector, warmed on the others, flags most often (leave-one-out).
 
 ## Done
+
+* [x] How much warm-up is needed (2026-12-16, run 41): `agentsim/warmup_size.py`, `agentsim/warmup_spread.py`,
+  `reports/agent-warmup-size`. 0 sessions: 25-67% of hard cases; 5: 73-82% with unstable false alarms (up to 2 per 100
+  steps); 10: 87-96%; 20: 87-98% and stable across which sessions are used. Recommend 20 normal sessions per site.
 
 * [x] Destination rule on by default (2026-12-16, run 40): new recording `runs/agent_*_cwz48` (site C, varied agent,
   seed 48), `agentsim/default_dest.py`, `reports/agent-default-dest`. On vs off: 87% vs 67% hard cases (+10 to +30), false

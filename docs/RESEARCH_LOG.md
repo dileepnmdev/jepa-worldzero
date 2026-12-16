@@ -1260,3 +1260,31 @@ Newest entries at the bottom. Each entry: date/time (UTC), step, what was done, 
 * Caveat: one new recording (20 stuck sessions per trap), so each per-trap percentage moves in steps of 5 points.
 * Reviewer: re-ran `default_dest.py` into a separate folder: identical JSON (cmp). `pytest` 20 passed. `runs/` 2.2 GB.
 * **Next: how few normal sessions does the detector need to start working on a new website?**
+
+## 2026-12-16 10:50 UTC: backlog item "how few normal sessions does the detector need?" [continuous run 41]
+
+* `agentsim/warmup_size.py`: packaged `StuckDetector()` (defaults) warmed up on the first N normal sessions, N = 0, 3, 5, 10,
+  20, 30; always the same test sessions (normal 30–119, all trap sessions). `agentsim/warmup_spread.py`: for N = 5, 10, 20,
+  5 random subsets of the 30 warm-up sessions (seed 0).
+  `PYTHONPATH=.:agentsim python agentsim/warmup_size.py reports/agent-warmup-size "C=runs/agent_npz_crzf:runs/agent_raw_crzf" "site2 hard=runs/agent_npz_s2hrzf:runs/agent_raw_s2hrzf" "B zoom r25=runs/agent_npz_brzf:runs/agent_raw_brzf" "C varied seed 48=runs/agent_npz_cwz48:runs/agent_raw_cwz48"`
+  and the same arguments for `warmup_spread.py`.
+
+| Hard caught / false alarms per 100 steps | N=0 | N=3 | N=5 | N=10 | N=20 | N=30 |
+|---|---|---|---|---|---|---|
+| C | 65% / 0.06 | 80% / 0.25 | 80% / 0.06 | 95% / 0.08 | 97% / 0.17 | 97% / 0.11 |
+| site2 hard | 62% / 0.25 | 72% / 0.25 | 72% / 0.25 | 87% / 0.25 | 98% / 0.28 | 98% / 0.28 |
+| B zoom r25 | 67% / 0.06 | 70% / 0.58 | 70% / 0.53 | 90% / 0.06 | 97% / 0.06 | 97% / 0.06 |
+| C varied seed 48 | 25% / 0.11 | 68% / 0.75 | 72% / 0.72 | 88% / 0.67 | 87% / 0.42 | 87% / 0.42 |
+
+| Spread over 5 random subsets (min / mean / max) | N=5 hard | N=5 false alarms | N=10 hard | N=10 false alarms | N=20 hard | N=20 false alarms |
+|---|---|---|---|---|---|---|
+| C | 77/82/90% | 0.06/0.85/2.03 | 95/96/97% | 0.06/0.11/0.19 | 97/97/97% | 0.08/0.11/0.11 |
+| site2 hard | 72/78/93% | 0.25/0.29/0.39 | 78/90/95% | 0.25/0.30/0.44 | 98/98/98% | 0.28/0.28/0.28 |
+| B zoom r25 | 68/73/83% | 0.28/0.99/1.69 | 95/96/97% | 0.47/0.72/1.17 | 97/97/97% | 0.08/0.34/0.53 |
+| C varied seed 48 | 68/73/78% | 0.44/0.58/0.75 | 83/87/95% | 0.58/0.84/1.33 | 87/87/87% | 0.42/0.54/0.83 |
+
+* **What this means:** with no warm-up the detector catches 25–67% of hard cases (only the screen and repeat rules work).
+  After 5 normal sessions it's 73–82% but false alarms depend on luck (up to 2 per 100 steps). After 10 it's 87–96%, and
+  after 20 the result is the same whichever sessions are used. **Recommendation: 20 normal sessions per new website.**
+* Reviewer: re-ran both scripts into a separate folder: identical JSON (cmp). `pytest` 20 passed. `runs/` 2.2 GB.
+* **Next: what if some warm-up sessions were secretly stuck ones?**

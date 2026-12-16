@@ -1,18 +1,20 @@
 # Status (plain English)
 
-*Updated by every research run. Last update: 2026-12-16 ~09:50 UTC (continuous run 40).*
+*Updated by every research run. Last update: 2026-12-16 ~11:30 UTC (continuous run 41).*
 
-**Summary of everything so far:** `docs/AGENT_STUCK_RESULTS.md`, which has a new section on the current best detector.
+**Summary of everything so far:** `docs/AGENT_STUCK_RESULTS.md`.
 
-**This run:** a final check before switching the "remember where each button leads" rule on for
-good. I recorded a brand-new test set (different website style, different agent behaviour, never
-used before) and set the pass mark in advance.
-- **With the rule:** 87% of hard stuck cases caught. **Without it:** 67%.
-- **False alarms:** about the same (0.42 vs 0.39 per 100 agent steps).
-- It passed, so the packaged detector now uses this rule by default.
+**This run:** measured how many normal agent sessions the detector has to watch on a new website
+before it works well. This is how quickly a customer could start using it.
+- **None:** it catches 25–67% of hard stuck cases (only the basic checks work).
+- **5 sessions:** about 75–80%, but false alarms depend on luck.
+- **10 sessions:** about 87–96%.
+- **20 sessions:** 87–98%, and stable no matter which sessions it watched.
 
-**Next run:** find out how few normal sessions the detector needs before it works on a new
-website, i.e. how fast a customer could start using it.
+**Recommendation:** let it watch about 20 normal sessions on each new website first.
+
+**Next run:** what happens if some of those first sessions were secretly stuck ones? In real use,
+nobody checks them by hand.
 
 **Needs you (one of these, it unblocks the learned model for busy websites):**
 1. **Allow downloads from huggingface.co for this cloud environment.** It's a single approval:
