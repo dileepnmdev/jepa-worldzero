@@ -1,0 +1,205 @@
+// Run 47: record an agent using a REAL open-source web app (Datasette, a data browser) served locally, with faults made
+// the way they happen in practice: requests intercepted with Playwright (page.route) or a script injected into the page.
+//
+// Faults (switched on silently part-way through a trap session, then kept until the agent gives up and starts over):
+//   request_hangs   page requests (except the home page) never get an answer; the old page stays on screen
+//   server_error    page requests answer "500 Internal Server Error"
+//   slow_then_error page requests wait 2.5 s, then answer 500
+//   dead_clicks     a script error: clicks on links and buttons in the page body do nothing
+//   blocking_modal  a popup covers the page; its close button does nothing
+//   bounce_back     page requests are redirected back to the page the agent came from
+//
+// The agent has goals (filter orders, sort products, facet orders, run a SQL query), uses the page through CSS selectors
+// and, when an action does not lead anywhere, behaves like a stuck agent (retries, waits, scrolls, goes back, presses Escape,
+// clicks something else) until it gives up and starts again from the home page. Output matches record.js (meta.json +
+// f_###.png per session), so to_npz.py converts it.
+//
+// Usage: node agentsim/realapp/record_real.js --db runs/realapp/data.db --out runs/agent_raw_real47 --clean 4 --trap 6 --seed 47
+const { chromium } = require("playwright");
+const { spawn } = require("child_process");
+const fs = require("fs");
+const path = require("path");
+
+const args = Object.fromEntries(process.argv.slice(2).reduce((a, v, i, arr) =>
+  (v.startsWith("--") ? a.concat([[v.slice(2), arr[i + 1]]]) : a), []));
+const OUT = args.out || "runs/agent_raw_real";
+const DB = args.db || "runs/realapp/data.db";
+const N_CLEAN = +(args.clean ?? 4), N_TRAP = +(args.trap ?? 6);
+const STEPS = +(args.steps ?? 40), WORKERS = +(args.workers ?? 4), SEED = +(args.seed ?? 0);
+const PORT = 8900 + (SEED % 90);
+const BASE = `http://127.0.0.1:${PORT}`;
+const DATASETTE = args.datasette || process.env.DATASETTE || "/home/user/.venv/bin/datasette";
+const FAULTS = args.faults ? args.faults.split(",") :
+  ["request_hangs", "server_error", "slow_then_error", "dead_clicks", "blocking_modal", "bounce_back"];
+const A = { wait: 0, click: 1, type: 2, scroll: 3, navigate: 4, key: 5 };
+
+function rng(seed) { // mulberry32, as record.js
+  let s = seed >>> 0;
+  return () => { s = (s + 0x6d2b79f5) >>> 0; let t = s; t = Math.imul(t ^ (t >>> 15), t | 1);
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+}
+const pick = (r, xs) => xs[Math.floor(r() * xs.length)];
+
+// A plan step: [kind, sel label (stable name, used by the detector), css selector, value]. Clicks are expected to load a new page.
+function plan(goal, r) {
+  if (goal === "filter") {
+    const col = pick(r, ["status", "city"]);
+    const val = col === "status" ? pick(r, ["Pending", "Packed", "Shipped", "Late"]) : pick(r, ["Lisbon", "Oslo", "Pune", "Austin", "Lagos"]);
+    return [["click", "link:orders", 'a[href="/data/orders"]'], ["select", "filter-column", 'select[name="_filter_column"]', col],
+      ["type", "filter-value", 'input[name="_filter_value"]', val], ["click", "filter-apply", 'input[type=submit][value="Apply"]'],
+      ...(r() < 0.5 ? [["click", "next-page", 'a[href*="_next="]']] : []), ["click", "row-link", "td.col-id a"],
+      ["click", "home", 'nav a[href="/"]']];
+  }
+  if (goal === "sort") {
+    // at 512 px Datasette uses its phone layout (column headers hidden), so sorting goes through the "Sort by" box + Apply
+    const col = pick(r, ["name", "category", "price", "stock"]);
+    return [["click", "link:products", 'a[href="/data/products"]'], ["select", "sort-by", "select#sort_by", col],
+      ["click", "filter-apply", 'input[type=submit][value="Apply"]'],
+      ["click", "row-link", "td.col-id a"], ["click", "home", 'nav a[href="/"]']];
+  }
+  if (goal === "facet") {
+    const f = pick(r, ["status", "city"]);
+    return [["click", "link:orders", 'a[href="/data/orders"]'], ["click", `facet:${f}`, `a[href*="_facet=${f}#facet"]`],
+      ["click", "facet-value", `.facet-results a[href*="${f}="]`], ...(r() < 0.5 ? [["click", "next-page", 'a[href*="_next="]']] : []),
+      ["click", "home", 'nav a[href="/"]']];
+  }
+  const q = pick(r, ["select * from staff where team = 'Sales'", "select city, count(*) from orders group by city",
+    "select name, price from products order by price desc", "select * from orders where quantity > 7"]);
+  return [["click", "link:data", 'a[href="/data"]'], ["type", "sql-editor", ".CodeMirror", q], ["click", "run-sql", 'input[type=submit][value="Run SQL"]'],
+    ["click", "home", 'nav a[href="/"]']];
+}
+
+async function injectFault(page, fault) {
+  if (fault === "dead_clicks") await page.evaluate(() => {
+    if (window.__dead) return; window.__dead = 1;
+    document.addEventListener("click", (e) => { const t = e.target.closest && e.target.closest("a, button, input[type=submit]");
+      if (t && !t.closest("nav")) { e.preventDefault(); e.stopImmediatePropagation(); } }, true);
+  }).catch(() => {});
+  if (fault === "blocking_modal") await page.evaluate(() => {
+    if (document.getElementById("__modal")) return;
+    document.body.insertAdjacentHTML("beforeend", '<div id="__modal" style="position:fixed;inset:0;background:#0007;display:flex;' +
+      'align-items:center;justify-content:center;z-index:9999"><div style="background:#fff;padding:20px;border-radius:8px;font:16px sans-serif">' +
+      '<p><b>Your session needs attention</b></p><p>Please confirm to continue.</p><button id="__close">Close</button></div></div>');
+  }).catch(() => {});
+}
+
+async function setRoute(page, fault, st) {
+  await page.route("**/*", async (route) => {
+    const req = route.request();
+    const u = new URL(req.url());
+    if (req.resourceType() !== "document" || u.pathname === "/" || !st.active) return route.continue();
+    if (fault === "request_hangs") return;                       // never answered
+    if (fault === "server_error") return route.fulfill({ status: 500, contentType: "text/html", body: "<h1>500 Internal Server Error</h1>" });
+    if (fault === "slow_then_error") { await new Promise((res) => setTimeout(res, 2500));
+      return route.fulfill({ status: 500, contentType: "text/html", body: "<h1>500 Internal Server Error</h1>" }).catch(() => {}); }
+    if (fault === "bounce_back" && st.lastUrl && st.lastUrl !== req.url())
+      return route.fulfill({ status: 302, headers: { location: st.lastUrl } });
+    return route.continue();
+  });
+}
+
+async function isError(page) {
+  return page.evaluate(() => /500 Internal Server Error/.test(document.body ? document.body.innerText : "")).catch(() => false);
+}
+
+async function doAction(page, kind, css, val) {
+  const t = { timeout: 1500 };
+  try {
+    if (kind === "click") await page.click(css, { ...t, noWaitAfter: true });
+    else if (kind === "select") await page.selectOption(css, val, t);
+    else if (kind === "type" && css === ".CodeMirror") { await page.click(css, t); await page.keyboard.press("Control+A"); await page.keyboard.type(val); }
+    else if (kind === "type") await page.fill(css, val, t);
+    else if (kind === "scroll") await page.mouse.wheel(0, val);
+    else if (kind === "key" && val === "Back") await page.goBack({ timeout: 1500 }).catch(() => {});
+    else if (kind === "key") await page.keyboard.press(val);
+    else if (kind === "navigate") await page.goto(BASE + val, { timeout: 5000 });
+    return true;
+  } catch (e) { return false; }
+}
+
+async function episode(browser, idx, fault) {
+  const seed = SEED * 100000 + idx;
+  const r = rng(seed + 1);
+  const dir = path.join(OUT, `ep_${String(idx).padStart(4, "0")}`);
+  fs.mkdirSync(dir, { recursive: true });
+  const ctx = await browser.newContext({ viewport: { width: 512, height: 512 } });
+  const page = await ctx.newPage();
+  const st = { active: false, lastUrl: null };
+  if (fault && fault !== "dead_clicks" && fault !== "blocking_modal") await setRoute(page, fault, st);
+  page.on("load", () => { if (st.active) injectFault(page, fault); });
+  await page.goto(BASE + "/");
+  await page.waitForTimeout(400);
+  const log = [{ kind: "start" }], actions = [A.wait], navFrames = [], labels = [];
+  let frame = 0;
+  const snap = async () => { await page.screenshot({ path: path.join(dir, `f_${String(frame).padStart(3, "0")}.png`), timeout: 5000 }).catch(() => {}); frame++; };
+  await snap();
+  const trapAt = fault ? 6 + Math.floor(r() * 10) : -1;
+  let steps = [], last = null, stuckStart = -1, stuckSteps = 0, giveUp = 6 + Math.floor(r() * 7), done = false;
+  while (frame < STEPS) {
+    if (frame === trapAt) { st.active = true; await injectFault(page, fault); }
+    let kind, sel = null, css = null, val = null, expectNav = false;
+    if (stuckStart >= 0 && stuckSteps >= giveUp) {                       // give up: start over from home, fault off
+      labels.push({ type: fault, start: stuckStart, end: frame + 1 });
+      st.active = false; done = true; stuckStart = -1; steps = [];
+      kind = "navigate"; val = "/"; sel = null;
+    } else if (stuckStart >= 0) {                                         // stuck behaviour
+      stuckSteps++;
+      const u = r();
+      if (u < 0.35 && last) [kind, sel, css, val, expectNav] = last;
+      else if (u < 0.5) kind = "wait";
+      else if (u < 0.62) { kind = "scroll"; val = r() < 0.5 ? 200 : -200; }
+      else if (u < 0.74) { kind = "key"; val = "Back"; sel = "back"; }
+      else if (u < 0.84) { kind = "key"; val = "Escape"; }
+      else if (u < 0.92 && fault === "blocking_modal") { kind = "click"; sel = "modal-close"; css = "#__close"; }
+      else { kind = "click"; sel = "home"; css = 'nav a[href="/"]'; expectNav = true; }
+    } else {
+      if (!steps.length) {
+        steps = plan(pick(r, ["filter", "sort", "facet", "sql"]), r).map((s) => s.slice());
+        if (new URL(page.url()).pathname !== "/") steps.unshift(["click", "home", 'nav a[href="/"]']);   // tasks start at home
+      }
+      if (r() < 0.1) { kind = r() < 0.5 ? "wait" : "scroll"; val = kind === "scroll" ? (r() < 0.5 ? 150 : -150) : null; }
+      else { [kind, sel, css, val] = steps.shift(); expectNav = kind === "click"; last = [kind, sel, css, val, expectNav]; }
+    }
+    const urlBefore = page.url();
+    st.lastUrl = urlBefore;
+    const ok = await doAction(page, kind, css, val);
+    await page.waitForTimeout(expectNav && fault === "slow_then_error" && st.active ? 3200 : 900);
+    const urlAfter = page.url();
+    if (urlAfter !== urlBefore) navFrames.push(frame);
+    const progressed = ok && (!expectNav || (urlAfter !== urlBefore && !(await isError(page))));
+    if (fault && st.active && !done && stuckStart < 0 && !progressed) { stuckStart = frame; stuckSteps = 0; }
+    if (stuckStart < 0 && !progressed) steps = [];                       // clean hiccup: start a new task
+    actions.push(A[kind === "select" ? "type" : kind]);
+    log.push({ kind, sel, val: typeof val === "string" || typeof val === "number" ? val : null, ok, progressed, url: urlAfter });
+    await snap();
+  }
+  if (stuckStart >= 0) labels.push({ type: fault, start: stuckStart, end: STEPS });
+  fs.writeFileSync(path.join(dir, "meta.json"), JSON.stringify({ seed, trap: fault || "none", style: "real", site: "datasette",
+    width: 512, height: 512, labels, actions, nav_frames: navFrames, log }, null, 1));
+  await ctx.close();
+  return labels;
+}
+
+(async () => {
+  fs.mkdirSync(OUT, { recursive: true });
+  const server = spawn(DATASETTE, ["serve", DB, "--port", String(PORT), "--setting", "default_page_size", "12",
+    "--setting", "default_facet_size", "5"], { stdio: "ignore" });
+  await new Promise((res) => setTimeout(res, 2500));
+  const browser = await chromium.launch();
+  const jobs = [];
+  for (let i = 0; i < N_CLEAN; i++) jobs.push([i, null]);
+  for (let i = 0; i < N_TRAP; i++) jobs.push([N_CLEAN + i, FAULTS[i % FAULTS.length]]);
+  let n = 0, missing = 0;
+  const t0 = Date.now();
+  try {
+    await Promise.all(Array.from({ length: WORKERS }, async () => {
+      while (jobs.length) {
+        const [idx, fault] = jobs.shift();
+        const labels = await episode(browser, idx, fault);
+        if (fault && !labels.length) missing++;
+        if (++n % 20 === 0) console.log(`${n} episodes (${((Date.now() - t0) / 1000).toFixed(0)}s)`);
+      }
+    }));
+  } finally { await browser.close(); server.kill(); }
+  console.log(`recorded ${n} episodes to ${OUT}; trap episodes with no stuck label: ${missing}`);
+})();
