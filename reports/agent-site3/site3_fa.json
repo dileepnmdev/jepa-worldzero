@@ -1,0 +1,41 @@
+{
+ "site3 reader seed 50": {
+  "normal_test_sessions": 90,
+  "steps": 3600,
+  "alarm_starts": 208,
+  "alarm_starts_per_100_steps": 5.78,
+  "mode": "all",
+  "by_rule": {
+   "screen unchanged": 194,
+   "clicks did nothing": 13,
+   "going back and forth": 6,
+   "same action repeated": 4,
+   "clicks did not lead anywhere expected": 1
+  },
+  "by_action_at_alarm": {
+   "#add-*": 68,
+   "#next-*": 29,
+   "#up-*": 28,
+   "#down-*": 25,
+   "wait": 15,
+   "#place": 13,
+   "scroll": 12,
+   "#apply": 8,
+   "#inc-*": 6,
+   "#dec-*": 4
+  }
+ },
+ "site2 reader zoom r40": {
+  "normal_test_sessions": 90,
+  "steps": 3600,
+  "alarm_starts": 1,
+  "alarm_starts_per_100_steps": 0.03,
+  "mode": "all",
+  "by_rule": {
+   "clicks did not lead anywhere expected": 1
+  },
+  "by_action_at_alarm": {
+   "#overlay-*": 1
+  }
+ }
+}

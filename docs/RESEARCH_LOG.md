@@ -1328,3 +1328,29 @@ Newest entries at the bottom. Each entry: date/time (UTC), step, what was done, 
   spots). Every number in it links back to a run in this log.
 * Reviewer: re-ran `check_cli.py` into a separate folder: identical JSON (cmp). `pytest` 22 passed. `runs/` 2.2 GB.
 * **Next: a third practice website with different kinds of tasks.**
+
+## 2026-12-16 16:50 UTC: backlog item "a third practice website with different tasks" [continuous run 44]
+
+* `agentsim/site3` "Field Office": orders table with a status filter (`#apply`) and paging (`#next-page`), order page
+  (`#ship`); supplies catalogue (`#add-*`, a cart counter), cart with Fewer/More buttons, checkout whose ZIP check shows an
+  error and clears a bad ZIP (fixable, not stuck); priorities list with Move up/down buttons (`#save-prio`). Same six traps as
+  before via the shared `app.js`; `busy_but_stuck` now blocks clicks at the document level because rows are drawn after load.
+* `record.js`: `--site site3` support for the reader agent (task goals, a per-page chooser `site3Choice`, field values in the
+  screen signature so a quantity change or a cleared ZIP counts as an effect, 30% mistyped ZIPs). First 12 test sessions
+  showed the agent pressing "Fewer" at quantity 1 (no effect, mislabelled the start of one stuck period); fixed by not
+  choosing it. Check that other sites are unchanged: 6 site2 reader sessions (seed 7) recorded with the old and new
+  `record.js` give identical action logs and labels.
+* Recording: `node agentsim/record.js --site site3 --style reader --out runs/agent_raw_s3r50 --clean 120 --trap 120 --steps 40
+  --workers 4 --seed 50` (28 min), `python agentsim/to_npz.py runs/agent_raw_s3r50 runs/agent_npz_s3r50`, PNGs deleted.
+  (The first conversion was stopped by the background time limit at 188/240 and was re-run in full.) `runs/` 2.3 GB.
+* `python agentsim/check_site3.py runs/agent_raw_s3r50 reports/agent-site3`: 120 normal sessions finished 506 tasks, 0 clicks
+  with no effect, 73 ZIP errors shown and fixed, 77 next-page clicks, 370 move clicks; all 120 trap sessions have a stuck label.
+* `PYTHONPATH=.:agentsim python agentsim/default_dest.py reports/agent-site3 "site3 reader seed 50=runs/agent_npz_s3r50:runs/agent_raw_s3r50"`:
+  shipped detector 98% of traps, 100% of hard cases, **5.75 false alarms per 100 steps** (destination off) / 5.78 (on);
+  destination rule adds nothing here (CI 0 to 0 points).
+* Why: `PYTHONPATH=.:agentsim python agentsim/site3_fa.py reports/agent-site3 "site3 reader seed 50=..." "site2 reader zoom r40=runs/agent_npz_s2rzf:runs/agent_raw_s2rzf"`:
+  208 alarm starts in 90 normal test sessions; 194 from "screen unchanged", at Add to cart (68), Next page (29), Move up/down
+  (53). Same count on site2: 1 alarm start in 3,600 steps. Small in-place changes do not move the 16x16 hash of the 64x64 copy.
+  This is a real weakness, not a site3 quirk: real apps update counters and lists in place all the time.
+* Reviewer: re-ran all three scripts into a separate folder: identical outputs (cmp). `pytest` 22 passed.
+* **Next: fix the screen-unchanged rule for small in-place changes, with a decision rule written in the backlog before testing.**

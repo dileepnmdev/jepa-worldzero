@@ -1,0 +1,69 @@
+{
+ "rows": {
+  "site3 reader seed 50: detector, destination off (mode all)": {
+   "recall": {
+    "dead_button": 0.95,
+    "blocking_modal": 1.0,
+    "infinite_spinner": 0.9,
+    "silent_fail_toast": 1.0,
+    "bounce_back": 1.0,
+    "busy_but_stuck": 1.0
+   },
+   "recall_all": 0.975,
+   "recall_hard": 1.0,
+   "precision": 0.4483985765124555,
+   "false_alarms_per_100_steps": 5.75,
+   "median_delay_steps": 1.0
+  },
+  "site3 reader seed 50: detector, destination on (mode all)": {
+   "recall": {
+    "dead_button": 0.95,
+    "blocking_modal": 1.0,
+    "infinite_spinner": 0.9,
+    "silent_fail_toast": 1.0,
+    "bounce_back": 1.0,
+    "busy_but_stuck": 1.0
+   },
+   "recall_all": 0.975,
+   "recall_hard": 1.0,
+   "precision": 0.4581818181818182,
+   "false_alarms_per_100_steps": 5.777777777777778,
+   "median_delay_steps": 1.0
+  }
+ },
+ "ci95": {
+  "site3 reader seed 50": {
+   "recall_hard_a": [
+    1.0,
+    1.0
+   ],
+   "recall_hard_b": [
+    1.0,
+    1.0
+   ],
+   "diff_hard": [
+    0.0,
+    0.0
+   ],
+   "fa_a": [
+    5.138888888888889,
+    6.361805555555551
+   ],
+   "fa_b": [
+    5.166666666666667,
+    6.388888888888889
+   ],
+   "diff_fa": [
+    0.0,
+    0.08333333333333393
+   ]
+  }
+ },
+ "decision": {
+  "site3 reader seed 50": {
+   "hard_gain_points": 0.0,
+   "fa_change": 0.02777777777777768,
+   "turn_on": false
+  }
+ }
+}

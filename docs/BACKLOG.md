@@ -22,13 +22,21 @@ Ordered: top item = next. Each run takes the top open item, then updates this li
 4. [~] **Repeat key results with a second recording seed.** Done for the per-button result (site B, seed 4, 2026-12-08). *Why: check
    that any future win holds on fresh data before trusting it.*
 
-5. [ ] **A third practice website with different tasks (next).** Both sites so far are "fill a form, press the button" flows.
-   Build `agentsim/site3` with other task shapes: a table with pagination and filters, a multi-step checkout with a cart and
-   validation errors that are NOT stuck (the agent fixes them), drag-free list reordering with up/down buttons, and the same
-   6 traps. Teach the reader agent its goal. Record 240 sessions, score `StuckDetector()` (via `default_dest.py`-style on/off
-   table and `warmup_size.py`). First slice (~90 min): the site, its traps and a few recorded sessions checked by eye.
+5. [ ] **Fix "screen unchanged" false alarms on small in-place changes (next).** Found in run 44: on site3 the shipped
+   detector raises 5.8 false alarms per 100 steps (site2: 0.03), 194 of 208 from rule 1 (screen-hash). Clicks that change only a
+   small part of the page (cart counter, list item moved, next table page) move the 16x16 hash of the 64x64 copy by <= 2 bits.
+   Candidates (settings fixed on warm-up data only): (a) a step only counts toward the "unchanged" run if no 8x8 patch changed
+   either (the patch grid rule 2 already computes); (b) hash at a finer size. Decision rule, written now: adopt if, on a NEW
+   site3 recording (seed 51, record it first, same command as run 44), false alarms fall by >= 2 per 100 steps with hard-case
+   recall down <= 3 points, AND on the 4 recordings used in run 41 hard-case recall drops <= 3 points and false alarms rise
+   <= 0.1. Then repeat `default_dest.py` on site3.
 
 ## Done
+
+* [x] Third practice website (2026-12-16, run 44): `agentsim/site3` "Field Office" (paged + filtered orders table, cart with
+  quantity buttons and a checkout with fixable ZIP errors, list reordering), reader agent support in `record.js`,
+  `check_site3.py`, recording `runs/*_s3r50`. Detector catches 98% of traps (100% of hard cases) but with 5.8 false alarms
+  per 100 steps; cause found (`site3_fa.py`). See open item 5.
 
 * [x] Command-line tool and guide (2026-12-16, run 43): `agentsim/stuck_cli.py`, `docs/STUCK_DETECTOR.md`,
   `tests/test_stuck_cli.py`, `agentsim/check_cli.py`, `reports/agent-stuck-cli`. Same alarms as `StuckDetector` on 1,600
