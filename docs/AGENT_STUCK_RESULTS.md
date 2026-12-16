@@ -1,6 +1,6 @@
 # Can our world model tell when an AI agent is stuck? Results so far
 
-*Plain-English summary of all experiments up to 2026-12-09 (plan steps 1–4 and continuous runs 1–12; updated after run 12).
+*Plain-English summary of all experiments up to 2026-12-16 (plan steps 1–4 and continuous runs 1–40; last section added after run 40).
 Every number comes from a saved report in `reports/` that a script in `agentsim/` can recreate; the
 details and commands are in `docs/RESEARCH_LOG.md`.*
 
@@ -107,6 +107,27 @@ practice sites it recognises a button by its id, which real websites would make 
 * **Self-tuning per site works so far**: each site picks how to measure a click's effect using only 30 normal sessions.
   On 4 test sets it always picked the option with the fewest false alarms and never lost catches. On one site that cut
   false alarms from 0.50 to 0.03 per 100 steps (`reports/agent-pick-mode`).
+
+## Runs 27-40 (2026-12-10 to 12-16): "where does this button lead?" and the current best detector
+
+* **New rule (runs 31-33):** remember, from normal use, which screen each button leads to. If the same button twice fails to
+  land on any of its usual screens, raise an alarm. It's simple, needs ~30 normal sessions per site and no training.
+* **Fewer false alarms (run 39):** counting misses per button instead of across buttons cut its false alarms to 0–0.14 per
+  100 steps on its own, at almost the same catch rate. Confirmed on 7 recordings not used to choose it.
+* **On by default (run 40):** on a brand-new recording (site C, a different agent style, new seed) the packaged detector with
+  this rule caught **87%** of hard stuck cases vs **67%** without it (95% interval +10 to +30 points), with false alarms
+  0.42 vs 0.39 per 100 steps. That met the decision rule written in advance, so `StuckDetector()` now uses it.
+* **Where it fails:** on pages that change a lot on every visit (random pictures, ads, lists), it drops to ~60% of hard cases
+  and misses most "sent back to the previous page" cases. Two hand-made fixes (runs 35-36) and a small learned model trained
+  here from scratch (runs 37-38) did not help. A pretrained image model is the next thing to try, and it needs the owner (see
+  `docs/STATUS.md`).
+
+### Current best detector (`agentsim/stuck_detector.py`, `StuckDetector()`)
+
+Four rules OR'd, all set from ~30 normal sessions of the site: screen unchanged for 3 steps; per-button click had less than
+half its usual effect (2 of the last 5 actions); same action repeated / back-and-forth; same button twice did not lead to
+any of its usual screens (in the last 6 actions). Hard-case catch rate 85–100% on calm practice sites at 0.1–1.2 false
+alarms per 100 steps; 77–85% on sites whose content changes on every visit.
 
 ## What doesn't work (yet)
 

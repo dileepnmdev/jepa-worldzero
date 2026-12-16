@@ -101,7 +101,7 @@ def test_destination_rule_flags_clicks_that_land_somewhere_new():
     assert out[-1]["alarm"] and any("did not lead anywhere expected" in r for r in out[-1]["reasons"])
     ok = run(det, [frame(0), dest, frame(2), dest], acts)
     assert not any("did not lead anywhere expected" in r for o in ok for r in o["reasons"])
-    plain = StuckDetector()
+    plain = StuckDetector(destination=False)
     plain.warm_up(warm)
     assert not any("did not lead" in r for o in run(plain, [frame(0), frame(1), frame(2), frame(3)], acts) for r in o["reasons"])
 

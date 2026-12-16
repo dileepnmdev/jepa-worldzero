@@ -1238,3 +1238,25 @@ Newest entries at the bottom. Each entry: date/time (UTC), step, what was done, 
   85% / 0.19 mild changing, 77% / 0.64 harsh changing.
 * Reviewer: re-ran `dest_fa.py` and `dest_fa_confirm.py` into a separate folder: identical JSON (cmp). `pytest` 20 passed.
 * **Next: decide whether the destination rule should be on by default (one new recording, decision rule set in advance).**
+
+## 2026-12-16 08:50 UTC: backlog item "turn the destination rule on by default?" [continuous run 40]
+
+* New recording, not used by any earlier run: `node agentsim/record.js --out runs/agent_raw_cwz48 --clean 120 --trap 120 --steps 40 --workers 4 --seed 48 --style varied --look 1 --theme c --zoom 1.25`,
+  then `to_npz.py`; PNGs deleted. 0 unlabelled trap sessions.
+* `agentsim/default_dest.py` (written and smoke-tested on an old recording before the new one finished; smoke result not used):
+  `PYTHONPATH=.:agentsim python agentsim/default_dest.py reports/agent-default-dest "C varied seed 48=runs/agent_npz_cwz48:runs/agent_raw_cwz48"`
+
+| C, varied agent, seed 48 | dead_button | infinite_spinner | silent_fail_toast | bounce_back | busy_but_stuck | Hard 3 | False alarms /100 |
+|---|---|---|---|---|---|---|---|
+| Packaged detector, destination off | 65% | 65% | 60% | 55% | 85% | 67% | 0.39 |
+| Packaged detector, destination on | 80% | 80% | 80% | 90% | 90% | 87% | 0.42 |
+
+* 95% CI on minus off: hard cases +10 to +30 points; false alarms +0.00 to +0.08 per 100 steps. Decision rule from the
+  backlog (written in run 39: on if >= +5 points and <= +0.1 false alarms): **met → `StuckDetector()` now defaults to
+  `destination=True`.** `check_stuck_detector.py` now asks for `destination=False` explicitly (its comparison is the three
+  rules); re-ran it on `s2hd2rzf`: identical JSON to the run-34 report. Unit test updated to say `destination=False` where
+  it means "without the rule".
+* `docs/AGENT_STUCK_RESULTS.md`: new section for runs 27–40 with the current best detector.
+* Caveat: one new recording (20 stuck sessions per trap), so each per-trap percentage moves in steps of 5 points.
+* Reviewer: re-ran `default_dest.py` into a separate folder: identical JSON (cmp). `pytest` 20 passed. `runs/` 2.2 GB.
+* **Next: how few normal sessions does the detector need to start working on a new website?**

@@ -1,0 +1,69 @@
+{
+ "rows": {
+  "C varied seed 48: detector, destination off (mode all)": {
+   "recall": {
+    "dead_button": 0.65,
+    "blocking_modal": 1.0,
+    "infinite_spinner": 0.65,
+    "silent_fail_toast": 0.6,
+    "bounce_back": 0.55,
+    "busy_but_stuck": 0.85
+   },
+   "recall_all": 0.7166666666666667,
+   "recall_hard": 0.6666666666666666,
+   "precision": 0.9230769230769231,
+   "false_alarms_per_100_steps": 0.3888888888888889,
+   "median_delay_steps": 3.0
+  },
+  "C varied seed 48: detector, destination on (mode all)": {
+   "recall": {
+    "dead_button": 0.8,
+    "blocking_modal": 1.0,
+    "infinite_spinner": 0.8,
+    "silent_fail_toast": 0.8,
+    "bounce_back": 0.9,
+    "busy_but_stuck": 0.9
+   },
+   "recall_all": 0.8666666666666667,
+   "recall_hard": 0.8666666666666667,
+   "precision": 0.9327731092436975,
+   "false_alarms_per_100_steps": 0.4166666666666667,
+   "median_delay_steps": 3.0
+  }
+ },
+ "ci95": {
+  "C varied seed 48": {
+   "recall_hard_a": [
+    0.55,
+    0.7818379446640316
+   ],
+   "recall_hard_b": [
+    0.7718938740293356,
+    0.9491525423728814
+   ],
+   "diff_hard": [
+    0.10344827586206895,
+    0.3035908385093167
+   ],
+   "fa_a": [
+    0.2222222222222222,
+    0.5833333333333334
+   ],
+   "fa_b": [
+    0.2222222222222222,
+    0.6388888888888888
+   ],
+   "diff_fa": [
+    0.0,
+    0.08333333333333337
+   ]
+  }
+ },
+ "decision": {
+  "C varied seed 48": {
+   "hard_gain_points": 20.000000000000007,
+   "fa_change": 0.02777777777777779,
+   "turn_on": true
+  }
+ }
+}

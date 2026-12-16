@@ -22,13 +22,16 @@ Ordered: top item = next. Each run takes the top open item, then updates this li
 4. [~] **Repeat key results with a second recording seed.** Done for the per-button result (site B, seed 4, 2026-12-08). *Why: check
    that any future win holds on fresh data before trusting it.*
 
-5. [ ] **Turn the destination rule on by default? (next).** With run 39's fix, `StuckDetector(destination=True)` beats the
-   three rules on every recording tested so far at similar false alarms. Before making it the default: check it on a new
-   recording with a NEW seed and a different agent style (record ~240 sessions, `--style varied`, site C), fixed decision rule
-   written before scoring (default on if hard-case recall +5 points or more and false alarms +0.1 per 100 steps or less).
-   Then update `docs/AGENT_STUCK_RESULTS.md` with a "current best detector" section.
+5. [ ] **Agents that skip warm-up: a starter memory (next).** The detector needs ~30 normal sessions per site. Test how
+   few it needs: warm up on 3, 5, 10, 20, 30 sessions (first N normal sessions; same test sessions) on 4 recordings
+   (`crzf`, `s2hrzf`, `brzf`, `cwz48`) and report the hard-case catch rate and false alarms for each N. Answers "how
+   quickly can a customer start using it on a new website".
 
 ## Done
+
+* [x] Destination rule on by default (2026-12-16, run 40): new recording `runs/agent_*_cwz48` (site C, varied agent,
+  seed 48), `agentsim/default_dest.py`, `reports/agent-default-dest`. On vs off: 87% vs 67% hard cases (+10 to +30), false
+  alarms 0.42 vs 0.39. Met the pre-set rule; `StuckDetector()` now defaults to `destination=True`.
 
 * [x] Cut the destination rule's false alarms (2026-12-16, run 39): `agentsim/dest_fa.py` (5 pre-written variants),
   `agentsim/dest_fa_confirm.py` (check on 7 unused recordings), `reports/agent-dest-fa`, `reports/agent-dest-fa-confirm`,

@@ -7,8 +7,8 @@ Three rules, OR'd, with the settings fixed in the research runs (nothing tuned o
      actions were ineffective clicks.
   3. Action repetition: the same action (kind, target, value) >= 3 times in the last 4 actions (typing/selecting excluded),
      or an A,B,A,B oscillation.
-  4. Optional (StuckDetector(destination=True), runs 31-33): "where should this button lead?". Warm-up remembers the screens
-     (hashes) each button's clicks led to; a click "did not arrive" when the screen after it is more than T bits from all of
+  4. On by default since run 40 (destination=False turns it off; runs 31-40): "where should this button lead?". Warm-up
+     remembers the screens (hashes) each button's clicks led to; a click "did not arrive" when the screen after it is more than T bits from all of
      them, T = 95th percentile of the leave-one-session-out distance on the warm-up clicks (set per site). Alarm when >= 2 of
      the last 6 actions were such clicks ON THE SAME BUTTON (run 39: cuts false alarms, setting dest_same_button; False = any
      buttons, as dest_rule.py). Needs warm-up; buttons with < 3 warm-up clicks are ignored. Same as dest_fa.py V2.
@@ -99,9 +99,9 @@ def key(action: dict) -> tuple:
 class StuckDetector:
     MODES = ("all", "masked", "new")
 
-    def __init__(self, mode: str | None = None, destination: bool = False, **settings):
+    def __init__(self, mode: str | None = None, destination: bool = True, **settings):
         """mode: how to measure a click's effect ("all", "masked", "new"); None = choose it in warm_up.
-        destination: also use rule 4 (where each button usually leads)."""
+        destination: also use rule 4 (where each button usually leads); on by default since run 40."""
         self.s = {**SETTINGS, **settings}
         self.destination = destination
         self.dest_known: dict[str, np.ndarray] = {}
