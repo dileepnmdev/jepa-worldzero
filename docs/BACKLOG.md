@@ -22,14 +22,18 @@ Ordered: top item = next. Each run takes the top open item, then updates this li
 4. [~] **Repeat key results with a second recording seed.** Done for the per-button result (site B, seed 4, 2026-12-08). *Why: check
    that any future win holds on fresh data before trusting it.*
 
-5. [ ] **A real web app with real faults (next).** All three sites are ours. Serve a real open-source app locally from
-   PyPI (e.g. Datasette: tables, filters, paging, forms; no network needed once installed) and make faults the way they
-   happen in practice, with Playwright request interception (`page.route`): a request that never answers, a 500 error, a
-   slow-then-failing save, a script error that kills a button, plus an injected modal. Teach the reader agent 2-3 goals.
-   First slice (~90 min): install, a few tasks working, faults triggering, 10 sessions checked by eye. Then 240 sessions and
-   `fine_change.py`-style scoring of the default detector (decision rule to write before scoring: none, it is a measurement).
+5. [ ] **A less predictable agent on the real app (next).** Run 47's 99% is with OUR scripted agent, whose stuck
+   behaviour (35% retries, Back, Escape) is easy to spot. Real AI agents often do other things when stuck: try a
+   different route to the same goal, edit the URL, re-type the filter, open another table. Add a "persistent" stuck style
+   to `record_real.js` (when an action fails, try another way to reach the same goal; rarely repeat the same action) and
+   make normal sessions sometimes do the same detours. Record 240 sessions (seed 48) and score with `real_score.py`.
+   No decision rule: a measurement of how much the 99% depends on the agent being predictable.
 
 ## Done
+
+* [x] Real web app with real faults (2026-12-16, run 47): Datasette 0.65.7 served locally (`agentsim/realapp`), faults via
+  request interception / injected scripts, `record_real.js`, `real_score.py`, `runs/*_real47`. Default detector: 99% of stuck
+  periods (95-100% per fault), 0.08 false alarms per 100 steps; with the scripted agent (see open item 5).
 
 * [x] Sharper rule 1 on busy pages (2026-12-16, run 46): `fine_change.py` on harsh/mild dynamic site2 and two look-alike
   recordings: hard-case recall change -1.7 / 0 / 0 / 0 points (limit was -3), false alarms down or equal on all (harsh

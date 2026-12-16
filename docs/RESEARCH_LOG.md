@@ -1406,3 +1406,31 @@ Newest entries at the bottom. Each entry: date/time (UTC), step, what was done, 
   unchanged (checked for busy_sites).
 * Reviewer: re-ran `busy_sites`, `clicks_only_dev` and `lost_catches.py` into a separate folder: identical. `pytest` passed (below).
 * **Next: a real open-source web app served locally with real faults (request interception).**
+
+## 2026-12-16 22:50 UTC: backlog item "a real web app with real faults" [continuous run 47]
+
+* App: Datasette 0.65.7 (open-source data browser, `pip install datasette==0.65.7`, served on 127.0.0.1, no network),
+  database from `python agentsim/realapp/make_db.py runs/realapp/data.db` (staff, products, 240 orders; fixed seed; re-run
+  gives an identical dump).
+* `agentsim/realapp/record_real.js`: agent goals filter orders (column + value + Apply, maybe next page, open a row), sort
+  products (at 512 px Datasette uses its phone layout and hides column headers, so sorting is "Sort by" + Apply), facet orders
+  (suggested facet, a value, maybe next page), run SQL (CodeMirror editor + Run SQL). Faults switched on silently at step
+  6-15: `request_hangs` (page requests never answered), `server_error` (500), `slow_then_error` (2.5 s then 500),
+  `dead_clicks` (script blocks clicks outside the nav), `blocking_modal` (injected popup, dead Close), `bounce_back` (302 to the
+  previous page). Stuck behaviour: retry 35%, wait, scroll, Back, Escape, Close, home; gives up after 6-12 steps.
+* First 10 sessions checked by eye (screenshots tiled): fixed two problems before recording: sort headers are off-screen in the
+  phone layout, and a failed task restarted from the wrong page (tasks now start from home). After that: 0 failed actions in
+  4 normal sessions, every trap session labelled.
+* Recording: `node agentsim/realapp/record_real.js --db runs/realapp/data.db --out runs/agent_raw_real47 --clean 120 --trap 120 --seed 47 --workers 8`.
+  **Problem:** all 20 `request_hangs` sessions lost 6+ screenshots (Playwright's screenshot waits for the pending page load,
+  which never ends), so `to_npz.py` refused them. Fixed by taking screenshots through the DevTools protocol, and re-recorded
+  only those 20 with `--only 120,126,...,234` (same seeds). The other 220 sessions were taken with the old screenshot call
+  (same viewport, same pixels expected; not checked pixel by pixel). `to_npz.py`, PNGs deleted. `runs/` 2.4 GB.
+* `PYTHONPATH=.:agentsim python agentsim/real_score.py reports/agent-real-app runs/agent_npz_real47 runs/agent_raw_real47`
+  (warm-up first 30 normal sessions, 90 normal test sessions, 120 trap sessions; nothing changed for this app):
+  default detector 99% of stuck periods (request_hangs 100, server_error 100, slow_then_error 100, dead_clicks 100,
+  blocking_modal 95, bounce_back 100), precision 95%, **0.08 false alarms per 100 steps**, median delay 2. Run-44 version
+  100% / 0.19. Rule 4 off: 98% / 0.08, delay 3. Rule 4 ("did not lead anywhere expected") raises the first alarm in 91 of
+  the catches. **Caveat:** our scripted agent is predictable when stuck; this measures the faults, not real AI agents.
+* Reviewer: re-ran `real_score.py` into a separate folder: identical. `make_db.py` re-run: identical database dump.
+* **Next: a less predictable "persistent" stuck agent on the real app.**

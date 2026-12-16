@@ -131,7 +131,12 @@ async function episode(browser, idx, fault) {
   await page.waitForTimeout(400);
   const log = [{ kind: "start" }], actions = [A.wait], navFrames = [], labels = [];
   let frame = 0;
-  const snap = async () => { await page.screenshot({ path: path.join(dir, `f_${String(frame).padStart(3, "0")}.png`), timeout: 5000 }).catch(() => {}); frame++; };
+  // Screenshots through the DevTools protocol: page.screenshot() waits for a pending page load, which never ends under
+  // request_hangs (run 47: 20 sessions lost frames that way). A failed capture stops the session rather than leaving a gap.
+  const cdp = await ctx.newCDPSession(page);
+  const snap = async () => {
+    const { data } = await cdp.send("Page.captureScreenshot", { format: "png" });
+    fs.writeFileSync(path.join(dir, `f_${String(frame).padStart(3, "0")}.png`), Buffer.from(data, "base64")); frame++; };
   await snap();
   const trapAt = fault ? 6 + Math.floor(r() * 10) : -1;
   let steps = [], last = null, stuckStart = -1, stuckSteps = 0, giveUp = 6 + Math.floor(r() * 7), done = false;
@@ -189,6 +194,7 @@ async function episode(browser, idx, fault) {
   const jobs = [];
   for (let i = 0; i < N_CLEAN; i++) jobs.push([i, null]);
   for (let i = 0; i < N_TRAP; i++) jobs.push([N_CLEAN + i, FAULTS[i % FAULTS.length]]);
+  if (args.only) { const keep = new Set(args.only.split(",").map(Number)); jobs.splice(0, jobs.length, ...jobs.filter(([i]) => keep.has(i))); }  // --only 120,126: re-record these
   let n = 0, missing = 0;
   const t0 = Date.now();
   try {

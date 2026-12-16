@@ -96,6 +96,8 @@ git clone --branch claude/agent-research https://github.com/dileepnmdev/jepa-wor
 cd jepa-worldzero
 python3 -m venv .venv && .venv/bin/pip install -q torch numpy pyyaml pytest matplotlib && .venv/bin/pip install -q -e .
 .venv/bin/python -m pytest -q
+# real-app test (run 47): Datasette from PyPI, served locally
+.venv/bin/pip install -q datasette==0.65.7 && .venv/bin/python agentsim/realapp/make_db.py runs/realapp/data.db
 ```
 
 Large generated data (`*.npz`, `*.mp4`, `runs/`) is git-ignored: regenerate it with the

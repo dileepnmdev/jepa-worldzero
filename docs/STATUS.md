@@ -1,19 +1,18 @@
 # Status (plain English)
 
-*Updated by every research run. Last update: 2026-12-16 ~21:15 UTC (continuous run 46).*
+*Updated by every research run. Last update: 2026-12-16 ~23:45 UTC (continuous run 47).*
 
 **Summary of everything so far:** `docs/AGENT_STUCK_RESULTS.md`. **How to use the detector:** `docs/STUCK_DETECTOR.md`.
 
-**This run:** checked last run's fix (a sharper "screen hasn't changed" check) on the busy practice websites, where it
-was most likely to hurt.
-- **It's safe:** on 4 busy or look-alike recordings it catches the same hard cases (at most 2 points fewer, inside the
-  limit we set beforehand), and false alarms went down, a lot on the busiest site (0.64 → 0.11 per 100 steps).
-- **What it misses:** a handful of traps where the agent scrolls or types under a popup that won't close. The sharper
-  check sees the small movement and thinks something is happening.
-- **Tried a tweak for that and dropped it:** it won back 2 of those traps but brought back most of the false alarms.
+**This run:** first test on a real web app instead of our own practice websites. We ran Datasette (a popular open-source
+app for browsing data tables) on this machine and broke it the way real apps break: requests that never answer, server
+errors, slow-then-failing pages, buttons killed by a script error, a popup you can't close, pages that send you back.
+- **Result:** the detector, unchanged, caught 99% of the times the agent got stuck, with very few false alarms (0.08 per
+  100 normal steps).
+- **Honest caveat:** the "agent" is still our scripted one, and when it gets stuck it behaves in predictable ways
+  (retrying, going back). Real AI agents are less predictable, so this number is likely optimistic.
 
-**Next run:** move from our own practice websites to a real open-source web app run on this machine, with realistic
-failures (requests that never answer, server errors, broken buttons).
+**Next run:** make the agent less predictable when stuck (try other routes to the same goal) and measure again.
 
 **Needs you (one of these, it unblocks the learned model for busy websites):**
 1. **Allow downloads from huggingface.co for this cloud environment.** It's a single approval:
