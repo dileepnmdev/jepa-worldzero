@@ -137,6 +137,13 @@ def main(out_dir, train_spec, *specs):
     train_eps = [e for e in load_range(tn, tr, range(len(list(Path(tn).glob("ep_*.npz"))))) if e["trap"] == "none"]
     log = lambda s: print(f"[{time.time() - t0:.0f}s] {s}", flush=True)  # noqa: E731
     m, tgt, vocab, n_train = train(train_eps, log)
+    score(out_dir, m, tgt, vocab, specs, log, {"train_sessions": len(train_eps), "train_clicks": n_train})
+
+
+def score(out_dir, m, tgt, vocab, specs, log, extra=None):
+    """Score a trained model on test recordings ("name=npz:raw"); writes dest_learned.md/json into out_dir."""
+    if isinstance(specs, str):
+        specs = [specs]
     rows, cis, info = {}, {}, {}
     for spec in specs:
         name, paths = spec.split("=", 1)
@@ -151,7 +158,7 @@ def main(out_dir, train_spec, *specs):
         pk, pT = build_plain(warm)
         lm = {id(e): mask(surprises(m, tgt, vocab, e), T) for e in trap + clean}
         pm = {id(e): plain_mask(e, pk, pT) for e in trap + clean}
-        info[name] = {"T": round(T, 4), "train_sessions": len(train_eps), "train_clicks": n_train, "buttons": len(vocab)}
+        info[name] = {"T": round(T, 4), **(extra or {}), "buttons": len(vocab)}
         three = lambda e, st=st: button_mask(e, st, "all", R, K, W) | hash_mask(e, 2, 3) | repeat_mask(e, 3, 4)  # noqa: E731
         evs = {}
         for dn, f in (("learned rule alone", lambda e: lm[id(e)]), ("plain destination rule alone (run 31)", lambda e: pm[id(e)]),
