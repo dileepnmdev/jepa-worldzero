@@ -1173,3 +1173,33 @@ Newest entries at the bottom. Each entry: date/time (UTC), step, what was done, 
   normal sessions, with "nothing changes" and "button shuffled" controls.
 * Reviewer: re-ran training and scoring from scratch into a separate folder: identical JSON (cmp; training is deterministic
   here). `pytest` 19 passed. `runs/` 2.1 GB.
+
+## 2026-12-16 04:50 UTC: backlog item "learned destination model", slice 2 [continuous run 38]
+
+* Note: the 2-hourly runs did not happen between 2026-12-11 04:49 and 2026-12-16 04:49 UTC. The session's worker kept
+  restarting and 61 scheduled firings queued up. They were all the same task, so this is one run, not 61.
+* `agentsim/dest_learned.py`: scoring moved into a `score()` function (no change in results: run 37 re-run gives identical
+  JSON). New `agentsim/dest_learned2.py`: trains on sessions 0–159 of `runs/agent_npz_s2hd2train` (normal only) and measures
+  prediction on held-out sessions 160–199 (860 clicks) as **retrieval accuracy**: is the prediction closest to its own
+  after-screen among 64 held-out clicks (chance 1.6%; a collapsed model cannot pass this). Controls: "same as before" (use the
+  screen before the click as the guess) and "button shuffled". Three settings written before running; the best held-out
+  retrieval is scored once on the test recording.
+* `PYTHONPATH=.:agentsim python agentsim/dest_learned2.py reports/agent-dest-learned2` (~22 min CPU)
+
+| Setting | model | same as before (control) | button shuffled (control) | mean cosine |
+|---|---|---|---|---|
+| A (run 37: 3k steps, EMA 0.99, 64-d) | 26.0% | 22.0% | 8.6% | 0.278 |
+| B (10k steps, EMA 0.996) | 24.8% | 21.6% | 7.9% | 0.215 |
+| C (B, 128-d) | 17.0% | 20.9% | 5.8% | 0.106 |
+
+* Chosen: A. On the harsh test site (`s2hd2rzf`): learned rule alone 8% of hard cases / 0.28 false alarms per 100 steps
+  (plain destination rule 62% / 0.19); three rules + learned 72% / 0.92 vs three rules + plain 78% / 0.81. 95% CI, learned
+  minus plain alone: −67 to −39 points.
+* **What this means (NEGATIVE):** the model does use the button (shuffling it drops retrieval from 26% to 9%), but it is only
+  slightly better than guessing "the screen won't change" (22%), and longer training or bigger embeddings make it worse. The
+  small encoder trained from scratch on 160 sessions does not learn screen features that tell pages apart. This route is
+  parked: the realistic fix is a pretrained image encoder (backlog item 1, blocked on the owner allowing huggingface.co
+  or running the Colab notebook). The scripts are ready to re-run with one.
+* Reviewer: reloaded the saved chosen model (`runs/dest_learned2_chosen.pt`) and recomputed held-out retrieval (identical) and
+  the test scores (identical JSON, cmp). `pytest` 19 passed. `runs/` 2.1 GB.
+* **Next: cut the destination rule's extra false alarms on calm sites.**

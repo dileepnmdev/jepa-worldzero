@@ -10,7 +10,7 @@ Ordered: top item = next. Each run takes the top open item, then updates this li
    skip this item. Replace the tiny from-scratch encoder with a
    pretrained image model that already "knows" screens in general (try, in order: a small model installable from PyPI with
    weights downloadable without sign-up; check the network allows the download first). Freeze it, train only the predictor on
-   site A, run `cross_site.py`-style tests on site B. *Why: the tiny model does not carry over to an unseen website at all
+   site A (and, from runs 37-38, on `runs/agent_npz_s2hd2train` with `dest_learned2.py`'s held-out retrieval check), run `cross_site.py`-style tests on site B. *Why: the tiny model does not carry over to an unseen website at all
    (2026-12-08: prediction worse than "nothing changes" on site B; 7–10% of hard cases after warm-up). If no pretrained
    weights can be downloaded here, log it as blocked and say that the owner's Colab V-JEPA 2 run is the way forward.*
 2. [~] **"After an action" signal.** No-training rules done (`effect_rule.py`, `effect_rule2.py`, 2026-12-08). Best so far:
@@ -22,18 +22,16 @@ Ordered: top item = next. Each run takes the top open item, then updates this li
 4. [~] **Repeat key results with a second recording seed.** Done for the per-button result (site B, seed 4, 2026-12-08). *Why: check
    that any future win holds on fresh data before trusting it.*
 
-5. [~] **A small learned "where does this button lead" model for busy pages (next slice).** First slice (run 37,
-   `agentsim/dest_learned.py`) failed: the model barely learned (training loss 0.59 = predictions only ~40% aligned with the
-   real next screen), so its surprise does not separate normal from stuck (18% of hard cases). Next slice: first make it
-   *predict* well, judged only on held-out NORMAL sessions of `runs/agent_npz_s2hd2train` (split 160 train / 40 held out):
-   report mean prediction cosine, compared with two controls (predict "same as before the click"; model with the button
-   shuffled) so we know it uses the button. Try at most 3 pre-written settings (longer training; lower EMA 0.996 -> target
-   moves slower; larger embedding), pick by held-out normal prediction only, then score once on `s2hd2rzf`.
-6. [ ] **Cut the destination rule's extra false alarms.** It adds +0.2 to +0.8 false alarms per 100 steps on static sites
+5. [ ] **Cut the destination rule's extra false alarms (next).** It adds +0.2 to +0.8 false alarms per 100 steps on static sites
    (C 0.06 -> 0.44, E 1.08 -> 1.86). Look at which normal clicks it flags (`check_dest_online.py` masks) and try a fix set on
    warm-up only (e.g. need 2 misses on the same button, or more warm-up sessions).
 
 ## Done
+
+* [x] Learned destination model, slice 2 (2026-12-16, run 38, NEGATIVE; parked until item 1 is unblocked):
+  `agentsim/dest_learned2.py`, `reports/agent-dest-learned2`. On held-out normal sessions the best of 3 pre-written settings
+  picks the right next screen 26% of the time vs 22% for "nothing changes" (chance 1.6%); on the harsh test site it catches
+  8% of hard cases. A from-scratch encoder trained on 160 sessions does not learn useful screen features; needs item 1.
 
 * [~] Tiny learned destination model, first slice (2026-12-11, run 37, NEGATIVE): `agentsim/dest_learned.py`,
   `runs/agent_*_s2hd2train` (200 extra normal sessions, seed 47), `reports/agent-dest-learned`. 18% of hard cases alone vs

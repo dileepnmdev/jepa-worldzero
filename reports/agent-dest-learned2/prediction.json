@@ -1,0 +1,38 @@
+{
+ "settings": {
+  "A (run 37)": {
+   "STEPS": 3000,
+   "EMA": 0.99,
+   "DIM": 64,
+   "train_clicks": 3440,
+   "model": 0.2604651153087616,
+   "same as before (control)": 0.21976743638515472,
+   "button shuffled (control)": 0.08604650944471359,
+   "mean cosine, model vs actual": 0.2781984210014343,
+   "held_out_clicks": 860
+  },
+  "B (longer, slower target)": {
+   "STEPS": 10000,
+   "EMA": 0.996,
+   "DIM": 64,
+   "train_clicks": 3440,
+   "model": 0.24767442047595978,
+   "same as before (control)": 0.216279074549675,
+   "button shuffled (control)": 0.07906977087259293,
+   "mean cosine, model vs actual": 0.2154463529586792,
+   "held_out_clicks": 860
+  },
+  "C (B, 128-d)": {
+   "STEPS": 10000,
+   "EMA": 0.996,
+   "DIM": 128,
+   "train_clicks": 3440,
+   "model": 0.16976743936538696,
+   "same as before (control)": 0.20930232107639313,
+   "button shuffled (control)": 0.058139536529779434,
+   "mean cosine, model vs actual": 0.10582609474658966,
+   "held_out_clicks": 860
+  }
+ },
+ "chosen": "A (run 37)"
+}
