@@ -108,18 +108,42 @@ async function readPage(page) {
 }
 const SITE = args.site || "site";   // --site site2: a second practice site with different pages and tasks (run 28)
 const GOAL_LINK = SITE === "site2" ? { find: /find/, settings: /settings/, export: /export/ }
+  : SITE === "site3" ? { orders: /ship an order/, supplies: /supplies/, priorities: /priorities/ }   // run 44
   : { form: /contact/, shop: /buy/, wizard: /account|setup/ };
 const PROGRESS = SITE === "site2" ? /search|open|save|export|back to/
   : /next|send|submit|add to|checkout|place|order|create|finish|view|back to/;
 function fieldValue(id, r) {
+  if (/zip/.test(id)) return r() < 0.7 ? String(10000 + Math.floor(r() * 89999)) : pick(r, ["12a4", "9021", "zip"]);  // site3: 30% typos
   if (/email/.test(id)) return pick(r, NAMES).toLowerCase() + "@example.com";
   if (/qty/.test(id)) return String(1 + Math.floor(r() * 3));
   if (/addr/.test(id)) return `${1 + Math.floor(r() * 99)} Main St`;
   return pick(r, NAMES).toLowerCase();
 }
+// site3 (run 44): field values are part of the screen signature (quantities, cart count, a cleared bad ZIP)
+const sigOf = (url, v) => url + "|" + v.els.map((e) => e.id + (SITE === "site3" ? "=" + e.value : "")).join(",");
+// site3: which control a normal agent uses next on each page (pages have several "progress" controls)
+function site3Choice(page, v, st, r) {
+  const path = page.url().split("?")[0].split("/").pop(), has = (id) => v.els.some((e) => e.id === id);
+  const ids = (re) => v.els.filter((e) => re.test(e.id)).map((e) => e.id);
+  if (!st.p3 || st.p3.path !== path) st.p3 = { path, n: 0, k: 1 + Math.floor(r() * 3), applied: false };
+  const p = st.p3, n = p.n++;
+  if (path === "orders.html") {
+    if (!p.applied && has("#apply")) { p.applied = true; return "#apply"; }
+    if (has("#next-page") && n < p.k && r() < 0.5) return "#next-page";
+    const o = ids(/^#ord-/); return o.length ? pick(r, o) : null;
+  }
+  if (path === "order.html") return has("#ship") ? "#ship" : null;
+  if (path === "catalog.html") { const a = ids(/^#add-/); return a.length && n < p.k ? pick(r, a) : has("#view-cart") ? "#view-cart" : null; }
+  if (path === "cart.html") {   // "Fewer" at quantity 1 does nothing, so a normal agent does not press it
+    const q = ids(/^#(inc|dec)-/).filter((id) => !id.startsWith("#dec-") || +(v.els.find((e) => e.id === "#qty-" + id.slice(5)) || {}).value > 1); return q.length && n < p.k - 1 ? pick(r, q) : has("#checkout") ? "#checkout" : null; }
+  if (path === "checkout.html") return has("#place") ? "#place" : null;
+  if (path === "priorities.html") { const m = ids(/^#(up|down)-/); return m.length && n < p.k ? pick(r, m) : has("#save-prio") ? "#save-prio" : null; }
+  if (path === "done.html" && has("#back")) { st.goal = pick(r, Object.keys(GOAL_LINK)); return "#back"; }
+  return null;
+}
 async function readerAction(page, st, r) {
   const v = await readPage(page);
-  const sig = page.url() + "|" + v.els.map((e) => e.id).join(",");
+  const sig = sigOf(page.url(), v);
   const unchanged = st.lastSig === sig && st.lastKind === "click";
   st.lastSig = sig;
   if (unchanged && st.lastClick) {                         // my last click did nothing visible: what now?
@@ -138,6 +162,8 @@ async function readerAction(page, st, r) {
   const empty = v.els.find((e) => (e.tag === "input" && !e.value) || (e.tag === "select" && !st.selected.has(page.url() + e.id)));
   if (empty && empty.tag === "select") { st.selected.add(page.url() + empty.id); return ["select", empty.id, pick(r, empty.options)]; }
   if (empty) return ["type", empty.id, fieldValue(empty.id, r)];
+  if (SITE === "site3") { const c = site3Choice(page, v, st, r); if (c) return ["click", c, null];
+    return r() < 0.5 ? ["scroll", null, 200] : ["wait", null, null]; }
   const go = v.els.filter((e) => (e.tag === "a" || e.tag === "button") && e.id !== "#overlay-close" && e.id !== "#home" && PROGRESS.test(e.text));
   if (go.length) { const c = SITE === "site2" ? (go.filter((e) => /^open$/.test(e.text)).length > 1 ? pick(r, go.filter((e) => /^open$/.test(e.text)))
       : go[go.length - 1])                                  // site2: the newest option on the page (results, export after a tab)
@@ -202,7 +228,7 @@ async function episode(browser, idx, trap) {
         expect = async (p) => {
           // --label-reload 1: a click that only reloads the same page (bounce_back) is not progress
           if (LABEL_RELOAD && p.url() === url0 && !(await p.evaluate(() => window.__mark === 1).catch(() => true))) return false;
-          return (p.url() + "|" + (await readPage(p)).els.map((e) => e.id).join(",")) !== sig0; }; }
+          return sigOf(p.url(), await readPage(p)) !== sig0; }; }
       rst.lastKind = kind; if (kind === "click") rst.lastClick = sel;
     } else if (stuckStart >= 0) {
       const u = r();                                                       // stuck behaviour
