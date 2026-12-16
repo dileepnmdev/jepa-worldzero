@@ -1,20 +1,19 @@
 # Status (plain English)
 
-*Updated by every research run. Last update: 2026-12-16 ~19:45 UTC (continuous run 45).*
+*Updated by every research run. Last update: 2026-12-16 ~21:15 UTC (continuous run 46).*
 
 **Summary of everything so far:** `docs/AGENT_STUCK_RESULTS.md`. **How to use the detector:** `docs/STUCK_DETECTOR.md`.
 
-**This run:** fixed the false-alarm problem found last run on the third practice website.
-- **The problem:** the "screen hasn't changed" check looked at a tiny copy of the screen, so small changes like a cart
-  counter going up looked like nothing happened.
-- **The fix:** look at a sharper copy, and ignore spots that change all the time anyway (like a clock).
-- **Tested fairly:** the pass/fail rule was written down last run, and the test used a fresh recording made before the
-  fix was chosen. False alarms went from about 4.6 to 0.4 per 100 steps, and it still catches 98% of the hard cases.
-  On the 4 older websites, hard-case catches stayed the same and false alarms went down. It is now the default.
-- **One cost to watch:** on the hardest older recording it misses a few more easy traps (87% → 83%), and the
-  command-line tool is slower (about 5 seconds instead of 1).
+**This run:** checked last run's fix (a sharper "screen hasn't changed" check) on the busy practice websites, where it
+was most likely to hurt.
+- **It's safe:** on 4 busy or look-alike recordings it catches the same hard cases (at most 2 points fewer, inside the
+  limit we set beforehand), and false alarms went down, a lot on the busiest site (0.64 → 0.11 per 100 steps).
+- **What it misses:** a handful of traps where the agent scrolls or types under a popup that won't close. The sharper
+  check sees the small movement and thinks something is happening.
+- **Tried a tweak for that and dropped it:** it won back 2 of those traps but brought back most of the false alarms.
 
-**Next run:** check the sharper check on the "busy" websites (random pictures and ads), where it might miss more.
+**Next run:** move from our own practice websites to a real open-source web app run on this machine, with realistic
+failures (requests that never answer, server errors, broken buttons).
 
 **Needs you (one of these, it unblocks the learned model for busy websites):**
 1. **Allow downloads from huggingface.co for this cloud environment.** It's a single approval:

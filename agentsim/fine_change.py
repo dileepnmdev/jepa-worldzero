@@ -6,7 +6,8 @@ Variants of the shipped StuckDetector (destination on, automatic effect mode), a
   b_hash32     rule 1 uses a 32x32 hash (2x2-pixel cells), <= 8 bits
   ab           both
   c_fine256    a step only counts as unchanged if also no 8x8 cell of a 256x256 copy changed by > 8/255, ignoring cells
-               that change in more than half of the warm-up steps (the clock)
+               that change in more than half of the warm-up steps (the clock); default since run 45
+  d_fine_clicks  as c, but the 256x256 check only applies to steps whose action was a click (run 46 candidate)
 Split as in run 40: warm-up = first 30 normal sessions, test = the other normal sessions + trap sessions.
 
 Usage: PYTHONPATH=.:agentsim python agentsim/fine_change.py OUT_DIR OUT_NAME "name=npz:raw" ...
@@ -35,7 +36,8 @@ def load(npz, raw):
 
 
 VARIANTS = {"shipped": {"fine_cells": False}, "a_patches": {"still_patches": True, "fine_cells": False}, "b_hash32": {"unchanged_hash": 32, "fine_cells": False},
-            "ab": {"still_patches": True, "unchanged_hash": 32, "fine_cells": False}, "c_fine256": {"fine_cells": True}}
+            "ab": {"still_patches": True, "unchanged_hash": 32, "fine_cells": False}, "c_fine256": {"fine_cells": True, "fine_clicks_only": False},
+            "d_fine_clicks": {"fine_cells": True, "fine_clicks_only": True}}
 FRAMES = "frames256"   # all variants get the 256x256 copies (the shipped rules shrink them to 64x64 themselves)
 
 

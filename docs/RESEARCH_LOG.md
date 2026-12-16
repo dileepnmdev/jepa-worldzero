@@ -1385,3 +1385,24 @@ Newest entries at the bottom. Each entry: date/time (UTC), step, what was done, 
 * Reviewer: re-ran `fine_change.py` (3 reports), `default_dest.py` and `site3_fa.py` (run 44, pinned) into a separate folder:
   all identical (cmp). `pytest` 23 passed.
 * **Next: check the sharper rule 1 on busy pages (harsh dynamic site2), where it may lose trap catches.**
+
+## 2026-12-16 20:50 UTC: backlog item "is the sharper rule 1 safe on busy pages?" [continuous run 46]
+
+* `PYTHONPATH=.:agentsim python agentsim/fine_change.py reports/agent-fine-change busy_sites "site2 harsh dynamic=runs/agent_npz_s2hd2rzf:runs/agent_raw_s2hd2rzf" "site2 mild dynamic=runs/agent_npz_s2hdrzf:runs/agent_raw_s2hdrzf" "E look-alikes=runs/agent_npz_erzf:runs/agent_raw_erzf" "site2 look-alikes=runs/agent_npz_s2rzf:runs/agent_raw_s2rzf"`
+  (run-45 default `c_fine256` vs run-44 `shipped`): hard-case recall harsh 77% -> 75% (-1.7 points, CI -6 to 0), mild 87% -> 87%,
+  E 98% -> 98%, site2 look-alikes 100% -> 100%. False alarms per 100 steps 0.64 -> 0.11, 0.19 -> 0.14, 1.22 -> 1.08,
+  0.03 -> 0.03. Decision rule (written in run 45): change only if hard-case recall drops > 3 points anywhere. **It doesn't:
+  `fine_cells` stays as it is.** (Harsh dynamic warm-up masks 834 of 1,024 cells, so there the check mostly falls back on
+  the hash.)
+* `PYTHONPATH=.:agentsim python agentsim/lost_catches.py reports/agent-fine-change/lost_catches.json "C varied seed 48=..cwz48" "site2 harsh dynamic=..s2hd2rzf"`:
+  trap sessions caught before but not now: 4 of 120 on `cwz48` (2 blocking_modal, 1 dead_button, 1 infinite_spinner), 1 of
+  120 on harsh dynamic (bounce_back). In all, the old catch came only from "screen unchanged", and the stuck period has
+  scrolls, typing or clicks under a popup that change cells all over the 256x256 copy, so the sharper check calls it progress.
+* Tried one fix, `fine_clicks_only` (sharper check only after clicks; development data only):
+  `... fine_change.py reports/agent-fine-change clicks_only_dev "site3 seed 50 (dev)=.." "C varied seed 48=.." "site2 harsh dynamic=.."`.
+  all-trap recall on `cwz48` 83% -> 85% (shipped 87%), harsh dynamic hard 75% -> 77%, but false alarms harsh 0.11 -> 0.47
+  and site3 0.56 -> 0.67; on mild dynamic and E it gives back the whole gain (0.19, 1.22). **Not adopted** (stays off).
+* Note: `fine_change.py` now has a 5th variant, so re-running the run-45 commands adds `d_fine_clicks` rows; the other rows are
+  unchanged (checked for busy_sites).
+* Reviewer: re-ran `busy_sites`, `clicks_only_dev` and `lost_catches.py` into a separate folder: identical. `pytest` passed (below).
+* **Next: a real open-source web app served locally with real faults (request interception).**

@@ -41,7 +41,8 @@ import numpy as np
 SETTINGS = {"hash_bits": 2, "hash_run": 3, "ratio": 0.5, "bad_clicks": 2, "click_window": 5, "rep_k": 3, "rep_w": 4,
             "dest_pct": 95, "dest_misses": 2, "dest_window": 6,
             "dest_same_button": True,
-            "still_patches": False, "unchanged_hash": 16, "fine_cells": True}   # fine_cells on by default since run 45   # run 45 candidates for rule 1 (off = shipped behaviour)
+            "still_patches": False, "unchanged_hash": 16, "fine_cells": True,
+            "fine_clicks_only": False}   # run 46 candidate: use the fine_cells check only on steps whose action was a click   # fine_cells on by default since run 45   # run 45 candidates for rule 1 (off = shipped behaviour)
 NO_REPEAT = ("type", "select", "start")
 
 
@@ -229,7 +230,8 @@ class StuckDetector:
             self.prev_fine = hf
         if s["fine_cells"]:   # run 45 candidate (c): a step is unchanged only if no (non-clock) cell of a 256x256 copy changed
             c256 = to256(screenshot)
-            if self.prev256 is not None and (fine_changed(self.prev256, c256) & self.fine_keep).any():
+            use = not s["fine_clicks_only"] or action.get("kind") == "click"
+            if use and self.prev256 is not None and (fine_changed(self.prev256, c256) & self.fine_keep).any():
                 same = False
             self.prev256 = c256
         if s["still_patches"] and self.prev is not None and g.any():   # run 45 candidate (a): any changed patch = not unchanged

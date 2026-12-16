@@ -1,0 +1,794 @@
+{
+ "rows": {
+  "site2 harsh dynamic: shipped": {
+   "recall": {
+    "dead_button": 0.95,
+    "blocking_modal": 1.0,
+    "infinite_spinner": 1.0,
+    "silent_fail_toast": 0.95,
+    "bounce_back": 0.35,
+    "busy_but_stuck": 1.0
+   },
+   "recall_all": 0.875,
+   "recall_hard": 0.7666666666666666,
+   "precision": 0.7676056338028169,
+   "false_alarms_per_100_steps": 0.6388888888888888,
+   "median_delay_steps": 2.0
+  },
+  "site2 harsh dynamic: a_patches": {
+   "recall": {
+    "dead_button": 0.95,
+    "blocking_modal": 1.0,
+    "infinite_spinner": 1.0,
+    "silent_fail_toast": 0.95,
+    "bounce_back": 0.3,
+    "busy_but_stuck": 1.0
+   },
+   "recall_all": 0.8666666666666667,
+   "recall_hard": 0.75,
+   "precision": 0.9541284403669725,
+   "false_alarms_per_100_steps": 0.05555555555555555,
+   "median_delay_steps": 2.0
+  },
+  "site2 harsh dynamic: b_hash32": {
+   "recall": {
+    "dead_button": 0.95,
+    "blocking_modal": 1.0,
+    "infinite_spinner": 1.0,
+    "silent_fail_toast": 0.95,
+    "bounce_back": 0.3,
+    "busy_but_stuck": 1.0
+   },
+   "recall_all": 0.8666666666666667,
+   "recall_hard": 0.75,
+   "precision": 0.8059701492537313,
+   "false_alarms_per_100_steps": 0.5555555555555556,
+   "median_delay_steps": 2.0
+  },
+  "site2 harsh dynamic: ab": {
+   "recall": {
+    "dead_button": 0.95,
+    "blocking_modal": 1.0,
+    "infinite_spinner": 1.0,
+    "silent_fail_toast": 0.95,
+    "bounce_back": 0.3,
+    "busy_but_stuck": 1.0
+   },
+   "recall_all": 0.8666666666666667,
+   "recall_hard": 0.75,
+   "precision": 0.9541284403669725,
+   "false_alarms_per_100_steps": 0.05555555555555555,
+   "median_delay_steps": 2.0
+  },
+  "site2 harsh dynamic: c_fine256": {
+   "recall": {
+    "dead_button": 0.95,
+    "blocking_modal": 1.0,
+    "infinite_spinner": 1.0,
+    "silent_fail_toast": 0.95,
+    "bounce_back": 0.3,
+    "busy_but_stuck": 1.0
+   },
+   "recall_all": 0.8666666666666667,
+   "recall_hard": 0.75,
+   "precision": 0.9541284403669725,
+   "false_alarms_per_100_steps": 0.1111111111111111,
+   "median_delay_steps": 2.0
+  },
+  "site2 mild dynamic: shipped": {
+   "recall": {
+    "dead_button": 0.9,
+    "blocking_modal": 1.0,
+    "infinite_spinner": 1.0,
+    "silent_fail_toast": 0.95,
+    "bounce_back": 0.65,
+    "busy_but_stuck": 1.0
+   },
+   "recall_all": 0.9166666666666666,
+   "recall_hard": 0.8666666666666667,
+   "precision": 0.9274193548387096,
+   "false_alarms_per_100_steps": 0.19444444444444445,
+   "median_delay_steps": 2.0
+  },
+  "site2 mild dynamic: a_patches": {
+   "recall": {
+    "dead_button": 0.9,
+    "blocking_modal": 1.0,
+    "infinite_spinner": 1.0,
+    "silent_fail_toast": 0.95,
+    "bounce_back": 0.65,
+    "busy_but_stuck": 1.0
+   },
+   "recall_all": 0.9166666666666666,
+   "recall_hard": 0.8666666666666667,
+   "precision": 0.9285714285714286,
+   "false_alarms_per_100_steps": 0.1111111111111111,
+   "median_delay_steps": 2.0
+  },
+  "site2 mild dynamic: b_hash32": {
+   "recall": {
+    "dead_button": 0.9,
+    "blocking_modal": 1.0,
+    "infinite_spinner": 1.0,
+    "silent_fail_toast": 0.95,
+    "bounce_back": 0.65,
+    "busy_but_stuck": 1.0
+   },
+   "recall_all": 0.9166666666666666,
+   "recall_hard": 0.8666666666666667,
+   "precision": 0.9285714285714286,
+   "false_alarms_per_100_steps": 0.16666666666666666,
+   "median_delay_steps": 2.0
+  },
+  "site2 mild dynamic: ab": {
+   "recall": {
+    "dead_button": 0.9,
+    "blocking_modal": 1.0,
+    "infinite_spinner": 1.0,
+    "silent_fail_toast": 0.95,
+    "bounce_back": 0.65,
+    "busy_but_stuck": 1.0
+   },
+   "recall_all": 0.9166666666666666,
+   "recall_hard": 0.8666666666666667,
+   "precision": 0.9285714285714286,
+   "false_alarms_per_100_steps": 0.1111111111111111,
+   "median_delay_steps": 2.0
+  },
+  "site2 mild dynamic: c_fine256": {
+   "recall": {
+    "dead_button": 0.9,
+    "blocking_modal": 1.0,
+    "infinite_spinner": 1.0,
+    "silent_fail_toast": 0.95,
+    "bounce_back": 0.65,
+    "busy_but_stuck": 1.0
+   },
+   "recall_all": 0.9166666666666666,
+   "recall_hard": 0.8666666666666667,
+   "precision": 0.9285714285714286,
+   "false_alarms_per_100_steps": 0.1388888888888889,
+   "median_delay_steps": 2.0
+  },
+  "E look-alikes: shipped": {
+   "recall": {
+    "dead_button": 1.0,
+    "blocking_modal": 1.0,
+    "infinite_spinner": 1.0,
+    "silent_fail_toast": 1.0,
+    "bounce_back": 0.95,
+    "busy_but_stuck": 1.0
+   },
+   "recall_all": 0.9916666666666667,
+   "recall_hard": 0.9833333333333334,
+   "precision": 0.8525641025641025,
+   "false_alarms_per_100_steps": 1.2222222222222223,
+   "median_delay_steps": 2.0
+  },
+  "E look-alikes: a_patches": {
+   "recall": {
+    "dead_button": 1.0,
+    "blocking_modal": 1.0,
+    "infinite_spinner": 1.0,
+    "silent_fail_toast": 1.0,
+    "bounce_back": 0.95,
+    "busy_but_stuck": 1.0
+   },
+   "recall_all": 0.9916666666666667,
+   "recall_hard": 0.9833333333333334,
+   "precision": 0.8589743589743589,
+   "false_alarms_per_100_steps": 1.1388888888888888,
+   "median_delay_steps": 2.0
+  },
+  "E look-alikes: b_hash32": {
+   "recall": {
+    "dead_button": 1.0,
+    "blocking_modal": 1.0,
+    "infinite_spinner": 1.0,
+    "silent_fail_toast": 1.0,
+    "bounce_back": 0.95,
+    "busy_but_stuck": 1.0
+   },
+   "recall_all": 0.9916666666666667,
+   "recall_hard": 0.9833333333333334,
+   "precision": 0.8525641025641025,
+   "false_alarms_per_100_steps": 1.1388888888888888,
+   "median_delay_steps": 2.0
+  },
+  "E look-alikes: ab": {
+   "recall": {
+    "dead_button": 1.0,
+    "blocking_modal": 1.0,
+    "infinite_spinner": 1.0,
+    "silent_fail_toast": 1.0,
+    "bounce_back": 0.95,
+    "busy_but_stuck": 1.0
+   },
+   "recall_all": 0.9916666666666667,
+   "recall_hard": 0.9833333333333334,
+   "precision": 0.8580645161290322,
+   "false_alarms_per_100_steps": 1.1388888888888888,
+   "median_delay_steps": 2.0
+  },
+  "E look-alikes: c_fine256": {
+   "recall": {
+    "dead_button": 1.0,
+    "blocking_modal": 1.0,
+    "infinite_spinner": 1.0,
+    "silent_fail_toast": 1.0,
+    "bounce_back": 0.95,
+    "busy_but_stuck": 1.0
+   },
+   "recall_all": 0.9916666666666667,
+   "recall_hard": 0.9833333333333334,
+   "precision": 0.8580645161290322,
+   "false_alarms_per_100_steps": 1.0833333333333333,
+   "median_delay_steps": 2.0
+  },
+  "site2 look-alikes: shipped": {
+   "recall": {
+    "dead_button": 1.0,
+    "blocking_modal": 1.0,
+    "infinite_spinner": 1.0,
+    "silent_fail_toast": 1.0,
+    "bounce_back": 1.0,
+    "busy_but_stuck": 1.0
+   },
+   "recall_all": 1.0,
+   "recall_hard": 1.0,
+   "precision": 0.9603174603174603,
+   "false_alarms_per_100_steps": 0.027777777777777776,
+   "median_delay_steps": 2.0
+  },
+  "site2 look-alikes: a_patches": {
+   "recall": {
+    "dead_button": 1.0,
+    "blocking_modal": 1.0,
+    "infinite_spinner": 1.0,
+    "silent_fail_toast": 1.0,
+    "bounce_back": 1.0,
+    "busy_but_stuck": 1.0
+   },
+   "recall_all": 1.0,
+   "recall_hard": 1.0,
+   "precision": 0.975609756097561,
+   "false_alarms_per_100_steps": 0.027777777777777776,
+   "median_delay_steps": 2.0
+  },
+  "site2 look-alikes: b_hash32": {
+   "recall": {
+    "dead_button": 1.0,
+    "blocking_modal": 1.0,
+    "infinite_spinner": 1.0,
+    "silent_fail_toast": 1.0,
+    "bounce_back": 1.0,
+    "busy_but_stuck": 1.0
+   },
+   "recall_all": 1.0,
+   "recall_hard": 1.0,
+   "precision": 0.967741935483871,
+   "false_alarms_per_100_steps": 0.027777777777777776,
+   "median_delay_steps": 2.0
+  },
+  "site2 look-alikes: ab": {
+   "recall": {
+    "dead_button": 1.0,
+    "blocking_modal": 1.0,
+    "infinite_spinner": 1.0,
+    "silent_fail_toast": 1.0,
+    "bounce_back": 1.0,
+    "busy_but_stuck": 1.0
+   },
+   "recall_all": 1.0,
+   "recall_hard": 1.0,
+   "precision": 0.975609756097561,
+   "false_alarms_per_100_steps": 0.027777777777777776,
+   "median_delay_steps": 2.0
+  },
+  "site2 look-alikes: c_fine256": {
+   "recall": {
+    "dead_button": 1.0,
+    "blocking_modal": 1.0,
+    "infinite_spinner": 1.0,
+    "silent_fail_toast": 1.0,
+    "bounce_back": 1.0,
+    "busy_but_stuck": 1.0
+   },
+   "recall_all": 1.0,
+   "recall_hard": 1.0,
+   "precision": 0.975609756097561,
+   "false_alarms_per_100_steps": 0.027777777777777776,
+   "median_delay_steps": 2.0
+  }
+ },
+ "vs_shipped": {
+  "site2 harsh dynamic": {
+   "a_patches": {
+    "hard_points": -1.6666666666666607,
+    "fa_change": -0.5833333333333333,
+    "ci95": {
+     "recall_hard_a": [
+      0.65990625,
+      0.8703853046594981
+     ],
+     "recall_hard_b": [
+      0.6378918495297806,
+      0.8571428571428571
+     ],
+     "diff_hard": [
+      -0.05660377358490576,
+      0.0
+     ],
+     "fa_a": [
+      0.3888888888888889,
+      0.8895833333333295
+     ],
+     "fa_b": [
+      0.0,
+      0.1388888888888889
+     ],
+     "diff_fa": [
+      -0.8333333333333333,
+      -0.3611111111111111
+     ]
+    }
+   },
+   "b_hash32": {
+    "hard_points": -1.6666666666666607,
+    "fa_change": -0.08333333333333326,
+    "ci95": {
+     "recall_hard_a": [
+      0.65990625,
+      0.8703853046594981
+     ],
+     "recall_hard_b": [
+      0.6378918495297806,
+      0.8571428571428571
+     ],
+     "diff_hard": [
+      -0.05660377358490576,
+      0.0
+     ],
+     "fa_a": [
+      0.3888888888888889,
+      0.8895833333333295
+     ],
+     "fa_b": [
+      0.3611111111111111,
+      0.7777777777777778
+     ],
+     "diff_fa": [
+      -0.25,
+      0.11111111111111105
+     ]
+    }
+   },
+   "ab": {
+    "hard_points": -1.6666666666666607,
+    "fa_change": -0.5833333333333333,
+    "ci95": {
+     "recall_hard_a": [
+      0.65990625,
+      0.8703853046594981
+     ],
+     "recall_hard_b": [
+      0.6378918495297806,
+      0.8571428571428571
+     ],
+     "diff_hard": [
+      -0.05660377358490576,
+      0.0
+     ],
+     "fa_a": [
+      0.3888888888888889,
+      0.8895833333333295
+     ],
+     "fa_b": [
+      0.0,
+      0.1388888888888889
+     ],
+     "diff_fa": [
+      -0.8333333333333333,
+      -0.3611111111111111
+     ]
+    }
+   },
+   "c_fine256": {
+    "hard_points": -1.6666666666666607,
+    "fa_change": -0.5277777777777777,
+    "ci95": {
+     "recall_hard_a": [
+      0.65990625,
+      0.8703853046594981
+     ],
+     "recall_hard_b": [
+      0.6378918495297806,
+      0.8571428571428571
+     ],
+     "diff_hard": [
+      -0.05660377358490576,
+      0.0
+     ],
+     "fa_a": [
+      0.3888888888888889,
+      0.8895833333333295
+     ],
+     "fa_b": [
+      0.027777777777777776,
+      0.2222222222222222
+     ],
+     "diff_fa": [
+      -0.7777777777777777,
+      -0.3055555555555556
+     ]
+    }
+   }
+  },
+  "site2 mild dynamic": {
+   "a_patches": {
+    "hard_points": 0.0,
+    "fa_change": -0.08333333333333334,
+    "ci95": {
+     "recall_hard_a": [
+      0.7777363184079602,
+      0.9473684210526315
+     ],
+     "recall_hard_b": [
+      0.7777363184079602,
+      0.9473684210526315
+     ],
+     "diff_hard": [
+      0.0,
+      0.0
+     ],
+     "fa_a": [
+      0.05555555555555555,
+      0.3611111111111111
+     ],
+     "fa_b": [
+      0.027777777777777776,
+      0.22291666666666288
+     ],
+     "diff_fa": [
+      -0.19444444444444445,
+      0.0
+     ]
+    }
+   },
+   "b_hash32": {
+    "hard_points": 0.0,
+    "fa_change": -0.02777777777777779,
+    "ci95": {
+     "recall_hard_a": [
+      0.7777363184079602,
+      0.9473684210526315
+     ],
+     "recall_hard_b": [
+      0.7777363184079602,
+      0.9473684210526315
+     ],
+     "diff_hard": [
+      0.0,
+      0.0
+     ],
+     "fa_a": [
+      0.05555555555555555,
+      0.3611111111111111
+     ],
+     "fa_b": [
+      0.05555555555555555,
+      0.3055555555555556
+     ],
+     "diff_fa": [
+      -0.13888888888888887,
+      0.055555555555555566
+     ]
+    }
+   },
+   "ab": {
+    "hard_points": 0.0,
+    "fa_change": -0.08333333333333334,
+    "ci95": {
+     "recall_hard_a": [
+      0.7777363184079602,
+      0.9473684210526315
+     ],
+     "recall_hard_b": [
+      0.7777363184079602,
+      0.9473684210526315
+     ],
+     "diff_hard": [
+      0.0,
+      0.0
+     ],
+     "fa_a": [
+      0.05555555555555555,
+      0.3611111111111111
+     ],
+     "fa_b": [
+      0.027777777777777776,
+      0.22291666666666288
+     ],
+     "diff_fa": [
+      -0.19444444444444445,
+      0.0
+     ]
+    }
+   },
+   "c_fine256": {
+    "hard_points": 0.0,
+    "fa_change": -0.05555555555555555,
+    "ci95": {
+     "recall_hard_a": [
+      0.7777363184079602,
+      0.9473684210526315
+     ],
+     "recall_hard_b": [
+      0.7777363184079602,
+      0.9473684210526315
+     ],
+     "diff_hard": [
+      0.0,
+      0.0
+     ],
+     "fa_a": [
+      0.05555555555555555,
+      0.3611111111111111
+     ],
+     "fa_b": [
+      0.027777777777777776,
+      0.2777777777777778
+     ],
+     "diff_fa": [
+      -0.1388888888888889,
+      0.0
+     ]
+    }
+   }
+  },
+  "E look-alikes": {
+   "a_patches": {
+    "hard_points": 0.0,
+    "fa_change": -0.08333333333333348,
+    "ci95": {
+     "recall_hard_a": [
+      0.9464285714285714,
+      1.0
+     ],
+     "recall_hard_b": [
+      0.9464285714285714,
+      1.0
+     ],
+     "diff_hard": [
+      0.0,
+      0.0
+     ],
+     "fa_a": [
+      0.8888888888888888,
+      1.5555555555555556
+     ],
+     "fa_b": [
+      0.8333333333333334,
+      1.4722222222222223
+     ],
+     "diff_fa": [
+      -0.19444444444444442,
+      0.0
+     ]
+    }
+   },
+   "b_hash32": {
+    "hard_points": 0.0,
+    "fa_change": -0.08333333333333348,
+    "ci95": {
+     "recall_hard_a": [
+      0.9464285714285714,
+      1.0
+     ],
+     "recall_hard_b": [
+      0.9464285714285714,
+      1.0
+     ],
+     "diff_hard": [
+      0.0,
+      0.0
+     ],
+     "fa_a": [
+      0.8888888888888888,
+      1.5555555555555556
+     ],
+     "fa_b": [
+      0.8333333333333334,
+      1.4722222222222223
+     ],
+     "diff_fa": [
+      -0.19444444444444442,
+      0.0
+     ]
+    }
+   },
+   "ab": {
+    "hard_points": 0.0,
+    "fa_change": -0.08333333333333348,
+    "ci95": {
+     "recall_hard_a": [
+      0.9464285714285714,
+      1.0
+     ],
+     "recall_hard_b": [
+      0.9464285714285714,
+      1.0
+     ],
+     "diff_hard": [
+      0.0,
+      0.0
+     ],
+     "fa_a": [
+      0.8888888888888888,
+      1.5555555555555556
+     ],
+     "fa_b": [
+      0.8333333333333334,
+      1.4722222222222223
+     ],
+     "diff_fa": [
+      -0.19444444444444442,
+      0.0
+     ]
+    }
+   },
+   "c_fine256": {
+    "hard_points": 0.0,
+    "fa_change": -0.13888888888888906,
+    "ci95": {
+     "recall_hard_a": [
+      0.9464285714285714,
+      1.0
+     ],
+     "recall_hard_b": [
+      0.9464285714285714,
+      1.0
+     ],
+     "diff_hard": [
+      0.0,
+      0.0
+     ],
+     "fa_a": [
+      0.8888888888888888,
+      1.5555555555555556
+     ],
+     "fa_b": [
+      0.7777777777777778,
+      1.3888888888888888
+     ],
+     "diff_fa": [
+      -0.2777777777777777,
+      -0.0277777777777779
+     ]
+    }
+   }
+  },
+  "site2 look-alikes": {
+   "a_patches": {
+    "hard_points": 0.0,
+    "fa_change": 0.0,
+    "ci95": {
+     "recall_hard_a": [
+      1.0,
+      1.0
+     ],
+     "recall_hard_b": [
+      1.0,
+      1.0
+     ],
+     "diff_hard": [
+      0.0,
+      0.0
+     ],
+     "fa_a": [
+      0.0,
+      0.08333333333333333
+     ],
+     "fa_b": [
+      0.0,
+      0.08333333333333333
+     ],
+     "diff_fa": [
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "b_hash32": {
+    "hard_points": 0.0,
+    "fa_change": 0.0,
+    "ci95": {
+     "recall_hard_a": [
+      1.0,
+      1.0
+     ],
+     "recall_hard_b": [
+      1.0,
+      1.0
+     ],
+     "diff_hard": [
+      0.0,
+      0.0
+     ],
+     "fa_a": [
+      0.0,
+      0.08333333333333333
+     ],
+     "fa_b": [
+      0.0,
+      0.08333333333333333
+     ],
+     "diff_fa": [
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "ab": {
+    "hard_points": 0.0,
+    "fa_change": 0.0,
+    "ci95": {
+     "recall_hard_a": [
+      1.0,
+      1.0
+     ],
+     "recall_hard_b": [
+      1.0,
+      1.0
+     ],
+     "diff_hard": [
+      0.0,
+      0.0
+     ],
+     "fa_a": [
+      0.0,
+      0.08333333333333333
+     ],
+     "fa_b": [
+      0.0,
+      0.08333333333333333
+     ],
+     "diff_fa": [
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "c_fine256": {
+    "hard_points": 0.0,
+    "fa_change": 0.0,
+    "ci95": {
+     "recall_hard_a": [
+      1.0,
+      1.0
+     ],
+     "recall_hard_b": [
+      1.0,
+      1.0
+     ],
+     "diff_hard": [
+      0.0,
+      0.0
+     ],
+     "fa_a": [
+      0.0,
+      0.08333333333333333
+     ],
+     "fa_b": [
+      0.0,
+      0.08333333333333333
+     ],
+     "diff_fa": [
+      0.0,
+      0.0
+     ]
+    }
+   }
+  }
+ }
+}

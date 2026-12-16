@@ -22,14 +22,20 @@ Ordered: top item = next. Each run takes the top open item, then updates this li
 4. [~] **Repeat key results with a second recording seed.** Done for the per-button result (site B, seed 4, 2026-12-08). *Why: check
    that any future win holds on fresh data before trusting it.*
 
-5. [ ] **Is the sharper rule 1 safe on busy pages? (next)** Run 45 turned on `fine_cells` (rule 1 looks at a 256x256 copy).
-   It passed on site3 and the 4 run-41 recordings, but on `cwz48` all-trap recall fell 87% -> 83% (hard cases unchanged) and
-   median delay rose 3 -> 4. Check the harsh-dynamic site2 recordings (`s2hd2rzf`, `s2hdrzf`) and a look-alike one with
-   `fine_change.py` (shipped vs c_fine256); find which trap sessions it now misses and why (a spinner or carousel moving
-   in a corner the warm-up did not mask?). Decision rule, written now: if hard-case recall drops > 3 points on any of them,
-   make `fine_cells` ignore cells that change in > 10% (instead of 50%) of warm-up steps and re-test on all recordings.
+5. [ ] **A real web app with real faults (next).** All three sites are ours. Serve a real open-source app locally from
+   PyPI (e.g. Datasette: tables, filters, paging, forms; no network needed once installed) and make faults the way they
+   happen in practice, with Playwright request interception (`page.route`): a request that never answers, a 500 error, a
+   slow-then-failing save, a script error that kills a button, plus an injected modal. Teach the reader agent 2-3 goals.
+   First slice (~90 min): install, a few tasks working, faults triggering, 10 sessions checked by eye. Then 240 sessions and
+   `fine_change.py`-style scoring of the default detector (decision rule to write before scoring: none, it is a measurement).
 
 ## Done
+
+* [x] Sharper rule 1 on busy pages (2026-12-16, run 46): `fine_change.py` on harsh/mild dynamic site2 and two look-alike
+  recordings: hard-case recall change -1.7 / 0 / 0 / 0 points (limit was -3), false alarms down or equal on all (harsh
+  dynamic 0.64 -> 0.11). Kept as default. `lost_catches.py`: the few traps it loses are stuck periods where the agent
+  scrolls or types under a popup, which the sharper copy counts as change. A clicks-only version (`fine_clicks_only`)
+  wins 2 of 4 back on `cwz48` but gives up most of the false-alarm gain on busy pages (0.47 vs 0.11): not adopted.
 
 * [x] Screen-unchanged false alarms on small in-place changes (2026-12-16, run 45): `fine_cells` rule-1 check, on by
   default. New site3 recording (seed 51): false alarms 4.56 -> 0.42 per 100 steps, hard cases 98% -> 98%; 4 older
