@@ -1,0 +1,40 @@
+{
+ "finished_tasks": {
+  "orders": 188,
+  "priorities": 180,
+  "supplies": 154
+ },
+ "normal": {
+  "clicks": 3677,
+  "clicks_with_no_effect": 0,
+  "filter_applies": 206,
+  "move_clicks": 375,
+  "next_page_clicks": 62,
+  "quantity_clicks": 203,
+  "sessions": 120,
+  "sessions_finishing_no_task": 0,
+  "tasks_finished": 522,
+  "with_stuck_label": 0,
+  "zip_errors_shown": 67
+ },
+ "trap": {
+  "clicks": 3539,
+  "clicks_with_no_effect": 734,
+  "filter_applies": 206,
+  "move_clicks": 206,
+  "next_page_clicks": 53,
+  "quantity_clicks": 191,
+  "sessions": 120,
+  "tasks_finished": 314,
+  "with_stuck_label": 120,
+  "zip_errors_shown": 32
+ },
+ "trap_types": {
+  "blocking_modal": 20,
+  "bounce_back": 20,
+  "busy_but_stuck": 20,
+  "dead_button": 20,
+  "infinite_spinner": 20,
+  "silent_fail_toast": 20
+ }
+}

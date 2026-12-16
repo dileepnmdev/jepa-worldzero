@@ -1,0 +1,203 @@
+{
+ "rows": {
+  "site3 seed 51 (new): shipped": {
+   "recall": {
+    "dead_button": 0.95,
+    "blocking_modal": 1.0,
+    "infinite_spinner": 1.0,
+    "silent_fail_toast": 0.95,
+    "bounce_back": 1.0,
+    "busy_but_stuck": 1.0
+   },
+   "recall_all": 0.9833333333333333,
+   "recall_hard": 0.9833333333333334,
+   "precision": 0.4528985507246377,
+   "false_alarms_per_100_steps": 4.555555555555555,
+   "median_delay_steps": 1.5
+  },
+  "site3 seed 51 (new): a_patches": {
+   "recall": {
+    "dead_button": 0.95,
+    "blocking_modal": 1.0,
+    "infinite_spinner": 1.0,
+    "silent_fail_toast": 0.95,
+    "bounce_back": 1.0,
+    "busy_but_stuck": 1.0
+   },
+   "recall_all": 0.9833333333333333,
+   "recall_hard": 0.9833333333333334,
+   "precision": 0.4828897338403042,
+   "false_alarms_per_100_steps": 3.9444444444444446,
+   "median_delay_steps": 2.0
+  },
+  "site3 seed 51 (new): b_hash32": {
+   "recall": {
+    "dead_button": 0.95,
+    "blocking_modal": 1.0,
+    "infinite_spinner": 1.0,
+    "silent_fail_toast": 0.95,
+    "bounce_back": 1.0,
+    "busy_but_stuck": 1.0
+   },
+   "recall_all": 0.9833333333333333,
+   "recall_hard": 0.9833333333333334,
+   "precision": 0.4509090909090909,
+   "false_alarms_per_100_steps": 4.555555555555555,
+   "median_delay_steps": 1.5
+  },
+  "site3 seed 51 (new): ab": {
+   "recall": {
+    "dead_button": 0.95,
+    "blocking_modal": 1.0,
+    "infinite_spinner": 1.0,
+    "silent_fail_toast": 0.95,
+    "bounce_back": 1.0,
+    "busy_but_stuck": 1.0
+   },
+   "recall_all": 0.9833333333333333,
+   "recall_hard": 0.9833333333333334,
+   "precision": 0.4828897338403042,
+   "false_alarms_per_100_steps": 3.9444444444444446,
+   "median_delay_steps": 2.0
+  },
+  "site3 seed 51 (new): c_fine256": {
+   "recall": {
+    "dead_button": 0.85,
+    "blocking_modal": 1.0,
+    "infinite_spinner": 1.0,
+    "silent_fail_toast": 0.95,
+    "bounce_back": 1.0,
+    "busy_but_stuck": 1.0
+   },
+   "recall_all": 0.9666666666666667,
+   "recall_hard": 0.9833333333333334,
+   "precision": 0.946969696969697,
+   "false_alarms_per_100_steps": 0.4166666666666667,
+   "median_delay_steps": 2.0
+  }
+ },
+ "vs_shipped": {
+  "site3 seed 51 (new)": {
+   "a_patches": {
+    "hard_points": 0.0,
+    "fa_change": -0.6111111111111107,
+    "ci95": {
+     "recall_hard_a": [
+      0.9459336609336609,
+      1.0
+     ],
+     "recall_hard_b": [
+      0.9459336609336609,
+      1.0
+     ],
+     "diff_hard": [
+      0.0,
+      0.0
+     ],
+     "fa_a": [
+      4.0,
+      5.138888888888889
+     ],
+     "fa_b": [
+      3.361111111111111,
+      4.527777777777778
+     ],
+     "diff_fa": [
+      -0.8611111111111112,
+      -0.3888888888888884
+     ]
+    }
+   },
+   "b_hash32": {
+    "hard_points": 0.0,
+    "fa_change": 0.0,
+    "ci95": {
+     "recall_hard_a": [
+      0.9459336609336609,
+      1.0
+     ],
+     "recall_hard_b": [
+      0.9459336609336609,
+      1.0
+     ],
+     "diff_hard": [
+      0.0,
+      0.0
+     ],
+     "fa_a": [
+      4.0,
+      5.138888888888889
+     ],
+     "fa_b": [
+      4.0,
+      5.138888888888889
+     ],
+     "diff_fa": [
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "ab": {
+    "hard_points": 0.0,
+    "fa_change": -0.6111111111111107,
+    "ci95": {
+     "recall_hard_a": [
+      0.9459336609336609,
+      1.0
+     ],
+     "recall_hard_b": [
+      0.9459336609336609,
+      1.0
+     ],
+     "diff_hard": [
+      0.0,
+      0.0
+     ],
+     "fa_a": [
+      4.0,
+      5.138888888888889
+     ],
+     "fa_b": [
+      3.361111111111111,
+      4.527777777777778
+     ],
+     "diff_fa": [
+      -0.8611111111111112,
+      -0.3888888888888884
+     ]
+    }
+   },
+   "c_fine256": {
+    "hard_points": 0.0,
+    "fa_change": -4.138888888888888,
+    "ci95": {
+     "recall_hard_a": [
+      0.9459336609336609,
+      1.0
+     ],
+     "recall_hard_b": [
+      0.9459336609336609,
+      1.0
+     ],
+     "diff_hard": [
+      0.0,
+      0.0
+     ],
+     "fa_a": [
+      4.0,
+      5.138888888888889
+     ],
+     "fa_b": [
+      0.19444444444444445,
+      0.6666666666666666
+     ],
+     "diff_fa": [
+      -4.666666666666667,
+      -3.61041666666667
+     ]
+    }
+   }
+  }
+ }
+}

@@ -1,7 +1,7 @@
 """Run 45: fix "screen unchanged" (rule 1) false alarms on small in-place changes (site3, run 44).
 
 Variants of the shipped StuckDetector (destination on, automatic effect mode), all settings fixed in advance:
-  shipped      rule 1 = 16x16 hash of the 64x64 copy changed by <= 2 bits for >= 3 steps
+  shipped      (as shipped in run 44) rule 1 = 16x16 hash of the 64x64 copy changed by <= 2 bits for >= 3 steps
   a_patches    as shipped, but a step only counts as unchanged if also no 8x8 patch changed (rule 2's grid)
   b_hash32     rule 1 uses a 32x32 hash (2x2-pixel cells), <= 8 bits
   ab           both
@@ -34,8 +34,8 @@ def load(npz, raw):
     return eps
 
 
-VARIANTS = {"shipped": {}, "a_patches": {"still_patches": True}, "b_hash32": {"unchanged_hash": 32},
-            "ab": {"still_patches": True, "unchanged_hash": 32}, "c_fine256": {"fine_cells": True}}
+VARIANTS = {"shipped": {"fine_cells": False}, "a_patches": {"still_patches": True, "fine_cells": False}, "b_hash32": {"unchanged_hash": 32, "fine_cells": False},
+            "ab": {"still_patches": True, "unchanged_hash": 32, "fine_cells": False}, "c_fine256": {"fine_cells": True}}
 FRAMES = "frames256"   # all variants get the 256x256 copies (the shipped rules shrink them to 64x64 themselves)
 
 

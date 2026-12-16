@@ -41,7 +41,7 @@ def main(out_dir, *specs):
         warm, clean = clean_all[:30], clean_all[30:]
         trap = [e for e in eps if e["trap"] != "none" and e["labels"]]
         st = button_stats(warm, "all")
-        det = StuckDetector(mode="all", destination=False)
+        det = StuckDetector(mode="all", destination=False, fine_cells=False)
         learned = det.warm_up((e["frames"], e["log"]) for e in warm)
         same_stats = set(learned) == set(st) and all(abs(learned[b] - st[b]) < 1e-6 for b in st)
         off_f = lambda e: button_mask(e, st, "all", R, K, W) | hash_mask(e, 2, 3) | repeat_mask(e, 3, 4)  # noqa: E731
@@ -57,7 +57,7 @@ def main(out_dir, *specs):
         for label, f in (("offline three rules (combo3)", off_f), ("online StuckDetector", lambda e: on_masks[id(e)])):
             rows[f"{name}: {label}"] = evaluate([runs_to_events(f(e)) for e in trap], trap, [runs_to_events(f(e)) for e in clean], clean)
         # automatic mode choice (run 27) vs pick_mode.py's offline choice
-        auto = StuckDetector(destination=False)
+        auto = StuckDetector(destination=False, fine_cells=False)
         auto.warm_up((e["frames"], e["log"]) for e in warm)
         loo = {m: loo_alarms(warm, m) for m in ORDER}
         off_mode = min(ORDER, key=lambda m: (loo[m], ORDER.index(m)))

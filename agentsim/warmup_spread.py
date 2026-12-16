@@ -33,7 +33,7 @@ def main(out_dir, *specs):
             hs, fs = [], []
             for _ in range(DRAWS):
                 idx = rng.choice(30, n, replace=False)
-                det = StuckDetector()
+                det = StuckDetector(fine_cells=False)  # as shipped in run 41
                 det.warm_up((clean_all[i]["frames"], clean_all[i]["log"]) for i in sorted(idx))
                 r = evaluate([runs_to_events(online(det, e)) for e in trap], trap, [runs_to_events(online(det, e)) for e in clean], clean)
                 hs.append(r["recall_hard"])

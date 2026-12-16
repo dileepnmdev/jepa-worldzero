@@ -2,6 +2,10 @@
 
 Three rules, OR'd, with the settings fixed in the research runs (nothing tuned on test data):
   1. Screen-hash: the screen (16x16 average hash of a 64x64 copy) changed by <= 2 bits for >= 3 steps in a row.
+     Since run 45 (fine_cells, on by default; False = the old rule): a step only counts as unchanged if also no 8x8-pixel
+     cell of a 256x256 copy changed by > 8/255, ignoring cells that change in more than half of the warm-up steps (a clock).
+     Small in-place changes (a cart counter, a moved list item) no longer look like "nothing happened". Pass full-size or
+     256x256 screenshots; with 64x64 input this check sees only what the 64x64 copy shows.
   2. Per-button click effect: a click is "ineffective" if it changed less than half of what that button usually changes
      (typical effect = median over a warm-up of normal sessions, buttons seen >= 3 times); alarm when >= 2 of the last 5
      actions were ineffective clicks.
@@ -37,7 +41,7 @@ import numpy as np
 SETTINGS = {"hash_bits": 2, "hash_run": 3, "ratio": 0.5, "bad_clicks": 2, "click_window": 5, "rep_k": 3, "rep_w": 4,
             "dest_pct": 95, "dest_misses": 2, "dest_window": 6,
             "dest_same_button": True,
-            "still_patches": False, "unchanged_hash": 16, "fine_cells": False}   # run 45 candidates for rule 1 (off = shipped behaviour)
+            "still_patches": False, "unchanged_hash": 16, "fine_cells": True}   # fine_cells on by default since run 45   # run 45 candidates for rule 1 (off = shipped behaviour)
 NO_REPEAT = ("type", "select", "start")
 
 

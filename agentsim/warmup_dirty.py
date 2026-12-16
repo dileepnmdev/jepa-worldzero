@@ -29,7 +29,7 @@ def online(det, ep):
 
 
 def warm(sessions):
-    det = StuckDetector()
+    det = StuckDetector(fine_cells=False)  # as shipped in run 42
     det.warm_up((e["frames"], e["log"]) for e in sessions)
     return det
 

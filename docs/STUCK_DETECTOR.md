@@ -17,7 +17,7 @@ Prints one line per step: `{"session": "...", "step": 12, "alarm": true, "reason
 ## Input format
 
 A session is a folder:
-* screenshots, any size, named so that sorting gives the order (`000.png`, `001.png`, ...);
+* screenshots, any size (256x256 or larger is best: rule 1 looks for small changes on a 256x256 copy), named so that sorting gives the order (`000.png`, `001.png`, ...);
 * `actions.json`: a list with one entry per screenshot, the action that led to it. The first is `{"kind": "start"}`. Each is
   `{"kind": "click"|"type"|"select"|"scroll"|"key"|"navigate"|"wait", "sel": "<button or field id>", "val": <text, amount or url>}`.
   `sel` should name the same button the same way every time (a CSS selector, an accessibility label, ...).
@@ -26,7 +26,8 @@ A session is a folder:
 
 ## What it checks (all four; an alarm when any fires)
 
-1. The screen hasn't changed for 3 steps.
+1. The screen hasn't changed for 3 steps (ignoring spots that change all the time in normal use, like a clock; since
+   run 45 small changes such as a counter going up count as a change).
 2. A click changed much less of the screen than that button usually does (2 of the last 5 actions).
 3. The same action repeated 3 times in 4 steps, or going back and forth between two.
 4. The same button twice didn't lead to any screen it usually leads to (in the last 6 actions).
@@ -37,7 +38,10 @@ Rules 2 and 4 learn from the normal sessions what each button usually does.
 
 * **Hard stuck cases caught:** 85–100% on calm websites, at 0.1–1.2 false alarms per 100 agent steps.
 * **New website, new agent style, never seen before (run 40):** 87% caught, 0.42 false alarms.
-* **Speed:** about 1 second for 20 normal sessions plus 1,600 steps on one CPU core (run 43).
+* **Pages that change in place** (tables with pages, carts, lists you reorder; run 45): 97% caught (98% of hard cases) at
+  0.42 false alarms per 100 steps on a new recording; before the run-45 change it was 4.56.
+* **Speed:** about 5 seconds for 20 normal sessions plus 1,600 steps on one CPU core (run 45; 1 second before the
+  sharper rule 1).
 
 ## Use it well
 

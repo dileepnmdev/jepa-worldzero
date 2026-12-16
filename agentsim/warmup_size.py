@@ -37,7 +37,7 @@ def main(out_dir, *specs):
         trap = [e for e in eps if e["trap"] != "none" and e["labels"]]
         curve[name] = {}
         for n in NS:
-            det = StuckDetector()
+            det = StuckDetector(fine_cells=False)  # as shipped in run 41
             if n:
                 det.warm_up((e["frames"], e["log"]) for e in clean_all[:n])
             r = evaluate([runs_to_events(online(det, e)) for e in trap], trap, [runs_to_events(online(det, e)) for e in clean], clean)

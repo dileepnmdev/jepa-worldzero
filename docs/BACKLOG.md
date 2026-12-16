@@ -22,16 +22,18 @@ Ordered: top item = next. Each run takes the top open item, then updates this li
 4. [~] **Repeat key results with a second recording seed.** Done for the per-button result (site B, seed 4, 2026-12-08). *Why: check
    that any future win holds on fresh data before trusting it.*
 
-5. [ ] **Fix "screen unchanged" false alarms on small in-place changes (next).** Found in run 44: on site3 the shipped
-   detector raises 5.8 false alarms per 100 steps (site2: 0.03), 194 of 208 from rule 1 (screen-hash). Clicks that change only a
-   small part of the page (cart counter, list item moved, next table page) move the 16x16 hash of the 64x64 copy by <= 2 bits.
-   Candidates (settings fixed on warm-up data only): (a) a step only counts toward the "unchanged" run if no 8x8 patch changed
-   either (the patch grid rule 2 already computes); (b) hash at a finer size. Decision rule, written now: adopt if, on a NEW
-   site3 recording (seed 51, record it first, same command as run 44), false alarms fall by >= 2 per 100 steps with hard-case
-   recall down <= 3 points, AND on the 4 recordings used in run 41 hard-case recall drops <= 3 points and false alarms rise
-   <= 0.1. Then repeat `default_dest.py` on site3.
+5. [ ] **Is the sharper rule 1 safe on busy pages? (next)** Run 45 turned on `fine_cells` (rule 1 looks at a 256x256 copy).
+   It passed on site3 and the 4 run-41 recordings, but on `cwz48` all-trap recall fell 87% -> 83% (hard cases unchanged) and
+   median delay rose 3 -> 4. Check the harsh-dynamic site2 recordings (`s2hd2rzf`, `s2hdrzf`) and a look-alike one with
+   `fine_change.py` (shipped vs c_fine256); find which trap sessions it now misses and why (a spinner or carousel moving
+   in a corner the warm-up did not mask?). Decision rule, written now: if hard-case recall drops > 3 points on any of them,
+   make `fine_cells` ignore cells that change in > 10% (instead of 50%) of warm-up steps and re-test on all recordings.
 
 ## Done
+
+* [x] Screen-unchanged false alarms on small in-place changes (2026-12-16, run 45): `fine_cells` rule-1 check, on by
+  default. New site3 recording (seed 51): false alarms 4.56 -> 0.42 per 100 steps, hard cases 98% -> 98%; 4 older
+  recordings: hard cases unchanged, false alarms down on all. `agentsim/fine_change.py`, `reports/agent-fine-change`.
 
 * [x] Third practice website (2026-12-16, run 44): `agentsim/site3` "Field Office" (paged + filtered orders table, cart with
   quantity buttons and a checkout with fixable ZIP errors, list reordering), reader agent support in `record.js`,

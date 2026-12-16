@@ -1,22 +1,20 @@
 # Status (plain English)
 
-*Updated by every research run. Last update: 2026-12-16 ~17:40 UTC (continuous run 44).*
+*Updated by every research run. Last update: 2026-12-16 ~19:45 UTC (continuous run 45).*
 
 **Summary of everything so far:** `docs/AGENT_STUCK_RESULTS.md`. **How to use the detector:** `docs/STUCK_DETECTOR.md`.
 
-**This run:** built a third practice website, "Field Office", with tasks unlike the first two: a table with pages and a
-filter, a shopping cart with quantity buttons and a checkout that sometimes shows a fixable error, and a list you reorder.
-Recorded 240 sessions on it.
+**This run:** fixed the false-alarm problem found last run on the third practice website.
+- **The problem:** the "screen hasn't changed" check looked at a tiny copy of the screen, so small changes like a cart
+  counter going up looked like nothing happened.
+- **The fix:** look at a sharper copy, and ignore spots that change all the time anyway (like a clock).
+- **Tested fairly:** the pass/fail rule was written down last run, and the test used a fresh recording made before the
+  fix was chosen. False alarms went from about 4.6 to 0.4 per 100 steps, and it still catches 98% of the hard cases.
+  On the 4 older websites, hard-case catches stayed the same and false alarms went down. It is now the default.
+- **One cost to watch:** on the hardest older recording it misses a few more easy traps (87% → 83%), and the
+  command-line tool is slower (about 5 seconds instead of 1).
 
-**What we learned:**
-- The detector still catches the traps: 98% overall and every one of the hard cases.
-- **But it raises far too many false alarms here:** about 6 per 100 normal steps, versus almost none on the other sites.
-- **Cause found:** one of its rules says "the screen hasn't changed for 3 steps". It looks at a very shrunken copy of
-  the screen, so small changes (a cart counter going up, a list item moving, the next page of a table) look like nothing
-  happened. Real apps do this constantly, so this has to be fixed before the detector is trusted on real sites.
-
-**Next run:** fix that rule. The pass/fail test for the fix is already written down in the backlog, and the fix will be
-checked on a fresh recording so it can't be tuned to this one.
+**Next run:** check the sharper check on the "busy" websites (random pictures and ads), where it might miss more.
 
 **Needs you (one of these, it unblocks the learned model for busy websites):**
 1. **Allow downloads from huggingface.co for this cloud environment.** It's a single approval:

@@ -30,7 +30,7 @@ def main(out_dir, *specs):
         eps = load_range(npz, raw, range(len(list(Path(npz).glob("ep_*.npz")))))
         clean_all = [e for e in eps if e["trap"] == "none"]
         warm, clean = clean_all[:30], clean_all[30:]
-        det = StuckDetector()
+        det = StuckDetector(fine_cells=False)  # detector as shipped in run 44
         det.warm_up((e["frames"], e["log"]) for e in warm)
         by_rule, by_action, steps, starts = collections.Counter(), collections.Counter(), 0, 0
         for e in clean:

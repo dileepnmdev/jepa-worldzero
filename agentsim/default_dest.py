@@ -36,7 +36,7 @@ def main(out_dir, *specs):
         trap = [e for e in eps if e["trap"] != "none" and e["labels"]]
         evs = {}
         for label, dest in (("detector, destination off", False), ("detector, destination on", True)):
-            det = StuckDetector(destination=dest)
+            det = StuckDetector(destination=dest, fine_cells=False)  # as shipped in run 40
             det.warm_up((e["frames"], e["log"]) for e in warm)
             et = [runs_to_events(online(det, e)) for e in trap]
             ec = [runs_to_events(online(det, e)) for e in clean]

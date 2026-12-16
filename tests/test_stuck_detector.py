@@ -133,7 +133,7 @@ def test_fine_cells_see_small_in_place_changes_but_ignore_the_clock():
 
     warm = [([screen(t, counter=False) for t in range(8)], [{"kind": "start"}] + [{"kind": "wait"}] * 7) for _ in range(3)]
     acts = [{"kind": "start"}] + [{"kind": "click", "sel": f"#b{i}"} for i in range(5)]
-    shipped, fine = StuckDetector(destination=False), StuckDetector(destination=False, fine_cells=True)
+    shipped, fine = StuckDetector(destination=False, fine_cells=False), StuckDetector(destination=False)
     for d in (shipped, fine):
         d.warm_up(warm)
     changing = [screen(t) for t in range(6)]

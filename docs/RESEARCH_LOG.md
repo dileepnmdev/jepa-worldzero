@@ -1354,3 +1354,34 @@ Newest entries at the bottom. Each entry: date/time (UTC), step, what was done, 
   This is a real weakness, not a site3 quirk: real apps update counters and lists in place all the time.
 * Reviewer: re-ran all three scripts into a separate folder: identical outputs (cmp). `pytest` 22 passed.
 * **Next: fix the screen-unchanged rule for small in-place changes, with a decision rule written in the backlog before testing.**
+
+## 2026-12-16 18:50 UTC: backlog item "fix screen-unchanged false alarms on small in-place changes" [continuous run 45]
+
+* New test recording first (decision data, not looked at until the candidate was chosen):
+  `node agentsim/record.js --site site3 --style reader --out runs/agent_raw_s3r51 --clean 120 --trap 120 --steps 40 --workers 4 --seed 51`,
+  `to_npz.py`, PNGs deleted. `check_site3.py`: 120 normal sessions, 522 tasks finished, 0 clicks with no effect; all 120 trap
+  sessions labelled. `runs/` 2.3 GB.
+* `stuck_detector.py`: three optional rule-1 checks: (a) `still_patches` (no 8x8 patch of the 64x64 copy changed), (b)
+  `unchanged_hash` 32 (finer hash, threshold 2 bits x 4), (c) `fine_cells` (no 8x8-pixel cell of a 256x256 copy changed by
+  > 8/255, ignoring cells that change in > 50% of warm-up steps). Thresholds copied from rule 2's patch rule and the
+  masked mode; nothing tuned. All variants get the 256x256 frames; the shipped detector gives the same numbers on them as on
+  the 64x64 frames (5.78 on seed 50 in both).
+* Development (seed 50, used in run 44):
+  `PYTHONPATH=.:agentsim python agentsim/fine_change.py reports/agent-fine-change dev_s3r50 "site3 seed 50 (dev)=runs/agent_npz_s3r50:runs/agent_raw_s3r50"`.
+  False alarms per 100 steps: shipped 5.78, a 4.86, b 5.78, a+b 4.86, **c 0.56** (all hard 100%; c: all-trap 98% -> 96%).
+  b changes nothing on 256x256 input (5.39 in a first try on the stored 64x64 frames): fragile, dropped. **Chose c.**
+* Old sites (`... old_sites "C=..crzf" "site2 hard=..s2hrzf" "B zoom r25=..brzf" "C varied seed 48=..cwz48"`), c minus shipped:
+  hard-case recall +0 on all four; false alarms -0.06, -0.19, -0.03, -0.06 per 100 steps. **Not in the decision rule but
+  worth knowing:** on `cwz48` all-trap recall 87% -> 83% and median delay 3 -> 4 steps.
+* **Decision test, new recording seed 51** (`... new_s3r51 "site3 seed 51 (new)=runs/agent_npz_s3r51:runs/agent_raw_s3r51"`):
+  shipped 98% all / 98% hard / 4.56 false alarms; c 97% / 98% / **0.42** (CI -4.67 to -3.61); hard +0 (CI 0 to 0).
+  Rule (written in run 44): FA down >= 2 and hard down <= 3 on the new site3 recording, hard down <= 3 and FA up <= 0.1 on
+  the 4 old ones. **Passed: `fine_cells` is now on by default.**
+* Historical scripts pinned to `fine_cells=False` so their logged numbers still re-run (check_stuck_detector,
+  check_dest_online, default_dest, site3_fa, warmup_size/spread/dirty). New test
+  `test_fine_cells_see_small_in_place_changes_but_ignore_the_clock`. `check_cli.py` re-run with the new default: CLI still
+  identical to `StuckDetector` on 1,600 steps (82 alarm steps, was 85); 5.3 s instead of 0.9 s (the 256x256 copies).
+  `docs/STUCK_DETECTOR.md` updated.
+* Reviewer: re-ran `fine_change.py` (3 reports), `default_dest.py` and `site3_fa.py` (run 44, pinned) into a separate folder:
+  all identical (cmp). `pytest` 23 passed.
+* **Next: check the sharper rule 1 on busy pages (harsh dynamic site2), where it may lose trap catches.**

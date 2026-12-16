@@ -41,7 +41,7 @@ def main(out_dir, *specs):
         trap = [e for e in eps if e["trap"] != "none" and e["labels"]]
         st = button_stats(warm, "all")
         known, T = build(warm)
-        det = StuckDetector(mode="all", destination=True)
+        det = StuckDetector(mode="all", destination=True, fine_cells=False)
         det.warm_up((e["frames"], e["log"]) for e in warm)
         same_known = set(det.dest_known) == set(known) and all(np.array_equal(det.dest_known[b], known[b]) for b in known)
         three = lambda e: button_mask(e, st, "all", R, K, W) | hash_mask(e, 2, 3) | repeat_mask(e, 3, 4)  # noqa: E731
