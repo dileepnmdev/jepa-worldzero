@@ -22,13 +22,18 @@ Ordered: top item = next. Each run takes the top open item, then updates this li
 4. [~] **Repeat key results with a second recording seed.** Done for the per-button result (site B, seed 4, 2026-12-08). *Why: check
    that any future win holds on fresh data before trusting it.*
 
-5. [ ] **Warm-up that includes some stuck sessions (next).** In real use nobody labels the first sessions as normal. Warm
-   up on 20 sessions of which 0, 10%, 20%, 30% are trap sessions (drawn from the trap sessions NOT used for testing: split
-   the trap sessions in half, warm-up draws from one half, test on the other half and on normal sessions 30-119), 5 random
-   draws each, on the same 4 recordings as run 41. Report hard-case catch rate and false alarms. If it hurts a lot, try one
-   pre-written fix: drop warm-up sessions that the detector, warmed on the others, flags most often (leave-one-out).
+5. [ ] **A usable command-line tool (next).** `python -m agentsim.stuck_cli WARMUP_DIR SESSION_DIR` (or similar): reads
+   folders of screenshots (PNG) + an actions JSON in a simple documented format, warms up on the first, prints per-step alarms
+   and reasons for the second as JSON lines. Add a short `docs/STUCK_DETECTOR.md` (what it does, input format, the
+   recommended 20 warm-up sessions, known weak spots: busy pages, bounce-back on them). Unit test on a tiny synthetic folder;
+   check on one recording that CLI output equals `StuckDetector` output.
 
 ## Done
+
+* [x] Warm-up with stuck sessions mixed in (2026-12-16, run 42): `agentsim/warmup_dirty.py`, `reports/agent-warmup-dirty`.
+  20 warm-up sessions with 0/2/4/6 stuck ones: hard-case catch rate falls gently (90-100% -> 80-91% at 6 of 20), false
+  alarms unchanged. The pre-written clean-up (drop sessions that raise >= 2 alarms) removes few stuck sessions and adds
+  0-3 points; not adopted.
 
 * [x] How much warm-up is needed (2026-12-16, run 41): `agentsim/warmup_size.py`, `agentsim/warmup_spread.py`,
   `reports/agent-warmup-size`. 0 sessions: 25-67% of hard cases; 5: 73-82% with unstable false alarms (up to 2 per 100

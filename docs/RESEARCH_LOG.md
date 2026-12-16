@@ -1288,3 +1288,26 @@ Newest entries at the bottom. Each entry: date/time (UTC), step, what was done, 
   after 20 the result is the same whichever sessions are used. **Recommendation: 20 normal sessions per new website.**
 * Reviewer: re-ran both scripts into a separate folder: identical JSON (cmp). `pytest` 20 passed. `runs/` 2.2 GB.
 * **Next: what if some warm-up sessions were secretly stuck ones?**
+
+## 2026-12-16 12:50 UTC: backlog item "warm-up that includes some stuck sessions" [continuous run 42]
+
+* `agentsim/warmup_dirty.py`: trap sessions split per type in halves (even positions = pool that may leak into warm-up, odd
+  = test). Warm-up = 20 sessions, k of them from the trap pool (k = 0, 2, 4, 6), rest from the 30 normal warm-up sessions;
+  5 random draws (seed 0). Test = normal sessions 30–119 + odd trap sessions (10 per trap type, so the hard-case rate moves in
+  steps of ~3 points). Pre-written "clean-up": leave-one-out, drop warm-up sessions that raise >= 2 alarm events.
+  `PYTHONPATH=.:agentsim python agentsim/warmup_dirty.py reports/agent-warmup-dirty "C=runs/agent_npz_crzf:runs/agent_raw_crzf" "site2 hard=runs/agent_npz_s2hrzf:runs/agent_raw_s2hrzf" "B zoom r25=runs/agent_npz_brzf:runs/agent_raw_brzf" "C varied seed 48=runs/agent_npz_cwz48:runs/agent_raw_cwz48"` (~12 min)
+
+| Hard caught, mean of 5 draws (false alarms per 100 steps) | 0 stuck of 20 | 2 of 20 | 4 of 20 | 6 of 20 |
+|---|---|---|---|---|
+| C | 97% (0.18) | 93% (0.11) | 90% (0.12) | 89% (0.09) |
+| site2 hard | 100% (0.29) | 95% (0.27) | 82% (0.26) | 81% (0.29) |
+| B zoom r25 | 97% (0.44) | 94% (0.43) | 93% (0.42) | 89% (0.23) |
+| C varied seed 48 | 90% (0.43) | 85% (0.42) | 83% (0.39) | 80% (0.45) |
+
+* Clean-up: drops on average 0–1.2 sessions; at 6 of 20 it removes at most 1.2 of the 6 stuck ones; gain 0–3 points of hard
+  recall, sometimes more false alarms (B zoom r25 with 0 stuck: 0.44 → 0.64, it dropped normal sessions). **Not adopted.**
+* **What this means:** the detector degrades gently when some warm-up sessions were secretly stuck: about −4 points of hard
+  cases per 10% contamination, and false alarms don't change. A stuck session teaches it that "this button sometimes leads
+  nowhere", so it gets more tolerant. The simple clean-up can't tell which warm-up sessions were stuck. Practical advice:
+  warm up on sessions that finished their task, which is cheap to check in real use.
+* Reviewer: re-ran the script from scratch into a separate folder (result filled in below). `pytest` before commit: see below.
