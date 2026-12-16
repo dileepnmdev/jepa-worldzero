@@ -118,3 +118,29 @@ def test_destination_misses_on_different_buttons_need_option():
     anyb = StuckDetector(destination=True, dest_same_button=False)
     anyb.warm_up(warm)
     assert any("did not lead" in r for r in run(anyb, frames, acts)[-1]["reasons"])
+
+
+def test_fine_cells_see_small_in_place_changes_but_ignore_the_clock():
+    # 512x512 screens; each step a small counter (16x16 px) changes and a "clock" corner changes every step
+    base = np.full((512, 512, 3), 230, np.uint8)
+
+    def screen(t, counter=True):
+        f = base.copy()
+        f[:16, -64:] = (t * 37) % 256                 # clock: changes every step
+        if counter:
+            f[300:316, 200:216] = 0 if t % 2 else 255  # small counter
+        return f
+
+    warm = [([screen(t, counter=False) for t in range(8)], [{"kind": "start"}] + [{"kind": "wait"}] * 7) for _ in range(3)]
+    acts = [{"kind": "start"}] + [{"kind": "click", "sel": f"#b{i}"} for i in range(5)]
+    shipped, fine = StuckDetector(destination=False), StuckDetector(destination=False, fine_cells=True)
+    for d in (shipped, fine):
+        d.warm_up(warm)
+    changing = [screen(t) for t in range(6)]
+    assert any(o["alarm"] for o in run(shipped, changing, acts))          # too small for the 64x64 hash
+    assert not any(o["alarm"] for o in run(fine, changing, acts))
+    frozen = [screen(0)] + [screen(1)] * 5
+    frozen = [f.copy() for f in frozen]
+    for t, f in enumerate(frozen):
+        f[:16, -64:] = (t * 37) % 256                 # only the clock moves: still "unchanged"
+    assert "screen unchanged" in run(fine, frozen, acts)[-1]["reasons"]

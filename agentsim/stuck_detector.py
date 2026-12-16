@@ -36,7 +36,8 @@ import numpy as np
 
 SETTINGS = {"hash_bits": 2, "hash_run": 3, "ratio": 0.5, "bad_clicks": 2, "click_window": 5, "rep_k": 3, "rep_w": 4,
             "dest_pct": 95, "dest_misses": 2, "dest_window": 6,
-            "dest_same_button": True}
+            "dest_same_button": True,
+            "still_patches": False, "unchanged_hash": 16, "fine_cells": False}   # run 45 candidates for rule 1 (off = shipped behaviour)
 NO_REPEAT = ("type", "select", "start")
 
 
@@ -48,8 +49,24 @@ def to64(img: np.ndarray) -> np.ndarray:
     return np.asarray(Image.fromarray(img.astype(np.uint8)).resize((64, 64), Image.BOX))
 
 
-def ahash(f64: np.ndarray) -> np.ndarray:
-    g = f64.astype(np.float32).mean(-1).reshape(16, 4, 16, 4).mean((1, 3)).reshape(-1)
+def to256(img: np.ndarray) -> np.ndarray:
+    img = np.asarray(img)[..., :3]
+    if img.shape[:2] == (256, 256):
+        return img.astype(np.uint8)
+    from PIL import Image
+    return np.asarray(Image.fromarray(img.astype(np.uint8)).resize((256, 256), Image.BOX))
+
+
+def fine_changed(prev: np.ndarray | None, cur: np.ndarray) -> np.ndarray:
+    """32x32 grid on a 256x256 copy: which 8x8-pixel cells changed by more than 8/255 (all True for the first screen)."""
+    if prev is None:
+        return np.ones((32, 32), bool)
+    d = np.abs(cur.astype(np.float32) / 255 - prev.astype(np.float32) / 255).mean(-1)
+    return d.reshape(32, 8, 32, 8).mean((1, 3)) > 8 / 255
+
+
+def ahash(f64: np.ndarray, n: int = 16) -> np.ndarray:
+    g = f64.astype(np.float32).mean(-1).reshape(n, 64 // n, n, 64 // n).mean((1, 3)).reshape(-1)
     return g > g.mean()
 
 
@@ -109,6 +126,7 @@ class StuckDetector:
         self.fixed_mode = mode
         self.mode = mode or "all"
         self.keep = np.ones((8, 8), bool)
+        self.fine_keep = np.ones((32, 32), bool)
         self.button_typical: dict[str, float] = {}
         self.warm_up_alarms: dict[str, int] = {}
         self.reset()
@@ -138,14 +156,19 @@ class StuckDetector:
         """sessions: iterable of (screenshots, actions) from normal use. Learns each button's typical click effect and, unless
         a mode was given, picks the effect mode with the fewest alarms on these normal sessions (leave-one-out; ties in the
         order all, masked, new). Returns the typical effects."""
-        grids, acts, hashes = [], [], []
+        grids, acts, hashes, fine = [], [], [], []
         for frames, actions in sessions:
-            prev, g, hs = None, [], []
+            prev, g, hs, p256 = None, [], [], None
             for img in frames:
                 cur = to64(img)
                 g.append(changed_patches(prev, cur))
                 hs.append(ahash(cur))
                 prev = cur
+                if self.s["fine_cells"]:
+                    c256 = to256(img)
+                    if p256 is not None:
+                        fine.append(fine_changed(p256, c256))
+                    p256 = c256
             grids.append(np.array(g))
             hashes.append(hs)
             acts.append(list(actions))
@@ -161,6 +184,8 @@ class StuckDetector:
                 self.warm_up_alarms[m] = n
             self.mode = min(self.MODES, key=lambda m: (self.warm_up_alarms[m], self.MODES.index(m)))
         self.keep = self._keep(grids) if grids else np.ones((8, 8), bool)
+        if fine:   # run 45 candidate (c): cells that change in most normal steps (the clock) are ignored by rule 1
+            self.fine_keep = np.mean(fine, 0) <= 0.5
         self.button_typical = self._stats(grids, acts, self.mode, self.keep)
         return self.button_typical
 
@@ -183,6 +208,7 @@ class StuckDetector:
 
     def reset(self):
         self.prev, self.prev_hash, self.run, self.prev_grid, self.t = None, None, 0, None, 0
+        self.prev_fine = self.prev256 = None
         self.bad = deque(maxlen=self.s["click_window"])
         self.keys = deque(maxlen=max(self.s["rep_w"], 4))
         self.miss = deque(maxlen=self.s["dest_window"])
@@ -190,9 +216,21 @@ class StuckDetector:
     def update(self, screenshot, action: dict) -> dict:
         s, cur = self.s, to64(screenshot)
         h = ahash(cur)
-        same = self.prev_hash is not None and int((h != self.prev_hash).sum()) <= s["hash_bits"]
-        self.run = self.run + 1 if same else 0
         g = changed_patches(self.prev, cur)
+        if s["unchanged_hash"] == 16:
+            same = self.prev_hash is not None and int((h != self.prev_hash).sum()) <= s["hash_bits"]
+        else:   # run 45 candidate (b): finer hash for rule 1 only, bit threshold scaled with the number of cells
+            hf, n = ahash(cur, s["unchanged_hash"]), s["unchanged_hash"]
+            same = self.prev_fine is not None and int((hf != self.prev_fine).sum()) <= s["hash_bits"] * (n // 16) ** 2
+            self.prev_fine = hf
+        if s["fine_cells"]:   # run 45 candidate (c): a step is unchanged only if no (non-clock) cell of a 256x256 copy changed
+            c256 = to256(screenshot)
+            if self.prev256 is not None and (fine_changed(self.prev256, c256) & self.fine_keep).any():
+                same = False
+            self.prev256 = c256
+        if s["still_patches"] and self.prev is not None and g.any():   # run 45 candidate (a): any changed patch = not unchanged
+            same = False
+        self.run = self.run + 1 if same else 0
         e = mode_effect(g, self.prev_grid if self.t >= 2 else None, self.mode, self.keep)
         sel, typ = action.get("sel"), self.button_typical.get(action.get("sel"))
         self.bad.append(bool(action.get("kind") == "click" and typ and e < s["ratio"] * typ))

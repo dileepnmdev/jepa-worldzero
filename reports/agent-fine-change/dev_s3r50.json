@@ -1,0 +1,203 @@
+{
+ "rows": {
+  "site3 seed 50 (dev): shipped": {
+   "recall": {
+    "dead_button": 0.95,
+    "blocking_modal": 1.0,
+    "infinite_spinner": 0.9,
+    "silent_fail_toast": 1.0,
+    "bounce_back": 1.0,
+    "busy_but_stuck": 1.0
+   },
+   "recall_all": 0.975,
+   "recall_hard": 1.0,
+   "precision": 0.45652173913043476,
+   "false_alarms_per_100_steps": 5.777777777777778,
+   "median_delay_steps": 1.0
+  },
+  "site3 seed 50 (dev): a_patches": {
+   "recall": {
+    "dead_button": 0.95,
+    "blocking_modal": 1.0,
+    "infinite_spinner": 0.9,
+    "silent_fail_toast": 1.0,
+    "bounce_back": 1.0,
+    "busy_but_stuck": 1.0
+   },
+   "recall_all": 0.975,
+   "recall_hard": 1.0,
+   "precision": 0.4980544747081712,
+   "false_alarms_per_100_steps": 4.861111111111111,
+   "median_delay_steps": 2.0
+  },
+  "site3 seed 50 (dev): b_hash32": {
+   "recall": {
+    "dead_button": 0.95,
+    "blocking_modal": 1.0,
+    "infinite_spinner": 0.9,
+    "silent_fail_toast": 1.0,
+    "bounce_back": 1.0,
+    "busy_but_stuck": 1.0
+   },
+   "recall_all": 0.975,
+   "recall_hard": 1.0,
+   "precision": 0.45652173913043476,
+   "false_alarms_per_100_steps": 5.777777777777778,
+   "median_delay_steps": 1.0
+  },
+  "site3 seed 50 (dev): ab": {
+   "recall": {
+    "dead_button": 0.95,
+    "blocking_modal": 1.0,
+    "infinite_spinner": 0.9,
+    "silent_fail_toast": 1.0,
+    "bounce_back": 1.0,
+    "busy_but_stuck": 1.0
+   },
+   "recall_all": 0.975,
+   "recall_hard": 1.0,
+   "precision": 0.4980544747081712,
+   "false_alarms_per_100_steps": 4.861111111111111,
+   "median_delay_steps": 2.0
+  },
+  "site3 seed 50 (dev): c_fine256": {
+   "recall": {
+    "dead_button": 0.95,
+    "blocking_modal": 0.9,
+    "infinite_spinner": 0.9,
+    "silent_fail_toast": 1.0,
+    "bounce_back": 1.0,
+    "busy_but_stuck": 1.0
+   },
+   "recall_all": 0.9583333333333334,
+   "recall_hard": 1.0,
+   "precision": 0.8897058823529411,
+   "false_alarms_per_100_steps": 0.5555555555555556,
+   "median_delay_steps": 2.0
+  }
+ },
+ "vs_shipped": {
+  "site3 seed 50 (dev)": {
+   "a_patches": {
+    "hard_points": 0.0,
+    "fa_change": -0.916666666666667,
+    "ci95": {
+     "recall_hard_a": [
+      1.0,
+      1.0
+     ],
+     "recall_hard_b": [
+      1.0,
+      1.0
+     ],
+     "diff_hard": [
+      0.0,
+      0.0
+     ],
+     "fa_a": [
+      5.166666666666667,
+      6.388888888888889
+     ],
+     "fa_b": [
+      4.305555555555555,
+      5.444444444444445
+     ],
+     "diff_fa": [
+      -1.25,
+      -0.6111111111111107
+     ]
+    }
+   },
+   "b_hash32": {
+    "hard_points": 0.0,
+    "fa_change": 0.0,
+    "ci95": {
+     "recall_hard_a": [
+      1.0,
+      1.0
+     ],
+     "recall_hard_b": [
+      1.0,
+      1.0
+     ],
+     "diff_hard": [
+      0.0,
+      0.0
+     ],
+     "fa_a": [
+      5.166666666666667,
+      6.388888888888889
+     ],
+     "fa_b": [
+      5.166666666666667,
+      6.388888888888889
+     ],
+     "diff_fa": [
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "ab": {
+    "hard_points": 0.0,
+    "fa_change": -0.916666666666667,
+    "ci95": {
+     "recall_hard_a": [
+      1.0,
+      1.0
+     ],
+     "recall_hard_b": [
+      1.0,
+      1.0
+     ],
+     "diff_hard": [
+      0.0,
+      0.0
+     ],
+     "fa_a": [
+      5.166666666666667,
+      6.388888888888889
+     ],
+     "fa_b": [
+      4.305555555555555,
+      5.444444444444445
+     ],
+     "diff_fa": [
+      -1.25,
+      -0.6111111111111107
+     ]
+    }
+   },
+   "c_fine256": {
+    "hard_points": 0.0,
+    "fa_change": -5.222222222222222,
+    "ci95": {
+     "recall_hard_a": [
+      1.0,
+      1.0
+     ],
+     "recall_hard_b": [
+      1.0,
+      1.0
+     ],
+     "diff_hard": [
+      0.0,
+      0.0
+     ],
+     "fa_a": [
+      5.166666666666667,
+      6.388888888888889
+     ],
+     "fa_b": [
+      0.3333333333333333,
+      0.8333333333333334
+     ],
+     "diff_fa": [
+      -5.805555555555555,
+      -4.638888888888889
+     ]
+    }
+   }
+  }
+ }
+}
