@@ -294,3 +294,22 @@ Earlier entries (setup to run 39): `docs/RESEARCH_LOG_ARCHIVE_1.md`.
 * Reviewer: rebuilt the seed-48 combination in a separate folder and re-scored all three: identical. `pytest` below.
   `runs/` 2.8 GB (see Housekeeping in the backlog).
 * **Next: sketch what an optional "agent's stated intent" input would add (no code).**
+
+## 2026-12-17 08:50 UTC: backlog item "what can't screens tell us?" [continuous run 52]
+
+* `docs/INTENT_SIGNAL.md`: why the remaining real-app misses (dead buttons worked around: 70-80%; popup fought by
+  reloading: 85-100% with human-like typing) need the agent's goal; what an optional per-step "intent" text could add (same
+  intent for K steps; returning to an unfinished sub-goal; later, distance to the goal with a pretrained world model); risks
+  (unreliable wording, formats, privacy: compare hashes of normalised text); and a test that does not leak the labels (intent
+  only from the agent's own plan, never the fault state; noise fixed in advance; K from warm-up; sanity check with intents
+  stripped). No numbers in this note.
+* `record_real.js --intent 1`: each step's log entry gets `intent`. Plan steps map to sub-goals ("open the orders page",
+  "filter orders where city is Pune" over select + type + Apply, "look at the next page of results", ...); 30% reworded
+  ("go to the", "show only orders where", ...); detours "reload the page" / "go to <address>"; a stuck agent keeps its
+  sub-goal and switches to another goal with p = 0.15 per step; give-up "start over from the start page". Own random stream.
+* Trial, 10 sessions, seed 52, `--style persistent --human-typing 1`, with and without `--intent 1`: identical action
+  sequences in 10 of 10 sessions; intents look as intended (normal sessions repeat a sub-goal for 2-3 steps; stuck sessions
+  hold one for 5+ steps or switch). Trial data in the scratchpad only; no scores.
+* Reviewer: numbers quoted in the note checked against `reports/agent-real-app-persistent*` and
+  `reports/agent-real-app-humantyping` (dead clicks 75/70/80, popup 90/100/85). `pytest` below.
+* **Next: record seed 51 with intents and test rule I1 against the decision rule in the backlog.**

@@ -22,11 +22,20 @@ Ordered: top item = next. Each run takes the top open item, then updates this li
 4. [~] **Repeat key results with a second recording seed.** Done for the per-button result (site B, seed 4, 2026-12-08). *Why: check
    that any future win holds on fresh data before trusting it.*
 
-5. [ ] **What can't screens tell us? (next)** Dead-clicks misses (runs 48-50) are sessions where the agent works around the dead
-   button by typing addresses, so the screen shows real movement. Only knowing the goal would reveal it. Sketch (no code) what
-   an optional "agent's stated intent per step" input would add, and how to test it fairly.
+5. [ ] **Test the optional intent input (next).** Plan: `docs/INTENT_SIGNAL.md`. The recorder already logs intents
+   (`record_real.js --intent 1`, run 52). To do: (a) free disk first (Housekeeping below); (b) record a NEW persistent session
+   set with `--intent 1 --human-typing 1` (seed 51); (c) add optional rule I1 to `StuckDetector` (`intent` key in the action;
+   alarm when the same normalised intent, lower-cased with spaces collapsed, holds for K steps; K = smallest of 4/6/8 with no
+   alarm on the warm-up sessions; off when actions carry no intent); (d) score default vs default + I1. Decision rule,
+   written now: adopt as an optional input if dead-clicks recall rises >= 10 points and all-fault false alarms rise <= 0.15
+   per 100 steps on seed 51, AND with intents stripped the scores equal today's detector exactly. Report the per-fault table
+   either way, with the caveat that scripted intents are cleaner than real agents' words.
 
 ## Done
+
+* [x] What screens can't tell us (2026-12-17, run 52): design note `docs/INTENT_SIGNAL.md` (optional per-step "intent" text,
+  simplest rules, risks, a fair test that does not leak labels). Recorder support `record_real.js --intent 1` (intent from the
+  agent's own plan, fixed noise: 30% reworded steps, stuck agent switches goal with p = 0.15/step; separate random stream).
 
 * [x] Popup loss on the real app, artifact or real? (2026-12-17, run 51): `--human-typing 1` (typing clicks the field
   first, so the popup blocks it); popup sessions of seeds 48-50 re-recorded (`runs/*_realp4{8,9}h`, `*_realp50h`) and swapped

@@ -1,20 +1,19 @@
 # Status (plain English)
 
-*Updated by every research run. Last update: 2026-12-17 ~07:30 UTC (continuous run 51).*
+*Updated by every research run. Last update: 2026-12-17 ~09:20 UTC (continuous run 52).*
 
-**Summary of everything so far:** `docs/AGENT_STUCK_RESULTS.md` (now up to date). **How to use the detector:**
-`docs/STUCK_DETECTOR.md`.
+**Summary of everything so far:** `docs/AGENT_STUCK_RESULTS.md`. **How to use the detector:** `docs/STUCK_DETECTOR.md`.
 
-**This run:**
-- **Brought the results summary up to date** (it stopped 10 runs ago): how much normal use the detector needs, the
-  command-line tool, the third practice site, the real app, and the ideas that didn't work. Every number was checked
-  against the saved results (three small ones were corrected).
-- **Checked whether a weak spot was our test's fault.** Our test robot could type into a box hidden under a popup,
-  which a person can't. Fixing that changed little: the detector catches popups 85–100% of the time instead of
-  80–100%. So the weak spot is mostly real: an agent that keeps reloading under a popup looks "busy" to the detector.
+**This run:** planned the next big step, on paper first (`docs/INTENT_SIGNAL.md`).
+- **The idea:** the detector's remaining misses are agents that look busy (pages change) but aren't getting anywhere.
+  Screens can't show that; knowing what the agent is trying to do can. Most AI agents already write a short note
+  before each action ("apply the filter status = Late"). If the detector may optionally read those notes, "the same
+  goal for many steps while nothing gets done" becomes visible.
+- **Fair test designed:** the test agent's notes come only from its own plan, never from whether the site is broken,
+  with deliberate noise (reworded notes, switching goals), so the test can't be rigged.
+- **Started building it:** the test agent can now write those notes; checked that this doesn't change what it does.
 
-**Next run:** think through, on paper, what the detector could do if the agent also reported what it is trying to do
-at each step (the dead-button and popup misses both come down to not knowing the agent's goal).
+**Next run:** record fresh sessions with notes and test the new check against a pass/fail rule already written down.
 
 **Needs you (one of these, it unblocks the learned model for busy websites):**
 1. **Allow downloads from huggingface.co for this cloud environment.** It's a single approval:

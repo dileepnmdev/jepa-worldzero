@@ -34,6 +34,22 @@ const STYLE = args.style || "real";
 // --human-typing 1 (run 51): typing first clicks the field (a normal click, so a popup covering it blocks the typing),
 // as a person would have to. Default 0 = Playwright fill, which types into a field even under a popup.
 const HUMAN_TYPING = args["human-typing"] === "1";
+// --intent 1 (run 52, docs/INTENT_SIGNAL.md): log what the agent says it is trying to do at each step. Written only from
+// the agent's own plan, never from the fault state. Noise fixed in advance: 30% of plan steps get other wording; a stuck
+// agent switches to a new goal with probability 0.15 per step. Uses its own random stream, so the actions are the same
+// as without --intent.
+const INTENT = args.intent === "1";
+const SYN = [["open the", "go to the"], ["filter orders where", "show only orders where"], ["sort products by", "order the products by"],
+  ["group orders by", "see order counts by"], ["run the query", "execute"], ["look at the next page of results", "see more results"],
+  ["open one of the rows", "look at a single record"], ["go back to the start page", "return home"]];
+function intentFor(sel, goalText) {
+  if (/^link:/.test(sel)) return `open the ${{ "link:orders": "orders", "link:products": "products", "link:data": "database" }[sel]} page`;
+  if (sel === "next-page") return "look at the next page of results";
+  if (sel === "row-link") return "open one of the rows";
+  if (sel === "home") return "go back to the start page";
+  return goalText;
+}
+const reword = (t, rI) => { if (rI() >= 0.3) return t; const sw = SYN.find(([a]) => t.startsWith(a)); return sw ? sw[1] + t.slice(sw[0].length) : t; };
 const BASE = `http://127.0.0.1:${PORT}`;
 const DATASETTE = args.datasette || process.env.DATASETTE || "/home/user/.venv/bin/datasette";
 const FAULTS = args.faults ? args.faults.split(",") :
@@ -50,7 +66,7 @@ const pick = (r, xs) => xs[Math.floor(r() * xs.length)];
 const within = (p, fallback, ms = 1500) => Promise.race([p.catch(() => fallback), new Promise((res) => setTimeout(() => res(fallback), ms))]);
 
 // A plan step: [kind, sel label (stable name, used by the detector), css selector, value]. Clicks are expected to load a new page.
-const goalUrl = { url: "/" };
+const goalUrl = { url: "/", text: "" };
 function plan(goal, r) {
   const p = planSteps(goal, r);
   return p;
@@ -59,7 +75,7 @@ function planSteps(goal, r) {
   if (goal === "filter") {
     const col = pick(r, ["status", "city"]);
     const val0 = col === "status" ? pick(r, ["Pending", "Packed", "Shipped", "Late"]) : pick(r, ["Lisbon", "Oslo", "Pune", "Austin", "Lagos"]);
-    const val = val0; goalUrl.url = `/data/orders?${col}=${val}`;
+    const val = val0; goalUrl.url = `/data/orders?${col}=${val}`; goalUrl.text = `filter orders where ${col} is ${val}`;
     return [["click", "link:orders", 'a[href="/data/orders"]'], ["select", "filter-column", 'select[name="_filter_column"]', col],
       ["type", "filter-value", 'input[name="_filter_value"]', val], ["click", "filter-apply", 'input[type=submit][value="Apply"]'],
       ...(r() < 0.5 ? [["click", "next-page", 'a[href*="_next="]']] : []), ["click", "row-link", "td.col-id a"],
@@ -68,21 +84,21 @@ function planSteps(goal, r) {
   if (goal === "sort") {
     // at 512 px Datasette uses its phone layout (column headers hidden), so sorting goes through the "Sort by" box + Apply
     const col = pick(r, ["name", "category", "price", "stock"]);
-    goalUrl.url = `/data/products?_sort=${col}`;
+    goalUrl.url = `/data/products?_sort=${col}`; goalUrl.text = `sort products by ${col}`;
     return [["click", "link:products", 'a[href="/data/products"]'], ["select", "sort-by", "select#sort_by", col],
       ["click", "filter-apply", 'input[type=submit][value="Apply"]'],
       ["click", "row-link", "td.col-id a"], ["click", "home", 'nav a[href="/"]']];
   }
   if (goal === "facet") {
     const f = pick(r, ["status", "city"]);
-    goalUrl.url = `/data/orders?_facet=${f}`;
+    goalUrl.url = `/data/orders?_facet=${f}`; goalUrl.text = `group orders by ${f}`;
     return [["click", "link:orders", 'a[href="/data/orders"]'], ["click", `facet:${f}`, `a[href*="_facet=${f}#facet"]`],
       ["click", "facet-value", `.facet-results a[href*="${f}="]`], ...(r() < 0.5 ? [["click", "next-page", 'a[href*="_next="]']] : []),
       ["click", "home", 'nav a[href="/"]']];
   }
   const q = pick(r, ["select * from staff where team = 'Sales'", "select city, count(*) from orders group by city",
     "select name, price from products order by price desc", "select * from orders where quantity > 7"]);
-  goalUrl.url = "/data?sql=" + encodeURIComponent(q);
+  goalUrl.url = "/data?sql=" + encodeURIComponent(q); goalUrl.text = `run the query ${q}`;
   return [["click", "link:data", 'a[href="/data"]'], ["type", "sql-editor", ".CodeMirror", q], ["click", "run-sql", 'input[type=submit][value="Run SQL"]'],
     ["click", "home", 'nav a[href="/"]']];
 }
@@ -144,7 +160,8 @@ async function episode(browser, idx, fault) {
   const ctx = await browser.newContext({ viewport: { width: 512, height: 512 } });
   const page = await ctx.newPage();
   const st = { active: false, lastUrl: null };
-  const ep = { goalUrl: "/", lastAlt: null, detour: [] };
+  const ep = { goalUrl: "/", lastAlt: null, detour: [], intents: [], cur: "look at the start page" };
+  const rI = rng(seed + 7);   // intent wording only
   if (fault && fault !== "dead_clicks" && fault !== "blocking_modal") await setRoute(page, fault, st);
   page.on("load", () => { if (st.active) injectFault(page, fault); });
   await page.goto(BASE + "/");
@@ -166,9 +183,11 @@ async function episode(browser, idx, fault) {
     if (stuckStart >= 0 && stuckSteps >= giveUp) {                       // give up: start over from home, fault off
       labels.push({ type: fault, start: stuckStart, end: frame + 1 });
       st.active = false; done = true; stuckStart = -1; steps = [];
-      kind = "navigate"; val = "/"; sel = null;
+      kind = "navigate"; val = "/"; sel = null; ep.cur = "start over from the start page";
     } else if (stuckStart >= 0 && STYLE === "persistent") {               // stuck, but trying other routes
       stuckSteps++;
+      if (rI() < 0.15) ep.cur = reword(pick(rI, ["open the products page", "sort products by price", "group orders by city",
+        "run the query select * from staff", "filter orders where status is Late"]), rI);
       const u = r();
       if (u < 0.1 && last) [kind, sel, css, val, expectNav] = last;
       else if (u < 0.2) { kind = r() < 0.5 ? "wait" : "scroll"; val = kind === "scroll" ? 200 : null; }
@@ -198,8 +217,10 @@ async function episode(browser, idx, fault) {
     } else {
       if (!steps.length) {
         steps = plan(pick(r, ["filter", "sort", "facet", "sql"]), r).map((s) => s.slice());
-        ep.goalUrl = goalUrl.url;
-        if (new URL(page.url()).pathname !== "/") steps.unshift(["click", "home", 'nav a[href="/"]']);   // tasks start at home
+        ep.goalUrl = goalUrl.url; ep.goalText = goalUrl.text;
+        ep.intents = steps.map((st) => reword(intentFor(st[1], goalUrl.text), rI));
+        if (new URL(page.url()).pathname !== "/") { steps.unshift(["click", "home", 'nav a[href="/"]']);   // tasks start at home
+          ep.intents.unshift(reword(intentFor("home", ""), rI)); }
       }
       if (STYLE === "persistent" && !ep.detour.length && r() < 0.08) {    // normal detours a stuck agent also takes
         const v = r(), here = new URL(page.url()).pathname + new URL(page.url()).search;
@@ -208,9 +229,11 @@ async function episode(browser, idx, fault) {
         else ep.detour = [["navigate", "address-bar", null, pick(r, ["/data/staff", "/data/products", "/data"]), true],
           ["navigate", "address-bar", null, here, true]];
       }
-      if (ep.detour.length) [kind, sel, css, val, expectNav] = ep.detour.shift();
+      if (ep.detour.length) { [kind, sel, css, val, expectNav] = ep.detour.shift();
+        ep.cur = kind === "key" ? "reload the page" : `go to ${val}`; }
       else if (r() < 0.1) { kind = r() < 0.5 ? "wait" : "scroll"; val = kind === "scroll" ? (r() < 0.5 ? 150 : -150) : null; }
-      else { [kind, sel, css, val] = steps.shift(); expectNav = kind === "click"; last = [kind, sel, css, val, expectNav]; }
+      else { [kind, sel, css, val] = steps.shift(); expectNav = kind === "click"; last = [kind, sel, css, val, expectNav];
+        ep.cur = ep.intents.shift() || intentFor(sel, ep.goalText); }
     }
     const urlBefore = page.url();
     st.lastUrl = urlBefore;
@@ -223,7 +246,8 @@ async function episode(browser, idx, fault) {
     if (fault && st.active && !done && stuckStart < 0 && !progressed) { stuckStart = frame; stuckSteps = 0; }
     if (stuckStart < 0 && !progressed) steps = [];                       // clean hiccup: start a new task
     actions.push(A[kind === "select" ? "type" : kind]);
-    log.push({ kind, sel, val: typeof val === "string" || typeof val === "number" ? val : null, ok, progressed, url: urlAfter });
+    log.push({ kind, sel, val: typeof val === "string" || typeof val === "number" ? val : null, ok, progressed, url: urlAfter,
+      ...(INTENT ? { intent: ep.cur } : {}) });
     await snap();
   }
   if (stuckStart >= 0) labels.push({ type: fault, start: stuckStart, end: STEPS });
