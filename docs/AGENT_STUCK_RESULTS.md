@@ -154,6 +154,9 @@ practice sites it recognises a button by its id, which real websites would make 
   trying to do at each step, the detector flags the same goal held for many steps. On a fresh recording with the less
   predictable agent: **92% -> 98%** of stuck moments (dead buttons 60% -> 85%), false alarms unchanged (0.25 per 100 steps).
   Without intents nothing changes. Caveat: our test agent's notes are cleaner than a real agent's.
+  Runs 54-55: with messy notes ("try again: ...", goal switches) word-for-word matching lost most of the gain; matching by
+  shared words (adopted, pre-registered test on fresh seed 53) gives dead buttons 75% -> 95%, all faults 92% -> 98%, same
+  0.31 false alarms. Paraphrases with different words are not tested yet.
 
 ### Current best detector (`agentsim/stuck_detector.py`, `StuckDetector()`)
 

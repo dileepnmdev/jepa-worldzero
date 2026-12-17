@@ -1,18 +1,18 @@
 # Status (plain English)
 
-*Updated by every research run. Last update: 2026-12-17 ~13:45 UTC (continuous run 54).*
+*Updated by every research run. Last update: 2026-12-17 ~16:10 UTC (continuous run 55).*
 
 **Summary of everything so far:** `docs/AGENT_STUCK_RESULTS.md`. **How to use the detector:** `docs/STUCK_DETECTOR.md`.
 
-**This run:** stress-tested last run's win (reading the agent's notes). We made the test agent's notes much messier:
-reworded more often, "try again: ..." on retries, switching goals more.
-- **The gain mostly shrinks:** dead buttons caught went from 65% to only 70% with the notes (last run: 60% to 85%).
-  Matching just the first three words of each note helps a bit (75%). Still no extra false alarms.
-- **What it means:** the idea works, but only if the detector can tell that "apply the filter" and "try again: apply
-  the filter" are the same goal. The current check compares notes word for word, which is too strict for real agents.
+**This run:** fixed the weakness found last run. The detector reads the agent's notes ("what I'm trying to do") and now
+treats "apply the filter" and "try again: apply the filter" as the same goal, because they share most of their words.
+- **Tested fairly:** the pass/fail rule was written down before recording a brand-new messy test set.
+- **Result on the new set:** dead buttons caught went from 75% to 95% (word-for-word matching: no gain at all). All stuck
+  cases: 92% to 98%. False alarms did not go up (0.31 per 100 steps).
+- **Adopted** as the detector's default. Older test sets: same or better, no extra false alarms.
+- **Caveat:** our test agent's rewordings reuse the same words. A real agent may paraphrase with different words; untested.
 
-**Next run:** a looser comparison (do two notes share most of their words?), decided before seeing new data, tested
-on a fresh messy recording.
+**Next run:** test notes that are paraphrased with different words, to see whether this new matching still holds.
 
 **Needs you (one of these, it unblocks the learned model for busy websites):**
 1. **Allow downloads from huggingface.co for this cloud environment.** It's a single approval:

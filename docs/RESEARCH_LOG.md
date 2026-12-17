@@ -354,3 +354,32 @@ Earlier entries (setup to run 39): `docs/RESEARCH_LOG_ARCHIVE_1.md`.
 * Reading: the intent idea still holds (no extra false alarms anywhere), but its gain depends on recognising a reworded
   goal as the same goal. Next: a word-overlap match fixed in advance, tested on a new noisy seed.
 * Reviewer: re-ran `intent_score.py` on seed 52 into a separate folder: identical. `pytest` below.
+
+## 2026-12-17 14:50 UTC: backlog item "intent matching that survives rewording" [continuous run 55]
+
+* `stuck_detector.py`: `intent_match="jaccard"`: lower-case, strip punctuation, drop filler words {try, again, retry,
+  another, way, now, next, i, will, the, a, to, please}; consecutive intents are the same goal if their word sets overlap
+  (Jaccard) >= 0.5 (`same_intent`). Candidate and decision rule were written in run 54's backlog, before this data existed.
+  `intent_score.py` gained the row "default + I1, word overlap"; the "default + I1" row is now pinned to `exact`.
+* Guardrails: `PYTHONPATH=.:agentsim python agentsim/intent_score.py reports/agent-intent-overlap-s51 "real app persistent + intents, seed 51=runs/agent_npz_realpi51:runs/agent_raw_realpi51"`
+  and the same for seed 52 into `reports/agent-intent-overlap-s52`. Seed 51: word overlap = exact (dead clicks 85%, all 98%,
+  false alarms 0.25, K = 8). Seed 52: dead clicks 70% -> 80%, all 93% -> 96%, false alarms 0.47 -> 0.47, K = 6. Both pass
+  (not below exact, false alarms +0.00 <= 0.1). Seed 52 was seen before the rule was chosen, so it is a guardrail only.
+* Fresh data: `node agentsim/realapp/record_real.js --db runs/realapp/data.db --out runs/agent_raw_realpn53 --clean 120 --trap 120 --seed 53 --workers 8 --style persistent --human-typing 1 --intent 1 --intent-noise high`
+  (1421 s, all 120 trap sessions labelled), `python agentsim/to_npz.py runs/agent_raw_realpn53 runs/agent_npz_realpn53`,
+  PNGs deleted; `runs/` 2.9 GB (nothing deleted this run; next run must free space first).
+* `intent_score.py reports/agent-intent-overlap-s53 "real app persistent + noisy intents, seed 53=runs/agent_npz_realpn53:runs/agent_raw_realpn53"`:
+  | | dead clicks | all | false alarms |
+  |---|---|---|---|
+  | default (no intents) | 75% | 92% | 0.31 |
+  | exact I1 | 75% | 92% | 0.31 |
+  | first 3 words | 75% | 92% | 0.31 |
+  | **word overlap** | **95%** | **98%** | 0.31 |
+  Word overlap also lifted blocking_modal 85 -> 90% and bounce_back 95 -> 100%. K = 6. Sanity (intents removed == default) True.
+* Decision (pre-registered): dead clicks +20 points over exact (needed >= +10), false alarms +0.00 (allowed +0.15), seeds 51/52
+  guardrails pass -> **adopted**: `intent_match` default is now `"jaccard"`. First-3-words rejected (no gain on seed 53).
+  The bootstrap line in the report compares exact I1 with default only, so no interval for word overlap is given:
+  UNVERIFIED how wide the interval is (20 dead-click sessions per fault; +20 points = 4 sessions).
+* Reviewer: re-ran seed 53 scoring into the scratchpad, identical bytes; after the default change, re-ran again: the report
+  is identical (old rows are pinned). New test `test_word_overlap_intent_match_treats_retries_as_the_same_goal`; pytest
+  25 passed.

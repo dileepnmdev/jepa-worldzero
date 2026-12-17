@@ -22,15 +22,22 @@ Ordered: top item = next. Each run takes the top open item, then updates this li
 4. [~] **Repeat key results with a second recording seed.** Done for the per-button result (site B, seed 4, 2026-12-08). *Why: check
    that any future win holds on fresh data before trusting it.*
 
-5. [ ] **Intent matching that survives rewording (next).** Run 54: with noisy intents, exact matching keeps only a little
-   of the gain (dead clicks +5 points), first-3-words +10. Candidate, fixed now (not tuned on seeds 51/52): two intents are
-   "the same goal" if, after removing filler words {try, again, retry, another, way, now, next, i, will, the, a, to, please},
-   their word sets overlap by Jaccard >= 0.5. Record a NEW noisy set (seed 53, same command as run 54; free ~100 MB first:
-   `runs/` is 2.8 GB). Decision rule, written now: adopt as the intent matching if on seed 53 dead-clicks recall is >= 10
-   points above exact I1 with false alarms <= +0.15, AND on seeds 51 and 52 it is not below exact I1 on dead clicks and false
-   alarms rise <= 0.1.
+5. [ ] **Intents reworded with different words (next).** Run 55's word-overlap match works when a retry repeats the goal's
+   words ("try again: apply the filter"). Real agents also paraphrase ("narrow the list to shipped orders"). Measurement only:
+   add `--intent-noise paraphrase` to `record_real.js` (on top of high: with p = 0.3 a reworded or retried goal uses a
+   synonym phrase from a fixed table written before recording, e.g. 2-3 alternatives per plan step), record seed 54, score with
+   `intent_score.py`. Expectation written now: word overlap drops back toward exact. If dead clicks fall below default + 10,
+   next item is a no-download similarity (character 3-gram overlap), fixed in advance and tested on a fresh seed.
+   Housekeeping: `runs/` is 2.9 GB; before recording delete a dataset no open item and no test uses, or delete
+   `runs/agent_npz_realpn52` (its reports are committed) and say so in the log.
 
 ## Done
+
+* [x] Intent matching that survives rewording (2026-12-17, run 55): `intent_match="jaccard"` (filler words removed, word
+  sets overlap >= 0.5), decision rule written in run 54. Fresh seed 53 (`runs/*_realpn53`): dead clicks exact 75% -> word
+  overlap **95%** (rule: >= +10), all faults 92% -> 98%, false alarms 0.31 -> 0.31 (rule: <= +0.15). Seed 51: equal to exact
+  (85%, 0.25). Seed 52: 70% -> 80%, 0.47 -> 0.47 (seen before the rule was chosen, so only a guardrail). **Adopted as the
+  default.** First-3-words rejected (no gain on seed 53). `reports/agent-intent-overlap-s5{1,2,3}`.
 
 * [x] How noisy can intents get? (2026-12-17, run 54): `record_real.js --intent-noise high` (60% reworded steps, stuck agent
   rewords its goal on half the retries, goal switch 0.3), seed 52 (`runs/*_realpn52`). Dead clicks: none 65%, exact I1 70%,

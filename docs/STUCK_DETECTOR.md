@@ -48,7 +48,9 @@ sessions). It catches agents that look busy but aren't getting anywhere, e.g. wo
 * **A real open-source web app** (Datasette, faults injected; runs 47-50): 99% caught at 0.08 false alarms with a
   predictable test agent; 92–94% at 0.22–0.56 with a less predictable one.
 * **With the agent's intents** (real app, less predictable agent, run 53): 98% caught (dead buttons 60% -> 85%) at the
-  same 0.25 false alarms per 100 steps. Our test agent's intents are cleaner than a real agent's words.
+  same 0.25 false alarms per 100 steps. Two notes count as the same goal when they share most of their words, ignoring
+  filler like "try again" (run 55). With messier, reworded notes (fresh test, run 55): 98% caught (dead buttons 75% -> 95%) at
+  the same 0.31 false alarms; word-for-word matching gained nothing there. Notes reworded with different words are untested.
 * **Speed:** about 5 seconds for 20 normal sessions plus 1,600 steps on one CPU core (run 45; 1 second before the
   sharper rule 1).
 

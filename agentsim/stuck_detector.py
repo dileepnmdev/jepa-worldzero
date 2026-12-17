@@ -51,7 +51,7 @@ SETTINGS = {"hash_bits": 2, "hash_run": 3, "ratio": 0.5, "bad_clicks": 2, "click
             "clicks_only": False, "click_ns": (3, 4, 5),          # run 50 candidate for rule 2 (rejected, off)
             # rule I1, on since run 53: only active when warm-up actions carry an "intent" text (docs/INTENT_SIGNAL.md)
             "intent": True, "intent_ks": (4, 6, 8),
-            "intent_match": "exact"}   # candidates: "prefix3" (run 54, first 3 words), "jaccard" (run 55, word overlap >= 0.5)
+            "intent_match": "jaccard"}   # run 55 default: word overlap >= 0.5 after filler words ("exact" was runs 53-54; "prefix3" rejected)
 NO_REPEAT = ("type", "select", "start")
 
 
