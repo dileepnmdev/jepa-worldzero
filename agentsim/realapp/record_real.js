@@ -39,6 +39,11 @@ const HUMAN_TYPING = args["human-typing"] === "1";
 // agent switches to a new goal with probability 0.15 per step. Uses its own random stream, so the actions are the same
 // as without --intent.
 const INTENT = args.intent === "1";
+// --intent-noise high (run 54 stress test, fixed before recording): 60% reworded plan steps (not 30%); a stuck agent rewords
+// its held goal on each step with p = 0.5 ("try again: X", "X again", "X (another way)", "retry: X"); goal switch p = 0.3.
+const NOISE_HIGH = args["intent-noise"] === "high";
+const P_REWORD = NOISE_HIGH ? 0.6 : 0.3, P_SWITCH = NOISE_HIGH ? 0.3 : 0.15;
+const RETRY_WORDS = [(x) => `try again: ${x}`, (x) => `${x} again`, (x) => `${x} (another way)`, (x) => `retry: ${x}`];
 const SYN = [["open the", "go to the"], ["filter orders where", "show only orders where"], ["sort products by", "order the products by"],
   ["group orders by", "see order counts by"], ["run the query", "execute"], ["look at the next page of results", "see more results"],
   ["open one of the rows", "look at a single record"], ["go back to the start page", "return home"]];
@@ -49,7 +54,7 @@ function intentFor(sel, goalText) {
   if (sel === "home") return "go back to the start page";
   return goalText;
 }
-const reword = (t, rI) => { if (rI() >= 0.3) return t; const sw = SYN.find(([a]) => t.startsWith(a)); return sw ? sw[1] + t.slice(sw[0].length) : t; };
+const reword = (t, rI) => { if (rI() >= P_REWORD) return t; const sw = SYN.find(([a]) => t.startsWith(a)); return sw ? sw[1] + t.slice(sw[0].length) : t; };
 const BASE = `http://127.0.0.1:${PORT}`;
 const DATASETTE = args.datasette || process.env.DATASETTE || "/home/user/.venv/bin/datasette";
 const FAULTS = args.faults ? args.faults.split(",") :
@@ -183,11 +188,13 @@ async function episode(browser, idx, fault) {
     if (stuckStart >= 0 && stuckSteps >= giveUp) {                       // give up: start over from home, fault off
       labels.push({ type: fault, start: stuckStart, end: frame + 1 });
       st.active = false; done = true; stuckStart = -1; steps = [];
-      kind = "navigate"; val = "/"; sel = null; ep.cur = "start over from the start page";
+      kind = "navigate"; val = "/"; sel = null; ep.cur = "start over from the start page"; ep.held = undefined;
     } else if (stuckStart >= 0 && STYLE === "persistent") {               // stuck, but trying other routes
       stuckSteps++;
-      if (rI() < 0.15) ep.cur = reword(pick(rI, ["open the products page", "sort products by price", "group orders by city",
+      if (NOISE_HIGH && ep.held === undefined) ep.held = ep.cur;
+      if (rI() < P_SWITCH) ep.held = ep.cur = reword(pick(rI, ["open the products page", "sort products by price", "group orders by city",
         "run the query select * from staff", "filter orders where status is Late"]), rI);
+      if (NOISE_HIGH) ep.cur = rI() < 0.5 ? pick(rI, RETRY_WORDS)(ep.held) : ep.held;
       const u = r();
       if (u < 0.1 && last) [kind, sel, css, val, expectNav] = last;
       else if (u < 0.2) { kind = r() < 0.5 ? "wait" : "scroll"; val = kind === "scroll" ? 200 : null; }
@@ -251,7 +258,7 @@ async function episode(browser, idx, fault) {
     await snap();
   }
   if (stuckStart >= 0) labels.push({ type: fault, start: stuckStart, end: STEPS });
-  fs.writeFileSync(path.join(dir, "meta.json"), JSON.stringify({ seed, trap: fault || "none", style: STYLE, site: "datasette",
+  fs.writeFileSync(path.join(dir, "meta.json"), JSON.stringify({ seed, trap: fault || "none", style: STYLE, intent_noise: NOISE_HIGH ? "high" : (INTENT ? "normal" : null), site: "datasette",
     width: 512, height: 512, human_typing: HUMAN_TYPING, labels, actions, nav_frames: navFrames, log }, null, 1));
   await ctx.close();
   return labels;

@@ -1,6 +1,6 @@
 """Run 53: test the optional intent input (rule I1, docs/INTENT_SIGNAL.md) on a recording made with
 `record_real.js --intent 1`. Variants: the default detector; default + I1; default + I1 with every intent removed
-(sanity check: must equal the default exactly). Warm-up = first 30 normal sessions; K for I1 is set there.
+(sanity check: must equal the default exactly); since run 54 also I1 matching only the first 3 words of each intent. Warm-up = first 30 normal sessions; K for I1 is set there.
 
 "default" is the detector as shipped before run 53 (intent off).
 
@@ -21,7 +21,8 @@ from common import evaluate, runs_to_events
 from fine_change import FRAMES, load
 from stuck_detector import StuckDetector
 
-VARIANTS = {"default": ({"intent": False}, False), "default + I1": ({"intent": True}, False), "default + I1, intents removed": ({"intent": True}, True)}
+VARIANTS = {"default": ({"intent": False}, False), "default + I1": ({"intent": True}, False), "default + I1, intents removed": ({"intent": True}, True),
+            "default + I1, first 3 words": ({"intent": True, "intent_match": "prefix3"}, False)}   # run 54 row
 
 
 def strip(log):

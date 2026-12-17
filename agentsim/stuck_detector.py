@@ -50,7 +50,8 @@ SETTINGS = {"hash_bits": 2, "hash_run": 3, "ratio": 0.5, "bad_clicks": 2, "click
             "circles": False, "circle_windows": (6, 8, 10, 12, 16),  # run 49 candidate rule 5 (rejected, off)
             "clicks_only": False, "click_ns": (3, 4, 5),          # run 50 candidate for rule 2 (rejected, off)
             # rule I1, on since run 53: only active when warm-up actions carry an "intent" text (docs/INTENT_SIGNAL.md)
-            "intent": True, "intent_ks": (4, 6, 8)}
+            "intent": True, "intent_ks": (4, 6, 8),
+            "intent_match": "exact"}   # run 54 candidate "prefix3": intents count as the same if their first 3 words match
 NO_REPEAT = ("type", "select", "start")
 
 
@@ -116,15 +117,18 @@ def circle_mask(hs: list, T: float, W: int) -> list[bool]:
     return out
 
 
-def norm_intent(t) -> str | None:
-    return " ".join(str(t).lower().split()) if t else None
+def norm_intent(t, match: str = "exact") -> str | None:
+    if not t:
+        return None
+    w = str(t).lower().split()
+    return " ".join(w[:3] if match == "prefix3" else w)
 
 
-def intent_mask(acts: list, K: int) -> list[bool]:
-    """Rule I1 (run 53 candidate): the same normalised intent for >= K steps in a row."""
+def intent_mask(acts: list, K: int, match: str = "exact") -> list[bool]:
+    """Rule I1 (run 53): the same normalised intent for >= K steps in a row."""
     out, last, run = [], None, 0
     for a in acts:
-        i = norm_intent(a.get("intent"))
+        i = norm_intent(a.get("intent"), match)
         run = run + 1 if i is not None and i == last else (1 if i is not None else 0)
         last = i
         out.append(run >= K)
@@ -244,7 +248,7 @@ class StuckDetector:
         self.button_typical = self._stats(grids, acts, self.mode, self.keep)
         if self.s["intent"]:   # run 53: smallest K with no I1 alarm on warm-up; off if the warm-up has no intents
             has = any(a.get("intent") for a_s in acts for a in a_s)
-            self.intent_K = next((K for K in self.s["intent_ks"] if all(count_runs(intent_mask(a_s, K)) == 0 for a_s in acts)),
+            self.intent_K = next((K for K in self.s["intent_ks"] if all(count_runs(intent_mask(a_s, K, self.s["intent_match"])) == 0 for a_s in acts)),
                                  None) if has else None
         if self.s["clicks_only"] and len(grids) >= 2:   # run 50: smallest N with no leave-one-out alarm on warm-up, else off
             def loo_alarms(N):
@@ -321,7 +325,7 @@ class StuckDetector:
             if W and len(self.seen) > W and not any(list(self.new_hist)[-W:]):
                 reasons.append("going in circles (no new screen)")
         if s["intent"]:
-            i = norm_intent(action.get("intent"))
+            i = norm_intent(action.get("intent"), s["intent_match"])
             self.intent_run = self.intent_run + 1 if i is not None and i == self.last_intent else (1 if i is not None else 0)
             self.last_intent = i
             if self.intent_K and self.intent_run >= self.intent_K:
