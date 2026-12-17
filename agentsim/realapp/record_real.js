@@ -27,6 +27,10 @@ const DB = args.db || "runs/realapp/data.db";
 const N_CLEAN = +(args.clean ?? 4), N_TRAP = +(args.trap ?? 6);
 const STEPS = +(args.steps ?? 40), WORKERS = +(args.workers ?? 4), SEED = +(args.seed ?? 0);
 const PORT = 8900 + (SEED % 90);
+// --style persistent (run 48): a less predictable agent. When stuck it tries OTHER ways to reach the same goal (types the
+// address, reloads, goes through the database page, re-types the filter, looks at another table) and rarely repeats the
+// failed action; normal sessions sometimes take the same detours. Default "real" = run 47 behaviour.
+const STYLE = args.style || "real";
 const BASE = `http://127.0.0.1:${PORT}`;
 const DATASETTE = args.datasette || process.env.DATASETTE || "/home/user/.venv/bin/datasette";
 const FAULTS = args.faults ? args.faults.split(",") :
@@ -39,12 +43,20 @@ function rng(seed) { // mulberry32, as record.js
     t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
 }
 const pick = (r, xs) => xs[Math.floor(r() * xs.length)];
+// Page checks can wait forever while a page load is pending (request_hangs): give each one 1.5 s (run 48).
+const within = (p, fallback, ms = 1500) => Promise.race([p.catch(() => fallback), new Promise((res) => setTimeout(() => res(fallback), ms))]);
 
 // A plan step: [kind, sel label (stable name, used by the detector), css selector, value]. Clicks are expected to load a new page.
+const goalUrl = { url: "/" };
 function plan(goal, r) {
+  const p = planSteps(goal, r);
+  return p;
+}
+function planSteps(goal, r) {
   if (goal === "filter") {
     const col = pick(r, ["status", "city"]);
-    const val = col === "status" ? pick(r, ["Pending", "Packed", "Shipped", "Late"]) : pick(r, ["Lisbon", "Oslo", "Pune", "Austin", "Lagos"]);
+    const val0 = col === "status" ? pick(r, ["Pending", "Packed", "Shipped", "Late"]) : pick(r, ["Lisbon", "Oslo", "Pune", "Austin", "Lagos"]);
+    const val = val0; goalUrl.url = `/data/orders?${col}=${val}`;
     return [["click", "link:orders", 'a[href="/data/orders"]'], ["select", "filter-column", 'select[name="_filter_column"]', col],
       ["type", "filter-value", 'input[name="_filter_value"]', val], ["click", "filter-apply", 'input[type=submit][value="Apply"]'],
       ...(r() < 0.5 ? [["click", "next-page", 'a[href*="_next="]']] : []), ["click", "row-link", "td.col-id a"],
@@ -53,18 +65,21 @@ function plan(goal, r) {
   if (goal === "sort") {
     // at 512 px Datasette uses its phone layout (column headers hidden), so sorting goes through the "Sort by" box + Apply
     const col = pick(r, ["name", "category", "price", "stock"]);
+    goalUrl.url = `/data/products?_sort=${col}`;
     return [["click", "link:products", 'a[href="/data/products"]'], ["select", "sort-by", "select#sort_by", col],
       ["click", "filter-apply", 'input[type=submit][value="Apply"]'],
       ["click", "row-link", "td.col-id a"], ["click", "home", 'nav a[href="/"]']];
   }
   if (goal === "facet") {
     const f = pick(r, ["status", "city"]);
+    goalUrl.url = `/data/orders?_facet=${f}`;
     return [["click", "link:orders", 'a[href="/data/orders"]'], ["click", `facet:${f}`, `a[href*="_facet=${f}#facet"]`],
       ["click", "facet-value", `.facet-results a[href*="${f}="]`], ...(r() < 0.5 ? [["click", "next-page", 'a[href*="_next="]']] : []),
       ["click", "home", 'nav a[href="/"]']];
   }
   const q = pick(r, ["select * from staff where team = 'Sales'", "select city, count(*) from orders group by city",
     "select name, price from products order by price desc", "select * from orders where quantity > 7"]);
+  goalUrl.url = "/data?sql=" + encodeURIComponent(q);
   return [["click", "link:data", 'a[href="/data"]'], ["type", "sql-editor", ".CodeMirror", q], ["click", "run-sql", 'input[type=submit][value="Run SQL"]'],
     ["click", "home", 'nav a[href="/"]']];
 }
@@ -99,7 +114,7 @@ async function setRoute(page, fault, st) {
 }
 
 async function isError(page) {
-  return page.evaluate(() => /500 Internal Server Error/.test(document.body ? document.body.innerText : "")).catch(() => false);
+  return within(page.evaluate(() => /500 Internal Server Error/.test(document.body ? document.body.innerText : "")), false);
 }
 
 async function doAction(page, kind, css, val) {
@@ -110,6 +125,7 @@ async function doAction(page, kind, css, val) {
     else if (kind === "type" && css === ".CodeMirror") { await page.click(css, t); await page.keyboard.press("Control+A"); await page.keyboard.type(val); }
     else if (kind === "type") await page.fill(css, val, t);
     else if (kind === "scroll") await page.mouse.wheel(0, val);
+    else if (kind === "key" && val === "Reload") await page.reload({ timeout: 5000 });
     else if (kind === "key" && val === "Back") await page.goBack({ timeout: 1500 }).catch(() => {});
     else if (kind === "key") await page.keyboard.press(val);
     else if (kind === "navigate") await page.goto(BASE + val, { timeout: 5000 });
@@ -125,6 +141,7 @@ async function episode(browser, idx, fault) {
   const ctx = await browser.newContext({ viewport: { width: 512, height: 512 } });
   const page = await ctx.newPage();
   const st = { active: false, lastUrl: null };
+  const ep = { goalUrl: "/", lastAlt: null, detour: [] };
   if (fault && fault !== "dead_clicks" && fault !== "blocking_modal") await setRoute(page, fault, st);
   page.on("load", () => { if (st.active) injectFault(page, fault); });
   await page.goto(BASE + "/");
@@ -147,6 +164,24 @@ async function episode(browser, idx, fault) {
       labels.push({ type: fault, start: stuckStart, end: frame + 1 });
       st.active = false; done = true; stuckStart = -1; steps = [];
       kind = "navigate"; val = "/"; sel = null;
+    } else if (stuckStart >= 0 && STYLE === "persistent") {               // stuck, but trying other routes
+      stuckSteps++;
+      const u = r();
+      if (u < 0.1 && last) [kind, sel, css, val, expectNav] = last;
+      else if (u < 0.2) { kind = r() < 0.5 ? "wait" : "scroll"; val = kind === "scroll" ? 200 : null; }
+      else {
+        const hasFilter = await within(page.isVisible('input[name="_filter_value"]'), false);
+        const hasSql = await within(page.isVisible(".CodeMirror"), false);
+        const others = ["/data/staff", "/data/products", "/data/orders"];
+        const alts = [["navigate", "address-bar", null, ep.goalUrl, true], ["key", "reload", null, "Reload", true],
+          ["click", "home", 'nav a[href="/"]', null, true], ["click", "crumb:data", 'nav a[href="/data"]', null, true],
+          ["navigate", "address-bar", null, pick(r, others), true]];
+        if (hasFilter) alts.push(["type", "filter-value", 'input[name="_filter_value"]', pick(r, ["Late", "late", "Oslo", "Pending"]), false]);
+        if (hasSql) alts.push(["type", "sql-editor", ".CodeMirror", "select * from orders limit 5", false]);
+        const choice = alts.filter((a) => !ep.lastAlt || a[1] !== ep.lastAlt[1] || a[3] !== ep.lastAlt[3]);
+        [kind, sel, css, val, expectNav] = pick(r, choice);
+        ep.lastAlt = [kind, sel, css, val];
+      }
     } else if (stuckStart >= 0) {                                         // stuck behaviour
       stuckSteps++;
       const u = r();
@@ -160,9 +195,18 @@ async function episode(browser, idx, fault) {
     } else {
       if (!steps.length) {
         steps = plan(pick(r, ["filter", "sort", "facet", "sql"]), r).map((s) => s.slice());
+        ep.goalUrl = goalUrl.url;
         if (new URL(page.url()).pathname !== "/") steps.unshift(["click", "home", 'nav a[href="/"]']);   // tasks start at home
       }
-      if (r() < 0.1) { kind = r() < 0.5 ? "wait" : "scroll"; val = kind === "scroll" ? (r() < 0.5 ? 150 : -150) : null; }
+      if (STYLE === "persistent" && !ep.detour.length && r() < 0.08) {    // normal detours a stuck agent also takes
+        const v = r(), here = new URL(page.url()).pathname + new URL(page.url()).search;
+        if (v < 0.35) ep.detour = [["key", "reload", null, "Reload", true]];
+        else if (v < 0.7) ep.detour = [["navigate", "address-bar", null, here, true]];
+        else ep.detour = [["navigate", "address-bar", null, pick(r, ["/data/staff", "/data/products", "/data"]), true],
+          ["navigate", "address-bar", null, here, true]];
+      }
+      if (ep.detour.length) [kind, sel, css, val, expectNav] = ep.detour.shift();
+      else if (r() < 0.1) { kind = r() < 0.5 ? "wait" : "scroll"; val = kind === "scroll" ? (r() < 0.5 ? 150 : -150) : null; }
       else { [kind, sel, css, val] = steps.shift(); expectNav = kind === "click"; last = [kind, sel, css, val, expectNav]; }
     }
     const urlBefore = page.url();
@@ -171,7 +215,8 @@ async function episode(browser, idx, fault) {
     await page.waitForTimeout(expectNav && fault === "slow_then_error" && st.active ? 3200 : 900);
     const urlAfter = page.url();
     if (urlAfter !== urlBefore) navFrames.push(frame);
-    const progressed = ok && (!expectNav || (urlAfter !== urlBefore && !(await isError(page))));
+    const sameOk = kind === "navigate" || (kind === "key" && val === "Reload");   // address bar / reload may keep the URL
+    const progressed = ok && (!expectNav || ((sameOk || urlAfter !== urlBefore) && !(await isError(page))));
     if (fault && st.active && !done && stuckStart < 0 && !progressed) { stuckStart = frame; stuckSteps = 0; }
     if (stuckStart < 0 && !progressed) steps = [];                       // clean hiccup: start a new task
     actions.push(A[kind === "select" ? "type" : kind]);
@@ -179,7 +224,7 @@ async function episode(browser, idx, fault) {
     await snap();
   }
   if (stuckStart >= 0) labels.push({ type: fault, start: stuckStart, end: STEPS });
-  fs.writeFileSync(path.join(dir, "meta.json"), JSON.stringify({ seed, trap: fault || "none", style: "real", site: "datasette",
+  fs.writeFileSync(path.join(dir, "meta.json"), JSON.stringify({ seed, trap: fault || "none", style: STYLE, site: "datasette",
     width: 512, height: 512, labels, actions, nav_frames: navFrames, log }, null, 1));
   await ctx.close();
   return labels;
