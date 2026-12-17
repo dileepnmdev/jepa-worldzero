@@ -407,3 +407,24 @@ Earlier entries (setup to run 39): `docs/RESEARCH_LOG_ARCHIVE_1.md`.
   row: UNVERIFIED whether it is noise). Our paraphrases still keep the key noun (city, status, query text), which may be
   kinder than a real agent.
 * Reviewer: re-ran the scoring into the scratchpad, identical bytes. pytest 25 passed.
+
+## 2026-12-17 18:50 UTC: backlog item "catch paraphrases that share few words" [continuous run 57]
+
+* Candidate (written in run 56's backlog): `intent_match="jaccard_tri"` = word overlap >= 0.5 OR character 3-gram Jaccard
+  >= 0.4 on the filler-stripped text (`stuck_detector.trigrams`). New `intent_score.py` row; new unit test.
+* Spot check before data (prints in the run transcript, re-runnable with `same_intent`): "group orders by city" vs "count
+  orders per city", vs "break down sales by city", "go back to the start page" vs "head home", "sort products by price" vs
+  "rank items by price": all False for both rules. Side finding: word overlap says "open the products page" == "open the
+  orders page" (True; {open, products, page} vs {open, orders, page} = 2/4).
+* Guardrails (`intent_score.py` into `reports/agent-intent-tri-s51`, `-s53`, `-s54`): seeds 51 and 53 identical to word overlap
+  (dead clicks 85% / 95%; false alarms 0.25 / 0.31). Seed 54: dead clicks 75% = 75%, false alarms 0.33 -> 0.36 (allowed +0.1).
+* Fresh data: `node agentsim/realapp/record_real.js --db runs/realapp/data.db --out runs/agent_raw_realpp55 --clean 120 --trap 120 --seed 55 --workers 8 --style persistent --human-typing 1 --intent 1 --intent-noise paraphrase`,
+  0 unlabelled trap sessions, `to_npz.py`, PNGs deleted.
+* `intent_score.py reports/agent-intent-tri-s55 "real app persistent + paraphrased intents, seed 55=runs/agent_npz_realpp55:runs/agent_raw_realpp55"`:
+  dead clicks: no intents 55%, exact 55%, first 3 words 55%, word overlap 60%, word overlap or letter groups 60%; all faults
+  91 / 91 / 91 / 92 / 92%; false alarms 0.42 for all. K = 6; sanity True.
+* Decision (pre-registered): +0 over word overlap (needed +10) -> **rejected**; default stays `"jaccard"`.
+* Honest reading: word overlap's gain on paraphrased notes is +25 on seed 54 but +5 on seed 55. With 20 dead-button
+  sessions per seed the gain is noisy; the "paraphrase" setting is where intents help least.
+* Housekeeping: deleted `runs/agent_*_realpp54` (reports committed). `runs/` 2.9 GB.
+* Reviewer: re-ran seed 55 scoring into the scratchpad, identical bytes. pytest 26 passed.

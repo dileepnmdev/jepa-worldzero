@@ -1,0 +1,107 @@
+{
+ "name": "real app persistent + paraphrased intents, seed 55",
+ "default": {
+  "recall_all": 0.9083333333333333,
+  "precision": 0.9349593495934959,
+  "false_alarms_per_100_steps": 0.4166666666666667,
+  "median_delay_steps": 3.0,
+  "per_trap": {
+   "blocking_modal": 0.9,
+   "bounce_back": 1.0,
+   "dead_clicks": 0.55,
+   "request_hangs": 1.0,
+   "server_error": 1.0,
+   "slow_then_error": 1.0
+  },
+  "intent_K": null
+ },
+ "default + I1": {
+  "recall_all": 0.9083333333333333,
+  "precision": 0.9349593495934959,
+  "false_alarms_per_100_steps": 0.4166666666666667,
+  "median_delay_steps": 3.0,
+  "per_trap": {
+   "blocking_modal": 0.9,
+   "bounce_back": 1.0,
+   "dead_clicks": 0.55,
+   "request_hangs": 1.0,
+   "server_error": 1.0,
+   "slow_then_error": 1.0
+  },
+  "intent_K": 6
+ },
+ "default + I1, intents removed": {
+  "recall_all": 0.9083333333333333,
+  "precision": 0.9349593495934959,
+  "false_alarms_per_100_steps": 0.4166666666666667,
+  "median_delay_steps": 3.0,
+  "per_trap": {
+   "blocking_modal": 0.9,
+   "bounce_back": 1.0,
+   "dead_clicks": 0.55,
+   "request_hangs": 1.0,
+   "server_error": 1.0,
+   "slow_then_error": 1.0
+  },
+  "intent_K": null
+ },
+ "default + I1, first 3 words": {
+  "recall_all": 0.9083333333333333,
+  "precision": 0.9349593495934959,
+  "false_alarms_per_100_steps": 0.4166666666666667,
+  "median_delay_steps": 3.0,
+  "per_trap": {
+   "blocking_modal": 0.9,
+   "bounce_back": 1.0,
+   "dead_clicks": 0.55,
+   "request_hangs": 1.0,
+   "server_error": 1.0,
+   "slow_then_error": 1.0
+  },
+  "intent_K": 6
+ },
+ "default + I1, word overlap": {
+  "recall_all": 0.9166666666666666,
+  "precision": 0.9285714285714286,
+  "false_alarms_per_100_steps": 0.4166666666666667,
+  "median_delay_steps": 3.0,
+  "per_trap": {
+   "blocking_modal": 0.9,
+   "bounce_back": 1.0,
+   "dead_clicks": 0.6,
+   "request_hangs": 1.0,
+   "server_error": 1.0,
+   "slow_then_error": 1.0
+  },
+  "intent_K": 6
+ },
+ "default + I1, word overlap or letter groups": {
+  "recall_all": 0.9166666666666666,
+  "precision": 0.9285714285714286,
+  "false_alarms_per_100_steps": 0.4166666666666667,
+  "median_delay_steps": 3.0,
+  "per_trap": {
+   "blocking_modal": 0.9,
+   "bounce_back": 1.0,
+   "dead_clicks": 0.6,
+   "request_hangs": 1.0,
+   "server_error": 1.0,
+   "slow_then_error": 1.0
+  },
+  "intent_K": 6
+ },
+ "ci95_I1_minus_default": {
+  "diff_all": [
+   0.0,
+   0.0
+  ],
+  "diff_fa": [
+   0.0,
+   0.0
+  ]
+ },
+ "dead_clicks_points": 0.0,
+ "dead_clicks_sessions_gained": 0,
+ "dead_clicks_sessions_lost": 0,
+ "sanity_removed_equals_default": true
+}

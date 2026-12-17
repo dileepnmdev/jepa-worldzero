@@ -157,7 +157,8 @@ practice sites it recognises a button by its id, which real websites would make 
   Runs 54-55: with messy notes ("try again: ...", goal switches) word-for-word matching lost most of the gain; matching by
   shared words (adopted, pre-registered test on fresh seed 53) gives dead buttons 75% -> 95%, all faults 92% -> 98%, same
   0.31 false alarms. Run 56, notes paraphrased with different words: dead buttons 50% -> 75%, all 90% -> 96%, false
-  alarms 0.31 -> 0.33 (smaller gain, still worth it).
+  alarms 0.31 -> 0.33; on a second paraphrase seed (run 57) only 55% -> 60%, same false alarms. The gain varies a lot
+  between seeds (20 dead-button sessions each). Matching by letter groups added nothing (run 57, rejected).
 
 ### Current best detector (`agentsim/stuck_detector.py`, `StuckDetector()`)
 

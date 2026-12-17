@@ -22,15 +22,22 @@ Ordered: top item = next. Each run takes the top open item, then updates this li
 4. [~] **Repeat key results with a second recording seed.** Done for the per-button result (site B, seed 4, 2026-12-08). *Why: check
    that any future win holds on fresh data before trusting it.*
 
-5. [ ] **Catch paraphrases that share few words (next).** Run 56: with paraphrased notes word overlap still gives dead
-   clicks 50% -> 75%, but some restated goals share under half their words ("count orders per city" vs "group orders by
-   city"). Candidate, fixed now: same goal if word overlap >= 0.5 (as now) OR character 3-gram Jaccard >= 0.4 on the
-   filler-stripped text. Record a fresh paraphrase set (seed 55, same command as run 56; free ~100 MB first, e.g. delete
-   `runs/agent_*_realpp54` after its report is committed). Decision rule, written now: adopt if on seed 55 dead clicks are
-   >= 10 points above word overlap with false alarms <= +0.15, AND on seeds 51, 53, 54 dead clicks not below word overlap and
-   false alarms rise <= 0.1. Else log it as rejected and move to a non-intent item (dead buttons without intents are at 50-75%).
+5. [ ] **Why dead buttons get missed on the real app (next).** Without intents the detector catches only 50-75% of
+   dead-button sessions on the real app (seeds 53-55); with notes 60-95%, varying a lot by seed. Diagnosis only, no new rule:
+   on `runs/*_realpp55` and `runs/*_realpn53`, for every missed dead_clicks session list which rules came close (screen
+   change per step, button effect counts, repeat count, intent run length) and what the persistent agent did while stuck
+   (how many steps were waits/scrolls/other routes). Write `agentsim/dead_miss.py` and a short table in the log; pick ONE
+   candidate fix to pre-register for a later run. Also note: word overlap treats "open the products page" and "open the
+   orders page" as the same goal (2 of 4 words); check whether that ever causes an alarm in normal sessions.
 
 ## Done
+
+* [x] Catch paraphrases that share few words (2026-12-17, run 57): candidate "word overlap OR character 3-gram Jaccard >= 0.4"
+  (`intent_match="jaccard_tri"`), pre-registered. **Rejected:** fresh seed 55 (`runs/*_realpp55`): dead clicks 60% = word
+  overlap 60% (needed +10), false alarms 0.42 = 0.42. Guardrails: seeds 51 and 53 identical, seed 54 false alarms 0.33 -> 0.36.
+  Spot checks showed why: real paraphrases ("count orders per city" vs "group orders by city") share few letter groups too.
+  Also on seed 55 word overlap itself gained only +5 over no intents (55% -> 60%), against +25 on seed 54.
+  `reports/agent-intent-tri-s5{1,3,4,5}`.
 
 * [x] Intents reworded with different words (2026-12-17, run 56, measurement only): `--intent-noise paraphrase` (high noise
   + with p = 0.3 a fixed different-words paraphrase table), seed 54 (`runs/*_realpp54`). Dead clicks: no intents 50%, exact
