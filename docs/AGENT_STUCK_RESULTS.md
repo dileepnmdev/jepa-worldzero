@@ -156,7 +156,8 @@ practice sites it recognises a button by its id, which real websites would make 
   Without intents nothing changes. Caveat: our test agent's notes are cleaner than a real agent's.
   Runs 54-55: with messy notes ("try again: ...", goal switches) word-for-word matching lost most of the gain; matching by
   shared words (adopted, pre-registered test on fresh seed 53) gives dead buttons 75% -> 95%, all faults 92% -> 98%, same
-  0.31 false alarms. Paraphrases with different words are not tested yet.
+  0.31 false alarms. Run 56, notes paraphrased with different words: dead buttons 50% -> 75%, all 90% -> 96%, false
+  alarms 0.31 -> 0.33 (smaller gain, still worth it).
 
 ### Current best detector (`agentsim/stuck_detector.py`, `StuckDetector()`)
 

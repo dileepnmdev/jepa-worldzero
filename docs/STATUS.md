@@ -1,18 +1,17 @@
 # Status (plain English)
 
-*Updated by every research run. Last update: 2026-12-17 ~16:10 UTC (continuous run 55).*
+*Updated by every research run. Last update: 2026-12-17 ~17:50 UTC (continuous run 56).*
 
 **Summary of everything so far:** `docs/AGENT_STUCK_RESULTS.md`. **How to use the detector:** `docs/STUCK_DETECTOR.md`.
 
-**This run:** fixed the weakness found last run. The detector reads the agent's notes ("what I'm trying to do") and now
-treats "apply the filter" and "try again: apply the filter" as the same goal, because they share most of their words.
-- **Tested fairly:** the pass/fail rule was written down before recording a brand-new messy test set.
-- **Result on the new set:** dead buttons caught went from 75% to 95% (word-for-word matching: no gain at all). All stuck
-  cases: 92% to 98%. False alarms did not go up (0.31 per 100 steps).
-- **Adopted** as the detector's default. Older test sets: same or better, no extra false alarms.
-- **Caveat:** our test agent's rewordings reuse the same words. A real agent may paraphrase with different words; untested.
+**This run:** stress test of last run's improvement. The test agent now sometimes describes its goal in different words
+("count orders per city" instead of "group orders by city").
+- **It still helps:** dead buttons caught went from 50% (without reading notes) to 75%; all stuck cases 90% to 96%.
+  False alarms almost unchanged (0.31 to 0.33 per 100 steps).
+- **Smaller gain than before**, because some paraphrases share too few words to be recognised as the same goal.
 
-**Next run:** test notes that are paraphrased with different words, to see whether this new matching still holds.
+**Next run:** try also comparing notes by letter groups (catches "group by" vs "groups"), with the pass/fail rule
+written down in advance and a fresh recording.
 
 **Needs you (one of these, it unblocks the learned model for busy websites):**
 1. **Allow downloads from huggingface.co for this cloud environment.** It's a single approval:

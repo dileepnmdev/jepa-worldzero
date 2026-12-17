@@ -22,16 +22,21 @@ Ordered: top item = next. Each run takes the top open item, then updates this li
 4. [~] **Repeat key results with a second recording seed.** Done for the per-button result (site B, seed 4, 2026-12-08). *Why: check
    that any future win holds on fresh data before trusting it.*
 
-5. [ ] **Intents reworded with different words (next).** Run 55's word-overlap match works when a retry repeats the goal's
-   words ("try again: apply the filter"). Real agents also paraphrase ("narrow the list to shipped orders"). Measurement only:
-   add `--intent-noise paraphrase` to `record_real.js` (on top of high: with p = 0.3 a reworded or retried goal uses a
-   synonym phrase from a fixed table written before recording, e.g. 2-3 alternatives per plan step), record seed 54, score with
-   `intent_score.py`. Expectation written now: word overlap drops back toward exact. If dead clicks fall below default + 10,
-   next item is a no-download similarity (character 3-gram overlap), fixed in advance and tested on a fresh seed.
-   Housekeeping: `runs/` is 2.9 GB; before recording delete a dataset no open item and no test uses, or delete
-   `runs/agent_npz_realpn52` (its reports are committed) and say so in the log.
+5. [ ] **Catch paraphrases that share few words (next).** Run 56: with paraphrased notes word overlap still gives dead
+   clicks 50% -> 75%, but some restated goals share under half their words ("count orders per city" vs "group orders by
+   city"). Candidate, fixed now: same goal if word overlap >= 0.5 (as now) OR character 3-gram Jaccard >= 0.4 on the
+   filler-stripped text. Record a fresh paraphrase set (seed 55, same command as run 56; free ~100 MB first, e.g. delete
+   `runs/agent_*_realpp54` after its report is committed). Decision rule, written now: adopt if on seed 55 dead clicks are
+   >= 10 points above word overlap with false alarms <= +0.15, AND on seeds 51, 53, 54 dead clicks not below word overlap and
+   false alarms rise <= 0.1. Else log it as rejected and move to a non-intent item (dead buttons without intents are at 50-75%).
 
 ## Done
+
+* [x] Intents reworded with different words (2026-12-17, run 56, measurement only): `--intent-noise paraphrase` (high noise
+  + with p = 0.3 a fixed different-words paraphrase table), seed 54 (`runs/*_realpp54`). Dead clicks: no intents 50%, exact
+  50%, first 3 words 55%, word overlap **75%**; all faults 90 / 90 / 91 / 96%; false alarms 0.31 / 0.31 / 0.31 / 0.33. The
+  pre-registered trigger (word overlap below default + 10) did not fire: word overlap holds up, with a smaller gain.
+  `reports/agent-intent-paraphrase`.
 
 * [x] Intent matching that survives rewording (2026-12-17, run 55): `intent_match="jaccard"` (filler words removed, word
   sets overlap >= 0.5), decision rule written in run 54. Fresh seed 53 (`runs/*_realpn53`): dead clicks exact 75% -> word

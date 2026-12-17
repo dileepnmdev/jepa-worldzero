@@ -383,3 +383,27 @@ Earlier entries (setup to run 39): `docs/RESEARCH_LOG_ARCHIVE_1.md`.
 * Reviewer: re-ran seed 53 scoring into the scratchpad, identical bytes; after the default change, re-ran again: the report
   is identical (old rows are pinned). New test `test_word_overlap_intent_match_treats_retries_as_the_same_goal`; pytest
   25 passed.
+
+## 2026-12-17 16:50 UTC: backlog item "intents reworded with different words" [continuous run 56]
+
+* `record_real.js --intent-noise paraphrase` (table fixed before recording): as `high`, plus with p = 0.3 a reworded plan
+  step, and on each stuck step the restated goal, is replaced by a different-words paraphrase (2-3 per pattern, e.g. "group
+  orders by city" -> "count orders per city" / "break down sales by city"; "go back to the start page" -> "head home").
+  Smoke test on 6 sessions (seed 99, deleted) showed paraphrases in the log. Intent random stream only; actions unchanged.
+* Housekeeping: deleted `runs/agent_npz_realpn52` and `runs/agent_raw_realpn52` (run 54/55 reports committed; those rows
+  can no longer be re-run without re-recording with the run-54 command).
+* `node agentsim/realapp/record_real.js --db runs/realapp/data.db --out runs/agent_raw_realpp54 --clean 120 --trap 120 --seed 54 --workers 8 --style persistent --human-typing 1 --intent 1 --intent-noise paraphrase`
+  (1422 s, 0 unlabelled trap sessions), `to_npz.py`, PNGs deleted; `runs/` 2.9 GB.
+* `PYTHONPATH=.:agentsim python agentsim/intent_score.py reports/agent-intent-paraphrase "real app persistent + paraphrased intents, seed 54=runs/agent_npz_realpp54:runs/agent_raw_realpp54"`:
+  | | dead clicks | all | false alarms |
+  |---|---|---|---|
+  | default (no intents) | 50% | 90% | 0.31 |
+  | exact I1 | 50% | 90% | 0.31 |
+  | first 3 words | 55% | 91% | 0.31 |
+  | **word overlap (default since run 55)** | **75%** | **96%** | 0.33 |
+  Word overlap also lifted blocking_modal 90 -> 100%. K = 6; sanity True.
+* Reading: the pre-registered trigger (word overlap below default + 10 on dead clicks) did not fire (+25). Gain is smaller
+  than on seed 53 (+20 over a 75% base there; here the base is lower). False alarms +0.02 (no interval computed for this
+  row: UNVERIFIED whether it is noise). Our paraphrases still keep the key noun (city, status, query text), which may be
+  kinder than a real agent.
+* Reviewer: re-ran the scoring into the scratchpad, identical bytes. pytest 25 passed.

@@ -50,7 +50,7 @@ sessions). It catches agents that look busy but aren't getting anywhere, e.g. wo
 * **With the agent's intents** (real app, less predictable agent, run 53): 98% caught (dead buttons 60% -> 85%) at the
   same 0.25 false alarms per 100 steps. Two notes count as the same goal when they share most of their words, ignoring
   filler like "try again" (run 55). With messier, reworded notes (fresh test, run 55): 98% caught (dead buttons 75% -> 95%) at
-  the same 0.31 false alarms; word-for-word matching gained nothing there. Notes reworded with different words are untested.
+  the same 0.31 false alarms; word-for-word matching gained nothing there. Notes paraphrased with different words (run 56): dead buttons 50% -> 75%, false alarms 0.31 -> 0.33.
 * **Speed:** about 5 seconds for 20 normal sessions plus 1,600 steps on one CPU core (run 45; 1 second before the
   sharper rule 1).
 
