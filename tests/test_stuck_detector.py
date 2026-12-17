@@ -144,3 +144,20 @@ def test_fine_cells_see_small_in_place_changes_but_ignore_the_clock():
     for t, f in enumerate(frozen):
         f[:16, -64:] = (t * 37) % 256                 # only the clock moves: still "unchanged"
     assert "screen unchanged" in run(fine, frozen, acts)[-1]["reasons"]
+
+
+def test_intent_rule_needs_intents_and_fires_on_a_held_goal():
+    frames = [frame(i) for i in range(12)]
+    acts = [{"kind": "start"}] + [{"kind": "click", "sel": f"#b{i}", "intent": f"step {i // 2}"} for i in range(11)]
+    warm = [(frames, acts)] * 3                       # normal use: each intent held for 2 steps
+    det = StuckDetector(destination=False, intent=True)
+    det.warm_up(warm)
+    assert det.intent_K == 4
+    stuck = [{"kind": "start"}] + [{"kind": "click", "sel": f"#b{i}", "intent": "Apply the  filter"} for i in range(11)]
+    out = run(det, frames, stuck)
+    assert not out[3]["alarm"] and "same goal for many steps" in out[4]["reasons"]
+    no_intent = [{k: v for k, v in a.items() if k != "intent"} for a in stuck]
+    assert not any(o["alarm"] for o in run(det, frames, no_intent))
+    plain = StuckDetector(destination=False, intent=True)
+    plain.warm_up([(frames, [{k: v for k, v in a.items() if k != "intent"} for a in acts])] * 3)
+    assert plain.intent_K is None

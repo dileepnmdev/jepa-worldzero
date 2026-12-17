@@ -44,7 +44,8 @@ SETTINGS = {"hash_bits": 2, "hash_run": 3, "ratio": 0.5, "bad_clicks": 2, "click
             "still_patches": False, "unchanged_hash": 16, "fine_cells": True,
             "fine_clicks_only": False,
             "circles": False, "circle_windows": (6, 8, 10, 12, 16),
-            "clicks_only": False, "click_ns": (3, 4, 5)}   # run 50 candidate: rule 2 also over the last N clicks (off = shipped)   # run 49 candidate rule 5 (off = shipped behaviour)   # run 46 candidate: use the fine_cells check only on steps whose action was a click   # fine_cells on by default since run 45   # run 45 candidates for rule 1 (off = shipped behaviour)
+            "clicks_only": False, "click_ns": (3, 4, 5),
+            "intent": False, "intent_ks": (4, 6, 8)}   # run 53 candidate rule I1 (optional "intent" text per action; docs/INTENT_SIGNAL.md)   # run 50 candidate: rule 2 also over the last N clicks (off = shipped)   # run 49 candidate rule 5 (off = shipped behaviour)   # run 46 candidate: use the fine_cells check only on steps whose action was a click   # fine_cells on by default since run 45   # run 45 candidates for rule 1 (off = shipped behaviour)
 NO_REPEAT = ("type", "select", "start")
 
 
@@ -110,6 +111,21 @@ def circle_mask(hs: list, T: float, W: int) -> list[bool]:
     return out
 
 
+def norm_intent(t) -> str | None:
+    return " ".join(str(t).lower().split()) if t else None
+
+
+def intent_mask(acts: list, K: int) -> list[bool]:
+    """Rule I1 (run 53 candidate): the same normalised intent for >= K steps in a row."""
+    out, last, run = [], None, 0
+    for a in acts:
+        i = norm_intent(a.get("intent"))
+        run = run + 1 if i is not None and i == last else (1 if i is not None else 0)
+        last = i
+        out.append(run >= K)
+    return out
+
+
 def count_runs(mask: list[bool], merge_gap: int = 1) -> int:
     """Number of alarm events in a per-step mask (runs closer than merge_gap+1 steps count as one, as in common.py)."""
     n, last_end, t = 0, None, 0
@@ -146,6 +162,7 @@ class StuckDetector:
         self.fine_keep = np.ones((32, 32), bool)
         self.circle_W = None
         self.click_N = None
+        self.intent_K = None
         self.button_typical: dict[str, float] = {}
         self.warm_up_alarms: dict[str, int] = {}
         self.reset()
@@ -220,6 +237,10 @@ class StuckDetector:
         if fine:   # run 45 candidate (c): cells that change in most normal steps (the clock) are ignored by rule 1
             self.fine_keep = np.mean(fine, 0) <= 0.5
         self.button_typical = self._stats(grids, acts, self.mode, self.keep)
+        if self.s["intent"]:   # run 53: smallest K with no I1 alarm on warm-up; off if the warm-up has no intents
+            has = any(a.get("intent") for a_s in acts for a in a_s)
+            self.intent_K = next((K for K in self.s["intent_ks"] if all(count_runs(intent_mask(a_s, K)) == 0 for a_s in acts)),
+                                 None) if has else None
         if self.s["clicks_only"] and len(grids) >= 2:   # run 50: smallest N with no leave-one-out alarm on warm-up, else off
             def loo_alarms(N):
                 n = 0
@@ -253,6 +274,7 @@ class StuckDetector:
         self.prev_fine = self.prev256 = None
         self.seen, self.new_hist = [], deque(maxlen=16)
         self.click_bad = deque(maxlen=max(self.s["click_ns"]))
+        self.last_intent, self.intent_run = None, 0
         self.bad = deque(maxlen=self.s["click_window"])
         self.keys = deque(maxlen=max(self.s["rep_w"], 4))
         self.miss = deque(maxlen=self.s["dest_window"])
@@ -293,6 +315,12 @@ class StuckDetector:
             W = self.circle_W
             if W and len(self.seen) > W and not any(list(self.new_hist)[-W:]):
                 reasons.append("going in circles (no new screen)")
+        if s["intent"]:
+            i = norm_intent(action.get("intent"))
+            self.intent_run = self.intent_run + 1 if i is not None and i == self.last_intent else (1 if i is not None else 0)
+            self.last_intent = i
+            if self.intent_K and self.intent_run >= self.intent_K:
+                reasons.append("same goal for many steps")
         if self.run >= s["hash_run"]:
             reasons.append("screen unchanged")
         if s["clicks_only"] and action.get("kind") == "click":
