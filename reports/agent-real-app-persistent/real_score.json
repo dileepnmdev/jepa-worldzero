@@ -1,0 +1,71 @@
+{
+ "sessions": {
+  "warm_up": 30,
+  "normal_test": 90,
+  "trap_with_label": 120,
+  "trap_without_label": 0
+ },
+ "default (run 45)": {
+  "recall": {
+   "request_hangs": 1.0,
+   "server_error": 1.0,
+   "slow_then_error": 1.0,
+   "dead_clicks": 0.75,
+   "blocking_modal": 0.8,
+   "bounce_back": 1.0
+  },
+  "recall_all": 0.925,
+  "precision": 0.9402985074626866,
+  "false_alarms_per_100_steps": 0.2222222222222222,
+  "median_delay_steps": 3.0,
+  "rules_at_first_alarm_on_catches": {
+   "screen unchanged": 73,
+   "clicks did not lead anywhere expected": 38,
+   "clicks did nothing": 35,
+   "going back and forth": 3
+  },
+  "mode": "all"
+ },
+ "run 44 (fine_cells off)": {
+  "recall": {
+   "request_hangs": 1.0,
+   "server_error": 1.0,
+   "slow_then_error": 1.0,
+   "dead_clicks": 0.8,
+   "blocking_modal": 1.0,
+   "bounce_back": 1.0
+  },
+  "recall_all": 0.9666666666666667,
+  "precision": 0.8164556962025317,
+  "false_alarms_per_100_steps": 0.6944444444444444,
+  "median_delay_steps": 2.0,
+  "rules_at_first_alarm_on_catches": {
+   "screen unchanged": 88,
+   "clicks did not lead anywhere expected": 30,
+   "clicks did nothing": 26,
+   "going back and forth": 2
+  },
+  "mode": "all"
+ },
+ "default, rule 4 off": {
+  "recall": {
+   "request_hangs": 1.0,
+   "server_error": 1.0,
+   "slow_then_error": 1.0,
+   "dead_clicks": 0.7,
+   "blocking_modal": 0.75,
+   "bounce_back": 1.0
+  },
+  "recall_all": 0.9083333333333333,
+  "precision": 0.9389312977099237,
+  "false_alarms_per_100_steps": 0.2222222222222222,
+  "median_delay_steps": 3.0,
+  "rules_at_first_alarm_on_catches": {
+   "screen unchanged": 82,
+   "clicks did nothing": 43,
+   "same action repeated": 5,
+   "going back and forth": 3
+  },
+  "mode": "all"
+ }
+}

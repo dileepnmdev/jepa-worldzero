@@ -1434,3 +1434,26 @@ Newest entries at the bottom. Each entry: date/time (UTC), step, what was done, 
   the catches. **Caveat:** our scripted agent is predictable when stuck; this measures the faults, not real AI agents.
 * Reviewer: re-ran `real_score.py` into a separate folder: identical. `make_db.py` re-run: identical database dump.
 * **Next: a less predictable "persistent" stuck agent on the real app.**
+
+## 2026-12-17 00:50 UTC: backlog item "a less predictable agent on the real app" [continuous run 48]
+
+* `record_real.js --style persistent`: when stuck the agent picks (10%) the failed action again, (10%) wait/scroll, else one of:
+  type the goal's address (`/data/orders?city=Oslo`, `/data/products?_sort=price`, `/data?sql=...`), reload, home, the `data`
+  crumb, another table's address, re-type the filter or the SQL; never the same alternative twice in a row. Normal sessions
+  take an 8%-per-step detour: reload, re-type the current address, or visit another page and come back by address (normal
+  test data: 140 reloads, 323 typed addresses). Default style unchanged (run 47 re-scored: identical).
+* Bug found in the trial: one `request_hangs` session froze (a page check waited for the never-ending load). Every page check
+  now has a 1.5 s limit (`within`). Trial of 10 sessions after that: 0 failed actions outside stuck periods, all 6 traps labelled.
+* Recording: `node agentsim/realapp/record_real.js --db runs/realapp/data.db --out runs/agent_raw_realp48 --clean 120 --trap 120 --seed 48 --workers 8 --style persistent`
+  (~25 min), `to_npz.py`, PNGs deleted. All 120 trap sessions labelled. `runs/` 2.5 GB.
+* `PYTHONPATH=.:agentsim python agentsim/real_score.py reports/agent-real-app-persistent runs/agent_npz_realp48 runs/agent_raw_realp48`
+  (the report title still says "run 47": same script):
+  default detector **92%** of stuck periods (hangs 100, 500 100, slow 500 100, **dead clicks 75, popup 80**, bounce 100),
+  precision 94%, **0.22 false alarms per 100 steps**, delay 3 (run 47 agent: 99%, 0.08, 2). Run-44 version 97% / 0.69. Rule 4
+  off 91% / 0.22. First alarms now mostly "screen unchanged" (73 of the catches) instead of rule 4 (91 in run 47).
+* `PYTHONPATH=.:agentsim python agentsim/lost_catches.py reports/agent-real-app-persistent/lost_catches.json "real app persistent seed 48=runs/agent_npz_realp48:runs/agent_raw_realp48"`:
+  run-45 `fine_cells` loses 4 popup sessions and 1 dead-clicks session that the run-44 version caught; in all, the stuck agent
+  types into the filter under the popup, reloads or types addresses, so the screen keeps changing. **UNVERIFIED realism:**
+  Playwright's `fill` types into a field under the injected popup, which a person could not.
+* Reviewer: re-ran `real_score.py` (seed 48 and run 47) and `lost_catches.py` into a separate folder: identical. `pytest` below.
+* **Next: a "going in circles" rule (no new screen for W actions), decision rule written in the backlog.**

@@ -22,14 +22,20 @@ Ordered: top item = next. Each run takes the top open item, then updates this li
 4. [~] **Repeat key results with a second recording seed.** Done for the per-button result (site B, seed 4, 2026-12-08). *Why: check
    that any future win holds on fresh data before trusting it.*
 
-5. [ ] **A less predictable agent on the real app (next).** Run 47's 99% is with OUR scripted agent, whose stuck
-   behaviour (35% retries, Back, Escape) is easy to spot. Real AI agents often do other things when stuck: try a
-   different route to the same goal, edit the URL, re-type the filter, open another table. Add a "persistent" stuck style
-   to `record_real.js` (when an action fails, try another way to reach the same goal; rarely repeat the same action) and
-   make normal sessions sometimes do the same detours. Record 240 sessions (seed 48) and score with `real_score.py`.
-   No decision rule: a measurement of how much the 99% depends on the agent being predictable.
+5. [ ] **"Going in circles" rule for busy-but-stuck agents (next).** Run 48: a persistent agent keeps the screen changing
+   (reloads, typed addresses, the same few pages) while stuck; catches fall to 75% (dead clicks) and 80% (popup). Candidate
+   rule 5: alarm when, over the last W actions, the agent reached no screen it had not already seen earlier in the session
+   (16x16 hash within T bits of an earlier screen; T from warm-up as rule 4). Settings fixed on warm-up data only; develop
+   on `realp48`. Decision rule, written now: adopt if on a NEW persistent recording (seed 49, record first, same command as
+   run 48) all-fault recall rises >= 4 points with false alarms up <= 0.15 per 100 steps, AND on `real47`, `s3r51`, `cwz48`
+   and `s2hd2rzf` false alarms rise <= 0.1 and hard-case recall does not fall. Also note: Playwright can type into a
+   field under the injected popup (a person could not); check whether removing that changes the popup result.
 
 ## Done
+
+* [x] Less predictable agent on the real app (2026-12-17, run 48): `--style persistent` in `record_real.js` (stuck: other
+  routes to the goal, 10% repeats; normal sessions take the same detours), `runs/*_realp48`. Default detector 99% -> 92% of
+  stuck periods, false alarms 0.08 -> 0.22 per 100 steps; dead clicks 75%, popup 80% (run-44 version: 97%, 0.69).
 
 * [x] Real web app with real faults (2026-12-16, run 47): Datasette 0.65.7 served locally (`agentsim/realapp`), faults via
   request interception / injected scripts, `record_real.js`, `real_score.py`, `runs/*_real47`. Default detector: 99% of stuck
