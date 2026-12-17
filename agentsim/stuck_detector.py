@@ -42,7 +42,8 @@ SETTINGS = {"hash_bits": 2, "hash_run": 3, "ratio": 0.5, "bad_clicks": 2, "click
             "dest_pct": 95, "dest_misses": 2, "dest_window": 6,
             "dest_same_button": True,
             "still_patches": False, "unchanged_hash": 16, "fine_cells": True,
-            "fine_clicks_only": False}   # run 46 candidate: use the fine_cells check only on steps whose action was a click   # fine_cells on by default since run 45   # run 45 candidates for rule 1 (off = shipped behaviour)
+            "fine_clicks_only": False,
+            "circles": False, "circle_windows": (6, 8, 10, 12, 16)}   # run 49 candidate rule 5 (off = shipped behaviour)   # run 46 candidate: use the fine_cells check only on steps whose action was a click   # fine_cells on by default since run 45   # run 45 candidates for rule 1 (off = shipped behaviour)
 NO_REPEAT = ("type", "select", "start")
 
 
@@ -98,6 +99,16 @@ def mode_effect(d: np.ndarray, d_prev: np.ndarray | None, mode: str, keep: np.nd
     return float(d.mean())
 
 
+def circle_mask(hs: list, T: float, W: int) -> list[bool]:
+    """Rule 5 (run 49 candidate): step t alarms when none of the last W screens was new, i.e. each was within T bits of a
+    screen seen earlier in the same session."""
+    new, out = [], []
+    for t, h in enumerate(hs):
+        new.append(t == 0 or int((np.array(hs[:t]) != h).sum(1).min()) > T)
+        out.append(t >= W and not any(new[t - W + 1:t + 1]))
+    return out
+
+
 def count_runs(mask: list[bool], merge_gap: int = 1) -> int:
     """Number of alarm events in a per-step mask (runs closer than merge_gap+1 steps count as one, as in common.py)."""
     n, last_end, t = 0, None, 0
@@ -132,6 +143,7 @@ class StuckDetector:
         self.mode = mode or "all"
         self.keep = np.ones((8, 8), bool)
         self.fine_keep = np.ones((32, 32), bool)
+        self.circle_W = None
         self.button_typical: dict[str, float] = {}
         self.warm_up_alarms: dict[str, int] = {}
         self.reset()
@@ -177,8 +189,11 @@ class StuckDetector:
             grids.append(np.array(g))
             hashes.append(hs)
             acts.append(list(actions))
-        if self.destination:
+        if self.destination or self.s["circles"]:
             self._learn_destinations(hashes, acts)
+        if self.s["circles"]:   # run 49: smallest window with no rule-5 alarm on the warm-up sessions, else rule 5 stays off
+            self.circle_W = next((W for W in self.s["circle_windows"]
+                                  if all(count_runs(circle_mask(hs, self.dest_T, W)) == 0 for hs in hashes)), None)
         if self.fixed_mode is None and len(grids) >= 2:
             for m in self.MODES:
                 n = 0
@@ -214,6 +229,7 @@ class StuckDetector:
     def reset(self):
         self.prev, self.prev_hash, self.run, self.prev_grid, self.t = None, None, 0, None, 0
         self.prev_fine = self.prev256 = None
+        self.seen, self.new_hist = [], deque(maxlen=16)
         self.bad = deque(maxlen=self.s["click_window"])
         self.keys = deque(maxlen=max(self.s["rep_w"], 4))
         self.miss = deque(maxlen=self.s["dest_window"])
@@ -248,6 +264,12 @@ class StuckDetector:
         repeat = k[0] not in NO_REPEAT and ks[-s["rep_w"]:].count(k) >= s["rep_k"]
         osc = len(ks) >= 4 and ks[-1] == ks[-3] and ks[-2] == ks[-4] and ks[-1] != ks[-2]
         reasons = []
+        if s["circles"]:
+            self.new_hist.append(not self.seen or int((np.array(self.seen) != h).sum(1).min()) > self.dest_T)
+            self.seen.append(h)
+            W = self.circle_W
+            if W and len(self.seen) > W and not any(list(self.new_hist)[-W:]):
+                reasons.append("going in circles (no new screen)")
         if self.run >= s["hash_run"]:
             reasons.append("screen unchanged")
         if sum(self.bad) >= s["bad_clicks"]:
