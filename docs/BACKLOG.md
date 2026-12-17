@@ -22,15 +22,25 @@ Ordered: top item = next. Each run takes the top open item, then updates this li
 4. [~] **Repeat key results with a second recording seed.** Done for the per-button result (site B, seed 4, 2026-12-08). *Why: check
    that any future win holds on fresh data before trusting it.*
 
-5. [ ] **Dead buttons with a persistent agent (next).** Runs 48-49: 75% / 70% caught; the agent mixes dead clicks with
-   address-bar navigation (which works), so "2 ineffective clicks in the last 5 ACTIONS" (rule 2) rarely fills up.
-   Candidate: count over the last N CLICKS instead of the last 5 actions (e.g. 2 of the last 3 clicks ineffective), N and
-   the count fixed in advance from warm-up false alarms only (smallest N in 3/4/5 with no warm-up alarm). Develop on
-   `realp48`; decision on a NEW persistent recording (seed 50, record first): adopt if dead-clicks recall rises >= 10
-   points with all-fault false alarms up <= 0.15 per 100 steps, AND on `real47`, `s3r51`, `cwz48`, `s2hd2rzf` false alarms
-   rise <= 0.1 and hard-case recall does not fall. Also still open: Playwright types into fields under the popup.
+5. [ ] **Bring the results summary up to date (next).** `docs/AGENT_STUCK_RESULTS.md` stops at run 40. Add runs 41-50
+   in plain language: warm-up size and dirt (41-42), the tool and guide (43), site3 and the sharper rule 1 (44-46), the real
+   app with the predictable and persistent agents (47-50: 99% vs 92-94%, false alarms 0.08 vs 0.22-0.56, three seeds), and
+   the three rejected rules (circles, clicks window, clicks-only sharper check). Every number linked to its report. Also update
+   `docs/STUCK_DETECTOR.md` "How well it works" with the real-app numbers.
+6. [ ] **Is the popup loss real?** On the real app the run-45 sharper rule 1 misses popup cases the run-44 version catches
+   (seeds 48/49/50: 80/100/85% vs 100/100/100%), because the agent keeps typing under the popup and reloading. Playwright's
+   `fill` types into a field under the popup, which a person could not. Make typing respect the popup (click the field
+   first, so the overlay blocks it), re-record the popup sessions of seeds 48-50 (`--only`), and re-score. Measurement only.
+7. [ ] **What can't screens tell us?** Dead-clicks misses (runs 48-50) are sessions where the agent works around the dead
+   button by typing addresses, so the screen shows real movement. Only knowing the goal would reveal it. Sketch (no code) what
+   an optional "agent's stated intent per step" input would add, and how to test it fairly.
 
 ## Done
+
+* [x] Dead buttons, rule 2 over the last N clicks (2026-12-17, run 50): **NEGATIVE.** N = 3 on the real app (off elsewhere).
+  New persistent recording (seed 50): dead clicks 80% -> 80%, false alarms +0.00; no change on 4 old sets either. Why: in the
+  missed sessions the agent makes only 1-2 dead clicks and gets around by typing addresses. Left as `clicks_only` (off).
+  `agentsim/clicks_window.py`, `reports/agent-clicks-window`.
 
 * [x] "Going in circles" rule 5 (2026-12-17, run 49): **NEGATIVE.** No new screen in the last W steps (W from warm-up:
   16 on the real app). New persistent recording (seed 49): recall +0 points, false alarms +0.11 (0.03 to 0.22); also +0.11 on

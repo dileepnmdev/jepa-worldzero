@@ -1,0 +1,46 @@
+{
+ "real app persistent seed 50 (new)": {
+  "default": {
+   "recall_all": 0.9416666666666667,
+   "recall_hard": NaN,
+   "precision": 0.8767123287671232,
+   "false_alarms_per_100_steps": 0.5555555555555556,
+   "median_delay_steps": 2.0,
+   "per_trap": {
+    "request_hangs": 1.0,
+    "server_error": 1.0,
+    "slow_then_error": 1.0,
+    "dead_clicks": 0.8,
+    "blocking_modal": 0.85,
+    "bounce_back": 1.0
+   },
+   "click_N": null
+  },
+  "default + clicks window": {
+   "recall_all": 0.9416666666666667,
+   "recall_hard": NaN,
+   "precision": 0.8410596026490066,
+   "false_alarms_per_100_steps": 0.5555555555555556,
+   "median_delay_steps": 2.0,
+   "per_trap": {
+    "request_hangs": 1.0,
+    "server_error": 1.0,
+    "slow_then_error": 1.0,
+    "dead_clicks": 0.8,
+    "blocking_modal": 0.85,
+    "bounce_back": 1.0
+   },
+   "click_N": 3
+  },
+  "ci95_clicks_window_minus_default": {
+   "diff_all": [
+    0.0,
+    0.0
+   ],
+   "diff_fa": [
+    0.0,
+    0.0
+   ]
+  }
+ }
+}

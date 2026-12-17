@@ -249,3 +249,25 @@ Earlier entries (setup to run 39): `docs/RESEARCH_LOG_ARCHIVE_1.md`.
 * Reviewer: re-ran `circles.py` (dev, new) and `real_score.py` (seeds 48, 49) into a separate folder: identical; seed 48
   unchanged by the new code. `pytest` below.
 * **Next: dead buttons with a persistent agent: count ineffective clicks over the last N clicks, not the last 5 actions.**
+
+## 2026-12-17 04:50 UTC: backlog item "dead buttons with a persistent agent" [continuous run 50]
+
+* Decision data recorded first: `node agentsim/realapp/record_real.js --db runs/realapp/data.db --out runs/agent_raw_realp50 --clean 120 --trap 120 --seed 50 --workers 8 --style persistent`,
+  `to_npz.py`, PNGs deleted; all 120 trap sessions labelled. `runs/` 2.7 GB (near the ~3 GB limit: next recording must free space).
+* `stuck_detector.py`: optional `clicks_only` (off by default): rule 2 also fires when >= 2 of the last N CLICKS were
+  ineffective (non-click actions in between ignored); N = smallest of 3/4/5 with no leave-one-out alarm on the warm-up.
+* Development (`PYTHONPATH=.:agentsim python agentsim/clicks_window.py reports/agent-clicks-window dev_realp48 "real app persistent seed 48 (dev)=runs/agent_npz_realp48:runs/agent_raw_realp48"`):
+  N = 3; no change at all (92%, 0.22). Why (per-step look at the 5 missed dead-clicks sessions): each has only 1-2 dead clicks
+  on known buttons in its stuck period; the rest is address-bar navigation, the home link (which works) and reloads, so the
+  screen shows real movement. A screen-only detector cannot tell "working around a dead button" from progress.
+* Old sets (`... old_sets "real app run 47=.." "site3 seed 51=.." "C varied seed 48=.." "site2 harsh dynamic=.."`): N = 3 /
+  off / off / off; no change anywhere.
+* **Decision test, new seed 50** (`... new_realp50 "real app persistent seed 50 (new)=runs/agent_npz_realp50:runs/agent_raw_realp50"`):
+  dead clicks 80% -> 80%, false alarms +0.00. Rule (written in run 49): dead clicks >= +10 points. **NEGATIVE, stays off.**
+* Third persistent seed (`python agentsim/real_score.py reports/agent-real-app-persistent-50 runs/agent_npz_realp50 runs/agent_raw_realp50`):
+  default 94% (dead clicks 80, popup 85, the rest 100), 0.56 false alarms per 100 steps; run-44 version 98% / 0.86. Over seeds
+  48/49/50: default 92/94/94%, false alarms 0.22/0.36/0.56; run-44 version 97/96/98%, 0.69/0.78/0.86. The run-45 sharper rule 1
+  trades popup catches (80/100/85 vs 100/100/100) for fewer false alarms on this app.
+* Reviewer: re-ran `clicks_window.py` (dev, new), `real_score.py` (seed 50) and run 49's `circles.py` (unchanged by the new
+  code) into a separate folder: identical. `pytest` below.
+* **Next: bring the results summary up to date (runs 41-50).**
