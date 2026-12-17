@@ -22,16 +22,20 @@ Ordered: top item = next. Each run takes the top open item, then updates this li
 4. [~] **Repeat key results with a second recording seed.** Done for the per-button result (site B, seed 4, 2026-12-08). *Why: check
    that any future win holds on fresh data before trusting it.*
 
-5. [ ] **"Going in circles" rule for busy-but-stuck agents (next).** Run 48: a persistent agent keeps the screen changing
-   (reloads, typed addresses, the same few pages) while stuck; catches fall to 75% (dead clicks) and 80% (popup). Candidate
-   rule 5: alarm when, over the last W actions, the agent reached no screen it had not already seen earlier in the session
-   (16x16 hash within T bits of an earlier screen; T from warm-up as rule 4). Settings fixed on warm-up data only; develop
-   on `realp48`. Decision rule, written now: adopt if on a NEW persistent recording (seed 49, record first, same command as
-   run 48) all-fault recall rises >= 4 points with false alarms up <= 0.15 per 100 steps, AND on `real47`, `s3r51`, `cwz48`
-   and `s2hd2rzf` false alarms rise <= 0.1 and hard-case recall does not fall. Also note: Playwright can type into a
-   field under the injected popup (a person could not); check whether removing that changes the popup result.
+5. [ ] **Dead buttons with a persistent agent (next).** Runs 48-49: 75% / 70% caught; the agent mixes dead clicks with
+   address-bar navigation (which works), so "2 ineffective clicks in the last 5 ACTIONS" (rule 2) rarely fills up.
+   Candidate: count over the last N CLICKS instead of the last 5 actions (e.g. 2 of the last 3 clicks ineffective), N and
+   the count fixed in advance from warm-up false alarms only (smallest N in 3/4/5 with no warm-up alarm). Develop on
+   `realp48`; decision on a NEW persistent recording (seed 50, record first): adopt if dead-clicks recall rises >= 10
+   points with all-fault false alarms up <= 0.15 per 100 steps, AND on `real47`, `s3r51`, `cwz48`, `s2hd2rzf` false alarms
+   rise <= 0.1 and hard-case recall does not fall. Also still open: Playwright types into fields under the popup.
 
 ## Done
+
+* [x] "Going in circles" rule 5 (2026-12-17, run 49): **NEGATIVE.** No new screen in the last W steps (W from warm-up:
+  16 on the real app). New persistent recording (seed 49): recall +0 points, false alarms +0.11 (0.03 to 0.22); also +0.11 on
+  `cwz48`. Why: normal sessions also go 4-13 steps without a new screen, and stuck agents reach new screens by typing
+  addresses. Left in `stuck_detector.py` as `circles` (off). `agentsim/circles.py`, `reports/agent-circles`.
 
 * [x] Less predictable agent on the real app (2026-12-17, run 48): `--style persistent` in `record_real.js` (stuck: other
   routes to the goal, 10% repeats; normal sessions take the same detours), `runs/*_realp48`. Default detector 99% -> 92% of

@@ -1457,3 +1457,28 @@ Newest entries at the bottom. Each entry: date/time (UTC), step, what was done, 
   Playwright's `fill` types into a field under the injected popup, which a person could not.
 * Reviewer: re-ran `real_score.py` (seed 48 and run 47) and `lost_catches.py` into a separate folder: identical. `pytest` below.
 * **Next: a "going in circles" rule (no new screen for W actions), decision rule written in the backlog.**
+
+## 2026-12-17 02:50 UTC: backlog item "going in circles rule for busy-but-stuck agents" [continuous run 49]
+
+* Decision data recorded first: `node agentsim/realapp/record_real.js --db runs/realapp/data.db --out runs/agent_raw_realp49 --clean 120 --trap 120 --seed 49 --workers 8 --style persistent`,
+  `to_npz.py`, PNGs deleted; all 120 trap sessions labelled. `runs/` 2.6 GB.
+* `stuck_detector.py`: optional rule 5 `circles` (off by default): a step is "new" if its 16x16 hash is more than T bits
+  from every earlier screen of the session (T = rule 4's warm-up threshold); alarm when none of the last W screens was new;
+  W = smallest of 6/8/10/12/16 with no alarm on the warm-up sessions (none: rule off). Nothing set on test data.
+* Development (`PYTHONPATH=.:agentsim python agentsim/circles.py reports/agent-circles dev_realp48 "real app persistent seed 48 (dev)=runs/agent_npz_realp48:runs/agent_raw_realp48"`):
+  W = 16, T = 0; recall 92% -> 92%, false alarms 0.22 -> 0.31. Why: on warm-up sessions the longest run without a new screen
+  is 4-13 steps (home and Back revisits), while during dead-clicks stuck periods the agent reaches 2-6 new screens by typing
+  addresses; stuck periods end after 6-12 steps, before a 16-step window can fill.
+* Old sets (`... old_sets "real app run 47=.." "site3 seed 51=.." "C varied seed 48=.." "site2 harsh dynamic=.."`): W = 16 /
+  off / 10 / off; recall change +0 / +0 / +0.8 / +0 points; false alarms +0.06 / 0 / **+0.11** (0.03 to 0.22) / 0.
+* **Decision test, new seed 49** (`... new_realp49 "real app persistent seed 49 (new)=runs/agent_npz_realp49:runs/agent_raw_realp49"`):
+  recall 94% -> 94% (+0), false alarms 0.36 -> 0.47 (+0.11, 0.03 to 0.22). Rule (written in run 48): recall >= +4 and false
+  alarms <= +0.15 here, and false alarms <= +0.1 on the old sets. **Fails both: NEGATIVE, rule 5 stays off.**
+* Replication of run 48 on the new seed (`python agentsim/real_score.py reports/agent-real-app-persistent-49 runs/agent_npz_realp49 runs/agent_raw_realp49`):
+  default detector 94% (dead clicks **70%**, popup 100%, bounce 95%, the rest 100%), 0.36 false alarms per 100 steps; run-44
+  version 96% / 0.78. So dead clicks is the consistent weak spot; run 48's popup 80% did not repeat (100% here).
+* `circles.py` has its own paired bootstrap over sessions for all-fault recall (`big_test_b.boot` only reports the 3 hard
+  site traps, which the real app does not have).
+* Reviewer: re-ran `circles.py` (dev, new) and `real_score.py` (seeds 48, 49) into a separate folder: identical; seed 48
+  unchanged by the new code. `pytest` below.
+* **Next: dead buttons with a persistent agent: count ineffective clicks over the last N clicks, not the last 5 actions.**
