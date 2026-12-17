@@ -41,7 +41,21 @@ const HUMAN_TYPING = args["human-typing"] === "1";
 const INTENT = args.intent === "1";
 // --intent-noise high (run 54 stress test, fixed before recording): 60% reworded plan steps (not 30%); a stuck agent rewords
 // its held goal on each step with p = 0.5 ("try again: X", "X again", "X (another way)", "retry: X"); goal switch p = 0.3.
-const NOISE_HIGH = args["intent-noise"] === "high";
+// --intent-noise paraphrase (run 56 stress test, table fixed before recording): as high, and in addition with p = 0.3 a
+// reworded plan step, and a stuck agent's restated goal, use a paraphrase with different words (PARA below).
+const PARA_ON = args["intent-noise"] === "paraphrase";
+const NOISE_HIGH = args["intent-noise"] === "high" || PARA_ON;
+const P_PARA = 0.3;
+const PARA = [
+  [/^open the (\w+) page$/, (m) => [`navigate to ${m[1]}`, `bring up the ${m[1]} listing`, `head over to ${m[1]}`]],
+  [/^filter orders where (\w+) is (.+)$/, (m) => [`only want orders whose ${m[1]} equals ${m[2]}`, `narrow down to ${m[2]} orders`, `find just the ${m[2]} ones`]],
+  [/^sort products by (\w+)$/, (m) => [`rank items by ${m[1]}`, `arrange product list by ${m[1]}`]],
+  [/^group orders by (\w+)$/, (m) => [`count orders per ${m[1]}`, `break down sales by ${m[1]}`]],
+  [/^run the query (.+)$/, (m) => [`execute SQL: ${m[1]}`, `submit ${m[1]}`]],
+  [/^look at the next page of results$/, () => ["page forward", "show further rows"]],
+  [/^open one of the rows$/, () => ["inspect a single record", "click into an entry"]],
+  [/^go back to the start page$/, () => ["head home", "return to the beginning"]]];
+const paraphrase = (t, rI) => { for (const [re, f] of PARA) { const m = t.match(re); if (m) return pick(rI, f(m)); } return t; };
 const P_REWORD = NOISE_HIGH ? 0.6 : 0.3, P_SWITCH = NOISE_HIGH ? 0.3 : 0.15;
 const RETRY_WORDS = [(x) => `try again: ${x}`, (x) => `${x} again`, (x) => `${x} (another way)`, (x) => `retry: ${x}`];
 const SYN = [["open the", "go to the"], ["filter orders where", "show only orders where"], ["sort products by", "order the products by"],
@@ -54,7 +68,7 @@ function intentFor(sel, goalText) {
   if (sel === "home") return "go back to the start page";
   return goalText;
 }
-const reword = (t, rI) => { if (rI() >= P_REWORD) return t; const sw = SYN.find(([a]) => t.startsWith(a)); return sw ? sw[1] + t.slice(sw[0].length) : t; };
+const reword = (t, rI) => { if (rI() >= P_REWORD) return t; if (PARA_ON && rI() < P_PARA) return paraphrase(t, rI); const sw = SYN.find(([a]) => t.startsWith(a)); return sw ? sw[1] + t.slice(sw[0].length) : t; };
 const BASE = `http://127.0.0.1:${PORT}`;
 const DATASETTE = args.datasette || process.env.DATASETTE || "/home/user/.venv/bin/datasette";
 const FAULTS = args.faults ? args.faults.split(",") :
@@ -195,6 +209,7 @@ async function episode(browser, idx, fault) {
       if (rI() < P_SWITCH) ep.held = ep.cur = reword(pick(rI, ["open the products page", "sort products by price", "group orders by city",
         "run the query select * from staff", "filter orders where status is Late"]), rI);
       if (NOISE_HIGH) ep.cur = rI() < 0.5 ? pick(rI, RETRY_WORDS)(ep.held) : ep.held;
+      if (PARA_ON && rI() < P_PARA) ep.cur = paraphrase(ep.held, rI);
       const u = r();
       if (u < 0.1 && last) [kind, sel, css, val, expectNav] = last;
       else if (u < 0.2) { kind = r() < 0.5 ? "wait" : "scroll"; val = kind === "scroll" ? 200 : null; }
@@ -258,7 +273,7 @@ async function episode(browser, idx, fault) {
     await snap();
   }
   if (stuckStart >= 0) labels.push({ type: fault, start: stuckStart, end: STEPS });
-  fs.writeFileSync(path.join(dir, "meta.json"), JSON.stringify({ seed, trap: fault || "none", style: STYLE, intent_noise: NOISE_HIGH ? "high" : (INTENT ? "normal" : null), site: "datasette",
+  fs.writeFileSync(path.join(dir, "meta.json"), JSON.stringify({ seed, trap: fault || "none", style: STYLE, intent_noise: PARA_ON ? "paraphrase" : NOISE_HIGH ? "high" : (INTENT ? "normal" : null), site: "datasette",
     width: 512, height: 512, human_typing: HUMAN_TYPING, labels, actions, nav_frames: navFrames, log }, null, 1));
   await ctx.close();
   return labels;
