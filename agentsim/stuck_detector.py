@@ -11,6 +11,9 @@ Three rules, OR'd, with the settings fixed in the research runs (nothing tuned o
      actions were ineffective clicks.
   3. Action repetition: the same action (kind, target, value) >= 3 times in the last 4 actions (typing/selecting excluded),
      or an A,B,A,B oscillation.
+  I1. Since run 53, optional: if actions carry an "intent" text (what the agent says it is trying to do), alarm when the same
+     intent (lower case, spaces collapsed) holds for K steps; K = smallest of 4/6/8 with no alarm on the warm-up sessions.
+     Off by itself when the warm-up actions have no intents, so screen-only use is unchanged.
   4. On by default since run 40 (destination=False turns it off; runs 31-40): "where should this button lead?". Warm-up
      remembers the screens (hashes) each button's clicks led to; a click "did not arrive" when the screen after it is more than T bits from all of
      them, T = 95th percentile of the leave-one-session-out distance on the warm-up clicks (set per site). Alarm when >= 2 of
@@ -41,11 +44,13 @@ import numpy as np
 SETTINGS = {"hash_bits": 2, "hash_run": 3, "ratio": 0.5, "bad_clicks": 2, "click_window": 5, "rep_k": 3, "rep_w": 4,
             "dest_pct": 95, "dest_misses": 2, "dest_window": 6,
             "dest_same_button": True,
+            # rule 1 options (run 45): fine_cells on by default; still_patches / unchanged_hash candidates (off)
             "still_patches": False, "unchanged_hash": 16, "fine_cells": True,
-            "fine_clicks_only": False,
-            "circles": False, "circle_windows": (6, 8, 10, 12, 16),
-            "clicks_only": False, "click_ns": (3, 4, 5),
-            "intent": False, "intent_ks": (4, 6, 8)}   # run 53 candidate rule I1 (optional "intent" text per action; docs/INTENT_SIGNAL.md)   # run 50 candidate: rule 2 also over the last N clicks (off = shipped)   # run 49 candidate rule 5 (off = shipped behaviour)   # run 46 candidate: use the fine_cells check only on steps whose action was a click   # fine_cells on by default since run 45   # run 45 candidates for rule 1 (off = shipped behaviour)
+            "fine_clicks_only": False,                            # run 46 candidate (rejected, off)
+            "circles": False, "circle_windows": (6, 8, 10, 12, 16),  # run 49 candidate rule 5 (rejected, off)
+            "clicks_only": False, "click_ns": (3, 4, 5),          # run 50 candidate for rule 2 (rejected, off)
+            # rule I1, on since run 53: only active when warm-up actions carry an "intent" text (docs/INTENT_SIGNAL.md)
+            "intent": True, "intent_ks": (4, 6, 8)}
 NO_REPEAT = ("type", "select", "start")
 
 

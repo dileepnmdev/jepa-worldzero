@@ -22,16 +22,18 @@ Ordered: top item = next. Each run takes the top open item, then updates this li
 4. [~] **Repeat key results with a second recording seed.** Done for the per-button result (site B, seed 4, 2026-12-08). *Why: check
    that any future win holds on fresh data before trusting it.*
 
-5. [ ] **Test the optional intent input (next).** Plan: `docs/INTENT_SIGNAL.md`. The recorder already logs intents
-   (`record_real.js --intent 1`, run 52). To do: (a) free disk first (Housekeeping below); (b) record a NEW persistent session
-   set with `--intent 1 --human-typing 1` (seed 51); (c) add optional rule I1 to `StuckDetector` (`intent` key in the action;
-   alarm when the same normalised intent, lower-cased with spaces collapsed, holds for K steps; K = smallest of 4/6/8 with no
-   alarm on the warm-up sessions; off when actions carry no intent); (d) score default vs default + I1. Decision rule,
-   written now: adopt as an optional input if dead-clicks recall rises >= 10 points and all-fault false alarms rise <= 0.15
-   per 100 steps on seed 51, AND with intents stripped the scores equal today's detector exactly. Report the per-fault table
-   either way, with the caveat that scripted intents are cleaner than real agents' words.
+5. [ ] **How noisy can intents get? (next)** Run 53's intents come from a scripted agent and are clean. Stress test on
+   NEW recordings (seed 52+), measurement only: reword 60% of plan steps instead of 30%; a stuck agent rewords its held goal
+   on each retry with p = 0.5 (e.g. "apply the filter" / "try applying the filter again"); stuck goal switch 0.3 instead of
+   0.15. Add these as `--intent-noise high` in `record_real.js`, fixed before recording. Report dead-clicks recall and false
+   alarms of I1 with exact matching, and with a simple tolerance (first 3 words equal) fixed now, not tuned.
 
 ## Done
+
+* [x] Optional intent input, rule I1 (2026-12-17, run 53): **ADOPTED as an optional input.** New recording with intents
+  (seed 51, `runs/*_realpi51`): all faults 92% -> 98% (95%: +2 to +9 points), dead clicks 60% -> 85% (5 sessions gained,
+  0 lost), false alarms 0.25 -> 0.25; with intents removed identical to the old detector. K = 8 from warm-up.
+  `agentsim/intent_score.py`, `reports/agent-intent`. On by default; inactive without intents.
 
 * [x] What screens can't tell us (2026-12-17, run 52): design note `docs/INTENT_SIGNAL.md` (optional per-step "intent" text,
   simplest rules, risks, a fair test that does not leak labels). Recorder support `record_real.js --intent 1` (intent from the

@@ -150,6 +150,11 @@ practice sites it recognises a button by its id, which real websites would make 
   no gain, more false alarms), counting dead clicks over the last few clicks (run 50: no change), and applying the sharper
   check only after clicks (run 46: gave back most of the false-alarm gain).
 
+* **Optional intent input (runs 52-53, `docs/INTENT_SIGNAL.md`, `reports/agent-intent`):** if the agent also says what it is
+  trying to do at each step, the detector flags the same goal held for many steps. On a fresh recording with the less
+  predictable agent: **92% -> 98%** of stuck moments (dead buttons 60% -> 85%), false alarms unchanged (0.25 per 100 steps).
+  Without intents nothing changes. Caveat: our test agent's notes are cleaner than a real agent's.
+
 ### Current best detector (`agentsim/stuck_detector.py`, `StuckDetector()`)
 
 Four rules OR'd, all set from ~20–30 normal sessions of the site: screen unchanged for 3 steps (since run 45 judged on a

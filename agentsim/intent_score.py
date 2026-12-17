@@ -2,6 +2,8 @@
 `record_real.js --intent 1`. Variants: the default detector; default + I1; default + I1 with every intent removed
 (sanity check: must equal the default exactly). Warm-up = first 30 normal sessions; K for I1 is set there.
 
+"default" is the detector as shipped before run 53 (intent off).
+
 Usage: PYTHONPATH=.:agentsim python agentsim/intent_score.py OUT_DIR "name=npz:raw"
 """
 from __future__ import annotations
@@ -19,7 +21,7 @@ from common import evaluate, runs_to_events
 from fine_change import FRAMES, load
 from stuck_detector import StuckDetector
 
-VARIANTS = {"default": ({}, False), "default + I1": ({"intent": True}, False), "default + I1, intents removed": ({"intent": True}, True)}
+VARIANTS = {"default": ({"intent": False}, False), "default + I1": ({"intent": True}, False), "default + I1, intents removed": ({"intent": True}, True)}
 
 
 def strip(log):

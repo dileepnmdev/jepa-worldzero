@@ -313,3 +313,25 @@ Earlier entries (setup to run 39): `docs/RESEARCH_LOG_ARCHIVE_1.md`.
 * Reviewer: numbers quoted in the note checked against `reports/agent-real-app-persistent*` and
   `reports/agent-real-app-humantyping` (dead clicks 75/70/80, popup 90/100/85). `pytest` below.
 * **Next: record seed 51 with intents and test rule I1 against the decision rule in the backlog.**
+
+## 2026-12-17 10:50 UTC: backlog item "test the optional intent input" [continuous run 53]
+
+* Disk: deleted `runs/*_s2hd2train` (only the parked learned model of runs 37-38 used it; command in the archive, line 1151).
+* Decision data: `node agentsim/realapp/record_real.js --db runs/realapp/data.db --out runs/agent_raw_realpi51 --clean 120 --trap 120 --seed 51 --workers 8 --style persistent --human-typing 1 --intent 1`,
+  `to_npz.py`, PNGs deleted; all 120 trap sessions labelled. `runs/` 2.8 GB.
+* `stuck_detector.py`: rule I1: same normalised intent (lower case, spaces collapsed) for K steps; K = smallest of 4/6/8 with
+  no alarm on the warm-up sessions; inactive when the warm-up has no intents. Test
+  `test_intent_rule_needs_intents_and_fires_on_a_held_goal`.
+* `PYTHONPATH=.:agentsim python agentsim/intent_score.py reports/agent-intent "real app persistent + intents, seed 51=runs/agent_npz_realpi51:runs/agent_raw_realpi51"`:
+  K = 8. Default (intent off): 92% (dead clicks 60, popup 95, bounce 100, others 100), 0.25 false alarms, delay 3.
+  **Default + I1: 98%** (dead clicks **85**, popup 100), **0.25** false alarms, delay 3. 95%: all-fault +2 to +9 points, false
+  alarms 0.00 to 0.00. Dead clicks +25 points (5 sessions gained, 0 lost). Intents removed: identical to default (True).
+  Decision rule (written in run 52): dead clicks >= +10, false alarms <= +0.15, removed == default. **Passed: I1 adopted**
+  (`intent` on by default; it only acts when actions carry intents, so all earlier numbers are unchanged).
+* Checked after switching it on: `real_score.py` on seed 50 (no intents) identical to run 50; `fine_change.py` on site3
+  seed 51: rows shared with run 45 identical (the file gained run 46's 5th variant, known); `intent_score.py` re-run with its
+  "default" pinned to intent off: identical.
+* Caveat (stays in every write-up): the scripted agent's intents are cleaner than a real agent's words; K = 8 works because
+  normal sessions here never hold one intent for 8 steps.
+* Reviewer: re-ran `intent_score.py` into a separate folder: identical. `pytest` 24 passed.
+* **Next: stress-test I1 with much noisier intents (measurement on new recordings).**

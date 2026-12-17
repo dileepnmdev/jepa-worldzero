@@ -21,6 +21,8 @@ A session is a folder:
 * `actions.json`: a list with one entry per screenshot, the action that led to it. The first is `{"kind": "start"}`. Each is
   `{"kind": "click"|"type"|"select"|"scroll"|"key"|"navigate"|"wait", "sel": "<button or field id>", "val": <text, amount or url>}`.
   `sel` should name the same button the same way every time (a CSS selector, an accessibility label, ...).
+  Optional: `"intent": "<what the agent says it is trying to do>"` on each action (most AI agents write such a note before
+  acting). If the normal sessions carry intents too, the detector also flags the same goal held for many steps (run 53).
 
 `NORMAL_SESSIONS_DIR` holds session folders of the agent using the same website normally.
 
@@ -34,6 +36,9 @@ A session is a folder:
 
 Rules 2 and 4 learn from the normal sessions what each button usually does.
 
+Optional fifth check (only with intents): the agent states the same goal for K steps in a row (K learned from the normal
+sessions). It catches agents that look busy but aren't getting anywhere, e.g. working around a dead button.
+
 ## How well it works (practice websites; details in `docs/AGENT_STUCK_RESULTS.md`)
 
 * **Hard stuck cases caught:** 85–100% on calm websites, at 0.1–1.2 false alarms per 100 agent steps.
@@ -42,6 +47,8 @@ Rules 2 and 4 learn from the normal sessions what each button usually does.
   0.42 false alarms per 100 steps on a new recording; before the run-45 change it was 4.56.
 * **A real open-source web app** (Datasette, faults injected; runs 47-50): 99% caught at 0.08 false alarms with a
   predictable test agent; 92–94% at 0.22–0.56 with a less predictable one.
+* **With the agent's intents** (real app, less predictable agent, run 53): 98% caught (dead buttons 60% -> 85%) at the
+  same 0.25 false alarms per 100 steps. Our test agent's intents are cleaner than a real agent's words.
 * **Speed:** about 5 seconds for 20 normal sessions plus 1,600 steps on one CPU core (run 45; 1 second before the
   sharper rule 1).
 
