@@ -1,17 +1,18 @@
 # Status (plain English)
 
-*Updated by every research run. Last update: 2026-12-17 ~11:45 UTC (continuous run 53).*
+*Updated by every research run. Last update: 2026-12-17 ~13:45 UTC (continuous run 54).*
 
 **Summary of everything so far:** `docs/AGENT_STUCK_RESULTS.md`. **How to use the detector:** `docs/STUCK_DETECTOR.md`.
 
-**This run:** tested last run's idea, letting the detector read the short note an AI agent writes before each step
-("apply the filter status = Late").
-- **It worked, and it's now part of the detector (optional).** On a fresh recording on the real app, with the
-  less predictable agent: stuck moments caught went from **92% to 98%**, dead buttons from **60% to 85%**, with **no
-  extra false alarms**. The pass/fail rule was written down beforehand.
-- **Nothing changes for screen-only use:** without notes the detector behaves exactly as before (checked).
-- **Honest caveat:** our test agent's notes are tidier than a real AI agent's. Next run makes them much messier
-  (reworded every retry, switching goals more often) to see how far the gain holds.
+**This run:** stress-tested last run's win (reading the agent's notes). We made the test agent's notes much messier:
+reworded more often, "try again: ..." on retries, switching goals more.
+- **The gain mostly shrinks:** dead buttons caught went from 65% to only 70% with the notes (last run: 60% to 85%).
+  Matching just the first three words of each note helps a bit (75%). Still no extra false alarms.
+- **What it means:** the idea works, but only if the detector can tell that "apply the filter" and "try again: apply
+  the filter" are the same goal. The current check compares notes word for word, which is too strict for real agents.
+
+**Next run:** a looser comparison (do two notes share most of their words?), decided before seeing new data, tested
+on a fresh messy recording.
 
 **Needs you (one of these, it unblocks the learned model for busy websites):**
 1. **Allow downloads from huggingface.co for this cloud environment.** It's a single approval:

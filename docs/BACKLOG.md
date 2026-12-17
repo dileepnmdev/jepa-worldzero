@@ -22,13 +22,20 @@ Ordered: top item = next. Each run takes the top open item, then updates this li
 4. [~] **Repeat key results with a second recording seed.** Done for the per-button result (site B, seed 4, 2026-12-08). *Why: check
    that any future win holds on fresh data before trusting it.*
 
-5. [ ] **How noisy can intents get? (next)** Run 53's intents come from a scripted agent and are clean. Stress test on
-   NEW recordings (seed 52+), measurement only: reword 60% of plan steps instead of 30%; a stuck agent rewords its held goal
-   on each retry with p = 0.5 (e.g. "apply the filter" / "try applying the filter again"); stuck goal switch 0.3 instead of
-   0.15. Add these as `--intent-noise high` in `record_real.js`, fixed before recording. Report dead-clicks recall and false
-   alarms of I1 with exact matching, and with a simple tolerance (first 3 words equal) fixed now, not tuned.
+5. [ ] **Intent matching that survives rewording (next).** Run 54: with noisy intents, exact matching keeps only a little
+   of the gain (dead clicks +5 points), first-3-words +10. Candidate, fixed now (not tuned on seeds 51/52): two intents are
+   "the same goal" if, after removing filler words {try, again, retry, another, way, now, next, i, will, the, a, to, please},
+   their word sets overlap by Jaccard >= 0.5. Record a NEW noisy set (seed 53, same command as run 54; free ~100 MB first:
+   `runs/` is 2.8 GB). Decision rule, written now: adopt as the intent matching if on seed 53 dead-clicks recall is >= 10
+   points above exact I1 with false alarms <= +0.15, AND on seeds 51 and 52 it is not below exact I1 on dead clicks and false
+   alarms rise <= 0.1.
 
 ## Done
+
+* [x] How noisy can intents get? (2026-12-17, run 54): `record_real.js --intent-noise high` (60% reworded steps, stuck agent
+  rewords its goal on half the retries, goal switch 0.3), seed 52 (`runs/*_realpn52`). Dead clicks: none 65%, exact I1 70%,
+  first-3-words I1 75%; all faults 92 / 93 / 94%; false alarms 0.47 for all. On the clean seed 51 first-3-words equals exact
+  (85%). So the intent gain depends on matching rewordings; exact matching is brittle. `reports/agent-intent-noisy`.
 
 * [x] Optional intent input, rule I1 (2026-12-17, run 53): **ADOPTED as an optional input.** New recording with intents
   (seed 51, `runs/*_realpi51`): all faults 92% -> 98% (95%: +2 to +9 points), dead clicks 60% -> 85% (5 sessions gained,

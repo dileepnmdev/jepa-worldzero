@@ -335,3 +335,22 @@ Earlier entries (setup to run 39): `docs/RESEARCH_LOG_ARCHIVE_1.md`.
   normal sessions here never hold one intent for 8 steps.
 * Reviewer: re-ran `intent_score.py` into a separate folder: identical. `pytest` 24 passed.
 * **Next: stress-test I1 with much noisier intents (measurement on new recordings).**
+
+## 2026-12-17 12:50 UTC: backlog item "how noisy can intents get?" [continuous run 54]
+
+* `record_real.js --intent-noise high` (fixed before recording): 60% of plan steps reworded (not 30%); a stuck agent rewords
+  its held goal with p = 0.5 per step ("try again: X", "X again", "X (another way)", "retry: X"); goal switch p = 0.3 (not
+  0.15). Intent random stream only, so actions match the normal-noise recorder for the same seed and session.
+* `stuck_detector.py`: option `intent_match` ("exact", default; "prefix3" = first 3 words, the tolerance fixed in run 53's
+  backlog item). `intent_score.py` gained a 4th row "default + I1, first 3 words".
+* Recording: `node agentsim/realapp/record_real.js --db runs/realapp/data.db --out runs/agent_raw_realpn52 --clean 120 --trap 120 --seed 52 --workers 8 --style persistent --human-typing 1 --intent 1 --intent-noise high`,
+  `to_npz.py`, PNGs deleted; all 120 trap sessions labelled. `runs/` 2.8 GB.
+* `PYTHONPATH=.:agentsim python agentsim/intent_score.py reports/agent-intent-noisy "real app persistent + noisy intents, seed 52=runs/agent_npz_realpn52:runs/agent_raw_realpn52"`:
+  K = 6 (longest same intent in the warm-up is 4 steps, 7 with normal noise). Dead clicks: default 65%, exact I1 **70%**
+  (1 session gained), first-3-words **75%**; all faults 92 / 93 / 94%; false alarms 0.47 in all rows; intents removed ==
+  default (True). With normal noise (run 53) exact I1 gave +25 points; with high noise +5.
+* Same script on run 53's data (`reports/agent-intent-prefix-on-run53`): first-3-words equals exact (dead clicks 85%, 0.25);
+  the three run-53 rows are identical to run 53's report.
+* Reading: the intent idea still holds (no extra false alarms anywhere), but its gain depends on recognising a reworded
+  goal as the same goal. Next: a word-overlap match fixed in advance, tested on a new noisy seed.
+* Reviewer: re-ran `intent_score.py` on seed 52 into a separate folder: identical. `pytest` below.
