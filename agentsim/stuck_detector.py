@@ -51,7 +51,7 @@ SETTINGS = {"hash_bits": 2, "hash_run": 3, "ratio": 0.5, "bad_clicks": 2, "click
             "clicks_only": False, "click_ns": (3, 4, 5),          # run 50 candidate for rule 2 (rejected, off)
             # rule I1, on since run 53: only active when warm-up actions carry an "intent" text (docs/INTENT_SIGNAL.md)
             "intent": True, "intent_ks": (4, 6, 8),
-            "intent_match": "exact"}   # run 54 candidate "prefix3": intents count as the same if their first 3 words match
+            "intent_match": "exact"}   # candidates: "prefix3" (run 54, first 3 words), "jaccard" (run 55, word overlap >= 0.5)
 NO_REPEAT = ("type", "select", "start")
 
 
@@ -121,7 +121,23 @@ def norm_intent(t, match: str = "exact") -> str | None:
     if not t:
         return None
     w = str(t).lower().split()
+    if match == "jaccard":   # run 55: drop filler words and punctuation, keep the word set (compared in same_intent)
+        w = [x.strip(":()\"'.,!?") for x in w]
+        return " ".join(sorted({x for x in w if x and x not in FILLER}))
     return " ".join(w[:3] if match == "prefix3" else w)
+
+
+FILLER = {"try", "again", "retry", "another", "way", "now", "next", "i", "will", "the", "a", "to", "please"}
+
+
+def same_intent(i, last, match: str = "exact") -> bool:
+    """Two normalised intents name the same goal. "jaccard" (run 55, fixed in the run-54 backlog): word sets overlap >= 0.5."""
+    if i is None or last is None:
+        return False
+    if match != "jaccard":
+        return i == last
+    a, b = set(i.split()), set(last.split())
+    return a == b or (bool(a | b) and len(a & b) / len(a | b) >= 0.5)
 
 
 def intent_mask(acts: list, K: int, match: str = "exact") -> list[bool]:
@@ -129,7 +145,7 @@ def intent_mask(acts: list, K: int, match: str = "exact") -> list[bool]:
     out, last, run = [], None, 0
     for a in acts:
         i = norm_intent(a.get("intent"), match)
-        run = run + 1 if i is not None and i == last else (1 if i is not None else 0)
+        run = run + 1 if same_intent(i, last, match) else (1 if i is not None else 0)
         last = i
         out.append(run >= K)
     return out
@@ -326,7 +342,7 @@ class StuckDetector:
                 reasons.append("going in circles (no new screen)")
         if s["intent"]:
             i = norm_intent(action.get("intent"), s["intent_match"])
-            self.intent_run = self.intent_run + 1 if i is not None and i == self.last_intent else (1 if i is not None else 0)
+            self.intent_run = self.intent_run + 1 if same_intent(i, self.last_intent, s["intent_match"]) else (1 if i is not None else 0)
             self.last_intent = i
             if self.intent_K and self.intent_run >= self.intent_K:
                 reasons.append("same goal for many steps")

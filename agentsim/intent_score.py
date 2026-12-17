@@ -22,7 +22,8 @@ from fine_change import FRAMES, load
 from stuck_detector import StuckDetector
 
 VARIANTS = {"default": ({"intent": False}, False), "default + I1": ({"intent": True}, False), "default + I1, intents removed": ({"intent": True}, True),
-            "default + I1, first 3 words": ({"intent": True, "intent_match": "prefix3"}, False)}   # run 54 row
+            "default + I1, first 3 words": ({"intent": True, "intent_match": "prefix3"}, False),   # run 54 row
+            "default + I1, word overlap": ({"intent": True, "intent_match": "jaccard"}, False)}   # run 55 row
 
 
 def strip(log):

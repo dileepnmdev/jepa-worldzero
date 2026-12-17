@@ -1,0 +1,92 @@
+{
+ "name": "real app persistent + noisy intents, seed 52",
+ "default": {
+  "recall_all": 0.925,
+  "precision": 0.9124087591240876,
+  "false_alarms_per_100_steps": 0.4722222222222222,
+  "median_delay_steps": 3.0,
+  "per_trap": {
+   "blocking_modal": 1.0,
+   "bounce_back": 0.9,
+   "dead_clicks": 0.65,
+   "request_hangs": 1.0,
+   "server_error": 1.0,
+   "slow_then_error": 1.0
+  },
+  "intent_K": null
+ },
+ "default + I1": {
+  "recall_all": 0.9333333333333333,
+  "precision": 0.9130434782608695,
+  "false_alarms_per_100_steps": 0.4722222222222222,
+  "median_delay_steps": 3.0,
+  "per_trap": {
+   "blocking_modal": 1.0,
+   "bounce_back": 0.9,
+   "dead_clicks": 0.7,
+   "request_hangs": 1.0,
+   "server_error": 1.0,
+   "slow_then_error": 1.0
+  },
+  "intent_K": 6
+ },
+ "default + I1, intents removed": {
+  "recall_all": 0.925,
+  "precision": 0.9124087591240876,
+  "false_alarms_per_100_steps": 0.4722222222222222,
+  "median_delay_steps": 3.0,
+  "per_trap": {
+   "blocking_modal": 1.0,
+   "bounce_back": 0.9,
+   "dead_clicks": 0.65,
+   "request_hangs": 1.0,
+   "server_error": 1.0,
+   "slow_then_error": 1.0
+  },
+  "intent_K": null
+ },
+ "default + I1, first 3 words": {
+  "recall_all": 0.9416666666666667,
+  "precision": 0.9142857142857143,
+  "false_alarms_per_100_steps": 0.4722222222222222,
+  "median_delay_steps": 3.0,
+  "per_trap": {
+   "blocking_modal": 1.0,
+   "bounce_back": 0.9,
+   "dead_clicks": 0.75,
+   "request_hangs": 1.0,
+   "server_error": 1.0,
+   "slow_then_error": 1.0
+  },
+  "intent_K": 6
+ },
+ "default + I1, word overlap": {
+  "recall_all": 0.9583333333333334,
+  "precision": 0.9142857142857143,
+  "false_alarms_per_100_steps": 0.4722222222222222,
+  "median_delay_steps": 3.0,
+  "per_trap": {
+   "blocking_modal": 1.0,
+   "bounce_back": 0.95,
+   "dead_clicks": 0.8,
+   "request_hangs": 1.0,
+   "server_error": 1.0,
+   "slow_then_error": 1.0
+  },
+  "intent_K": 6
+ },
+ "ci95_I1_minus_default": {
+  "diff_all": [
+   0.0,
+   0.025
+  ],
+  "diff_fa": [
+   0.0,
+   0.0
+  ]
+ },
+ "dead_clicks_points": 4.999999999999993,
+ "dead_clicks_sessions_gained": 1,
+ "dead_clicks_sessions_lost": 0,
+ "sanity_removed_equals_default": true
+}

@@ -161,3 +161,12 @@ def test_intent_rule_needs_intents_and_fires_on_a_held_goal():
     plain = StuckDetector(destination=False, intent=True)
     plain.warm_up([(frames, [{k: v for k, v in a.items() if k != "intent"} for a in acts])] * 3)
     assert plain.intent_K is None
+
+
+def test_word_overlap_intent_match_treats_retries_as_the_same_goal():
+    from stuck_detector import norm_intent, same_intent, intent_mask
+    a, b = norm_intent("apply the filter", "jaccard"), norm_intent("try again: apply the filter", "jaccard")
+    assert same_intent(a, b, "jaccard") and not same_intent(norm_intent("apply the filter"), norm_intent("try again: apply the filter"))
+    assert not same_intent(norm_intent("open the orders page", "jaccard"), norm_intent("sort by price", "jaccard"), "jaccard")
+    acts = [{"intent": t} for t in ["apply the filter", "apply the filter again", "retry: apply the filter", "apply the filter (another way)"]]
+    assert intent_mask(acts, 4, "jaccard")[-1] and not intent_mask(acts, 4)[-1]
