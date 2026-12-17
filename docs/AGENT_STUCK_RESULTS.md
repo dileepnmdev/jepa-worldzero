@@ -122,12 +122,41 @@ practice sites it recognises a button by its id, which real websites would make 
   here from scratch (runs 37-38) did not help. A pretrained image model is the next thing to try, and it needs the owner (see
   `docs/STATUS.md`).
 
+## Runs 41-50 (2026-12-16 to 12-17): making it usable, a third site, and a real app
+
+* **How much normal use it needs (run 41, `reports/agent-warmup-size`):** with no normal sessions it catches only 25–67% of
+  hard cases; with 10, 87–95%; with 20 it is stable (87–98%). Recommendation: about 20 normal sessions per website.
+* **If some of those "normal" sessions were secretly stuck (run 42, `reports/agent-warmup-dirty`):** with 6 of 20 stuck, it
+  catches 80–89% instead of 90–100%, with no extra false alarms. It degrades gently; no clean-up step was needed.
+* **A command-line tool and a one-page guide (run 43):** `agentsim/stuck_cli.py`, `docs/STUCK_DETECTOR.md`. Same answers as
+  the research code on 1,600 steps (`reports/agent-stuck-cli`).
+* **A third practice site with different tasks (run 44, `reports/agent-site3`):** tables with pages and filters, a cart, a
+  list you reorder. It still caught 98% of traps but raised **5.8 false alarms per 100 steps**: the "screen unchanged" check
+  used a tiny copy of the screen, so small changes (a counter going up) looked like nothing happened.
+* **Fix (run 45, `reports/agent-fine-change`):** that check now looks at a sharper copy and ignores spots that change all the
+  time (a clock). On a fresh recording false alarms fell **4.56 -> 0.42** per 100 steps with hard cases unchanged (98%); on 4
+  older recordings hard cases unchanged and false alarms down. Cost: on one older recording 87% -> 83% of all traps.
+  **On by default.** Run 46 checked it on busy pages: hard cases within 2 points, false alarms down (0.64 -> 0.11 on the
+  busiest).
+* **A real web app (run 47, `reports/agent-real-app`):** Datasette, a widely used open-source data browser, run locally and
+  broken the way real apps break (requests that never answer, server errors, slow-then-failing pages, buttons killed by a
+  script error, a popup that won't close, redirects back). Unchanged, the detector caught **99%** at **0.08** false alarms
+  per 100 steps, but with our predictable scripted agent.
+* **A less predictable agent (runs 48-50, `reports/agent-real-app-persistent*`):** when stuck it tries other routes (typing the
+  address, reloading, other menus) and normal sessions take similar detours. Over three fresh recordings: **92 / 94 / 94%**
+  caught, **0.22 / 0.36 / 0.56** false alarms per 100 steps. Weak spot: dead buttons (70–80%): the agent works around them
+  by typing addresses, which really does load pages, so screens alone can't tell it is not getting its task done.
+* **Tried and rejected (each against a pass/fail rule written before a fresh recording):** a "going in circles" rule (run 49:
+  no gain, more false alarms), counting dead clicks over the last few clicks (run 50: no change), and applying the sharper
+  check only after clicks (run 46: gave back most of the false-alarm gain).
+
 ### Current best detector (`agentsim/stuck_detector.py`, `StuckDetector()`)
 
-Four rules OR'd, all set from ~30 normal sessions of the site: screen unchanged for 3 steps; per-button click had less than
-half its usual effect (2 of the last 5 actions); same action repeated / back-and-forth; same button twice did not lead to
-any of its usual screens (in the last 6 actions). Hard-case catch rate 85–100% on calm practice sites at 0.1–1.2 false
-alarms per 100 steps; 77–85% on sites whose content changes on every visit.
+Four rules OR'd, all set from ~20–30 normal sessions of the site: screen unchanged for 3 steps (since run 45 judged on a
+sharper copy, ignoring always-moving spots); per-button click had less than half its usual effect (2 of the last 5 actions);
+same action repeated / back-and-forth; same button twice did not lead to any of its usual screens (in the last 6 actions).
+Practice sites: hard cases 87–100% at 0.03–1.1 false alarms per 100 steps; 75–87% on sites whose content changes on every
+visit. Real app (Datasette): 99% with a predictable agent, 92–94% with a less predictable one, at 0.08–0.56 false alarms.
 
 ## What doesn't work (yet)
 
@@ -139,9 +168,10 @@ alarms per 100 steps; 77–85% on sites whose content changes on every visit.
 
 ## Limits of these results
 
-* One scripted robot on hand-made practice websites, not real AI agents on real websites.
+* Scripted agents, not real AI agents. Since run 47 one test uses a real open-source app (Datasette), but still with our
+  scripted agent and faults we injected.
 * Small numbers: 10 stuck sessions per trap type.
-* All websites share the same pages and buttons; real websites differ far more.
+* The practice websites share the same pages and buttons; real websites differ far more. Only one real app so far.
 
 ## Recommended decision
 

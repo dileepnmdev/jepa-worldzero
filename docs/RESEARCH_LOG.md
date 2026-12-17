@@ -271,3 +271,26 @@ Earlier entries (setup to run 39): `docs/RESEARCH_LOG_ARCHIVE_1.md`.
 * Reviewer: re-ran `clicks_window.py` (dev, new), `real_score.py` (seed 50) and run 49's `circles.py` (unchanged by the new
   code) into a separate folder: identical. `pytest` below.
 * **Next: bring the results summary up to date (runs 41-50).**
+
+## 2026-12-17 06:50 UTC: backlog items "results summary up to date" and "is the popup loss real?" [continuous run 51]
+
+* `docs/AGENT_STUCK_RESULTS.md`: new section "Runs 41-50" (warm-up size and dirt, the tool, site3 and the sharper rule 1,
+  the real app with both agents, the three rejected rules), updated "Current best detector" and "Limits".
+  `docs/STUCK_DETECTOR.md`: real-app numbers and the dead-button weak spot. Reviewer check of every number against the
+  reports/log: three fixed while writing (warm-up N=10 is 87-95% in the run-41 table, not 87-96; 6 of 20 stuck gives 80-89%,
+  not 80-91; practice-site hard-case range 87-100% and 75-87% on changing sites, from the `c_fine256` rows of
+  `reports/agent-fine-change`).
+* Popup check: `record_real.js --human-typing 1` (typing first clicks the field normally, so the popup blocks it; default
+  unchanged). Re-recorded only the 20 popup sessions per seed:
+  `node agentsim/realapp/record_real.js --db runs/realapp/data.db --out runs/agent_raw_realp48h --clean 120 --trap 120 --seed 48 --workers 8 --style persistent --human-typing 1 --only 124,130,...,238`
+  (same for 49, 50; `to_npz.py` into `runs/agent_npz_realp4Xh`). 26-30 typing attempts per seed now fail under the popup;
+  all 20 sessions per seed labelled. Combined with the untouched sessions by
+  `python agentsim/realapp/combine.py runs/agent_npz_realp48 runs/agent_raw_realp48 runs/agent_npz_realp48h runs/agent_raw_realp48h runs/realp48_humantyping`
+  (symlinks; same for 49, 50), scored with `python agentsim/real_score.py reports/agent-real-app-humantyping/seed48 runs/realp48_humantyping/npz runs/realp48_humantyping/raw`.
+* Result, popup catches, default detector seeds 48/49/50: **90 / 100 / 85%** (was 80 / 100 / 85% with Playwright `fill`);
+  run-44 version 100 / 100 / 100%. All-fault 94 / 94 / 94%. So the typing artifact explains 2 of the 4 seed-48 misses and
+  none of seed 50's: the loss is mostly real (the agent reloads and types addresses under the popup, which the sharper rule 1
+  counts as change). Note: re-recording also changes page timing, not only the typing; 20 sessions per seed.
+* Reviewer: rebuilt the seed-48 combination in a separate folder and re-scored all three: identical. `pytest` below.
+  `runs/` 2.8 GB (see Housekeeping in the backlog).
+* **Next: sketch what an optional "agent's stated intent" input would add (no code).**

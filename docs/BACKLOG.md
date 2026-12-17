@@ -22,20 +22,18 @@ Ordered: top item = next. Each run takes the top open item, then updates this li
 4. [~] **Repeat key results with a second recording seed.** Done for the per-button result (site B, seed 4, 2026-12-08). *Why: check
    that any future win holds on fresh data before trusting it.*
 
-5. [ ] **Bring the results summary up to date (next).** `docs/AGENT_STUCK_RESULTS.md` stops at run 40. Add runs 41-50
-   in plain language: warm-up size and dirt (41-42), the tool and guide (43), site3 and the sharper rule 1 (44-46), the real
-   app with the predictable and persistent agents (47-50: 99% vs 92-94%, false alarms 0.08 vs 0.22-0.56, three seeds), and
-   the three rejected rules (circles, clicks window, clicks-only sharper check). Every number linked to its report. Also update
-   `docs/STUCK_DETECTOR.md` "How well it works" with the real-app numbers.
-6. [ ] **Is the popup loss real?** On the real app the run-45 sharper rule 1 misses popup cases the run-44 version catches
-   (seeds 48/49/50: 80/100/85% vs 100/100/100%), because the agent keeps typing under the popup and reloading. Playwright's
-   `fill` types into a field under the popup, which a person could not. Make typing respect the popup (click the field
-   first, so the overlay blocks it), re-record the popup sessions of seeds 48-50 (`--only`), and re-score. Measurement only.
-7. [ ] **What can't screens tell us?** Dead-clicks misses (runs 48-50) are sessions where the agent works around the dead
+5. [ ] **What can't screens tell us? (next)** Dead-clicks misses (runs 48-50) are sessions where the agent works around the dead
    button by typing addresses, so the screen shows real movement. Only knowing the goal would reveal it. Sketch (no code) what
    an optional "agent's stated intent per step" input would add, and how to test it fairly.
 
 ## Done
+
+* [x] Popup loss on the real app, artifact or real? (2026-12-17, run 51): `--human-typing 1` (typing clicks the field
+  first, so the popup blocks it); popup sessions of seeds 48-50 re-recorded (`runs/*_realp4{8,9}h`, `*_realp50h`) and swapped
+  in with `agentsim/realapp/combine.py`. Default detector popup catches 90/100/85% (was 80/100/85%), run-44 version 100% on
+  all three. The typing artifact explains only a little; the loss is mostly real (reloads and typed addresses under the popup).
+* [x] Results summary brought up to date (2026-12-17, run 51): `docs/AGENT_STUCK_RESULTS.md` runs 41-50, `docs/STUCK_DETECTOR.md`
+  real-app numbers and the dead-button weak spot. Three numbers corrected against the reports while writing.
 
 * [x] Dead buttons, rule 2 over the last N clicks (2026-12-17, run 50): **NEGATIVE.** N = 3 on the real app (off elsewhere).
   New persistent recording (seed 50): dead clicks 80% -> 80%, false alarms +0.00; no change on 4 old sets either. Why: in the
@@ -228,6 +226,11 @@ Ordered: top item = next. Each run takes the top open item, then updates this li
 
 * [x] Steps 1–4 of the plan (2026-12-07): practice site, 210 recorded sessions, baselines, tiny
   world model. See `RESEARCH_LOG.md`.
+
+## Housekeeping
+
+* `runs/` is 2.8 GB (limit ~3 GB). Before the next big recording delete a dataset no open item uses, e.g.
+  `runs/agent_npz_s2hd2train` (118 MB; only the parked learned model of runs 37-38 used it; regenerate with run 38's command).
 
 ## Ideas when the backlog is empty
 

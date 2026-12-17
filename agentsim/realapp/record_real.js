@@ -31,6 +31,9 @@ const PORT = 8900 + (SEED % 90);
 // address, reloads, goes through the database page, re-types the filter, looks at another table) and rarely repeats the
 // failed action; normal sessions sometimes take the same detours. Default "real" = run 47 behaviour.
 const STYLE = args.style || "real";
+// --human-typing 1 (run 51): typing first clicks the field (a normal click, so a popup covering it blocks the typing),
+// as a person would have to. Default 0 = Playwright fill, which types into a field even under a popup.
+const HUMAN_TYPING = args["human-typing"] === "1";
 const BASE = `http://127.0.0.1:${PORT}`;
 const DATASETTE = args.datasette || process.env.DATASETTE || "/home/user/.venv/bin/datasette";
 const FAULTS = args.faults ? args.faults.split(",") :
@@ -123,7 +126,7 @@ async function doAction(page, kind, css, val) {
     if (kind === "click") await page.click(css, { ...t, noWaitAfter: true });
     else if (kind === "select") await page.selectOption(css, val, t);
     else if (kind === "type" && css === ".CodeMirror") { await page.click(css, t); await page.keyboard.press("Control+A"); await page.keyboard.type(val); }
-    else if (kind === "type") await page.fill(css, val, t);
+    else if (kind === "type") { if (HUMAN_TYPING) await page.click(css, t); await page.fill(css, val, t); }
     else if (kind === "scroll") await page.mouse.wheel(0, val);
     else if (kind === "key" && val === "Reload") await page.reload({ timeout: 5000 });
     else if (kind === "key" && val === "Back") await page.goBack({ timeout: 1500 }).catch(() => {});
@@ -225,7 +228,7 @@ async function episode(browser, idx, fault) {
   }
   if (stuckStart >= 0) labels.push({ type: fault, start: stuckStart, end: STEPS });
   fs.writeFileSync(path.join(dir, "meta.json"), JSON.stringify({ seed, trap: fault || "none", style: STYLE, site: "datasette",
-    width: 512, height: 512, labels, actions, nav_frames: navFrames, log }, null, 1));
+    width: 512, height: 512, human_typing: HUMAN_TYPING, labels, actions, nav_frames: navFrames, log }, null, 1));
   await ctx.close();
   return labels;
 }

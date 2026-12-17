@@ -40,6 +40,8 @@ Rules 2 and 4 learn from the normal sessions what each button usually does.
 * **New website, new agent style, never seen before (run 40):** 87% caught, 0.42 false alarms.
 * **Pages that change in place** (tables with pages, carts, lists you reorder; run 45): 97% caught (98% of hard cases) at
   0.42 false alarms per 100 steps on a new recording; before the run-45 change it was 4.56.
+* **A real open-source web app** (Datasette, faults injected; runs 47-50): 99% caught at 0.08 false alarms with a
+  predictable test agent; 92–94% at 0.22–0.56 with a less predictable one.
 * **Speed:** about 5 seconds for 20 normal sessions plus 1,600 steps on one CPU core (run 45; 1 second before the
   sharper rule 1).
 
@@ -52,4 +54,6 @@ Rules 2 and 4 learn from the normal sessions what each button usually does.
 
 * **Busy pages** (random pictures, ads, lists that change on every visit): about 60–80% of hard cases. It misses most
   "sent back to the previous page" cases there (runs 34–38). A pretrained image model is the planned fix.
-* **Only tested on our practice websites** with scripted agents, not yet on real websites or real AI agents.
+* **Dead buttons that the agent works around** (e.g. by typing the web address): 70–80% on the real app. Screens show real
+  movement there; only the agent's goal would reveal it isn't getting anywhere (runs 48-50).
+* **Only tested with scripted agents**, on our practice websites and one real app; not yet with real AI agents.
