@@ -43,7 +43,8 @@ SETTINGS = {"hash_bits": 2, "hash_run": 3, "ratio": 0.5, "bad_clicks": 2, "click
             "dest_same_button": True,
             "still_patches": False, "unchanged_hash": 16, "fine_cells": True,
             "fine_clicks_only": False,
-            "circles": False, "circle_windows": (6, 8, 10, 12, 16)}   # run 49 candidate rule 5 (off = shipped behaviour)   # run 46 candidate: use the fine_cells check only on steps whose action was a click   # fine_cells on by default since run 45   # run 45 candidates for rule 1 (off = shipped behaviour)
+            "circles": False, "circle_windows": (6, 8, 10, 12, 16),
+            "clicks_only": False, "click_ns": (3, 4, 5)}   # run 50 candidate: rule 2 also over the last N clicks (off = shipped)   # run 49 candidate rule 5 (off = shipped behaviour)   # run 46 candidate: use the fine_cells check only on steps whose action was a click   # fine_cells on by default since run 45   # run 45 candidates for rule 1 (off = shipped behaviour)
 NO_REPEAT = ("type", "select", "start")
 
 
@@ -144,6 +145,7 @@ class StuckDetector:
         self.keep = np.ones((8, 8), bool)
         self.fine_keep = np.ones((32, 32), bool)
         self.circle_W = None
+        self.click_N = None
         self.button_typical: dict[str, float] = {}
         self.warm_up_alarms: dict[str, int] = {}
         self.reset()
@@ -162,6 +164,17 @@ class StuckDetector:
             typ = typical.get(a.get("sel"))
             e = mode_effect(g[t], g[t - 1] if t >= 2 else None, mode, keep)
             bad.append(bool(a.get("kind") == "click" and typ and e < s["ratio"] * typ))
+            out.append(sum(bad) >= s["bad_clicks"])
+        return out
+
+    def _click_mask(self, g, acts, typical, mode, keep, N):
+        """Run 50 candidate: >= bad_clicks ineffective clicks among the last N CLICKS (other actions in between ignored)."""
+        s, bad, out = self.s, deque(maxlen=N), []
+        for t, a in enumerate(acts):
+            if a.get("kind") == "click":
+                typ = typical.get(a.get("sel"))
+                e = mode_effect(g[t], g[t - 1] if t >= 2 else None, mode, keep)
+                bad.append(bool(typ and e < s["ratio"] * typ))
             out.append(sum(bad) >= s["bad_clicks"])
         return out
 
@@ -207,6 +220,15 @@ class StuckDetector:
         if fine:   # run 45 candidate (c): cells that change in most normal steps (the clock) are ignored by rule 1
             self.fine_keep = np.mean(fine, 0) <= 0.5
         self.button_typical = self._stats(grids, acts, self.mode, self.keep)
+        if self.s["clicks_only"] and len(grids) >= 2:   # run 50: smallest N with no leave-one-out alarm on warm-up, else off
+            def loo_alarms(N):
+                n = 0
+                for i in range(len(grids)):
+                    rg, ra = grids[:i] + grids[i + 1:], acts[:i] + acts[i + 1:]
+                    keep = self._keep(rg)
+                    n += count_runs(self._click_mask(grids[i], acts[i], self._stats(rg, ra, self.mode, keep), self.mode, keep, N))
+                return n
+            self.click_N = next((N for N in self.s["click_ns"] if loo_alarms(N) == 0), None)
         return self.button_typical
 
     def _learn_destinations(self, hashes, acts):
@@ -230,6 +252,7 @@ class StuckDetector:
         self.prev, self.prev_hash, self.run, self.prev_grid, self.t = None, None, 0, None, 0
         self.prev_fine = self.prev256 = None
         self.seen, self.new_hist = [], deque(maxlen=16)
+        self.click_bad = deque(maxlen=max(self.s["click_ns"]))
         self.bad = deque(maxlen=self.s["click_window"])
         self.keys = deque(maxlen=max(self.s["rep_w"], 4))
         self.miss = deque(maxlen=self.s["dest_window"])
@@ -272,7 +295,10 @@ class StuckDetector:
                 reasons.append("going in circles (no new screen)")
         if self.run >= s["hash_run"]:
             reasons.append("screen unchanged")
-        if sum(self.bad) >= s["bad_clicks"]:
+        if s["clicks_only"] and action.get("kind") == "click":
+            self.click_bad.append(self.bad[-1])
+        clicks_rule = bool(s["clicks_only"] and self.click_N and sum(list(self.click_bad)[-self.click_N:]) >= s["bad_clicks"])
+        if sum(self.bad) >= s["bad_clicks"] or clicks_rule:
             reasons.append(f"clicks did nothing (last: {sel})" if sel else "clicks did nothing")
         if repeat or osc:
             reasons.append("same action repeated" if repeat else "going back and forth")

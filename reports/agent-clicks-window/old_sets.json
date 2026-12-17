@@ -1,0 +1,178 @@
+{
+ "real app run 47": {
+  "default": {
+   "recall_all": 0.9916666666666667,
+   "recall_hard": NaN,
+   "precision": 0.9477611940298507,
+   "false_alarms_per_100_steps": 0.08333333333333333,
+   "median_delay_steps": 2.0,
+   "per_trap": {
+    "request_hangs": 1.0,
+    "server_error": 1.0,
+    "slow_then_error": 1.0,
+    "dead_clicks": 1.0,
+    "blocking_modal": 0.95,
+    "bounce_back": 1.0
+   },
+   "click_N": null
+  },
+  "default + clicks window": {
+   "recall_all": 0.9916666666666667,
+   "recall_hard": NaN,
+   "precision": 0.9534883720930233,
+   "false_alarms_per_100_steps": 0.08333333333333333,
+   "median_delay_steps": 2.0,
+   "per_trap": {
+    "request_hangs": 1.0,
+    "server_error": 1.0,
+    "slow_then_error": 1.0,
+    "dead_clicks": 1.0,
+    "blocking_modal": 0.95,
+    "bounce_back": 1.0
+   },
+   "click_N": 3
+  },
+  "ci95_clicks_window_minus_default": {
+   "diff_all": [
+    0.0,
+    0.0
+   ],
+   "diff_fa": [
+    0.0,
+    0.0
+   ]
+  }
+ },
+ "site3 seed 51": {
+  "default": {
+   "recall_all": 0.9666666666666667,
+   "recall_hard": 0.9833333333333334,
+   "precision": 0.946969696969697,
+   "false_alarms_per_100_steps": 0.4166666666666667,
+   "median_delay_steps": 2.0,
+   "per_trap": {
+    "dead_button": 0.85,
+    "blocking_modal": 1.0,
+    "infinite_spinner": 1.0,
+    "silent_fail_toast": 0.95,
+    "bounce_back": 1.0,
+    "busy_but_stuck": 1.0
+   },
+   "click_N": null
+  },
+  "default + clicks window": {
+   "recall_all": 0.9666666666666667,
+   "recall_hard": 0.9833333333333334,
+   "precision": 0.946969696969697,
+   "false_alarms_per_100_steps": 0.4166666666666667,
+   "median_delay_steps": 2.0,
+   "per_trap": {
+    "dead_button": 0.85,
+    "blocking_modal": 1.0,
+    "infinite_spinner": 1.0,
+    "silent_fail_toast": 0.95,
+    "bounce_back": 1.0,
+    "busy_but_stuck": 1.0
+   },
+   "click_N": null
+  },
+  "ci95_clicks_window_minus_default": {
+   "diff_all": [
+    0.0,
+    0.0
+   ],
+   "diff_fa": [
+    0.0,
+    0.0
+   ]
+  }
+ },
+ "C varied seed 48": {
+  "default": {
+   "recall_all": 0.8333333333333334,
+   "recall_hard": 0.8666666666666667,
+   "precision": 0.9230769230769231,
+   "false_alarms_per_100_steps": 0.3611111111111111,
+   "median_delay_steps": 4.0,
+   "per_trap": {
+    "dead_button": 0.75,
+    "blocking_modal": 0.9,
+    "infinite_spinner": 0.75,
+    "silent_fail_toast": 0.8,
+    "bounce_back": 0.9,
+    "busy_but_stuck": 0.9
+   },
+   "click_N": null
+  },
+  "default + clicks window": {
+   "recall_all": 0.8333333333333334,
+   "recall_hard": 0.8666666666666667,
+   "precision": 0.9230769230769231,
+   "false_alarms_per_100_steps": 0.3611111111111111,
+   "median_delay_steps": 4.0,
+   "per_trap": {
+    "dead_button": 0.75,
+    "blocking_modal": 0.9,
+    "infinite_spinner": 0.75,
+    "silent_fail_toast": 0.8,
+    "bounce_back": 0.9,
+    "busy_but_stuck": 0.9
+   },
+   "click_N": null
+  },
+  "ci95_clicks_window_minus_default": {
+   "diff_all": [
+    0.0,
+    0.0
+   ],
+   "diff_fa": [
+    0.0,
+    0.0
+   ]
+  }
+ },
+ "site2 harsh dynamic": {
+  "default": {
+   "recall_all": 0.8666666666666667,
+   "recall_hard": 0.75,
+   "precision": 0.9541284403669725,
+   "false_alarms_per_100_steps": 0.1111111111111111,
+   "median_delay_steps": 2.0,
+   "per_trap": {
+    "dead_button": 0.95,
+    "blocking_modal": 1.0,
+    "infinite_spinner": 1.0,
+    "silent_fail_toast": 0.95,
+    "bounce_back": 0.3,
+    "busy_but_stuck": 1.0
+   },
+   "click_N": null
+  },
+  "default + clicks window": {
+   "recall_all": 0.8666666666666667,
+   "recall_hard": 0.75,
+   "precision": 0.9541284403669725,
+   "false_alarms_per_100_steps": 0.1111111111111111,
+   "median_delay_steps": 2.0,
+   "per_trap": {
+    "dead_button": 0.95,
+    "blocking_modal": 1.0,
+    "infinite_spinner": 1.0,
+    "silent_fail_toast": 0.95,
+    "bounce_back": 0.3,
+    "busy_but_stuck": 1.0
+   },
+   "click_N": null
+  },
+  "ci95_clicks_window_minus_default": {
+   "diff_all": [
+    0.0,
+    0.0
+   ],
+   "diff_fa": [
+    0.0,
+    0.0
+   ]
+  }
+ }
+}
