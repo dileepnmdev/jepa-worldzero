@@ -44,6 +44,11 @@ const INTENT = args.intent === "1";
 // --intent-noise paraphrase (run 56 stress test, table fixed before recording): as high, and in addition with p = 0.3 a
 // reworded plan step, and a stuck agent's restated goal, use a paraphrase with different words (PARA below).
 const PARA_ON = args["intent-noise"] === "paraphrase";
+// --goal-done 1 (run 59 label fix): a stuck agent whose address-bar visit to its goal URL really shows the goal page (same
+// URL after loading, no error page, no popup) has worked around the fault: the stuck label ends at that step, the fault is
+// switched off and the agent starts a new task from the start page next step. Default off, so old recordings reproduce.
+const GOAL_DONE = args["goal-done"] === "1";
+const sameUrl = (a, b) => { try { return new URL(a).href === new URL(b, a).href; } catch { return false; } };
 const NOISE_HIGH = args["intent-noise"] === "high" || PARA_ON;
 const P_PARA = 0.3;
 const PARA = [
@@ -199,7 +204,10 @@ async function episode(browser, idx, fault) {
   while (frame < STEPS) {
     if (frame === trapAt) { st.active = true; await injectFault(page, fault); }
     let kind, sel = null, css = null, val = null, expectNav = false;
-    if (stuckStart >= 0 && stuckSteps >= giveUp) {                       // give up: start over from home, fault off
+    if (ep.restart) {                                                     // --goal-done: goal reached by address bar
+      ep.restart = false; st.active = false; done = true; steps = [];
+      kind = "navigate"; val = "/"; sel = null; ep.cur = "start a new task from the start page"; ep.held = undefined;
+    } else if (stuckStart >= 0 && stuckSteps >= giveUp) {                 // give up: start over from home, fault off
       labels.push({ type: fault, start: stuckStart, end: frame + 1 });
       st.active = false; done = true; stuckStart = -1; steps = [];
       kind = "navigate"; val = "/"; sel = null; ep.cur = "start over from the start page"; ep.held = undefined;
@@ -265,6 +273,11 @@ async function episode(browser, idx, fault) {
     if (urlAfter !== urlBefore) navFrames.push(frame);
     const sameOk = kind === "navigate" || (kind === "key" && val === "Reload");   // address bar / reload may keep the URL
     const progressed = ok && (!expectNav || ((sameOk || urlAfter !== urlBefore) && !(await isError(page))));
+    if (GOAL_DONE && stuckStart >= 0 && kind === "navigate" && val === ep.goalUrl && ok && sameUrl(urlAfter, val) &&
+        !(await isError(page)) && !(await within(page.isVisible("#__modal"), false))) {
+      labels.push({ type: fault, start: stuckStart, end: frame + 1, ended: "goal_by_address_bar" });
+      stuckStart = -1; ep.restart = true;
+    }
     if (fault && st.active && !done && stuckStart < 0 && !progressed) { stuckStart = frame; stuckSteps = 0; }
     if (stuckStart < 0 && !progressed) steps = [];                       // clean hiccup: start a new task
     actions.push(A[kind === "select" ? "type" : kind]);
@@ -274,7 +287,7 @@ async function episode(browser, idx, fault) {
   }
   if (stuckStart >= 0) labels.push({ type: fault, start: stuckStart, end: STEPS });
   fs.writeFileSync(path.join(dir, "meta.json"), JSON.stringify({ seed, trap: fault || "none", style: STYLE, intent_noise: PARA_ON ? "paraphrase" : NOISE_HIGH ? "high" : (INTENT ? "normal" : null), site: "datasette",
-    width: 512, height: 512, human_typing: HUMAN_TYPING, labels, actions, nav_frames: navFrames, log }, null, 1));
+    width: 512, height: 512, human_typing: HUMAN_TYPING, goal_done: GOAL_DONE, labels, actions, nav_frames: navFrames, log }, null, 1));
   await ctx.close();
   return labels;
 }
