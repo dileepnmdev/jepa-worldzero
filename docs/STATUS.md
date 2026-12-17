@@ -1,19 +1,18 @@
 # Status (plain English)
 
-*Updated by every research run. Last update: 2026-12-17 ~21:40 UTC (continuous run 58).*
+*Updated by every research run. Last update: 2026-12-17 ~23:50 UTC (continuous run 59).*
 
 **Summary of everything so far:** `docs/AGENT_STUCK_RESULTS.md`. **How to use the detector:** `docs/STUCK_DETECTOR.md`.
 
-**This run:** looked into why the detector misses "dead button" problems on the real app. The main cause is our test
-data, not the detector:
-- When buttons stop working, our test agent often types the page's address directly. That works, so the agent is no longer
-  really stuck, but our recording still marks it as stuck until it gives up (30 of 40 such sessions).
-- So the dead-button percentages on the real app (runs 47-57) are unreliable, in both directions. The other kinds of
-  problems should not be affected.
-- Also checked: the looser note-matching from run 55 caused no false alarms on 180 normal sessions.
+**This run:** fixed last run's problem in our test recordings. A "dead button" session now stops counting as stuck once
+the test agent gets to its goal another way, by typing the page address. Re-recorded fresh test data with the fix.
+- Only the dead-button sessions changed, as expected (their stuck stretch is now about 6 steps, not 11).
+- **With honest labels:** the detector catches 60% of dead-button problems and 90% of all problems, with very few false
+  alarms (0.14 per 100 steps).
+- **Correction:** reading the agent's notes did not help here at all. The gains reported in runs 53-57 were mostly caused
+  by the faulty labels. The note-reading stays switched on because it never caused false alarms, but its benefit is now unproven.
 
-**Next run:** fix the recording so a session stops counting as stuck once the agent gets to its goal another way, then
-re-measure dead buttons.
+**Next run:** re-check the original note-reading result (cleaner notes) on honest labels, then move on.
 
 **Needs you (one of these, it unblocks the learned model for busy websites):**
 1. **Allow downloads from huggingface.co for this cloud environment.** It's a single approval:

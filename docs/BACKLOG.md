@@ -22,17 +22,23 @@ Ordered: top item = next. Each run takes the top open item, then updates this li
 4. [~] **Repeat key results with a second recording seed.** Done for the per-button result (site B, seed 4, 2026-12-08). *Why: check
    that any future win holds on fresh data before trusting it.*
 
-5. [ ] **Fix the dead-button labels on the real app (next).** Run 58 found that the persistent test agent types the goal's
-   address into the address bar while "stuck" (30 of 40 dead-button sessions on seeds 53 and 55); that works, because the
-   fault only breaks clicks, yet the session stays labelled stuck until the agent gives up. Fix in `record_real.js`
-   (option `--goal-done 1`, default off so old recordings reproduce): when a stuck agent's address-bar visit to its goal URL
-   loads, end the stuck label at that step and let the agent finish the task as in normal flow. Only dead_clicks should
-   change (other faults also break address-bar loads; check this by counting label lengths per fault vs run 53's command).
-   Re-record noisy intents (seed 56, `--intent-noise high --goal-done 1`), score with `intent_score.py`, and report dead-click
-   recall for no intents / exact / word overlap. Measurement only; then re-state in the docs which dead-button numbers
-   from runs 47-57 stand. Free ~100 MB first (e.g. `runs/agent_*_realpp55` after this run's reports are committed).
+5. [ ] **Re-check run 53's intent result on corrected labels (next).** Run 59: with `--goal-done 1` labels and noisy
+   intents (seed 56), reading the agent's notes adds nothing on dead buttons (60% -> 60%, all three matchers). Run 53's
+   +25 points was measured with normal-noise intents on the old labels. Measurement only: record seed 57 with
+   `--style persistent --human-typing 1 --intent 1 --goal-done 1` (normal noise), score with `intent_score.py`, and also
+   `dead_miss.py`. Written now: if word overlap is within +5 points of default on dead clicks there too, state in the docs
+   that the intent rule has no shown benefit on the real app (keep it, as it costs no false alarms), and move on to a
+   non-intent item. Free ~100 MB first (e.g. `runs/agent_*_realpn53`; its reports are committed).
 
 ## Done
+
+* [x] Fix the dead-button labels on the real app (2026-12-17, run 59): `record_real.js --goal-done 1` ends the stuck label
+  when a stuck agent's address-bar visit to its goal URL loads the real goal page (same URL, no error page, no popup); the
+  fault is then switched off and a new task starts. Seed 56 (`runs/*_realpg56`, noisy intents): only dead_clicks labels
+  changed (mean length 10.6 -> 6.5 steps vs seed 53; 16 of 20 ended by the goal visit; other faults 0). Dead clicks: no
+  intents 60%, exact 60%, first 3 words 65%, word overlap 60%; all faults 90%; false alarms 0.14. Missed sessions now have
+  5.5-step stuck windows with 0.6 low-effect clicks on average: little evidence before the agent works around the fault.
+  `reports/agent-intent-goaldone`, `reports/agent-dead-miss-goaldone`.
 
 * [x] Why dead buttons get missed on the real app (2026-12-17, run 58, diagnosis): `agentsim/dead_miss.py`
   (`reports/agent-dead-miss`). Main cause is in the test data, not the detector: during the labelled stuck window the

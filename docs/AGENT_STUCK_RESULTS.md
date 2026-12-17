@@ -161,6 +161,8 @@ practice sites it recognises a button by its id, which real websites would make 
   between seeds (20 dead-button sessions each). Matching by letter groups added nothing (run 57, rejected).
   **Caveat (run 58):** on the real app, the persistent test agent reaches the goal by typing its address in 30 of 40
   dead-button sessions while still labelled stuck, so all real-app dead-button percentages (runs 47-57) are suspect.
+  Run 59, corrected labels (seed 56, noisy notes): dead buttons 60% with or without notes; the notes' gain was mostly
+  an artefact of the over-long labels. Normal-noise notes are re-checked next.
 
 ### Current best detector (`agentsim/stuck_detector.py`, `StuckDetector()`)
 

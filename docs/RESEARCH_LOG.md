@@ -452,3 +452,28 @@ Earlier entries (setup to run 39): `docs/RESEARCH_LOG_ARCHIVE_1.md`.
   word overlap should be re-checked on corrected labels.
 * Reviewer: re-ran `dead_miss.py` into the scratchpad, identical bytes; tallies recomputed from `dead_miss.json`.
   pytest 26 passed.
+
+## 2026-12-17 22:50 UTC: backlog item "fix the dead-button labels on the real app" [continuous run 59]
+
+* `record_real.js --goal-done 1` (default off; old recordings reproduce): if a stuck agent's address-bar navigation to
+  `ep.goalUrl` succeeds and the page shows that URL with no error page and no popup (`#__modal`), the label ends at that
+  step (`"ended": "goal_by_address_bar"` in meta.json), the fault is switched off and the next step starts a new task
+  from `/`. `meta.json` records `goal_done`.
+* Smoke test (18 trap sessions, seed 98, deleted): only dead_clicks labels ended early (2 of 3); a hand check of one session
+  showed the label ending at the goal visit and a new task after it.
+* Housekeeping: deleted `runs/agent_*_realpp55` (run 57/58 reports committed). `runs/` 2.8 GB before recording.
+* `node agentsim/realapp/record_real.js --db runs/realapp/data.db --out runs/agent_raw_realpg56 --clean 120 --trap 120 --seed 56 --workers 8 --style persistent --human-typing 1 --intent 1 --intent-noise high --goal-done 1`,
+  0 unlabelled trap sessions, `to_npz.py`, PNGs deleted.
+* Label check (inline script over meta.json, in this run's transcript): mean label length per fault, seed 53 (old labels)
+  vs seed 56: dead_clicks 10.6 -> 6.5 (16 of 20 ended by the goal visit); others 10.6-11.9 both, 0 ended. So the fix touches
+  only dead_clicks, as the code reading in run 58 said (now measured).
+* `PYTHONPATH=.:agentsim python agentsim/intent_score.py reports/agent-intent-goaldone "real app persistent + noisy intents, goal-done labels, seed 56=runs/agent_npz_realpg56:runs/agent_raw_realpg56"`:
+  dead clicks: no intents 60%, exact 60%, first 3 words 65%, word overlap 60%, + letter groups 60%. All faults 90% (91%
+  first 3 words); false alarms 0.14 for all. blocking_modal 80%. K = 6 exact, 8 word overlap. Sanity True.
+* `dead_miss.py reports/agent-dead-miss-goaldone "...seed 56..."`: 8 missed sessions, stuck windows 5.5 steps, 2.0 clicks,
+  0.6 low-effect clicks, longest unchanged run 1.1, held goal 4.5 (K = 8). Rule I1 alarm events on 90 normal sessions: 0.
+* Reading: on corrected labels the intent rule gives no gain on dead buttons with noisy notes; runs 54-57's dead-click
+  gains came mostly from the over-long labels. Run 55's adoption of word overlap rested on those labels; it is kept for
+  now since it costs no false alarms anywhere, but its benefit is UNVERIFIED. The dead-button misses that remain are
+  short (about 5 steps) with little evidence on screen.
+* Reviewer: re-ran `intent_score.py` on seed 56 into the scratchpad, identical bytes. pytest 26 passed.
