@@ -22,15 +22,24 @@ Ordered: top item = next. Each run takes the top open item, then updates this li
 4. [~] **Repeat key results with a second recording seed.** Done for the per-button result (site B, seed 4, 2026-12-08). *Why: check
    that any future win holds on fresh data before trusting it.*
 
-5. [ ] **Why dead buttons get missed on the real app (next).** Without intents the detector catches only 50-75% of
-   dead-button sessions on the real app (seeds 53-55); with notes 60-95%, varying a lot by seed. Diagnosis only, no new rule:
-   on `runs/*_realpp55` and `runs/*_realpn53`, for every missed dead_clicks session list which rules came close (screen
-   change per step, button effect counts, repeat count, intent run length) and what the persistent agent did while stuck
-   (how many steps were waits/scrolls/other routes). Write `agentsim/dead_miss.py` and a short table in the log; pick ONE
-   candidate fix to pre-register for a later run. Also note: word overlap treats "open the products page" and "open the
-   orders page" as the same goal (2 of 4 words); check whether that ever causes an alarm in normal sessions.
+5. [ ] **Fix the dead-button labels on the real app (next).** Run 58 found that the persistent test agent types the goal's
+   address into the address bar while "stuck" (30 of 40 dead-button sessions on seeds 53 and 55); that works, because the
+   fault only breaks clicks, yet the session stays labelled stuck until the agent gives up. Fix in `record_real.js`
+   (option `--goal-done 1`, default off so old recordings reproduce): when a stuck agent's address-bar visit to its goal URL
+   loads, end the stuck label at that step and let the agent finish the task as in normal flow. Only dead_clicks should
+   change (other faults also break address-bar loads; check this by counting label lengths per fault vs run 53's command).
+   Re-record noisy intents (seed 56, `--intent-noise high --goal-done 1`), score with `intent_score.py`, and report dead-click
+   recall for no intents / exact / word overlap. Measurement only; then re-state in the docs which dead-button numbers
+   from runs 47-57 stand. Free ~100 MB first (e.g. `runs/agent_*_realpp55` after this run's reports are committed).
 
 ## Done
+
+* [x] Why dead buttons get missed on the real app (2026-12-17, run 58, diagnosis): `agentsim/dead_miss.py`
+  (`reports/agent-dead-miss`). Main cause is in the test data, not the detector: during the labelled stuck window the
+  persistent agent reaches the goal URL through the address bar in 30 of 40 dead-click sessions (seeds 53 and 55); on seed 55,
+  5 of 8 missed sessions did so within 3 steps of the fault. 7 "caught" sessions were flagged only after that point. Missed
+  sessions otherwise show 1 low-effect click (rule 2 needs 2) and a held goal of 3-5 steps (K = 6). Word overlap's merge of
+  "open the products page" / "open the orders page" causes 0 rule-I1 alarms on 90 normal sessions per seed.
 
 * [x] Catch paraphrases that share few words (2026-12-17, run 57): candidate "word overlap OR character 3-gram Jaccard >= 0.4"
   (`intent_match="jaccard_tri"`), pre-registered. **Rejected:** fresh seed 55 (`runs/*_realpp55`): dead clicks 60% = word

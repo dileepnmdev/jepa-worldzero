@@ -428,3 +428,27 @@ Earlier entries (setup to run 39): `docs/RESEARCH_LOG_ARCHIVE_1.md`.
   sessions per seed the gain is noisy; the "paraphrase" setting is where intents help least.
 * Housekeeping: deleted `runs/agent_*_realpp54` (reports committed). `runs/` 2.9 GB.
 * Reviewer: re-ran seed 55 scoring into the scratchpad, identical bytes. pytest 26 passed.
+
+## 2026-12-17 20:50 UTC: backlog item "why dead buttons get missed on the real app" [continuous run 58]
+
+* New `agentsim/dead_miss.py`: shipped detector (default settings; warm-up = first 30 normal sessions), per dead_clicks
+  session, what happened inside the labelled stuck window and how close each rule came; plus rule-I1 alarm events on
+  normal sessions with word overlap vs exact matching.
+* `PYTHONPATH=.:agentsim python agentsim/dead_miss.py reports/agent-dead-miss "noisy intents, seed 53=runs/agent_npz_realpn53:runs/agent_raw_realpn53" "paraphrased intents, seed 55=runs/agent_npz_realpp55:runs/agent_raw_realpp55"`:
+  * Seed 53: 1 missed / 19 caught. Seed 55: 8 missed / 12 caught (same as run 57's 60%).
+  * Missed sessions (seed 55, means): 10 steps, 3.2 clicks of which only 1.0 measured as "did nothing" (rule 2 needs 2),
+    3.8 address-bar visits, longest unchanged screen run 1.6 (rule 1 needs 3), longest held goal 3.8 (K = 6).
+  * **Label problem.** In `record_real.js` the persistent stuck agent's options include typing the goal URL into the
+    address bar. Under dead_clicks (which only blocks clicks on in-page links and buttons) that page loads, so the task is
+    in effect done, but the label runs on until the agent gives up. Goal-like address-bar visits (any URL other than `/`
+    and the three plain table pages; a lower bound) inside the stuck window: 30 of 40 sessions. Seed 55 missed: 6 of 8
+    (5 within 3 steps of the fault starting). Caught: 23 reach the goal URL; 16 of these were caught before that step, 7 only after.
+  * Rule I1 alarm events on 90 normal test sessions: 0 with word overlap, 0 with exact (both seeds), so the
+    "products page" == "orders page" merge (2 of 4 words) costs nothing here.
+* Reading: real-app dead-button recall (runs 47-57, all style "persistent") measures partly how quickly the test agent
+  stumbles on the address-bar workaround, not only the detector. The other five faults also block address-bar loads
+  (route faults, or the popup re-appears on load), so they should not be affected. UNVERIFIED: this was read from the
+  code, not measured. The pre-registered decisions of runs 55 and 57 were made on these labels; run 55's adoption of
+  word overlap should be re-checked on corrected labels.
+* Reviewer: re-ran `dead_miss.py` into the scratchpad, identical bytes; tallies recomputed from `dead_miss.json`.
+  pytest 26 passed.

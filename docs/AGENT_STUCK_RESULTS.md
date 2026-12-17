@@ -159,6 +159,8 @@ practice sites it recognises a button by its id, which real websites would make 
   0.31 false alarms. Run 56, notes paraphrased with different words: dead buttons 50% -> 75%, all 90% -> 96%, false
   alarms 0.31 -> 0.33; on a second paraphrase seed (run 57) only 55% -> 60%, same false alarms. The gain varies a lot
   between seeds (20 dead-button sessions each). Matching by letter groups added nothing (run 57, rejected).
+  **Caveat (run 58):** on the real app, the persistent test agent reaches the goal by typing its address in 30 of 40
+  dead-button sessions while still labelled stuck, so all real-app dead-button percentages (runs 47-57) are suspect.
 
 ### Current best detector (`agentsim/stuck_detector.py`, `StuckDetector()`)
 

@@ -1,17 +1,19 @@
 # Status (plain English)
 
-*Updated by every research run. Last update: 2026-12-17 ~19:50 UTC (continuous run 57).*
+*Updated by every research run. Last update: 2026-12-17 ~21:40 UTC (continuous run 58).*
 
 **Summary of everything so far:** `docs/AGENT_STUCK_RESULTS.md`. **How to use the detector:** `docs/STUCK_DETECTOR.md`.
 
-**This run:** tried comparing the agent's notes by letter groups as well as words, to catch paraphrases. It was tested
-fairly (rule written down first, fresh recording) and **rejected**: it caught nothing extra.
-- **Also learned:** on the new recording, reading the notes helped only a little (dead buttons 55% to 60%; last run 50%
-  to 75%). When an agent rewords its goal freely, the notes help less, and the gain swings a lot between test sets.
-- Nothing changed in the detector this run. No extra false alarms anywhere.
+**This run:** looked into why the detector misses "dead button" problems on the real app. The main cause is our test
+data, not the detector:
+- When buttons stop working, our test agent often types the page's address directly. That works, so the agent is no longer
+  really stuck, but our recording still marks it as stuck until it gives up (30 of 40 such sessions).
+- So the dead-button percentages on the real app (runs 47-57) are unreliable, in both directions. The other kinds of
+  problems should not be affected.
+- Also checked: the looser note-matching from run 55 caused no false alarms on 180 normal sessions.
 
-**Next run:** stop tuning the notes and look directly at why dead buttons get missed on the real app (diagnosis first,
-then one fix decided in advance).
+**Next run:** fix the recording so a session stops counting as stuck once the agent gets to its goal another way, then
+re-measure dead buttons.
 
 **Needs you (one of these, it unblocks the learned model for busy websites):**
 1. **Allow downloads from huggingface.co for this cloud environment.** It's a single approval:
