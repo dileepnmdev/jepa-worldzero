@@ -1,0 +1,107 @@
+{
+ "name": "real app persistent + noisy intents, seed 53",
+ "default": {
+  "recall_all": 0.925,
+  "precision": 0.9473684210526315,
+  "false_alarms_per_100_steps": 0.3055555555555556,
+  "median_delay_steps": 3.0,
+  "per_trap": {
+   "blocking_modal": 0.85,
+   "bounce_back": 0.95,
+   "dead_clicks": 0.75,
+   "request_hangs": 1.0,
+   "server_error": 1.0,
+   "slow_then_error": 1.0
+  },
+  "intent_K": null
+ },
+ "default + I1": {
+  "recall_all": 0.925,
+  "precision": 0.9473684210526315,
+  "false_alarms_per_100_steps": 0.3055555555555556,
+  "median_delay_steps": 3.0,
+  "per_trap": {
+   "blocking_modal": 0.85,
+   "bounce_back": 0.95,
+   "dead_clicks": 0.75,
+   "request_hangs": 1.0,
+   "server_error": 1.0,
+   "slow_then_error": 1.0
+  },
+  "intent_K": 6
+ },
+ "default + I1, intents removed": {
+  "recall_all": 0.925,
+  "precision": 0.9473684210526315,
+  "false_alarms_per_100_steps": 0.3055555555555556,
+  "median_delay_steps": 3.0,
+  "per_trap": {
+   "blocking_modal": 0.85,
+   "bounce_back": 0.95,
+   "dead_clicks": 0.75,
+   "request_hangs": 1.0,
+   "server_error": 1.0,
+   "slow_then_error": 1.0
+  },
+  "intent_K": null
+ },
+ "default + I1, first 3 words": {
+  "recall_all": 0.925,
+  "precision": 0.9473684210526315,
+  "false_alarms_per_100_steps": 0.3055555555555556,
+  "median_delay_steps": 2.0,
+  "per_trap": {
+   "blocking_modal": 0.85,
+   "bounce_back": 0.95,
+   "dead_clicks": 0.75,
+   "request_hangs": 1.0,
+   "server_error": 1.0,
+   "slow_then_error": 1.0
+  },
+  "intent_K": 6
+ },
+ "default + I1, word overlap": {
+  "recall_all": 0.975,
+  "precision": 0.95,
+  "false_alarms_per_100_steps": 0.3055555555555556,
+  "median_delay_steps": 3.0,
+  "per_trap": {
+   "blocking_modal": 0.9,
+   "bounce_back": 1.0,
+   "dead_clicks": 0.95,
+   "request_hangs": 1.0,
+   "server_error": 1.0,
+   "slow_then_error": 1.0
+  },
+  "intent_K": 6
+ },
+ "default + I1, word overlap or letter groups": {
+  "recall_all": 0.975,
+  "precision": 0.95,
+  "false_alarms_per_100_steps": 0.3055555555555556,
+  "median_delay_steps": 3.0,
+  "per_trap": {
+   "blocking_modal": 0.9,
+   "bounce_back": 1.0,
+   "dead_clicks": 0.95,
+   "request_hangs": 1.0,
+   "server_error": 1.0,
+   "slow_then_error": 1.0
+  },
+  "intent_K": 6
+ },
+ "ci95_I1_minus_default": {
+  "diff_all": [
+   0.0,
+   0.0
+  ],
+  "diff_fa": [
+   0.0,
+   0.0
+  ]
+ },
+ "dead_clicks_points": 0.0,
+ "dead_clicks_sessions_gained": 0,
+ "dead_clicks_sessions_lost": 0,
+ "sanity_removed_equals_default": true
+}

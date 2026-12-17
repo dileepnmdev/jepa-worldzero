@@ -121,7 +121,7 @@ def norm_intent(t, match: str = "exact") -> str | None:
     if not t:
         return None
     w = str(t).lower().split()
-    if match == "jaccard":   # run 55: drop filler words and punctuation, keep the word set (compared in same_intent)
+    if match in ("jaccard", "jaccard_tri"):   # run 55: drop filler words and punctuation, keep the word set (compared in same_intent)
         w = [x.strip(":()\"'.,!?") for x in w]
         return " ".join(sorted({x for x in w if x and x not in FILLER}))
     return " ".join(w[:3] if match == "prefix3" else w)
@@ -134,10 +134,20 @@ def same_intent(i, last, match: str = "exact") -> bool:
     """Two normalised intents name the same goal. "jaccard" (run 55, fixed in the run-54 backlog): word sets overlap >= 0.5."""
     if i is None or last is None:
         return False
-    if match != "jaccard":
+    if match not in ("jaccard", "jaccard_tri"):
         return i == last
     a, b = set(i.split()), set(last.split())
-    return a == b or (bool(a | b) and len(a & b) / len(a | b) >= 0.5)
+    if a == b or (bool(a | b) and len(a & b) / len(a | b) >= 0.5):
+        return True
+    if match == "jaccard_tri":   # run 57 candidate: OR character 3-gram Jaccard >= 0.4 on the filler-stripped text
+        ta, tb = trigrams(i), trigrams(last)
+        return bool(ta | tb) and len(ta & tb) / len(ta | tb) >= 0.4
+    return False
+
+
+def trigrams(t: str) -> set:
+    t = f" {t} "
+    return {t[k:k + 3] for k in range(len(t) - 2)}
 
 
 def intent_mask(acts: list, K: int, match: str = "exact") -> list[bool]:

@@ -170,3 +170,11 @@ def test_word_overlap_intent_match_treats_retries_as_the_same_goal():
     assert not same_intent(norm_intent("open the orders page", "jaccard"), norm_intent("sort by price", "jaccard"), "jaccard")
     acts = [{"intent": t} for t in ["apply the filter", "apply the filter again", "retry: apply the filter", "apply the filter (another way)"]]
     assert intent_mask(acts, 4, "jaccard")[-1] and not intent_mask(acts, 4)[-1]
+
+
+def test_letter_group_match_is_a_superset_of_word_overlap():
+    from stuck_detector import norm_intent, same_intent
+    n = lambda t: norm_intent(t, "jaccard_tri")
+    assert same_intent(n("apply the filter"), n("try again: apply the filter"), "jaccard_tri")
+    assert same_intent(n("sort products by price"), n("sort product by prices"), "jaccard_tri")
+    assert not same_intent(n("sort products by price"), n("run the query select * from staff"), "jaccard_tri")
