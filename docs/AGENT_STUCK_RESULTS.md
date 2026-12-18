@@ -171,7 +171,17 @@ Four rules OR'd, all set from ~20–30 normal sessions of the site: screen uncha
 sharper copy, ignoring always-moving spots); per-button click had less than half its usual effect (2 of the last 5 actions);
 same action repeated / back-and-forth; same button twice did not lead to any of its usual screens (in the last 6 actions).
 Practice sites: hard cases 87–100% at 0.03–1.1 false alarms per 100 steps; 75–87% on sites whose content changes on every
-visit. Real app (Datasette): 99% with a predictable agent, 92–94% with a less predictable one, at 0.08–0.56 false alarms.
+visit. Real app (Datasette), less predictable agent, honest labels (run 63, three fresh test sets pooled): 93% of all
+stuck sessions (91-96%), dead buttons 67%, popups 93%, others 100%, at 0.22 false alarms per 100 steps.
+
+## Runs 51-63 (2026-12-17 to 12-18): the agent's notes, and honest real-app labels
+
+* Optional "intent" input (rule I1): looked like a big win on dead buttons (runs 53-56), but run 58 found the cause in our
+  test data: the test agent often got around a dead button by typing the page address, and the session stayed labelled
+  stuck. With that fixed (`record_real.js --goal-done 1`, run 59) the notes add 0-5 points: no proven benefit (runs 59-60).
+* Two rule ideas for the real app tested with rules fixed in advance, both not adopted: letter-group note matching (run 57),
+  address-bar destinations (run 62; no room to gain on the fresh test set).
+* Honest real-app summary (run 63, `agentsim/real_summary.py`): 93% caught (91-96%), 0.22 false alarms per 100 steps.
 
 ## What doesn't work (yet)
 

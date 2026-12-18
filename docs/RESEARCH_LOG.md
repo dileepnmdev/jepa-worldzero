@@ -536,3 +536,19 @@ Earlier entries (setup to run 39): `docs/RESEARCH_LOG_ARCHIVE_1.md`.
   test had no room (default already caught every popup); the rule is harmless on every set but its benefit is UNVERIFIED.
   Not re-testing on another seed now (popup misses are 4 of 60 sessions across seeds 56-58).
 * Reviewer: re-ran seed 58 scoring into the scratchpad, identical bytes. pytest 26 passed.
+
+## 2026-12-18 06:50 UTC: backlog item "real-app summary on honest labels" [continuous run 63]
+
+* New `agentsim/real_summary.py` (per seed: warm-up = first 30 normal sessions; pooled per-fault recall with bootstrap
+  intervals over sessions; false alarms with an interval over normal sessions; dead-click miss details via `dead_miss.py`).
+* `PYTHONPATH=.:agentsim python agentsim/real_summary.py reports/agent-real-summary "seed 56 (noisy notes)=runs/agent_npz_realpg56:runs/agent_raw_realpg56" "seed 57=runs/agent_npz_realpg57:runs/agent_raw_realpg57" "seed 58=runs/agent_npz_realpg58:runs/agent_raw_realpg58"`:
+  * Per seed, all faults 90 / 97 / 93%, false alarms 0.14 / 0.39 / 0.14, median delay 3 (same as runs 59, 60, 62 reports).
+  * Pooled (60 sessions per fault): popups 93% (87-98%), bounce_back 100%, dead clicks 67% (55-78%), request_hangs,
+    server_error, slow_then_error 100%; all 93% (91-96%). False alarms 0.22 per 100 steps (0.14-0.31), 270 normal sessions.
+  * Dead clicks: 20 of 60 missed; 7 of these had no failed click inside the stuck window; mean stuck window 4.8 steps
+    (missed) vs 7.1 (caught).
+* Docs: real-app sections of `docs/STUCK_DETECTOR.md` and `docs/AGENT_STUCK_RESULTS.md` replaced with these numbers;
+  runs 47-57 real-app numbers marked superseded; new "Runs 51-63" section.
+* Next direction chosen (BACKLOG item 5): learned check trained and tested inside the same app, while item 1 stays blocked.
+* Reviewer: re-ran `real_summary.py` into the scratchpad, identical bytes; per-seed numbers match the earlier per-seed
+  reports. pytest below.

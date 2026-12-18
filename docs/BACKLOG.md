@@ -22,14 +22,20 @@ Ordered: top item = next. Each run takes the top open item, then updates this li
 4. [~] **Repeat key results with a second recording seed.** Done for the per-button result (site B, seed 4, 2026-12-08). *Why: check
    that any future win holds on fresh data before trusting it.*
 
-5. [ ] **Real-app summary on honest labels (next).** Seeds 56, 57, 58 all use `--goal-done 1`. Write
-   `agentsim/real_summary.py`: shipped detector on the three seeds pooled (per-fault recall with 95% bootstrap intervals over
-   sessions, false alarms per 100 steps, median delay), plus how many missed dead-click sessions had zero failed clicks in
-   their stuck window (is anything visible on screen at all?). Replace the real-app section of
-   `docs/AGENT_STUCK_RESULTS.md` and `docs/STUCK_DETECTOR.md` with these numbers (old-label numbers marked superseded). Then
-   choose the next research direction from items 2-4 and write it here as item 6. No new recordings needed.
+5. [ ] **Learned check inside one app (next, first slice).** The blocked item 1 needs a pretrained encoder; meanwhile
+   test whether the existing small model helps when trained and tested on the SAME app (it failed only across websites).
+   Slice 1 (no adoption decision): find which of `world_model.py` / `dest_learned2.py` / `cross_site.py` can train on
+   real-app npz files (`runs/agent_npz_realp48`, `-49`, `-50`, `-realpi51` normal sessions only; ~400 sessions) within ~45
+   minutes on CPU; train it; report its held-out next-screen error on normal vs dead-click steps of seeds 56-58. Write the
+   adoption test (OR with the shipped detector; dead clicks pooled +10 points, false alarms <= +0.15) as item 6 for the
+   next run, with thresholds set on warm-up data only. If no script fits in the time, log that and stop the slice.
 
 ## Done
+
+* [x] Real-app summary on honest labels (2026-12-18, run 63): `agentsim/real_summary.py` on seeds 56-58
+  (`reports/agent-real-summary`). Pooled: all 93% (95%: 91-96%), dead clicks 67% (55-78%), popups 93% (87-98%), the
+  other four faults 100%; false alarms 0.22 per 100 steps (0.14-0.31) on 270 normal sessions. Of 20 missed dead-click
+  sessions, 7 had no failed click in the stuck window; missed windows average 4.8 steps (caught 7.1). Docs updated.
 
 * [x] Address-bar destinations (2026-12-18, run 62): setting `nav_dest` (rule 4 also checks address-bar visits, per URL
   path; default off), `agentsim/nav_dest_score.py`. **Not adopted** (pre-registered rule not met): fresh seed 58 had no room
