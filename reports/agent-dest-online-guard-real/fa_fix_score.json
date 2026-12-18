@@ -1,0 +1,368 @@
+{
+ "Datasette seed 56": {
+  "default": {
+   "recall_all": 0.9,
+   "precision": 0.9153846153846154,
+   "false_alarms_per_100_steps": 0.1388888888888889,
+   "median_delay_steps": 3.0,
+   "per_trap": {
+    "blocking_modal": 0.8,
+    "bounce_back": 1.0,
+    "dead_clicks": 0.6,
+    "request_hangs": 1.0,
+    "server_error": 1.0,
+    "slow_then_error": 1.0
+   },
+   "buttons_rule4": 11,
+   "repeat_exempt": []
+  },
+  "dest_consistent": {
+   "recall_all": 0.9,
+   "precision": 0.9153846153846154,
+   "false_alarms_per_100_steps": 0.1388888888888889,
+   "median_delay_steps": 3.0,
+   "per_trap": {
+    "blocking_modal": 0.8,
+    "bounce_back": 1.0,
+    "dead_clicks": 0.6,
+    "request_hangs": 1.0,
+    "server_error": 1.0,
+    "slow_then_error": 1.0
+   },
+   "buttons_rule4": 11,
+   "repeat_exempt": []
+  },
+  "repeat_learned": {
+   "recall_all": 0.9,
+   "precision": 0.9153846153846154,
+   "false_alarms_per_100_steps": 0.1388888888888889,
+   "median_delay_steps": 3.0,
+   "per_trap": {
+    "blocking_modal": 0.8,
+    "bounce_back": 1.0,
+    "dead_clicks": 0.6,
+    "request_hangs": 1.0,
+    "server_error": 1.0,
+    "slow_then_error": 1.0
+   },
+   "buttons_rule4": 11,
+   "repeat_exempt": []
+  },
+  "both": {
+   "recall_all": 0.9,
+   "precision": 0.9153846153846154,
+   "false_alarms_per_100_steps": 0.1388888888888889,
+   "median_delay_steps": 3.0,
+   "per_trap": {
+    "blocking_modal": 0.8,
+    "bounce_back": 1.0,
+    "dead_clicks": 0.6,
+    "request_hangs": 1.0,
+    "server_error": 1.0,
+    "slow_then_error": 1.0
+   },
+   "buttons_rule4": 11,
+   "repeat_exempt": []
+  },
+  "dest_online": {
+   "recall_all": 0.875,
+   "precision": 0.9133858267716536,
+   "false_alarms_per_100_steps": 0.1388888888888889,
+   "median_delay_steps": 3.0,
+   "per_trap": {
+    "blocking_modal": 0.65,
+    "bounce_back": 1.0,
+    "dead_clicks": 0.6,
+    "request_hangs": 1.0,
+    "server_error": 1.0,
+    "slow_then_error": 1.0
+   },
+   "buttons_rule4": 11,
+   "repeat_exempt": []
+  },
+  "ci95_dest_consistent_minus_default": {
+   "diff_all": [
+    0.0,
+    0.0
+   ],
+   "diff_fa": [
+    0.0,
+    0.0
+   ]
+  },
+  "ci95_repeat_learned_minus_default": {
+   "diff_all": [
+    0.0,
+    0.0
+   ],
+   "diff_fa": [
+    0.0,
+    0.0
+   ]
+  },
+  "ci95_both_minus_default": {
+   "diff_all": [
+    0.0,
+    0.0
+   ],
+   "diff_fa": [
+    0.0,
+    0.0
+   ]
+  },
+  "ci95_dest_online_minus_default": {
+   "diff_all": [
+    -0.058333333333333334,
+    0.0
+   ],
+   "diff_fa": [
+    0.0,
+    0.0
+   ]
+  }
+ },
+ "Datasette seed 57": {
+  "default": {
+   "recall_all": 0.9666666666666667,
+   "precision": 0.946969696969697,
+   "false_alarms_per_100_steps": 0.3888888888888889,
+   "median_delay_steps": 3.0,
+   "per_trap": {
+    "blocking_modal": 1.0,
+    "bounce_back": 1.0,
+    "dead_clicks": 0.8,
+    "request_hangs": 1.0,
+    "server_error": 1.0,
+    "slow_then_error": 1.0
+   },
+   "buttons_rule4": 11,
+   "repeat_exempt": []
+  },
+  "dest_consistent": {
+   "recall_all": 0.9666666666666667,
+   "precision": 0.946969696969697,
+   "false_alarms_per_100_steps": 0.3888888888888889,
+   "median_delay_steps": 3.0,
+   "per_trap": {
+    "blocking_modal": 1.0,
+    "bounce_back": 1.0,
+    "dead_clicks": 0.8,
+    "request_hangs": 1.0,
+    "server_error": 1.0,
+    "slow_then_error": 1.0
+   },
+   "buttons_rule4": 11,
+   "repeat_exempt": []
+  },
+  "repeat_learned": {
+   "recall_all": 0.9666666666666667,
+   "precision": 0.946969696969697,
+   "false_alarms_per_100_steps": 0.3888888888888889,
+   "median_delay_steps": 3.0,
+   "per_trap": {
+    "blocking_modal": 1.0,
+    "bounce_back": 1.0,
+    "dead_clicks": 0.8,
+    "request_hangs": 1.0,
+    "server_error": 1.0,
+    "slow_then_error": 1.0
+   },
+   "buttons_rule4": 11,
+   "repeat_exempt": []
+  },
+  "both": {
+   "recall_all": 0.9666666666666667,
+   "precision": 0.946969696969697,
+   "false_alarms_per_100_steps": 0.3888888888888889,
+   "median_delay_steps": 3.0,
+   "per_trap": {
+    "blocking_modal": 1.0,
+    "bounce_back": 1.0,
+    "dead_clicks": 0.8,
+    "request_hangs": 1.0,
+    "server_error": 1.0,
+    "slow_then_error": 1.0
+   },
+   "buttons_rule4": 11,
+   "repeat_exempt": []
+  },
+  "dest_online": {
+   "recall_all": 0.9416666666666667,
+   "precision": 0.9457364341085271,
+   "false_alarms_per_100_steps": 0.3888888888888889,
+   "median_delay_steps": 3.0,
+   "per_trap": {
+    "blocking_modal": 0.9,
+    "bounce_back": 0.95,
+    "dead_clicks": 0.8,
+    "request_hangs": 1.0,
+    "server_error": 1.0,
+    "slow_then_error": 1.0
+   },
+   "buttons_rule4": 11,
+   "repeat_exempt": []
+  },
+  "ci95_dest_consistent_minus_default": {
+   "diff_all": [
+    0.0,
+    0.0
+   ],
+   "diff_fa": [
+    0.0,
+    0.0
+   ]
+  },
+  "ci95_repeat_learned_minus_default": {
+   "diff_all": [
+    0.0,
+    0.0
+   ],
+   "diff_fa": [
+    0.0,
+    0.0
+   ]
+  },
+  "ci95_both_minus_default": {
+   "diff_all": [
+    0.0,
+    0.0
+   ],
+   "diff_fa": [
+    0.0,
+    0.0
+   ]
+  },
+  "ci95_dest_online_minus_default": {
+   "diff_all": [
+    -0.058333333333333334,
+    0.0
+   ],
+   "diff_fa": [
+    0.0,
+    0.0
+   ]
+  }
+ },
+ "Datasette seed 58": {
+  "default": {
+   "recall_all": 0.9333333333333333,
+   "precision": 0.9133858267716536,
+   "false_alarms_per_100_steps": 0.1388888888888889,
+   "median_delay_steps": 3.0,
+   "per_trap": {
+    "blocking_modal": 1.0,
+    "bounce_back": 1.0,
+    "dead_clicks": 0.6,
+    "request_hangs": 1.0,
+    "server_error": 1.0,
+    "slow_then_error": 1.0
+   },
+   "buttons_rule4": 11,
+   "repeat_exempt": []
+  },
+  "dest_consistent": {
+   "recall_all": 0.9333333333333333,
+   "precision": 0.9133858267716536,
+   "false_alarms_per_100_steps": 0.1388888888888889,
+   "median_delay_steps": 3.0,
+   "per_trap": {
+    "blocking_modal": 1.0,
+    "bounce_back": 1.0,
+    "dead_clicks": 0.6,
+    "request_hangs": 1.0,
+    "server_error": 1.0,
+    "slow_then_error": 1.0
+   },
+   "buttons_rule4": 11,
+   "repeat_exempt": []
+  },
+  "repeat_learned": {
+   "recall_all": 0.9333333333333333,
+   "precision": 0.9133858267716536,
+   "false_alarms_per_100_steps": 0.1388888888888889,
+   "median_delay_steps": 3.0,
+   "per_trap": {
+    "blocking_modal": 1.0,
+    "bounce_back": 1.0,
+    "dead_clicks": 0.6,
+    "request_hangs": 1.0,
+    "server_error": 1.0,
+    "slow_then_error": 1.0
+   },
+   "buttons_rule4": 11,
+   "repeat_exempt": []
+  },
+  "both": {
+   "recall_all": 0.9333333333333333,
+   "precision": 0.9133858267716536,
+   "false_alarms_per_100_steps": 0.1388888888888889,
+   "median_delay_steps": 3.0,
+   "per_trap": {
+    "blocking_modal": 1.0,
+    "bounce_back": 1.0,
+    "dead_clicks": 0.6,
+    "request_hangs": 1.0,
+    "server_error": 1.0,
+    "slow_then_error": 1.0
+   },
+   "buttons_rule4": 11,
+   "repeat_exempt": []
+  },
+  "dest_online": {
+   "recall_all": 0.925,
+   "precision": 0.9126984126984127,
+   "false_alarms_per_100_steps": 0.1388888888888889,
+   "median_delay_steps": 3.0,
+   "per_trap": {
+    "blocking_modal": 1.0,
+    "bounce_back": 1.0,
+    "dead_clicks": 0.55,
+    "request_hangs": 1.0,
+    "server_error": 1.0,
+    "slow_then_error": 1.0
+   },
+   "buttons_rule4": 11,
+   "repeat_exempt": []
+  },
+  "ci95_dest_consistent_minus_default": {
+   "diff_all": [
+    0.0,
+    0.0
+   ],
+   "diff_fa": [
+    0.0,
+    0.0
+   ]
+  },
+  "ci95_repeat_learned_minus_default": {
+   "diff_all": [
+    0.0,
+    0.0
+   ],
+   "diff_fa": [
+    0.0,
+    0.0
+   ]
+  },
+  "ci95_both_minus_default": {
+   "diff_all": [
+    0.0,
+    0.0
+   ],
+   "diff_fa": [
+    0.0,
+    0.0
+   ]
+  },
+  "ci95_dest_online_minus_default": {
+   "diff_all": [
+    -0.025,
+    0.0
+   ],
+   "diff_fa": [
+    0.0,
+    0.0
+   ]
+  }
+ }
+}
