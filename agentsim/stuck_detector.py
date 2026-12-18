@@ -53,8 +53,9 @@ SETTINGS = {"hash_bits": 2, "hash_run": 3, "ratio": 0.5, "bad_clicks": 2, "click
             "intent": True, "intent_ks": (4, 6, 8),
             "intent_match": "jaccard",  # run 55: word overlap >= 0.5 after filler words (benefit unproven on honest labels, run 60)
             "nav_dest": False,          # run 62 candidate (not adopted): rule 4 also checks address-bar visits (per URL path)
-            "dest_consistent": False,   # run 67 candidate: rule 4 only for buttons whose warm-up destinations look alike
-            "repeat_learned": False}    # run 67 candidate: action keys that repeat in warm-up are exempt from rule 3
+            "dest_consistent": False,   # run 67 candidate (rejected): rule 4 only for buttons whose warm-up destinations look alike
+            "repeat_learned": False,    # run 67 candidate (rejected): action keys that repeat in warm-up are exempt from rule 3
+            "dest_online": False}       # run 68 candidate: rule 4 keeps learning destinations from clean, changing clicks
 NO_REPEAT = ("type", "select", "start")
 
 
@@ -406,5 +407,7 @@ class StuckDetector:
         n_miss = max((misses.count(b) for b in set(misses)), default=0) if s["dest_same_button"] else len(misses)
         if n_miss >= s["dest_misses"]:
             reasons.append(f"clicks did not lead anywhere expected (last: {sel})" if sel else "clicks did not lead anywhere expected")
+        if s["dest_online"] and not reasons and not same and known is not None and tag == sel and action.get("kind") == "click":
+            self.dest_known[sel] = np.vstack([self.dest_known[sel], h[None]])[-200:]   # run 68: keep learning (newest 200)
         self.prev, self.prev_hash, self.prev_grid, self.t = cur, h, g, self.t + 1
         return {"alarm": bool(reasons), "reasons": reasons, "effect": e}

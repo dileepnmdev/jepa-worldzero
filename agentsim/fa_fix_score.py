@@ -1,4 +1,4 @@
-"""Run 67: test the pre-registered false-alarm fixes (settings dest_consistent and repeat_learned; BACKLOG item 5 written
+"""Run 67 (run 68 adds the dest_online row): test the pre-registered false-alarm fixes (settings dest_consistent and repeat_learned; BACKLOG item 5 written
 in run 66). Variants: the shipped default; each fix; both. Warm-up = first 30 normal sessions; test = the other 90 normal
 sessions + all labelled trap sessions (as intent_score.py / nav_dest_score.py).
 
@@ -20,7 +20,8 @@ from fine_change import FRAMES, load
 from stuck_detector import StuckDetector
 
 VARIANTS = {"default": {}, "dest_consistent": {"dest_consistent": True}, "repeat_learned": {"repeat_learned": True},
-            "both": {"dest_consistent": True, "repeat_learned": True}}
+            "both": {"dest_consistent": True, "repeat_learned": True},
+            "dest_online": {"dest_online": True}}   # run 68 row
 
 
 def score(eps):
