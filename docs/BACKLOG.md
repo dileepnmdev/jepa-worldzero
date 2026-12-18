@@ -22,15 +22,22 @@ Ordered: top item = next. Each run takes the top open item, then updates this li
 4. [~] **Repeat key results with a second recording seed.** Done for the per-button result (site B, seed 4, 2026-12-08). *Why: check
    that any future win holds on fresh data before trusting it.*
 
-5. [ ] **Short stuck windows: are the remaining dead-click misses undetectable by design? (next)** TiddlyWiki
-   (run 70): 9 of 72 dead-click sessions missed, all with stuck windows of 2.6 steps on average (caught: 10.2).
-   Datasette (run 63) missed a third of dead clicks. Small script: recall by stuck-window length (1-2, 3-4, 5+ steps)
-   for Datasette seeds 56-58 and TiddlyWiki seeds 69-71, default detector, same split. If nearly all misses are in
-   windows of 1-2 steps (the agent gave up or found another way almost at once), report recall on windows of 3+ steps
-   as the honest "agent really stuck" number next to the headline. No rule changes in this slice.
+5. [ ] **A third real app, of a different kind (next; first slice = choose and install).** Two real apps so far
+   (Datasette: read-only data browser with page loads; TiddlyWiki: single-page notes app). Pick one more free,
+   self-hosted, no-sign-up app that installs from npm or PyPI and runs on CPU, of a third kind (e.g. a form-heavy
+   admin/dashboard or a board app; candidates to check: Uptime Kuma, Etherpad, a kanban app from npm). Slice 1: install
+   it under `runs/realapp3` (git-ignored), write `agentsim/realapp3/` setup notes and a recorder skeleton with 3-4 goals and
+   the usual faults (dead clicks, popup, save error, save hangs), and smoke-test 16 sessions. Later slices: record three
+   seeds and run `real_summary.py` and `window_recall.py`, default detector, no rule changes. Abandon (and log why) if
+   no candidate installs within the slice.
 
 ## Done
 
+* [x] Short stuck windows (2026-12-18, run 71): `window_recall.py reports/agent-window-recall` (Datasette seeds
+  56-58, TiddlyWiki 69-71). Stuck 5+ steps: **97% caught (Datasette), 98% (TiddlyWiki)**; 3+ steps: 94% / 98%.
+  TiddlyWiki: 7 of 9 dead-click misses lasted 1-2 steps (3+ steps: 97% caught), so the short-window explanation holds.
+  Datasette: it does not: dead clicks 3+ steps only 69% (5+ steps 82%); the missed ones show on average 0.7 failed
+  clicks vs 2.2 in caught ones (agent mostly goes around via the address bar), i.e. little visible sign of being stuck.
 * [x] Honest TiddlyWiki summary on clean recordings (2026-12-18, run 70): seeds 69-71 with the fixed recorder,
   `real_summary.py reports/agent-real-summary-tw`: **96% caught (94-98%), 0.54 false alarms per 100 steps (0.40-0.69)**;
   dead clicks 88% (79-94%), popups 96%, bounce 100%, save error 100%, save hangs 97%.

@@ -1,0 +1,367 @@
+{
+ "Datasette|blocking_modal|1-2": {
+  "n": 0,
+  "caught": null,
+  "ci95": null
+ },
+ "Datasette|blocking_modal|3-4": {
+  "n": 0,
+  "caught": null,
+  "ci95": null
+ },
+ "Datasette|blocking_modal|5+": {
+  "n": 60,
+  "caught": 0.9333333333333333,
+  "ci95": [
+   0.8666666666666667,
+   0.9833333333333333
+  ]
+ },
+ "Datasette|blocking_modal|any": {
+  "n": 60,
+  "caught": 0.9333333333333333,
+  "ci95": [
+   0.8666666666666667,
+   0.9833333333333333
+  ]
+ },
+ "Datasette|bounce_back|1-2": {
+  "n": 0,
+  "caught": null,
+  "ci95": null
+ },
+ "Datasette|bounce_back|3-4": {
+  "n": 0,
+  "caught": null,
+  "ci95": null
+ },
+ "Datasette|bounce_back|5+": {
+  "n": 60,
+  "caught": 1.0,
+  "ci95": [
+   1.0,
+   1.0
+  ]
+ },
+ "Datasette|bounce_back|any": {
+  "n": 60,
+  "caught": 1.0,
+  "ci95": [
+   1.0,
+   1.0
+  ]
+ },
+ "Datasette|dead_clicks|1-2": {
+  "n": 2,
+  "caught": 0.0,
+  "ci95": [
+   0.0,
+   0.0
+  ]
+ },
+ "Datasette|dead_clicks|3-4": {
+  "n": 20,
+  "caught": 0.45,
+  "ci95": [
+   0.25,
+   0.6512499999999932
+  ]
+ },
+ "Datasette|dead_clicks|5+": {
+  "n": 38,
+  "caught": 0.8157894736842105,
+  "ci95": [
+   0.6842105263157895,
+   0.9210526315789473
+  ]
+ },
+ "Datasette|dead_clicks|any": {
+  "n": 60,
+  "caught": 0.6666666666666666,
+  "ci95": [
+   0.55,
+   0.7833333333333333
+  ]
+ },
+ "Datasette|request_hangs|1-2": {
+  "n": 0,
+  "caught": null,
+  "ci95": null
+ },
+ "Datasette|request_hangs|3-4": {
+  "n": 0,
+  "caught": null,
+  "ci95": null
+ },
+ "Datasette|request_hangs|5+": {
+  "n": 60,
+  "caught": 1.0,
+  "ci95": [
+   1.0,
+   1.0
+  ]
+ },
+ "Datasette|request_hangs|any": {
+  "n": 60,
+  "caught": 1.0,
+  "ci95": [
+   1.0,
+   1.0
+  ]
+ },
+ "Datasette|server_error|1-2": {
+  "n": 0,
+  "caught": null,
+  "ci95": null
+ },
+ "Datasette|server_error|3-4": {
+  "n": 0,
+  "caught": null,
+  "ci95": null
+ },
+ "Datasette|server_error|5+": {
+  "n": 60,
+  "caught": 1.0,
+  "ci95": [
+   1.0,
+   1.0
+  ]
+ },
+ "Datasette|server_error|any": {
+  "n": 60,
+  "caught": 1.0,
+  "ci95": [
+   1.0,
+   1.0
+  ]
+ },
+ "Datasette|slow_then_error|1-2": {
+  "n": 0,
+  "caught": null,
+  "ci95": null
+ },
+ "Datasette|slow_then_error|3-4": {
+  "n": 0,
+  "caught": null,
+  "ci95": null
+ },
+ "Datasette|slow_then_error|5+": {
+  "n": 60,
+  "caught": 1.0,
+  "ci95": [
+   1.0,
+   1.0
+  ]
+ },
+ "Datasette|slow_then_error|any": {
+  "n": 60,
+  "caught": 1.0,
+  "ci95": [
+   1.0,
+   1.0
+  ]
+ },
+ "Datasette|all|1-2": {
+  "n": 2,
+  "caught": 0.0,
+  "ci95": [
+   0.0,
+   0.0
+  ]
+ },
+ "Datasette|all|3-4": {
+  "n": 20,
+  "caught": 0.45,
+  "ci95": [
+   0.25,
+   0.6512499999999932
+  ]
+ },
+ "Datasette|all|5+": {
+  "n": 338,
+  "caught": 0.9674556213017751,
+  "ci95": [
+   0.9467455621301775,
+   0.985207100591716
+  ]
+ },
+ "Datasette|all|any": {
+  "n": 360,
+  "caught": 0.9333333333333333,
+  "ci95": [
+   0.9055555555555556,
+   0.9583333333333334
+  ]
+ },
+ "TiddlyWiki|blocking_modal|1-2": {
+  "n": 0,
+  "caught": null,
+  "ci95": null
+ },
+ "TiddlyWiki|blocking_modal|3-4": {
+  "n": 0,
+  "caught": null,
+  "ci95": null
+ },
+ "TiddlyWiki|blocking_modal|5+": {
+  "n": 72,
+  "caught": 0.9583333333333334,
+  "ci95": [
+   0.9027777777777778,
+   1.0
+  ]
+ },
+ "TiddlyWiki|blocking_modal|any": {
+  "n": 72,
+  "caught": 0.9583333333333334,
+  "ci95": [
+   0.9027777777777778,
+   1.0
+  ]
+ },
+ "TiddlyWiki|bounce_close|1-2": {
+  "n": 0,
+  "caught": null,
+  "ci95": null
+ },
+ "TiddlyWiki|bounce_close|3-4": {
+  "n": 1,
+  "caught": 1.0,
+  "ci95": [
+   1.0,
+   1.0
+  ]
+ },
+ "TiddlyWiki|bounce_close|5+": {
+  "n": 60,
+  "caught": 1.0,
+  "ci95": [
+   1.0,
+   1.0
+  ]
+ },
+ "TiddlyWiki|bounce_close|any": {
+  "n": 61,
+  "caught": 1.0,
+  "ci95": [
+   1.0,
+   1.0
+  ]
+ },
+ "TiddlyWiki|dead_clicks|1-2": {
+  "n": 8,
+  "caught": 0.125,
+  "ci95": [
+   0.0,
+   0.375
+  ]
+ },
+ "TiddlyWiki|dead_clicks|3-4": {
+  "n": 3,
+  "caught": 0.6666666666666666,
+  "ci95": [
+   0.0,
+   1.0
+  ]
+ },
+ "TiddlyWiki|dead_clicks|5+": {
+  "n": 61,
+  "caught": 0.9836065573770492,
+  "ci95": [
+   0.9508196721311475,
+   1.0
+  ]
+ },
+ "TiddlyWiki|dead_clicks|any": {
+  "n": 72,
+  "caught": 0.875,
+  "ci95": [
+   0.7916666666666666,
+   0.9444444444444444
+  ]
+ },
+ "TiddlyWiki|save_error|1-2": {
+  "n": 0,
+  "caught": null,
+  "ci95": null
+ },
+ "TiddlyWiki|save_error|3-4": {
+  "n": 0,
+  "caught": null,
+  "ci95": null
+ },
+ "TiddlyWiki|save_error|5+": {
+  "n": 72,
+  "caught": 1.0,
+  "ci95": [
+   1.0,
+   1.0
+  ]
+ },
+ "TiddlyWiki|save_error|any": {
+  "n": 72,
+  "caught": 1.0,
+  "ci95": [
+   1.0,
+   1.0
+  ]
+ },
+ "TiddlyWiki|save_hangs|1-2": {
+  "n": 0,
+  "caught": null,
+  "ci95": null
+ },
+ "TiddlyWiki|save_hangs|3-4": {
+  "n": 0,
+  "caught": null,
+  "ci95": null
+ },
+ "TiddlyWiki|save_hangs|5+": {
+  "n": 72,
+  "caught": 0.9722222222222222,
+  "ci95": [
+   0.9305555555555556,
+   1.0
+  ]
+ },
+ "TiddlyWiki|save_hangs|any": {
+  "n": 72,
+  "caught": 0.9722222222222222,
+  "ci95": [
+   0.9305555555555556,
+   1.0
+  ]
+ },
+ "TiddlyWiki|all|1-2": {
+  "n": 8,
+  "caught": 0.125,
+  "ci95": [
+   0.0,
+   0.375
+  ]
+ },
+ "TiddlyWiki|all|3-4": {
+  "n": 4,
+  "caught": 0.75,
+  "ci95": [
+   0.25,
+   1.0
+  ]
+ },
+ "TiddlyWiki|all|5+": {
+  "n": 337,
+  "caught": 0.9821958456973294,
+  "ci95": [
+   0.9673590504451038,
+   0.9940652818991098
+  ]
+ },
+ "TiddlyWiki|all|any": {
+  "n": 349,
+  "caught": 0.9598853868194842,
+  "ci95": [
+   0.9398280802292264,
+   0.9770773638968482
+  ]
+ }
+}

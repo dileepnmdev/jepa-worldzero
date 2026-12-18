@@ -724,3 +724,25 @@ Earlier entries (setup to run 39): `docs/RESEARCH_LOG_ARCHIVE_1.md`.
   with somewhat more false alarms; the remaining misses are very short stuck periods (next item).
 * Housekeeping: deleted `runs/agent_*_realp49` and `*_realp50` (superseded pre-run-59 labels). `runs/` 3.0 GB.
 * REVIEWER: re-ran `real_summary.py` into the scratchpad: identical bytes. pytest 26 passed.
+
+## 2026-12-18 — Run 71 (continuous): are the remaining misses just very short stuck periods?
+
+* WORKER. Backlog item 5. New `agentsim/window_recall.py` (+ `tests/test_window_recall.py`): per stuck label, caught or
+  not (same matching and tolerance as the headline numbers), grouped by label length 1-2 / 3-4 / 5+ steps, pooled per app.
+  `PYTHONPATH=.:agentsim python agentsim/window_recall.py reports/agent-window-recall "Datasette=runs/agent_npz_realpg56:runs/agent_raw_realpg56" ... realpg57, realpg58 "TiddlyWiki=runs/agent_npz_tw69:runs/agent_raw_tw69" ... tw70, tw71`.
+  Its "any" column reproduces the headline numbers (Datasette 93% of 360, TiddlyWiki 96% of 349).
+  * All faults, 1-2 / 3-4 / 5+ steps: Datasette 0% of 2 / 45% of 20 / **97% of 338**; TiddlyWiki 12% of 8 / 75% of 4 /
+    **98% of 337**. Only dead clicks (and one bounce) have windows under 5 steps.
+  * Dead clicks: Datasette 0% of 2 / 45% of 20 / 82% of 38; TiddlyWiki 12% of 8 / 67% of 3 / 98% of 61.
+  * 3+ steps (pre-registered cut, counts from the json): Datasette 336 of 358 (93.9%), dead clicks 40 of 58 (69.0%);
+    TiddlyWiki 334 of 341 (97.9%), dead clicks 62 of 64 (96.9%).
+* Pre-registered decision: "if nearly all misses are 1-2 step windows, report 3+ as the 'really stuck' number".
+  TiddlyWiki: yes (7 of 9 dead-click misses). Datasette: no (only 2 of 20 dead-click misses are 1-2 steps). So both
+  numbers are reported; Datasette dead buttons stay a real weakness.
+* Why the Datasette misses (3+ steps), from run 63's `reports/agent-real-summary/real_summary.json` dead-click rows
+  (one-off inline average, not a committed script; UNVERIFIED beyond these means): missed 18 vs caught 40 sessions;
+  failed clicks in the window 0.7 vs 2.2, clicks 1.9 vs 3.6, address-bar visits 1.4 vs 1.8, longest unchanged-screen run
+  0.9 vs 2.9 steps. The missed agent hardly clicks the dead button and mostly goes around it, so the screen shows little
+  sign of being stuck (consistent with runs 58-61).
+* Next: a third real app of a different kind (backlog item 5), to check the detector generalises beyond two apps.
+* REVIEWER: re-ran `window_recall.py` into the scratchpad: identical bytes. pytest 27 passed.

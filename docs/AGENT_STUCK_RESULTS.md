@@ -193,6 +193,8 @@ stuck sessions (91-96%), dead buttons 67%, popups 93%, others 100%, at 0.22 fals
   server. Fixed; a clean recording (seed 69) gives 97% caught at 0.50 false alarms per 100 steps, no drift. Runs 66-68
   numbers are superseded. Run 70, three clean recordings pooled (seeds 69-71): 96% caught (94-98%), 0.54 false alarms
   per 100 steps (0.40-0.69); dead clicks 88% (79-94%).
+* By how long the agent was stuck (run 71): stuck 5+ steps, 97% caught on Datasette and 98% on TiddlyWiki; most misses
+  are 1-2 step moments, except Datasette dead buttons (3+ steps: 69%), where the agent barely touches the dead button.
 
 ## What doesn't work (yet)
 
