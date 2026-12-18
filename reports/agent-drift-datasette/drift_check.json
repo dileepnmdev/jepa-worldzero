@@ -1,0 +1,150 @@
+{
+ "Datasette seed 57": {
+  "default": {
+   "recall_all": 0.9666666666666667,
+   "false_alarms_per_100_steps": 0.3888888888888889,
+   "precision": 0.946969696969697,
+   "per_trap": {
+    "blocking_modal": 1.0,
+    "bounce_back": 1.0,
+    "dead_clicks": 0.8,
+    "request_hangs": 1.0,
+    "server_error": 1.0,
+    "slow_then_error": 1.0
+   },
+   "fa_events_by_third": [
+    7,
+    4,
+    3
+   ]
+  },
+  "rule 4 off": {
+   "recall_all": 0.9416666666666667,
+   "false_alarms_per_100_steps": 0.3888888888888889,
+   "precision": 0.9384615384615385,
+   "per_trap": {
+    "blocking_modal": 0.9,
+    "bounce_back": 0.95,
+    "dead_clicks": 0.8,
+    "request_hangs": 1.0,
+    "server_error": 1.0,
+    "slow_then_error": 1.0
+   },
+   "fa_events_by_third": [
+    7,
+    4,
+    3
+   ]
+  },
+  "spread warm-up": {
+   "recall_all": 0.9583333333333334,
+   "false_alarms_per_100_steps": 0.2777777777777778,
+   "precision": 0.9606299212598425,
+   "per_trap": {
+    "blocking_modal": 1.0,
+    "bounce_back": 1.0,
+    "dead_clicks": 0.75,
+    "request_hangs": 1.0,
+    "server_error": 1.0,
+    "slow_then_error": 1.0
+   },
+   "fa_events_by_third": [
+    4,
+    5,
+    1
+   ]
+  },
+  "drift": {
+   "dest_T": 0.0,
+   "median_distance_by_third": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "share_above_T_by_third": [
+    0.008253094910591471,
+    0.004054054054054054,
+    0.0026954177897574125
+   ],
+   "clicks_by_third": [
+    727,
+    740,
+    742
+   ]
+  }
+ },
+ "Datasette seed 58": {
+  "default": {
+   "recall_all": 0.9333333333333333,
+   "false_alarms_per_100_steps": 0.1388888888888889,
+   "precision": 0.9133858267716536,
+   "per_trap": {
+    "blocking_modal": 1.0,
+    "bounce_back": 1.0,
+    "dead_clicks": 0.6,
+    "request_hangs": 1.0,
+    "server_error": 1.0,
+    "slow_then_error": 1.0
+   },
+   "fa_events_by_third": [
+    2,
+    2,
+    1
+   ]
+  },
+  "rule 4 off": {
+   "recall_all": 0.925,
+   "false_alarms_per_100_steps": 0.1388888888888889,
+   "precision": 0.9126984126984127,
+   "per_trap": {
+    "blocking_modal": 1.0,
+    "bounce_back": 1.0,
+    "dead_clicks": 0.55,
+    "request_hangs": 1.0,
+    "server_error": 1.0,
+    "slow_then_error": 1.0
+   },
+   "fa_events_by_third": [
+    2,
+    2,
+    1
+   ]
+  },
+  "spread warm-up": {
+   "recall_all": 0.9333333333333333,
+   "false_alarms_per_100_steps": 0.2222222222222222,
+   "precision": 0.8666666666666667,
+   "per_trap": {
+    "blocking_modal": 1.0,
+    "bounce_back": 1.0,
+    "dead_clicks": 0.6,
+    "request_hangs": 1.0,
+    "server_error": 1.0,
+    "slow_then_error": 1.0
+   },
+   "fa_events_by_third": [
+    3,
+    2,
+    3
+   ]
+  },
+  "drift": {
+   "dest_T": 0.0,
+   "median_distance_by_third": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "share_above_T_by_third": [
+    0.0013623978201634877,
+    0.0,
+    0.0027137042062415195
+   ],
+   "clicks_by_third": [
+    734,
+    766,
+    737
+   ]
+  }
+ }
+}

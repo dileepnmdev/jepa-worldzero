@@ -22,19 +22,22 @@ Ordered: top item = next. Each run takes the top open item, then updates this li
 4. [~] **Repeat key results with a second recording seed.** Done for the per-button result (site B, seed 4, 2026-12-08). *Why: check
    that any future win holds on fresh data before trusting it.*
 
-5. [ ] **Rule 4 and an app whose content changes over time (next).** Run 67: on TiddlyWiki the sessions keep creating
-   notes, so the sidebar ("Recent", search results) changes during a recording. Rule 4 learns each button's usual
-   destination screens from the first 30 normal sessions; later screens drift away from them. Seed 67 (fresh wiki):
-   false alarms 5.86 per 100 steps, 191 of 211 false-alarm events from rule 4 (search-result 122). Seed 66: 0.78, and
-   all 11 rule-4 events in the last third of the test sessions. Slice 1 (measurement only): (a) score seed 67 with rule 4
-   off (`StuckDetector(destination=False)`) to see the recall it buys; (b) score with the warm-up spread over the
-   recording (every 4th normal session as warm-up, as `warmup_spread.py` did for the practice sites) to confirm drift;
-   (c) count how much the sidebar area changes from early to late sessions. Then pre-register ONE fix (e.g. keep
-   learning destinations online from steps without an alarm, or compare only the area below the sidebar) for a fresh
-   seed. Note: in the TiddlyWiki recordings all sessions share one server, which is why the content drifts; that is
-   realistic, but say so wherever these numbers are quoted. Housekeeping: `runs/` 3.2 GB.
+5. [ ] **Rule 4 keeps learning while it runs (next; pre-registered in run 68).** Run 68 measured the drift (item below).
+   Candidate, fixed now (setting `dest_online`, default off): after a click on a rule-4 button, if that step raised no
+   alarm and the screen changed (rule 1's change test said "not unchanged"), add the screen hash to that button's known
+   destinations (newest 200 per button kept). Dead clicks and blocked clicks leave the screen unchanged, so they are not
+   learned. Test on a fresh TiddlyWiki recording (seed 68: rebuilt wiki, fresh server, same command as run 67), script
+   `agentsim/fa_fix_score.py` with a `dest_online` variant. Decision rule, written now: adopt if on seed 68 false alarms
+   fall by >= 50% (relative) with all-fault recall down <= 2 points; AND on Datasette seeds 56-58 and the five practice
+   sites all-fault recall down <= 2 points and false alarms up <= 0.1. Datasette 57/58 show no drift (distance 0).
 
 ## Done
+
+* [x] Rule 4 and an app whose content changes over time (2026-12-18, run 68, measurement): `agentsim/drift_check.py`
+  (`reports/agent-drift-tw`, `reports/agent-drift-datasette`). TiddlyWiki seed 67: distance of test-session click screens to
+  the nearest learned destination grows 46 -> 63 -> 71 bits over thirds of the recording (threshold 39; share above it
+  0.68 -> 1.0 -> 1.0). Rule 4 off: false alarms 5.86 -> 0.69, recall 96% -> 94%. Warm-up spread over the recording: 0.83,
+  94%. Seed 66: distance 11 -> 12 -> 23, rule 4 off 0.78 -> 0.47. Datasette 57/58: distance 0 throughout, no drift.
 
 * [x] Fewer false alarms on the second app (2026-12-18, run 67, pre-registered): settings `dest_consistent` and
   `repeat_learned` (both off), `agentsim/fa_fix_score.py`. **Both rejected.** Fresh TiddlyWiki seed 67 (`runs/*_tw67`, 8 of

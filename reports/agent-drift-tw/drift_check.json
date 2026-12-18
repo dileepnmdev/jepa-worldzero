@@ -1,0 +1,144 @@
+{
+ "TiddlyWiki seed 67": {
+  "default": {
+   "recall_all": 0.9642857142857143,
+   "false_alarms_per_100_steps": 5.861111111111111,
+   "precision": 0.42066420664206644,
+   "per_trap": {
+    "blocking_modal": 0.9583333333333334,
+    "bounce_close": 1.0,
+    "dead_clicks": 0.9166666666666666,
+    "save_error": 1.0,
+    "save_hangs": 0.9583333333333334
+   },
+   "fa_events_by_third": [
+    59,
+    80,
+    72
+   ]
+  },
+  "rule 4 off": {
+   "recall_all": 0.9375,
+   "false_alarms_per_100_steps": 0.6944444444444444,
+   "precision": 0.7862068965517242,
+   "per_trap": {
+    "blocking_modal": 0.9583333333333334,
+    "bounce_close": 0.9375,
+    "dead_clicks": 0.875,
+    "save_error": 0.9583333333333334,
+    "save_hangs": 0.9583333333333334
+   },
+   "fa_events_by_third": [
+    10,
+    6,
+    9
+   ]
+  },
+  "spread warm-up": {
+   "recall_all": 0.9375,
+   "false_alarms_per_100_steps": 0.8333333333333334,
+   "precision": 0.7044025157232704,
+   "per_trap": {
+    "blocking_modal": 0.9583333333333334,
+    "bounce_close": 0.9375,
+    "dead_clicks": 0.875,
+    "save_error": 0.9583333333333334,
+    "save_hangs": 0.9583333333333334
+   },
+   "fa_events_by_third": [
+    14,
+    9,
+    7
+   ]
+  },
+  "drift": {
+   "dest_T": 39.0,
+   "median_distance_by_third": [
+    46.0,
+    63.0,
+    71.0
+   ],
+   "share_above_T_by_third": [
+    0.6781115879828327,
+    0.997867803837953,
+    1.0
+   ],
+   "clicks_by_third": [
+    466,
+    469,
+    465
+   ]
+  }
+ },
+ "TiddlyWiki seed 66": {
+  "default": {
+   "recall_all": 0.9658119658119658,
+   "false_alarms_per_100_steps": 0.7777777777777778,
+   "precision": 0.4889705882352941,
+   "per_trap": {
+    "blocking_modal": 0.9166666666666666,
+    "bounce_close": 1.0,
+    "dead_clicks": 0.9583333333333334,
+    "save_error": 0.9583333333333334,
+    "save_hangs": 1.0
+   },
+   "fa_events_by_third": [
+    10,
+    5,
+    13
+   ]
+  },
+  "rule 4 off": {
+   "recall_all": 0.9487179487179487,
+   "false_alarms_per_100_steps": 0.4722222222222222,
+   "precision": 0.6470588235294118,
+   "per_trap": {
+    "blocking_modal": 0.875,
+    "bounce_close": 1.0,
+    "dead_clicks": 0.9583333333333334,
+    "save_error": 0.9583333333333334,
+    "save_hangs": 0.9583333333333334
+   },
+   "fa_events_by_third": [
+    10,
+    5,
+    2
+   ]
+  },
+  "spread warm-up": {
+   "recall_all": 0.9658119658119658,
+   "false_alarms_per_100_steps": 0.6388888888888888,
+   "precision": 0.5409836065573771,
+   "per_trap": {
+    "blocking_modal": 0.9166666666666666,
+    "bounce_close": 1.0,
+    "dead_clicks": 0.9583333333333334,
+    "save_error": 0.9583333333333334,
+    "save_hangs": 1.0
+   },
+   "fa_events_by_third": [
+    13,
+    7,
+    3
+   ]
+  },
+  "drift": {
+   "dest_T": 32.0,
+   "median_distance_by_third": [
+    11.0,
+    12.0,
+    23.0
+   ],
+   "share_above_T_by_third": [
+    0.006437768240343348,
+    0.010845986984815618,
+    0.19117647058823528
+   ],
+   "clicks_by_third": [
+    466,
+    461,
+    476
+   ]
+  }
+ }
+}
