@@ -1,0 +1,196 @@
+{
+ "TiddlyWiki seed 67 (fresh)": {
+  "default": {
+   "recall_all": 0.9642857142857143,
+   "precision": 0.42066420664206644,
+   "false_alarms_per_100_steps": 5.861111111111111,
+   "median_delay_steps": 1.0,
+   "per_trap": {
+    "blocking_modal": 0.9583333333333334,
+    "bounce_close": 1.0,
+    "dead_clicks": 0.9166666666666666,
+    "save_error": 1.0,
+    "save_hangs": 0.9583333333333334
+   },
+   "buttons_rule4": 6,
+   "repeat_exempt": []
+  },
+  "dest_consistent": {
+   "recall_all": 0.9642857142857143,
+   "precision": 0.42066420664206644,
+   "false_alarms_per_100_steps": 5.861111111111111,
+   "median_delay_steps": 1.0,
+   "per_trap": {
+    "blocking_modal": 0.9583333333333334,
+    "bounce_close": 1.0,
+    "dead_clicks": 0.9166666666666666,
+    "save_error": 1.0,
+    "save_hangs": 0.9583333333333334
+   },
+   "buttons_rule4": 6,
+   "repeat_exempt": []
+  },
+  "repeat_learned": {
+   "recall_all": 0.9642857142857143,
+   "precision": 0.41911764705882354,
+   "false_alarms_per_100_steps": 5.972222222222222,
+   "median_delay_steps": 1.0,
+   "per_trap": {
+    "blocking_modal": 0.9583333333333334,
+    "bounce_close": 1.0,
+    "dead_clicks": 0.9166666666666666,
+    "save_error": 1.0,
+    "save_hangs": 0.9583333333333334
+   },
+   "buttons_rule4": 6,
+   "repeat_exempt": [
+    "('key', 'escape', 'Escape')",
+    "('wait', None, None)"
+   ]
+  },
+  "both": {
+   "recall_all": 0.9642857142857143,
+   "precision": 0.41911764705882354,
+   "false_alarms_per_100_steps": 5.972222222222222,
+   "median_delay_steps": 1.0,
+   "per_trap": {
+    "blocking_modal": 0.9583333333333334,
+    "bounce_close": 1.0,
+    "dead_clicks": 0.9166666666666666,
+    "save_error": 1.0,
+    "save_hangs": 0.9583333333333334
+   },
+   "buttons_rule4": 6,
+   "repeat_exempt": [
+    "('key', 'escape', 'Escape')",
+    "('wait', None, None)"
+   ]
+  },
+  "ci95_dest_consistent_minus_default": {
+   "diff_all": [
+    0.0,
+    0.0
+   ],
+   "diff_fa": [
+    0.0,
+    0.0
+   ]
+  },
+  "ci95_repeat_learned_minus_default": {
+   "diff_all": [
+    0.0,
+    0.0
+   ],
+   "diff_fa": [
+    0.027777777777777776,
+    0.2222222222222222
+   ]
+  },
+  "ci95_both_minus_default": {
+   "diff_all": [
+    0.0,
+    0.0
+   ],
+   "diff_fa": [
+    0.027777777777777776,
+    0.2222222222222222
+   ]
+  }
+ },
+ "TiddlyWiki seed 66 (seen in run 66)": {
+  "default": {
+   "recall_all": 0.9658119658119658,
+   "precision": 0.4889705882352941,
+   "false_alarms_per_100_steps": 0.7777777777777778,
+   "median_delay_steps": 0.0,
+   "per_trap": {
+    "blocking_modal": 0.9166666666666666,
+    "bounce_close": 1.0,
+    "dead_clicks": 0.9583333333333334,
+    "save_error": 0.9583333333333334,
+    "save_hangs": 1.0
+   },
+   "buttons_rule4": 6,
+   "repeat_exempt": []
+  },
+  "dest_consistent": {
+   "recall_all": 0.9658119658119658,
+   "precision": 0.4889705882352941,
+   "false_alarms_per_100_steps": 0.7777777777777778,
+   "median_delay_steps": 0.0,
+   "per_trap": {
+    "blocking_modal": 0.9166666666666666,
+    "bounce_close": 1.0,
+    "dead_clicks": 0.9583333333333334,
+    "save_error": 0.9583333333333334,
+    "save_hangs": 1.0
+   },
+   "buttons_rule4": 6,
+   "repeat_exempt": []
+  },
+  "repeat_learned": {
+   "recall_all": 0.9658119658119658,
+   "precision": 0.4889705882352941,
+   "false_alarms_per_100_steps": 0.7777777777777778,
+   "median_delay_steps": 0.0,
+   "per_trap": {
+    "blocking_modal": 0.9166666666666666,
+    "bounce_close": 1.0,
+    "dead_clicks": 0.9583333333333334,
+    "save_error": 0.9583333333333334,
+    "save_hangs": 1.0
+   },
+   "buttons_rule4": 6,
+   "repeat_exempt": [
+    "('key', 'escape', 'Escape')"
+   ]
+  },
+  "both": {
+   "recall_all": 0.9658119658119658,
+   "precision": 0.4889705882352941,
+   "false_alarms_per_100_steps": 0.7777777777777778,
+   "median_delay_steps": 0.0,
+   "per_trap": {
+    "blocking_modal": 0.9166666666666666,
+    "bounce_close": 1.0,
+    "dead_clicks": 0.9583333333333334,
+    "save_error": 0.9583333333333334,
+    "save_hangs": 1.0
+   },
+   "buttons_rule4": 6,
+   "repeat_exempt": [
+    "('key', 'escape', 'Escape')"
+   ]
+  },
+  "ci95_dest_consistent_minus_default": {
+   "diff_all": [
+    0.0,
+    0.0
+   ],
+   "diff_fa": [
+    0.0,
+    0.0
+   ]
+  },
+  "ci95_repeat_learned_minus_default": {
+   "diff_all": [
+    0.0,
+    0.0
+   ],
+   "diff_fa": [
+    0.0,
+    0.0
+   ]
+  },
+  "ci95_both_minus_default": {
+   "diff_all": [
+    0.0,
+    0.0
+   ],
+   "diff_fa": [
+    0.0,
+    0.0
+   ]
+  }
+ }
+}

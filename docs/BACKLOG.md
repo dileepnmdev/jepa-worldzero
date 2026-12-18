@@ -22,23 +22,26 @@ Ordered: top item = next. Each run takes the top open item, then updates this li
 4. [~] **Repeat key results with a second recording seed.** Done for the per-button result (site B, seed 4, 2026-12-08). *Why: check
    that any future win holds on fresh data before trusting it.*
 
-5. [ ] **Fewer false alarms on the second app (next; pre-registered).** TiddlyWiki seed 66: 97% caught but 0.78 false
-   alarms per 100 steps (Datasette 0.14-0.39). False-alarm events on 90 normal sessions (run 66): rule 4 "did not lead
-   anywhere expected" 11 (mostly the search-result button, which leads to a different note each time), "same action
-   repeated" 10 (mostly Escape, which normal sessions press to close the search box), screen unchanged 6, others 2.
-   Two candidates, both learned from warm-up only, fixed now (settings, default off):
-   * `dest_consistent`: rule 4 only uses buttons whose warm-up destinations look alike (median leave-one-out distance
-     between a button's destination screens <= `dest_T`); buttons that lead to many different screens are skipped.
-   * `repeat_learned`: an action key that already repeats rep_k times within rep_w steps in some warm-up session is
-     exempt from the repetition rule (a normal habit, like pressing Escape twice).
-   Test on a fresh TiddlyWiki recording (seed 67, same command as run 66) with variants: default, each candidate, both.
-   Decision rule, written now: adopt the variant with the lowest false alarms among those where, on seed 67, false alarms
-   fall >= 0.3 per 100 steps and all-fault recall falls <= 3 points; AND on Datasette seeds 56-58 and the practice sites
-   used in run 62 (`C`, `site2 hard`, `C varied seed 48`, `site2 harsh dynamic`, `site3 seed 51`) all-fault recall falls
-   <= 2 points and false alarms do not rise. Housekeeping first: `runs/` is 3.2 GB; delete a dataset no open item uses
-   (e.g. `runs/agent_*_realpg56` only after this test's Datasette guardrail has been run, or old `agent_npz_realpn*`).
+5. [ ] **Rule 4 and an app whose content changes over time (next).** Run 67: on TiddlyWiki the sessions keep creating
+   notes, so the sidebar ("Recent", search results) changes during a recording. Rule 4 learns each button's usual
+   destination screens from the first 30 normal sessions; later screens drift away from them. Seed 67 (fresh wiki):
+   false alarms 5.86 per 100 steps, 191 of 211 false-alarm events from rule 4 (search-result 122). Seed 66: 0.78, and
+   all 11 rule-4 events in the last third of the test sessions. Slice 1 (measurement only): (a) score seed 67 with rule 4
+   off (`StuckDetector(destination=False)`) to see the recall it buys; (b) score with the warm-up spread over the
+   recording (every 4th normal session as warm-up, as `warmup_spread.py` did for the practice sites) to confirm drift;
+   (c) count how much the sidebar area changes from early to late sessions. Then pre-register ONE fix (e.g. keep
+   learning destinations online from steps without an alarm, or compare only the area below the sidebar) for a fresh
+   seed. Note: in the TiddlyWiki recordings all sessions share one server, which is why the content drifts; that is
+   realistic, but say so wherever these numbers are quoted. Housekeeping: `runs/` 3.2 GB.
 
 ## Done
+
+* [x] Fewer false alarms on the second app (2026-12-18, run 67, pre-registered): settings `dest_consistent` and
+  `repeat_learned` (both off), `agentsim/fa_fix_score.py`. **Both rejected.** Fresh TiddlyWiki seed 67 (`runs/*_tw67`, 8 of
+  120 trap sessions unlabelled): default 96% caught, false alarms 5.86; dest_consistent identical (kept all 6 buttons);
+  repeat_learned 5.97 (+0.03 to +0.22; it exempts Escape and wait). Guardrails (Datasette 56-58, five practice sites):
+  identical for every variant. Seed 67's false alarms come from rule-4 drift, not from what run 66 diagnosed (see item 5).
+  `reports/agent-fa-fix-tw67`, `reports/agent-fa-fix-guard-real`, `reports/agent-fa-fix-guard-sites`.
 
 * [x] A second real app with a different structure (2026-12-18, runs 65-66): TiddlyWiki 5.4.1, single-page app.
   `agentsim/realapp2/make_wiki.py`, `agentsim/realapp2/record_tw.js` (4 goals, 5 faults, honest labels). Run 66 fixed the

@@ -618,3 +618,30 @@ Earlier entries (setup to run 39): `docs/RESEARCH_LOG_ARCHIVE_1.md`.
 * Housekeeping: deleted `runs/agent_*_realp4{8,9}h`, `runs/agent_*_realp50h` and the `realp4*_humantyping` links (no script
   or test uses them; run-51 reports are committed). `runs/` 3.2 GB.
 * Reviewer: re-ran `real_summary.py` on seed 66 into the scratchpad, identical bytes. pytest 26 passed.
+
+## 2026-12-18 14:50 UTC: backlog item "fewer false alarms on the second app" (pre-registered in run 66) [continuous run 67]
+
+* `stuck_detector.py`: settings `dest_consistent` (rule 4 keeps only buttons whose median leave-one-out destination
+  distance <= `dest_T`) and `repeat_learned` (action keys that repeat rep_k times within rep_w steps in a warm-up session are
+  exempt from rule 3), both default off. Settings comments tidied. New `agentsim/fa_fix_score.py` (default, each, both;
+  paired bootstrap vs default).
+* Housekeeping: deleted `runs/agent_*_real47`, `runs/agent_*_s2rzf`, `runs/agent_*_erzf` (reports committed). `runs/` 3.2 GB.
+* Guardrails, `PYTHONPATH=.:agentsim python agentsim/fa_fix_score.py reports/agent-fa-fix-guard-real "Datasette seed 56=..realpg56" "... 57" "... 58"`
+  and `reports/agent-fa-fix-guard-sites "C=..crzf" "site2 hard=..s2hrzf" "C varied seed 48=..cwz48" "site2 harsh dynamic=..s2hd2rzf" "site3 seed 51=..s3r51"`:
+  every variant identical to default on all eight sets (site3: dest_consistent drops 3 of 38 rule-4 buttons, repeat_learned
+  exempts 2 keys, no effect on results).
+* Fresh data: wiki rebuilt (`make_wiki.py`), server started fresh, `node agentsim/realapp2/record_tw.js --out runs/agent_raw_tw67 --clean 120 --trap 120 --seed 67 --workers 8`,
+  8 trap sessions unlabelled (112 used), `to_npz.py`, PNGs deleted.
+* `fa_fix_score.py reports/agent-fa-fix-tw67 "TiddlyWiki seed 67 (fresh)=runs/agent_npz_tw67:runs/agent_raw_tw67" "TiddlyWiki seed 66 (seen in run 66)=runs/agent_npz_tw66:runs/agent_raw_tw66"`:
+  seed 67: default 96% caught, precision 42%, **false alarms 5.86** per 100 steps; dest_consistent identical; repeat_learned
+  and both 5.97 (95%: +0.03 to +0.22). Seed 66: all variants identical (0.78).
+* Decision (pre-registered): no variant lowers false alarms by >= 0.3 -> **both rejected**, options stay off.
+* Why seed 67 differs (inline scripts in this run's transcript): normal-session agent behaviour is the same (0.95 vs 0.97
+  failed steps per session; same causes). False-alarm events on 90 normal sessions: seed 66 28 (rule 4: 11), seed 67 211
+  (rule 4: 191; search-result 122, confirm 29, new-tiddler 22, tab-recent 15). Rule-4 events by thirds of the test
+  sessions: seed 66 0 / 0 / 11; seed 67 49 / 76 / 66. `dest_T` 32 vs 39. Reading: sessions share one wiki server and
+  keep adding notes, so the sidebar content drifts away from the warm-up screens; seed 66's server had been running
+  since the smoke tests (its files were rebuilt under a running server, which keeps its content in memory), so its
+  starting content differed. UNVERIFIED: the drift explanation is inferred from the timing pattern, not measured on the
+  screens; BACKLOG item 5 measures it.
+* Reviewer: re-ran the seed-67/66 scoring into the scratchpad, identical bytes. pytest 26 passed. Wiki server stopped.
