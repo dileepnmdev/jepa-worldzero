@@ -705,3 +705,22 @@ Earlier entries (setup to run 39): `docs/RESEARCH_LOG_ARCHIVE_1.md`.
 * Housekeeping: deleted `runs/agent_*_realp48` and `runs/agent_*_tw67` (reports committed). `runs/` 3.0 GB. Wiki server stopped.
 * REVIEWER: re-ran `drift_check.py` for seed 69 into the scratchpad: identical bytes. Red-chip numbers above are from the
   committed `--red` mode. pytest 26 passed.
+
+## 2026-12-18 — Run 70 (continuous): honest TiddlyWiki summary on three clean recordings
+
+* WORKER. Backlog item 5. Deleted `runs/agent_*_tw68` (recorded with the draft bug). Recorded seeds 70 and 71 with the
+  fixed recorder, each with a rebuilt wiki and a fresh server (script in the scratchpad; per seed:
+  `make_wiki.py runs/realapp2/wiki`, restart server, `record_tw.js --out runs/agent_raw_tw$s --clean 120 --trap 120 --seed $s --workers 8`,
+  `to_npz.py`, PNGs deleted). Unlabelled trap sessions: 3 (seed 70), 5 (seed 71). Drafts on the server afterwards: 0 and 0.
+  (The script's final `pkill` of the server also ended its own wrapper before it wrote its done-marker; all steps had
+  finished, checked by file counts and the npz conversion lines.)
+* `PYTHONPATH=.:agentsim python agentsim/real_summary.py reports/agent-real-summary-tw "TiddlyWiki seed 69=runs/agent_npz_tw69:runs/agent_raw_tw69" "TiddlyWiki seed 70=..tw70" "TiddlyWiki seed 71=..tw71"`
+  (default detector, warm-up = first 30 normal sessions of each seed):
+  * Per seed: 97% / 97% / 95% caught; precision 86 / 85 / 81%; false alarms 0.50 / 0.67 / 0.44 per 100 steps; median delay 2.
+  * Pooled (349 trap sessions, 270 normal): **96% caught (94-98%)**, **0.54 false alarms per 100 steps (0.40-0.69)**.
+    Popups 96% (90-100), bounce close 100%, dead clicks 88% (79-94), save error 100%, save hangs 97% (93-100).
+  * Missed dead clicks: 9 of 72, all had a failed click in their stuck window; mean stuck window 2.6 steps (caught 10.2).
+* Reading: on the second real app the detector is as good as on the first (Datasette run 63: 93%, 0.22 false alarms)
+  with somewhat more false alarms; the remaining misses are very short stuck periods (next item).
+* Housekeeping: deleted `runs/agent_*_realp49` and `*_realp50` (superseded pre-run-59 labels). `runs/` 3.0 GB.
+* REVIEWER: re-ran `real_summary.py` into the scratchpad: identical bytes. pytest 26 passed.

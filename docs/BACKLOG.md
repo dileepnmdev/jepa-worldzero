@@ -22,15 +22,18 @@ Ordered: top item = next. Each run takes the top open item, then updates this li
 4. [~] **Repeat key results with a second recording seed.** Done for the per-button result (site B, seed 4, 2026-12-08). *Why: check
    that any future win holds on fresh data before trusting it.*
 
-5. [ ] **Honest TiddlyWiki summary on clean recordings (next).** Run 69 found that seeds 66-68 were recorded with a
-   recorder bug (abandoned drafts from every session piled up on the shared wiki). With the fixed recorder (seed 69:
-   97% caught, 0.50 false alarms per 100 steps), record two more seeds (70, 71; fresh wiki and server for each:
-   `make_wiki.py runs/realapp2/wiki`, restart the server) and report pooled per-fault recall and false alarms with
-   bootstrap intervals over seeds 69-71, like `real_summary.py` did for Datasette (run 63). Default detector only, no
-   rule changes. Delete `runs/agent_*_tw68` first (contaminated, reports committed) to stay under ~3 GB.
+5. [ ] **Short stuck windows: are the remaining dead-click misses undetectable by design? (next)** TiddlyWiki
+   (run 70): 9 of 72 dead-click sessions missed, all with stuck windows of 2.6 steps on average (caught: 10.2).
+   Datasette (run 63) missed a third of dead clicks. Small script: recall by stuck-window length (1-2, 3-4, 5+ steps)
+   for Datasette seeds 56-58 and TiddlyWiki seeds 69-71, default detector, same split. If nearly all misses are in
+   windows of 1-2 steps (the agent gave up or found another way almost at once), report recall on windows of 3+ steps
+   as the honest "agent really stuck" number next to the headline. No rule changes in this slice.
 
 ## Done
 
+* [x] Honest TiddlyWiki summary on clean recordings (2026-12-18, run 70): seeds 69-71 with the fixed recorder,
+  `real_summary.py reports/agent-real-summary-tw`: **96% caught (94-98%), 0.54 false alarms per 100 steps (0.40-0.69)**;
+  dead clicks 88% (79-94%), popups 96%, bounce 100%, save error 100%, save hangs 97%.
 * [x] Why TiddlyWiki seed 67 had 7x the false alarms (2026-12-18, run 69): **recorder artefact, fixed.** The recorder
   passed note drafts ("Draft of ...") to the shared wiki server, so every abandoned edit stayed there and showed as a red
   chip in all later sessions (`drift_frames.py`: chips cover 1.9% of the screen in early sessions, 13.6% late in seed 67,
@@ -343,7 +346,7 @@ Ordered: top item = next. Each run takes the top open item, then updates this li
 
 ## Housekeeping
 
-* `runs/` is 3.0 GB (limit ~3 GB; run 69 deleted `agent_*_realp48` and `agent_*_tw67`). Before the next big recording delete a dataset no open item uses, e.g.
+* `runs/` is 3.0 GB (limit ~3 GB; runs 69-70 deleted `agent_*_realp48/49/50`, `agent_*_tw67`, `agent_*_tw68`). Before the next big recording delete a dataset no open item uses, e.g.
   `runs/agent_npz_s2hd2train` (118 MB; only the parked learned model of runs 37-38 used it; regenerate with run 38's command).
 
 ## Ideas when the backlog is empty

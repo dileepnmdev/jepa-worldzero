@@ -191,7 +191,8 @@ stuck sessions (91-96%), dead buttons 67%, popups 93%, others 100%, at 0.22 fals
   recording (run 68): 100% caught at 0.83; learning destinations while running (rejected) hurt the practice sites.
   Run 69: the drift was a recorder bug, not the app: unsaved drafts from every session piled up on the shared test
   server. Fixed; a clean recording (seed 69) gives 97% caught at 0.50 false alarms per 100 steps, no drift. Runs 66-68
-  numbers are superseded.
+  numbers are superseded. Run 70, three clean recordings pooled (seeds 69-71): 96% caught (94-98%), 0.54 false alarms
+  per 100 steps (0.40-0.69); dead clicks 88% (79-94%).
 
 ## What doesn't work (yet)
 

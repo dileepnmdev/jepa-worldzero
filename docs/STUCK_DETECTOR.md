@@ -54,7 +54,8 @@ sessions). It catches agents that look busy but aren't getting anywhere, e.g. wo
   stuck sessions caught (93-99%), but more false alarms: 0.78 per 100 steps (0.47-1.11); on a second recording 96%
   caught but 5.86 false alarms per 100 steps (run 67); a third recording: 100% caught, 0.83 (run 68). Run 69 found these
   recordings were affected by a recorder bug (abandoned drafts piled up on the shared test server and changed every later
-  screen). With the bug fixed: 97% caught, 0.50 false alarms per 100 steps (seed 69), no drift. A multi-seed summary is next.
+  screen). With the bug fixed, three recordings pooled (run 70): 96% caught (94-98%), 0.54 false alarms per 100 steps
+  (0.40-0.69), dead clicks 88%.
   If a real app's look changes a lot over time, re-run the warm-up.
 * **The agent's notes ("intent", optional):** harmless (no extra false alarms on any test set) but no proven benefit on
   honest labels (dead buttons 75% -> 80% on one fresh set, 60% -> 60% on another; runs 59-60).

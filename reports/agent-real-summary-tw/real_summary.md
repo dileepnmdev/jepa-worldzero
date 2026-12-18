@@ -1,0 +1,24 @@
+# Real app, shipped detector, honest labels (run 63)
+
+## Per seed
+
+| seed | all faults | precision | false alarms /100 steps | median delay |
+|---|---|---|---|---|
+| TiddlyWiki seed 69 | 97% | 86% | 0.50 | 2 |
+| TiddlyWiki seed 70 | 97% | 85% | 0.67 | 2 |
+| TiddlyWiki seed 71 | 95% | 81% | 0.44 | 2 |
+
+## Pooled
+
+| fault | sessions | caught | 95% interval |
+|---|---|---|---|
+| blocking_modal | 72 | 96% | 90-100% |
+| bounce_close | 61 | 100% | 100-100% |
+| dead_clicks | 72 | 88% | 79-94% |
+| save_error | 72 | 100% | 100-100% |
+| save_hangs | 72 | 97% | 93-100% |
+| all | 349 | 96% | 94-98% |
+
+False alarms per 100 steps on 270 normal sessions: 0.54 (95%: 0.40-0.69)
+
+Missed dead-click sessions: 9 of 72; with no failed click in the stuck window: 0; their mean stuck window: 2.6 steps (caught: 10.2)
