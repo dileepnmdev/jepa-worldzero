@@ -22,13 +22,23 @@ Ordered: top item = next. Each run takes the top open item, then updates this li
 4. [~] **Repeat key results with a second recording seed.** Done for the per-button result (site B, seed 4, 2026-12-08). *Why: check
    that any future win holds on fresh data before trusting it.*
 
-5. [ ] **A second real app with a different structure (next, slice 1).** Only one real app (Datasette, server-rendered
-   pages) so far. Candidate: TiddlyWiki (npm package `tiddlywiki` 5.4.1, BSD licence, runs offline with
-   `npx tiddlywiki <dir> --listen`): a single-page app where nothing reloads, the opposite of Datasette. Slice 1: install it
-   under `runs/realapp2/` (not committed), write `agentsim/realapp2/record_tw.js` modelled on `record_real.js` with 3-4 tasks
-   (open a tiddler from a list, search, create and save a tiddler, edit tags) and the same fault kinds where they make
-   sense (hanging save request, server error on save, dead clicks, blocking popup, bounce back); keep `--goal-done` style
-   honest labels from the start. Smoke-test 12 sessions; record a full set only if the smoke test labels look right.
+5. [~] **A second real app with a different structure (next: slice 2).** TiddlyWiki 5.4.1 (npm, BSD, offline): a
+   single-page app where nothing reloads. Slice 1 (run 65) done: install + wiki generator (`agentsim/realapp2/make_wiki.py`)
+   + draft recorder `agentsim/realapp2/record_tw.js` (4 goals, 5 faults: dead_clicks, blocking_modal, save_error,
+   save_hangs, bounce_close; honest labels). Smoke tests: every trap session gets a label, BUT normal sessions still have
+   3-8 failed steps each, so the recorder is NOT ready. Slice 2, fix in this order, then smoke-test 14 sessions again
+   (target: <= 1 failed step per normal session) before any full recording:
+   a. note body: TiddlyWiki's text editor sits in an iframe (run-65 probe: 1 textarea + 1 iframe in the edit frame); type
+      into `page.frameLocator(EDIT + " iframe").locator("textarea")` (check this in a probe first);
+   b. goal checks pass trivially when the target note is already open (popup sessions "reached the goal" in 4 steps):
+      close all notes at the start of each goal (TiddlyWiki "close all" button or reload to an empty story), or require
+      the note to be at the top of the story;
+   c. save check: log how long saves take (`st.saved` timings) before choosing the timeout; "confirm" still fails ~1x per
+      normal session with a 4 s wait;
+   d. "Recent" tab click fails (ok false) in some sessions: check what covers it (screenshot at that step).
+   Setup: `mkdir -p runs/realapp2 && cd runs/realapp2 && npm init -y && npm install tiddlywiki@5.4.1 && npx tiddlywiki wiki --init server`,
+   then `python agentsim/realapp2/make_wiki.py runs/realapp2/wiki` and serve with
+   `(cd runs/realapp2 && npx tiddlywiki wiki --listen port=8960)`; stop the server at the end of the run.
 
 ## Done
 

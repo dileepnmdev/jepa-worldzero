@@ -572,3 +572,22 @@ Earlier entries (setup to run 39): `docs/RESEARCH_LOG_ARCHIVE_1.md`.
   "nothing happens" faults. Its own false alarms already exceed the +0.15 bound planned for an OR test, so that test was
   not run (it cannot pass). Recorded as negative; next direction: a second real app with a different structure.
 * Reviewer: the final run reproduced the previous run's totals and false alarms exactly. pytest 26 passed.
+
+## 2026-12-18 10:50 UTC: backlog item "a second real app with a different structure", slice 1 [continuous run 65]
+
+* TiddlyWiki 5.4.1 (npm, BSD licence) installed under `runs/realapp2` (git-ignored); setup line added to
+  `docs/RESEARCH_PLAN.md`. New `agentsim/realapp2/make_wiki.py` writes 48 sample notes (cities, products, projects; tags).
+  Served with `npx tiddlywiki wiki --listen port=8960`.
+* Probe (scratchpad script, not committed): at 512x512 the sidebar sits above the notes; selectors found for search,
+  search results, "new tiddler", edit/confirm buttons, tag input; saving is a PUT to `/recipes/default/tiddlers/<title>`;
+  every page also PUTs `$:/StoryList` (the recorder answers those locally so parallel sessions don't disturb each other).
+  The edit frame holds 1 textarea and 1 iframe.
+* New draft `agentsim/realapp2/record_tw.js`: goals open-by-search, create note, tag note, open-most-recent; faults
+  dead_clicks, blocking_modal, save_error (PUT -> 500), save_hangs (PUT never answered), bounce_close (opened note closes
+  after 0.5 s); persistent stuck behaviour; labels end when the goal is reached by any route (honest from the start).
+* Smoke tests (scratchpad, deleted; `--clean 2 --trap 10 --seed 99` then, after fixes, `--clean 4 --trap 10 --seed 98`):
+  every trap session got a stuck label, but normal sessions still had 3-8 failed steps each (note body typing, save
+  check, "Recent" tab click), and 3 trap labels ended after 4-6 steps because the goal check passes when the note is
+  already open. **The recorder is not ready; no recording was made and no numbers are reported.** Causes and the fix
+  order are in BACKLOG item 5 (slice 2).
+* Reviewer: nothing to re-run (no result numbers). pytest 26 passed. The wiki server was stopped.

@@ -98,6 +98,8 @@ python3 -m venv .venv && .venv/bin/pip install -q torch numpy pyyaml pytest matp
 .venv/bin/python -m pytest -q
 # real-app test (run 47): Datasette from PyPI, served locally
 .venv/bin/pip install -q datasette==0.65.7 && .venv/bin/python agentsim/realapp/make_db.py runs/realapp/data.db
+# second real app (run 65+), only when a backlog item needs it:
+mkdir -p runs/realapp2 && (cd runs/realapp2 && npm init -y >/dev/null && npm install tiddlywiki@5.4.1 && npx tiddlywiki wiki --init server) && .venv/bin/python agentsim/realapp2/make_wiki.py runs/realapp2/wiki
 ```
 
 Large generated data (`*.npz`, `*.mp4`, `runs/`) is git-ignored: regenerate it with the
