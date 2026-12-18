@@ -8,7 +8,7 @@ intent_score.py) and summarise what happened inside the labelled stuck window: w
 rule came to firing. Also counts, on normal sessions, alarms from rule I1 with the default word-overlap match vs exact
 match (does "open the products page" == "open the orders page" cause alarms?).
 
-    PYTHONPATH=.:agentsim python agentsim/dead_miss.py OUT_DIR "name=NPZ_DIR:RAW_DIR" ...
+    PYTHONPATH=.:agentsim python agentsim/dead_miss.py OUT_DIR [--fault=blocking_modal] "name=NPZ_DIR:RAW_DIR" ...
 """
 from __future__ import annotations
 
@@ -56,7 +56,11 @@ def summarise(rows, lab, K):
 
 
 def main(out_dir, *specs):
-    res, lines = {}, ["# Why dead-button sessions are missed (run 58)", ""]
+    fault = "dead_clicks"   # run 61: --fault=NAME as first spec looks at another fault (same table)
+    if specs and specs[0].startswith("--fault="):
+        fault, specs = specs[0].split("=", 1)[1], specs[1:]
+    title = "dead-button" if fault == "dead_clicks" else fault
+    res, lines = {}, [f"# Why {title} sessions are missed (run {58 if fault == 'dead_clicks' else 61})", ""]
     for spec in specs:
         name, paths = spec.split("=", 1)
         eps = load(*paths.split(":"))
@@ -65,7 +69,7 @@ def main(out_dir, *specs):
         trap = [e for e in eps if e["trap"] != "none" and e["labels"]]
         det = StuckDetector()
         det.warm_up((e[FRAMES], e["log"]) for e in warm)
-        dead = [e for e in trap if e["trap"] == "dead_clicks"]
+        dead = [e for e in trap if e["trap"] == fault]
         traces = [trace(det, e) for e in dead]
         hits = per_session([runs_to_events(np.array([r["alarm"] for r in t])) for t in traces], dead)
         groups = {"missed": [], "caught": []}
@@ -98,8 +102,9 @@ def main(out_dir, *specs):
         lines.append("")
     out = Path(out_dir)
     out.mkdir(parents=True, exist_ok=True)
-    (out / "dead_miss.md").write_text("\n".join(lines) + "\n")
-    (out / "dead_miss.json").write_text(json.dumps(res, indent=1, default=float))
+    stem = "dead_miss" if fault == "dead_clicks" else f"miss_{fault}"
+    (out / f"{stem}.md").write_text("\n".join(lines) + "\n")
+    (out / f"{stem}.json").write_text(json.dumps(res, indent=1, default=float))
     print("\n".join(lines))
 
 

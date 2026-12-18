@@ -497,3 +497,19 @@ Earlier entries (setup to run 39): `docs/RESEARCH_LOG_ARCHIVE_1.md`.
 * Decision (written in run 59's backlog): word overlap within +5 of no notes on dead clicks -> the intent rule has no shown
   benefit on the real app. Kept on (no false-alarm cost on any seed). Run 53's +25 points is withdrawn in the docs.
 * Reviewer: re-ran `intent_score.py` on seed 57 into the scratchpad, identical bytes. pytest 26 passed.
+
+## 2026-12-18 02:50 UTC: backlog item "why popups get missed on the real app" [continuous run 61]
+
+* `dead_miss.py` takes `--fault=NAME` (default dead_clicks; re-running the seed-57 dead-click report gives identical bytes).
+* `PYTHONPATH=.:agentsim python agentsim/dead_miss.py reports/agent-popup-miss --fault=blocking_modal "noisy intents, goal-done labels, seed 56=runs/agent_npz_realpg56:runs/agent_raw_realpg56" "intents, goal-done labels, seed 57=runs/agent_npz_realpg57:runs/agent_raw_realpg57"`:
+  seed 57: 0 missed / 20 caught. Seed 56: 4 missed / 16 caught. Missed (means): 9.8 steps, 3.0 clicks (1.2 on known buttons,
+  0.5 low-effect), 4.2 address-bar visits, longest unchanged run 2.0, held goal 3.8 (K = 8). Caught: longest unchanged run
+  4.2, 2.2 low-effect clicks.
+* Step traces of two missed seed-56 sessions (inline script in this run's transcript, re-runnable with
+  `dead_miss.trace`): blocked clicks (home, crumb:data) alternate with address-bar visits (incl. the goal URL, which loads
+  under the popup, so `--goal-done` rightly does not end the label) and reloads; the unchanged-screen run resets at every
+  visit (0) and never passes 2; rule 2 reaches 1 bad click in its window.
+* Normal agent: 99 address-bar steps of 1,200 in the 30 warm-up sessions (seed 56).
+* Candidate fix pre-registered in BACKLOG item 5 (address-bar destinations, `nav_dest`), with its decision rule; to be
+  tested on a fresh seed 58 next run. Nothing changed in the detector this run.
+* Reviewer: re-ran the popup report into the scratchpad, identical bytes. pytest 26 passed.

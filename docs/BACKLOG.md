@@ -22,14 +22,25 @@ Ordered: top item = next. Each run takes the top open item, then updates this li
 4. [~] **Repeat key results with a second recording seed.** Done for the per-button result (site B, seed 4, 2026-12-08). *Why: check
    that any future win holds on fresh data before trusting it.*
 
-5. [ ] **Why popups get missed on the real app (next).** On honest labels the weakest real-app faults are dead buttons
-   (60% / 75%, seeds 56 / 57; short stuck windows with little evidence, run 59) and the blocking popup (80% / 95%). Diagnosis
-   only: generalise `dead_miss.py` to take the fault name (default dead_clicks, so its reports reproduce) and run it for
-   blocking_modal on `runs/*_realpg56` and `runs/*_realpg57`. Report per missed session what the agent did and which rule came
-   closest; check whether the popup's dimmed screen is counted as "changed" by rule 1 every step (e.g. a popup that re-appears
-   on each page load). Pick ONE candidate fix to pre-register for a later run.
+5. [ ] **Address-bar destinations (next; pre-registered).** Run 61: popup sessions are missed when the stuck agent keeps
+   typing addresses / reloading; every load changes the dimmed page behind the popup, so rules 1 and 2 never build up.
+   Candidate, fixed now (setting `nav_dest`, default off): rule 4 also covers address-bar navigations. Warm-up learns, per URL
+   path (query dropped), the screens seen right after an address-bar visit (paths with >= 3 warm-up visits only). A visit is a
+   "miss" if its screen is farther than rule 4's learned threshold (`dest_T`) from every known screen for that path. Misses
+   go into rule 4's existing window (2 misses within 6 steps; for navigations any path counts, not only the same one).
+   Test: record seed 58 (`--style persistent --human-typing 1 --intent 1 --goal-done 1`), compare default vs default +
+   nav_dest (new script `agentsim/nav_dest_score.py`, same layout as `intent_score.py`). Decision rule, written now: adopt
+   if on seed 58 popup recall rises >= 10 points OR all-fault recall rises >= 3 points, with false alarms <= +0.15 per 100
+   steps; AND on seeds 56 and 57 false alarms rise <= 0.15 and no fault loses recall. Also run the site-A/B/C test sets that
+   `fine_change.py` uses as a guardrail (no change expected: few address-bar steps there). Free ~100 MB first if needed.
 
 ## Done
+
+* [x] Why popups get missed on the real app (2026-12-18, run 61, diagnosis): `dead_miss.py --fault=blocking_modal`
+  (`reports/agent-popup-miss`). Seed 57: 0 of 20 missed; seed 56: 4 of 20. Missed sessions: ~10 steps, 4.2 address-bar
+  visits, longest unchanged-screen run 2 (rule 1 needs 3), 0.5 low-effect clicks (rule 2 needs 2). Step traces: the agent
+  alternates blocked clicks with address-bar visits and reloads, and each load changes the page behind the popup. Normal
+  agents use the address bar too (99 of 1,200 warm-up steps, seed 56), so destinations per address can be learned.
 
 * [x] Re-check run 53's intent result on corrected labels (2026-12-18, run 60): seed 57, normal-noise notes, `--goal-done 1`
   (`runs/*_realpg57`). Dead clicks: no notes 75%, exact 80%, word overlap 80% (+5, 1 session); all faults 95% -> 97% (95%
