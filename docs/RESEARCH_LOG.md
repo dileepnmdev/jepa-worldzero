@@ -591,3 +591,30 @@ Earlier entries (setup to run 39): `docs/RESEARCH_LOG_ARCHIVE_1.md`.
   already open. **The recorder is not ready; no recording was made and no numbers are reported.** Causes and the fix
   order are in BACKLOG item 5 (slice 2).
 * Reviewer: nothing to re-run (no result numbers). pytest 26 passed. The wiki server was stopped.
+
+## 2026-12-18 12:50 UTC: backlog item "a second real app", slice 2 [continuous run 66]
+
+* Probe (scratchpad `tw_probe2.js`, not committed): the note text box is a textarea inside an iframe; a save is a PUT
+  answered (204) about 0.1 s after "confirm"; nothing covers the Recent tab once the search box is closed.
+* `record_tw.js` fixes: body typed via `frameLocator("iframe")`; the local reply to `$:/StoryList` PUTs now carries an
+  Etag (without it TiddlyWiki's save queue stalled, so later saves never went out: the main cause of failed "confirm"
+  checks, found by logging `st.saved`); sidebar checks use visible links only; goal targets are notes not already open;
+  a goal cannot count as reached while the popup is showing; failed steps log their error text.
+* Smoke tests (scratchpad, deleted): seed 97 (14 sessions) still failed on save checks; after the Etag fix, seed 97 (3 normal
+  sessions) 1 failed step; seed 96 (14 sessions): normal sessions 0-1 failed steps, all trap sessions labelled.
+* Recording: `python agentsim/realapp2/make_wiki.py runs/realapp2/wiki`, server `(cd runs/realapp2 && npx tiddlywiki wiki --listen port=8960)`,
+  `node agentsim/realapp2/record_tw.js --out runs/agent_raw_tw66 --clean 120 --trap 120 --seed 66 --workers 8`,
+  `to_npz.py`, PNGs deleted. 3 of 120 trap sessions without a stuck label (117 used). Normal sessions: 0.95 failed steps
+  on average, max 5, 49 of 120 with none. Mean label length 9.9-10.7 steps per fault; ended by reaching the goal:
+  dead_clicks 6, save_error 3, save_hangs 3 (inline script over meta.json, in this run's transcript).
+* `PYTHONPATH=.:agentsim python agentsim/real_summary.py reports/agent-tiddlywiki "TiddlyWiki seed 66=runs/agent_npz_tw66:runs/agent_raw_tw66"`:
+  all 97% (93-99%), popups 92% (79-100%), bounce_close 100% (21 sessions), dead clicks 96%, save_error 96%, save_hangs 100%;
+  false alarms 0.78 per 100 steps (0.47-1.11), precision 49%, median delay 0.
+* False-alarm diagnosis (inline script, saved output in this run's transcript): on 90 normal test sessions, alarm events by
+  first reason: rule 4 destination 11, same action repeated 10, screen unchanged 6, clicks did nothing 1, back-and-forth 1;
+  by action: Escape 13, search-result click 9. Rule I1 inactive (K = None).
+* UNVERIFIED: why precision is only 49% (alarms in trap sessions outside the stuck stretch); likely the same false-alarm
+  causes before the fault starts, not checked.
+* Housekeeping: deleted `runs/agent_*_realp4{8,9}h`, `runs/agent_*_realp50h` and the `realp4*_humantyping` links (no script
+  or test uses them; run-51 reports are committed). `runs/` 3.2 GB.
+* Reviewer: re-ran `real_summary.py` on seed 66 into the scratchpad, identical bytes. pytest 26 passed.

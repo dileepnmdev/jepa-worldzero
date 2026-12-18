@@ -22,25 +22,31 @@ Ordered: top item = next. Each run takes the top open item, then updates this li
 4. [~] **Repeat key results with a second recording seed.** Done for the per-button result (site B, seed 4, 2026-12-08). *Why: check
    that any future win holds on fresh data before trusting it.*
 
-5. [~] **A second real app with a different structure (next: slice 2).** TiddlyWiki 5.4.1 (npm, BSD, offline): a
-   single-page app where nothing reloads. Slice 1 (run 65) done: install + wiki generator (`agentsim/realapp2/make_wiki.py`)
-   + draft recorder `agentsim/realapp2/record_tw.js` (4 goals, 5 faults: dead_clicks, blocking_modal, save_error,
-   save_hangs, bounce_close; honest labels). Smoke tests: every trap session gets a label, BUT normal sessions still have
-   3-8 failed steps each, so the recorder is NOT ready. Slice 2, fix in this order, then smoke-test 14 sessions again
-   (target: <= 1 failed step per normal session) before any full recording:
-   a. note body: TiddlyWiki's text editor sits in an iframe (run-65 probe: 1 textarea + 1 iframe in the edit frame); type
-      into `page.frameLocator(EDIT + " iframe").locator("textarea")` (check this in a probe first);
-   b. goal checks pass trivially when the target note is already open (popup sessions "reached the goal" in 4 steps):
-      close all notes at the start of each goal (TiddlyWiki "close all" button or reload to an empty story), or require
-      the note to be at the top of the story;
-   c. save check: log how long saves take (`st.saved` timings) before choosing the timeout; "confirm" still fails ~1x per
-      normal session with a 4 s wait;
-   d. "Recent" tab click fails (ok false) in some sessions: check what covers it (screenshot at that step).
-   Setup: `mkdir -p runs/realapp2 && cd runs/realapp2 && npm init -y && npm install tiddlywiki@5.4.1 && npx tiddlywiki wiki --init server`,
-   then `python agentsim/realapp2/make_wiki.py runs/realapp2/wiki` and serve with
-   `(cd runs/realapp2 && npx tiddlywiki wiki --listen port=8960)`; stop the server at the end of the run.
+5. [ ] **Fewer false alarms on the second app (next; pre-registered).** TiddlyWiki seed 66: 97% caught but 0.78 false
+   alarms per 100 steps (Datasette 0.14-0.39). False-alarm events on 90 normal sessions (run 66): rule 4 "did not lead
+   anywhere expected" 11 (mostly the search-result button, which leads to a different note each time), "same action
+   repeated" 10 (mostly Escape, which normal sessions press to close the search box), screen unchanged 6, others 2.
+   Two candidates, both learned from warm-up only, fixed now (settings, default off):
+   * `dest_consistent`: rule 4 only uses buttons whose warm-up destinations look alike (median leave-one-out distance
+     between a button's destination screens <= `dest_T`); buttons that lead to many different screens are skipped.
+   * `repeat_learned`: an action key that already repeats rep_k times within rep_w steps in some warm-up session is
+     exempt from the repetition rule (a normal habit, like pressing Escape twice).
+   Test on a fresh TiddlyWiki recording (seed 67, same command as run 66) with variants: default, each candidate, both.
+   Decision rule, written now: adopt the variant with the lowest false alarms among those where, on seed 67, false alarms
+   fall >= 0.3 per 100 steps and all-fault recall falls <= 3 points; AND on Datasette seeds 56-58 and the practice sites
+   used in run 62 (`C`, `site2 hard`, `C varied seed 48`, `site2 harsh dynamic`, `site3 seed 51`) all-fault recall falls
+   <= 2 points and false alarms do not rise. Housekeeping first: `runs/` is 3.2 GB; delete a dataset no open item uses
+   (e.g. `runs/agent_*_realpg56` only after this test's Datasette guardrail has been run, or old `agent_npz_realpn*`).
 
 ## Done
+
+* [x] A second real app with a different structure (2026-12-18, runs 65-66): TiddlyWiki 5.4.1, single-page app.
+  `agentsim/realapp2/make_wiki.py`, `agentsim/realapp2/record_tw.js` (4 goals, 5 faults, honest labels). Run 66 fixed the
+  recorder (note body inside an iframe; StoryList replies need an Etag or the save queue stalls; visible-link checks;
+  targets not already open; no "goal reached" under the popup). Seed 66 (`runs/*_tw66`): 117 of 120 trap sessions
+  labelled; normal sessions 0.95 failed steps on average (49 of 120 with none). Shipped detector: **97% caught (93-99%)**,
+  popups 92%, dead clicks 96%, save errors 96%, save hangs 100%, bounce_close 100%; **false alarms 0.78 per 100 steps
+  (0.47-1.11)**, precision 49%. `reports/agent-tiddlywiki`.
 
 * [x] Learned check inside one app (2026-12-18, run 64): `agentsim/inapp_world.py`, small world model (as cross_site.py)
   trained on 360 normal real-app sessions (seeds 48-51), thresholds from 30 warm-up sessions per test seed (56-58).

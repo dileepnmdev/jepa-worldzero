@@ -184,6 +184,8 @@ stuck sessions (91-96%), dead buttons 67%, popups 93%, others 100%, at 0.22 fals
 * Honest real-app summary (run 63, `agentsim/real_summary.py`): 93% caught (91-96%), 0.22 false alarms per 100 steps.
 * Small world model trained inside the real app (run 64): predicts the app's next screen well (half the error of "nothing
   changes") but as a detector catches 44-88% at 0.36-1.25 false alarms; the simple rules stay far ahead.
+* Second real app, TiddlyWiki (runs 65-66): 97% caught (93-99%) at 0.78 false alarms per 100 steps; the extra false
+  alarms come from a button that leads to a different note each time and from repeated Escape presses.
 
 ## What doesn't work (yet)
 

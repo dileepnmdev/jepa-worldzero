@@ -50,6 +50,8 @@ sessions). It catches agents that look busy but aren't getting anywhere, e.g. wo
   **0.22 false alarms per 100 steps** (0.14-0.31). Server errors, hanging requests, slow failures and "sent back" pages:
   100%. Blocking popups: 93% (87-98%). Dead buttons: 67% (55-78%). Earlier real-app numbers (runs 47-57) used labels that
   kept counting a session as stuck after the agent had worked around a dead button; they are superseded.
+* **A second real app, a very different one** (TiddlyWiki, notes app where the page never reloads; run 66): 97% of
+  stuck sessions caught (93-99%), but more false alarms: 0.78 per 100 steps (0.47-1.11). Being worked on.
 * **The agent's notes ("intent", optional):** harmless (no extra false alarms on any test set) but no proven benefit on
   honest labels (dead buttons 75% -> 80% on one fresh set, 60% -> 60% on another; runs 59-60).
 * **Speed:** about 5 seconds for 20 normal sessions plus 1,600 steps on one CPU core (run 45; 1 second before the
