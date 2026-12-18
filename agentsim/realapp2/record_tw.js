@@ -47,15 +47,17 @@ const topTitle = (page) => within(page.evaluate(() => {
   const t = document.querySelector(".tc-story-river .tc-tiddler-frame .tc-title"); return t ? t.innerText.trim() : null; }), null);
 const storyHas = (page, T) => within(page.evaluate((T) => [...document.querySelectorAll(".tc-story-river .tc-tiddler-frame .tc-title")]
   .some((x) => x.innerText.trim() === T), T), false);
+const openTitles = (page) => within(page.evaluate(() => [...document.querySelectorAll(".tc-story-river .tc-tiddler-frame .tc-title")]
+  .map((x) => x.innerText.trim())), []);
 const frameOf = (T) => `.tc-story-river .tc-tiddler-frame:has(.tc-title:text-is("${T}"))`;
 const editing = (page) => within(page.isVisible(".tc-tiddler-edit-frame"), false);
 const EDIT = ".tc-tiddler-edit-frame >> nth=0";
 const CONFIRM = `${EDIT} >> button[aria-label='Confirm changes to this tiddler']`;
 
 // A goal is a list of steps [kind, sel label, css, value, check(page, st) -> Promise<bool>] and a final check.
-function makeGoal(r, idx, k) {
+function makeGoal(r, idx, k, openNow) {   // openNow: titles already open (a target must not be open yet, run 66)
   const g = pick(r, ["open", "open", "create", "tag", "recent"]);
-  const T = pick(r, NOTES);
+  const T = pick(r, NOTES.filter((x) => !openNow.includes(x)));
   const openSteps = [
     ["type", "search", ".tc-sidebar-search input", T.split(" ")[0] + " " + T.split(" ")[1],
       async (p) => within(p.isVisible(".tc-search-drop-down a.tc-tiddlylink"), false)],
@@ -65,15 +67,15 @@ function makeGoal(r, idx, k) {
   if (g === "recent") return { text: "open the most recent note", title: null, steps: [
     ["key", "escape", null, "Escape", async () => true],
     ["click", "tab-recent", ".tc-tab-buttons button >> text=Recent", null,
-      async (p) => within(p.isVisible(".tc-sidebar-lists .tc-tab-content a.tc-tiddlylink"), false)],
-    ["click", "recent-first", ".tc-sidebar-lists .tc-tab-content a.tc-tiddlylink >> nth=0", null, async (p, st) => st.target && storyHas(p, st.target)]],
+      async (p) => within(p.isVisible(".tc-sidebar-lists .tc-tab-content a.tc-tiddlylink:visible"), false)],
+    ["click", "recent-first", ".tc-sidebar-lists .tc-tab-content a.tc-tiddlylink:visible >> nth=0", null, async (p, st) => st.target && storyHas(p, st.target)]],
     done: null };
   if (g === "create") {
     const N = `Note ${SEED}-${idx}-${k}`;
     return { text: `write a new note called ${N}`, title: N, save: N, steps: [
       ["click", "new-tiddler", "button[aria-label='new tiddler']", null, editing],
       ["type", "edit-title", `${EDIT} >> input.tc-titlebar`, N, async () => true],
-      ["type", "edit-body", `${EDIT} >> textarea`, `Meeting notes for ${pick(r, PROJECTS)}: next step is the ${pick(r, ["budget", "review", "launch"])}.`, async () => true],
+      ["type", "edit-body", "body-frame", `Meeting notes for ${pick(r, PROJECTS)}: next step is the ${pick(r, ["budget", "review", "launch"])}.`, async () => true],
       ["click", "confirm", CONFIRM, null, async (p, st) => (await storyHas(p, N)) && (await savedOk(st, N))]],
       done: async (p, st) => (await storyHas(p, N)) && st.saved[N] === "ok" };
   }
@@ -114,7 +116,8 @@ async function setRoute(page, fault, st) {
   await page.route("**/recipes/default/tiddlers/**", async (route) => {
     const req = route.request();
     const title = decodeURIComponent(new URL(req.url()).pathname.split("/tiddlers/")[1] || "");
-    if (req.method() === "PUT" && title === "$:/StoryList") return route.fulfill({ status: 204 });   // sessions share one server
+    if (req.method() === "PUT" && title === "$:/StoryList")          // sessions share one server: answer locally, with the
+      return route.fulfill({ status: 204, headers: { Etag: `"default/${encodeURIComponent(title)}/${++st.rev}:"` } });   // Etag the syncer needs (run 66)
     if (req.method() !== "PUT" || title.startsWith("$:/") || title.startsWith("Draft of")) return route.continue();
     if (st.active && fault === "save_error") { st.saved[title] = "err"; return route.fulfill({ status: 500, body: "Internal Server Error" }); }
     if (st.active && fault === "save_hangs") { st.saved[title] = "pending"; return; }
@@ -124,17 +127,20 @@ async function setRoute(page, fault, st) {
   });
 }
 
+let lastErr = null;
 async function doAction(page, kind, css, val) {
   const t = { timeout: 1500 };
   try {
     if (kind === "click") await page.click(css, { ...t, noWaitAfter: true });
+    else if (kind === "type" && css === "body-frame") {   // the note text box is inside an iframe (run 66 probe)
+      const ta = page.locator(EDIT).frameLocator("iframe").locator("textarea"); await ta.click(t); await ta.fill(val, t); }
     else if (kind === "type") { await page.click(css, t); await page.fill(css, val, t); }
     else if (kind === "scroll") await page.mouse.wheel(0, val);
     else if (kind === "key" && val === "Reload") await page.reload({ timeout: 5000 });
     else if (kind === "key") await page.keyboard.press(val);
     else if (kind === "navigate") { await page.goto(BASE + val, { timeout: 5000 }); if (val.includes("#")) await page.reload({ timeout: 5000 }); }
-    return true;
-  } catch (e) { return false; }
+    lastErr = null; return true;
+  } catch (e) { lastErr = String(e.message || e).split("\n")[0].slice(0, 120); return false; }
 }
 
 async function episode(browser, idx, fault) {
@@ -144,7 +150,7 @@ async function episode(browser, idx, fault) {
   fs.mkdirSync(dir, { recursive: true });
   const ctx = await browser.newContext({ viewport: { width: 512, height: 512 } });
   const page = await ctx.newPage();
-  const st = { active: false, saved: {}, target: null };
+  const st = { active: false, saved: {}, target: null, rev: 1 };
   await setRoute(page, fault, st);
   page.on("load", () => { if (st.active) injectFault(page, fault); });
   await page.goto(BASE + "/");
@@ -160,7 +166,7 @@ async function episode(browser, idx, fault) {
   let goal = null, steps = [], k = 0, last = null, stuckStart = -1, stuckSteps = 0, giveUp = 6 + Math.floor(r() * 7), done = false, restart = false;
   while (frame < STEPS) {
     if (frame === trapAt) { st.active = true; await injectFault(page, fault); }
-    if (!steps.length && !restart && stuckStart < 0) { goal = makeGoal(r, idx, k++); steps = goal.steps.slice(); }
+    if (!steps.length && !restart && stuckStart < 0) { goal = makeGoal(r, idx, k++, await openTitles(page)); steps = goal.steps.slice(); }
     let kind, sel = null, css = null, val = null, check = async () => true, intent = goal ? goal.text : "";
     if (restart || (stuckStart >= 0 && stuckSteps >= giveUp)) {           // give up (or goal reached another way): fresh start, fault off
       if (!restart) labels.push({ type: fault, start: stuckStart, end: frame + 1 });
@@ -185,12 +191,13 @@ async function episode(browser, idx, fault) {
     await page.waitForTimeout(kind === "wait" ? 1200 : 700);
     const progressed = ok && (await check(page, st).catch(() => false));
     if (fault && st.active && !done && stuckStart < 0 && !progressed && ["click", "type", "key"].includes(kind)) { stuckStart = frame; stuckSteps = 0; }
-    if (stuckStart >= 0 && goal.done && (await goal.done(page, st))) {    // goal reached by any route: label ends here
+    if (stuckStart >= 0 && goal.done && !(await within(page.isVisible("#__modal"), false)) && (await goal.done(page, st))) {   // not under the popup    // goal reached by any route: label ends here
       labels.push({ type: fault, start: stuckStart, end: frame + 1, ended: "goal_reached" }); stuckStart = -1; restart = true;
     }
     if (stuckStart < 0 && !progressed && !restart) steps = [];          // clean hiccup: new task
     actions.push(A[kind]);
-    log.push({ kind, sel, val: typeof val === "string" || typeof val === "number" ? val : null, ok, progressed, intent });
+    log.push({ kind, sel, val: typeof val === "string" || typeof val === "number" ? val : null, ok, progressed, intent,
+      ...(ok ? {} : { err: lastErr }), ...(ok && !progressed && sel === "confirm" ? { dbg: JSON.stringify({ saved: st.saved, goal: goal.save, edit: await editing(page) }).slice(0, 300) } : {}) });
     await snap();
   }
   if (stuckStart >= 0) labels.push({ type: fault, start: stuckStart, end: STEPS });
