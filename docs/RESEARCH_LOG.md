@@ -674,3 +674,34 @@ Earlier entries (setup to run 39): `docs/RESEARCH_LOG_ARCHIVE_1.md`.
   drifted so much from the start is UNVERIFIED (next backlog item).
 * Housekeeping: deleted `runs/agent_*_tw66` (reports committed). `runs/` 3.2 GB. Wiki server stopped.
 * Reviewer: re-ran the seed-68 scoring into the scratchpad, identical bytes. pytest 26 passed.
+
+## 2026-12-18 — Run 69 (continuous): why TiddlyWiki seed 67 drifted — recorder artefact, fixed
+
+* WORKER. Backlog item 5 (diagnosis, no rule changes). New `agentsim/drift_frames.py`: contact sheets of the screen after a
+  progressed `search-result` click, early (normal sessions 0-29) vs late (90-119):
+  `PYTHONPATH=.:agentsim python agentsim/drift_frames.py reports/agent-drift-tw search-result "tw67=runs/agent_npz_tw67:runs/agent_raw_tw67" "tw68=runs/agent_npz_tw68:runs/agent_raw_tw68"`.
+  Looking at them: the late screens are covered at the bottom by many red "Draft of 'New Tiddler N'" chips.
+* Measured (`drift_frames.py --red BUTTON "name=npz:raw"`, share of screen that is pure red, after progressed clicks, normal
+  sessions by thirds 0-39 / 40-79 / 80-119): seed 67 search-result 1.85 / 9.16 / 13.58%, seed 68 1.91 / 5.41 / 9.47%;
+  same pattern for confirm, new-tiddler and tab-recent buttons. Matches the rule-4 distance growth of run 68 (seed 67
+  grew more).
+* Cause: `record_tw.js` passed draft saves ("Draft of ...") through to the one wiki server that all sessions share, so
+  every edit a session abandoned (trap sessions giving up, sessions ending mid-edit) stayed on the server and appeared in
+  every later session. A real user does not inherit 100+ strangers' drafts: **recorder artefact.**
+  (Seed 67's wiki also started with 48 leftover drafts if it was not rebuilt: UNVERIFIED, the seed-67 wiki is gone.)
+* Fix: draft PUTs are answered locally with an Etag and draft DELETEs with 204 (like `$:/StoryList` since run 66).
+  Smoke test (16 sessions, scratchpad): 0 drafts on the server, notes still save (normal sessions' confirm clicks all
+  progressed).
+* Fresh recording with the fix: wiki rebuilt, fresh server,
+  `node agentsim/realapp2/record_tw.js --out runs/agent_raw_tw69 --clean 120 --trap 120 --seed 69 --workers 8`
+  (3 unlabelled trap sessions), `to_npz.py`, PNGs deleted; 0 drafts on the server afterwards.
+  `drift_frames.py --red`: 0.0 / 0.0 / 0.0% for search-result and confirm. Sheet `reports/agent-drift-tw/tw69_search-result.png`.
+  `PYTHONPATH=.:agentsim python agentsim/drift_check.py reports/agent-drift-tw69 "TiddlyWiki seed 69 (drafts kept per session)=runs/agent_npz_tw69:runs/agent_raw_tw69"`:
+  default 97% caught (dead clicks 88%, save_hangs 96%, others 100%), precision 86%, **0.50 false alarms per 100 steps**;
+  rule 4 off 96% / 0.33; spread warm-up 97% / 0.56. Distance to learned destinations by thirds 10 / 11 / 13 bits
+  (dest_T 34); share above 0.07 / 0.06 / 0.09. No drift.
+* Reading: the seed-67 false alarms (5.86) and the drift of seeds 66-68 were caused by the recorder, not by TiddlyWiki.
+  Runs 66-68 TiddlyWiki numbers are superseded; one clean seed is not a summary yet (next item: seeds 70-71, pooled).
+* Housekeeping: deleted `runs/agent_*_realp48` and `runs/agent_*_tw67` (reports committed). `runs/` 3.0 GB. Wiki server stopped.
+* REVIEWER: re-ran `drift_check.py` for seed 69 into the scratchpad: identical bytes. Red-chip numbers above are from the
+  committed `--red` mode. pytest 26 passed.

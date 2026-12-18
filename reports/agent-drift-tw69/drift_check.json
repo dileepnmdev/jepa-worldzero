@@ -1,0 +1,73 @@
+{
+ "TiddlyWiki seed 69 (drafts kept per session)": {
+  "default": {
+   "recall_all": 0.9658119658119658,
+   "false_alarms_per_100_steps": 0.5,
+   "precision": 0.8581560283687943,
+   "per_trap": {
+    "blocking_modal": 1.0,
+    "bounce_close": 1.0,
+    "dead_clicks": 0.875,
+    "save_error": 1.0,
+    "save_hangs": 0.9583333333333334
+   },
+   "fa_events_by_third": [
+    7,
+    7,
+    4
+   ]
+  },
+  "rule 4 off": {
+   "recall_all": 0.9572649572649573,
+   "false_alarms_per_100_steps": 0.3333333333333333,
+   "precision": 0.9166666666666666,
+   "per_trap": {
+    "blocking_modal": 1.0,
+    "bounce_close": 1.0,
+    "dead_clicks": 0.8333333333333334,
+    "save_error": 1.0,
+    "save_hangs": 0.9583333333333334
+   },
+   "fa_events_by_third": [
+    5,
+    5,
+    2
+   ]
+  },
+  "spread warm-up": {
+   "recall_all": 0.9658119658119658,
+   "false_alarms_per_100_steps": 0.5555555555555556,
+   "precision": 0.8897058823529411,
+   "per_trap": {
+    "blocking_modal": 1.0,
+    "bounce_close": 1.0,
+    "dead_clicks": 0.875,
+    "save_error": 1.0,
+    "save_hangs": 0.9583333333333334
+   },
+   "fa_events_by_third": [
+    9,
+    7,
+    4
+   ]
+  },
+  "drift": {
+   "dest_T": 34.0,
+   "median_distance_by_third": [
+    10.0,
+    11.0,
+    13.0
+   ],
+   "share_above_T_by_third": [
+    0.06991525423728813,
+    0.0603448275862069,
+    0.08639308855291576
+   ],
+   "clicks_by_third": [
+    472,
+    464,
+    463
+   ]
+  }
+ }
+}

@@ -22,17 +22,20 @@ Ordered: top item = next. Each run takes the top open item, then updates this li
 4. [~] **Repeat key results with a second recording seed.** Done for the per-button result (site B, seed 4, 2026-12-08). *Why: check
    that any future win holds on fresh data before trusting it.*
 
-5. [ ] **Why TiddlyWiki seed 67 had 7x the false alarms (next, diagnosis).** Seeds 66 / 67 / 68 (same recorder):
-   false alarms 0.78 / 5.86 / 0.83 per 100 steps. Rule-4 threshold `dest_T` (from warm-up) 32 / 39 / 49 bits; distance of
-   test click screens to learned destinations by thirds 11-23 / 46-71 / 25-37. Diagnose with a small script: save a few
-   warm-up vs late destination screenshots of the search-result button for seeds 67 and 68 (from `runs/agent_raw_tw6*`
-   logs and npz frames) as PNGs in `reports/agent-drift-tw/`, and compare what differs (sidebar list? story order?
-   scroll position?). Decide whether it is a recorder artefact (then fix the recorder) or realistic app behaviour (then
-   write the next rule-4 candidate, e.g. a threshold with a safety margin learned from warm-up drift between its first
-   and second half). No rule changes in this slice.
+5. [ ] **Honest TiddlyWiki summary on clean recordings (next).** Run 69 found that seeds 66-68 were recorded with a
+   recorder bug (abandoned drafts from every session piled up on the shared wiki). With the fixed recorder (seed 69:
+   97% caught, 0.50 false alarms per 100 steps), record two more seeds (70, 71; fresh wiki and server for each:
+   `make_wiki.py runs/realapp2/wiki`, restart the server) and report pooled per-fault recall and false alarms with
+   bootstrap intervals over seeds 69-71, like `real_summary.py` did for Datasette (run 63). Default detector only, no
+   rule changes. Delete `runs/agent_*_tw68` first (contaminated, reports committed) to stay under ~3 GB.
 
 ## Done
 
+* [x] Why TiddlyWiki seed 67 had 7x the false alarms (2026-12-18, run 69): **recorder artefact, fixed.** The recorder
+  passed note drafts ("Draft of ...") to the shared wiki server, so every abandoned edit stayed there and showed as a red
+  chip in all later sessions (`drift_frames.py`: chips cover 1.9% of the screen in early sessions, 13.6% late in seed 67,
+  9.5% in seed 68). Drafts are now answered inside each session. Fresh seed 69: 0.0% chips, rule-4 distance 10 / 11 / 13
+  bits (seed 67: 46 / 63 / 71), 97% caught, 0.50 false alarms per 100 steps. Seeds 66-68 numbers are superseded.
 * [x] Rule 4 keeps learning while it runs (2026-12-18, run 68, pre-registered): setting `dest_online` (off). **Rejected**:
   guardrails lost recall (practice site C 98% -> 90%, site2 hard 98% -> 88%, C varied seed 48 83% -> 72%, site2 harsh
   dynamic 87% -> 82%, Datasette 56/57/58 -2/-3/-1 points): clicks that bounce back change the screen without an alarm, so
@@ -340,7 +343,7 @@ Ordered: top item = next. Each run takes the top open item, then updates this li
 
 ## Housekeeping
 
-* `runs/` is 2.8 GB (limit ~3 GB). Before the next big recording delete a dataset no open item uses, e.g.
+* `runs/` is 3.0 GB (limit ~3 GB; run 69 deleted `agent_*_realp48` and `agent_*_tw67`). Before the next big recording delete a dataset no open item uses, e.g.
   `runs/agent_npz_s2hd2train` (118 MB; only the parked learned model of runs 37-38 used it; regenerate with run 38's command).
 
 ## Ideas when the backlog is empty
