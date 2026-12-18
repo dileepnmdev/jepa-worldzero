@@ -187,7 +187,8 @@ stuck sessions (91-96%), dead buttons 67%, popups 93%, others 100%, at 0.22 fals
 * Second real app, TiddlyWiki (runs 65-66): 97% caught (93-99%) at 0.78 false alarms per 100 steps; the extra false
   alarms come from a button that leads to a different note each time and from repeated Escape presses.
   Run 67: a second recording gave 96% at 5.86 false alarms per 100 steps: as notes pile up, screens drift away from what
-  the warm-up saw, and rule 4 (usual destinations) fires; two pre-registered fixes did not help (rejected).
+  the warm-up saw, and rule 4 (usual destinations) fires; two pre-registered fixes did not help (rejected). A third
+  recording (run 68): 100% caught at 0.83; learning destinations while running (rejected) hurt the practice sites.
 
 ## What doesn't work (yet)
 

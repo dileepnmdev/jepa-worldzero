@@ -1,0 +1,18 @@
+# False-alarm fixes dest_consistent and repeat_learned (run 67)
+
+## TiddlyWiki seed 68 (fresh)
+
+| Detector | blocking_modal | bounce_close | dead_clicks | save_error | save_hangs | All | Precision | False alarms /100 steps | Median delay | rule-4 buttons | exempt keys |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| default | 100% | 100% | 100% | 100% | 100% | **100%** | 50% | 0.83 | 0 | 6 | 0 |
+| dest_consistent | 100% | 100% | 100% | 100% | 100% | **100%** | 50% | 0.83 | 0 | 6 | 0 |
+| repeat_learned | 100% | 100% | 100% | 100% | 100% | **100%** | 51% | 0.83 | 0 | 6 | 1 |
+| both | 100% | 100% | 100% | 100% | 100% | **100%** | 51% | 0.83 | 0 | 6 | 1 |
+| dest_online | 100% | 100% | 100% | 100% | 100% | **100%** | 63% | 0.72 | 1 | 6 | 0 |
+
+* dest_consistent minus default, 95%: all-fault recall 0 to 0 points; false alarms 0.00 to 0.00 per 100 steps
+* repeat_learned minus default, 95%: all-fault recall 0 to 0 points; false alarms 0.00 to 0.00 per 100 steps
+* both minus default, 95%: all-fault recall 0 to 0 points; false alarms 0.00 to 0.00 per 100 steps
+* dest_online minus default, 95%: all-fault recall 0 to 0 points; false alarms -0.31 to 0.08 per 100 steps
+* exempt keys (repeat_learned): ('key', 'escape', 'Escape')
+

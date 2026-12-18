@@ -1,0 +1,123 @@
+{
+ "TiddlyWiki seed 68 (fresh)": {
+  "default": {
+   "recall_all": 1.0,
+   "precision": 0.503731343283582,
+   "false_alarms_per_100_steps": 0.8333333333333334,
+   "median_delay_steps": 0.0,
+   "per_trap": {
+    "blocking_modal": 1.0,
+    "bounce_close": 1.0,
+    "dead_clicks": 1.0,
+    "save_error": 1.0,
+    "save_hangs": 1.0
+   },
+   "buttons_rule4": 6,
+   "repeat_exempt": []
+  },
+  "dest_consistent": {
+   "recall_all": 1.0,
+   "precision": 0.503731343283582,
+   "false_alarms_per_100_steps": 0.8333333333333334,
+   "median_delay_steps": 0.0,
+   "per_trap": {
+    "blocking_modal": 1.0,
+    "bounce_close": 1.0,
+    "dead_clicks": 1.0,
+    "save_error": 1.0,
+    "save_hangs": 1.0
+   },
+   "buttons_rule4": 6,
+   "repeat_exempt": []
+  },
+  "repeat_learned": {
+   "recall_all": 1.0,
+   "precision": 0.5056179775280899,
+   "false_alarms_per_100_steps": 0.8333333333333334,
+   "median_delay_steps": 0.0,
+   "per_trap": {
+    "blocking_modal": 1.0,
+    "bounce_close": 1.0,
+    "dead_clicks": 1.0,
+    "save_error": 1.0,
+    "save_hangs": 1.0
+   },
+   "buttons_rule4": 6,
+   "repeat_exempt": [
+    "('key', 'escape', 'Escape')"
+   ]
+  },
+  "both": {
+   "recall_all": 1.0,
+   "precision": 0.5056179775280899,
+   "false_alarms_per_100_steps": 0.8333333333333334,
+   "median_delay_steps": 0.0,
+   "per_trap": {
+    "blocking_modal": 1.0,
+    "bounce_close": 1.0,
+    "dead_clicks": 1.0,
+    "save_error": 1.0,
+    "save_hangs": 1.0
+   },
+   "buttons_rule4": 6,
+   "repeat_exempt": [
+    "('key', 'escape', 'Escape')"
+   ]
+  },
+  "dest_online": {
+   "recall_all": 1.0,
+   "precision": 0.6255707762557078,
+   "false_alarms_per_100_steps": 0.7222222222222222,
+   "median_delay_steps": 1.0,
+   "per_trap": {
+    "blocking_modal": 1.0,
+    "bounce_close": 1.0,
+    "dead_clicks": 1.0,
+    "save_error": 1.0,
+    "save_hangs": 1.0
+   },
+   "buttons_rule4": 6,
+   "repeat_exempt": []
+  },
+  "ci95_dest_consistent_minus_default": {
+   "diff_all": [
+    0.0,
+    0.0
+   ],
+   "diff_fa": [
+    0.0,
+    0.0
+   ]
+  },
+  "ci95_repeat_learned_minus_default": {
+   "diff_all": [
+    0.0,
+    0.0
+   ],
+   "diff_fa": [
+    0.0,
+    0.0
+   ]
+  },
+  "ci95_both_minus_default": {
+   "diff_all": [
+    0.0,
+    0.0
+   ],
+   "diff_fa": [
+    0.0,
+    0.0
+   ]
+  },
+  "ci95_dest_online_minus_default": {
+   "diff_all": [
+    0.0,
+    0.0
+   ],
+   "diff_fa": [
+    -0.3055555555555556,
+    0.08333333333333333
+   ]
+  }
+ }
+}

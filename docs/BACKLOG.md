@@ -22,16 +22,22 @@ Ordered: top item = next. Each run takes the top open item, then updates this li
 4. [~] **Repeat key results with a second recording seed.** Done for the per-button result (site B, seed 4, 2026-12-08). *Why: check
    that any future win holds on fresh data before trusting it.*
 
-5. [ ] **Rule 4 keeps learning while it runs (next; pre-registered in run 68).** Run 68 measured the drift (item below).
-   Candidate, fixed now (setting `dest_online`, default off): after a click on a rule-4 button, if that step raised no
-   alarm and the screen changed (rule 1's change test said "not unchanged"), add the screen hash to that button's known
-   destinations (newest 200 per button kept). Dead clicks and blocked clicks leave the screen unchanged, so they are not
-   learned. Test on a fresh TiddlyWiki recording (seed 68: rebuilt wiki, fresh server, same command as run 67), script
-   `agentsim/fa_fix_score.py` with a `dest_online` variant. Decision rule, written now: adopt if on seed 68 false alarms
-   fall by >= 50% (relative) with all-fault recall down <= 2 points; AND on Datasette seeds 56-58 and the five practice
-   sites all-fault recall down <= 2 points and false alarms up <= 0.1. Datasette 57/58 show no drift (distance 0).
+5. [ ] **Why TiddlyWiki seed 67 had 7x the false alarms (next, diagnosis).** Seeds 66 / 67 / 68 (same recorder):
+   false alarms 0.78 / 5.86 / 0.83 per 100 steps. Rule-4 threshold `dest_T` (from warm-up) 32 / 39 / 49 bits; distance of
+   test click screens to learned destinations by thirds 11-23 / 46-71 / 25-37. Diagnose with a small script: save a few
+   warm-up vs late destination screenshots of the search-result button for seeds 67 and 68 (from `runs/agent_raw_tw6*`
+   logs and npz frames) as PNGs in `reports/agent-drift-tw/`, and compare what differs (sidebar list? story order?
+   scroll position?). Decide whether it is a recorder artefact (then fix the recorder) or realistic app behaviour (then
+   write the next rule-4 candidate, e.g. a threshold with a safety margin learned from warm-up drift between its first
+   and second half). No rule changes in this slice.
 
 ## Done
+
+* [x] Rule 4 keeps learning while it runs (2026-12-18, run 68, pre-registered): setting `dest_online` (off). **Rejected**:
+  guardrails lost recall (practice site C 98% -> 90%, site2 hard 98% -> 88%, C varied seed 48 83% -> 72%, site2 harsh
+  dynamic 87% -> 82%, Datasette 56/57/58 -2/-3/-1 points): clicks that bounce back change the screen without an alarm, so
+  the wrong destination gets learned. Fresh TiddlyWiki seed 68: default 100% caught at 0.83 false alarms; dest_online 0.72
+  (-13%, needed -50%). `reports/agent-dest-online-*`, `reports/agent-drift-tw68`.
 
 * [x] Rule 4 and an app whose content changes over time (2026-12-18, run 68, measurement): `agentsim/drift_check.py`
   (`reports/agent-drift-tw`, `reports/agent-drift-datasette`). TiddlyWiki seed 67: distance of test-session click screens to

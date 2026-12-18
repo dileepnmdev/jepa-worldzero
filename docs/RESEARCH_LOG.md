@@ -645,3 +645,32 @@ Earlier entries (setup to run 39): `docs/RESEARCH_LOG_ARCHIVE_1.md`.
   starting content differed. UNVERIFIED: the drift explanation is inferred from the timing pattern, not measured on the
   screens; BACKLOG item 5 measures it.
 * Reviewer: re-ran the seed-67/66 scoring into the scratchpad, identical bytes. pytest 26 passed. Wiki server stopped.
+
+## 2026-12-18 16:50 UTC: backlog item "rule 4 and an app whose content changes over time" + pre-registered dest_online [continuous run 68]
+
+* New `agentsim/drift_check.py` (default vs rule 4 off; warm-up spread over the recording; distance of test click screens to
+  the nearest learned destination by thirds of the recording; normal sessions are numbered in recording order).
+* `PYTHONPATH=.:agentsim python agentsim/drift_check.py reports/agent-drift-tw "TiddlyWiki seed 67=runs/agent_npz_tw67:runs/agent_raw_tw67" "TiddlyWiki seed 66=runs/agent_npz_tw66:runs/agent_raw_tw66"`
+  and `reports/agent-drift-datasette "Datasette seed 57=..realpg57" "Datasette seed 58=..realpg58"`:
+  * TW 67: default 96% / 5.86 false alarms; rule 4 off 94% / 0.69; spread warm-up 94% / 0.83. Distance by thirds 46 / 63 / 71
+    bits (dest_T 39), share above dest_T 0.68 / 1.0 / 1.0.
+  * TW 66: default 97% / 0.78; rule 4 off 95% / 0.47; spread 97% / 0.64. Distance 11 / 12 / 23 (dest_T 32).
+  * Datasette 57 / 58: distance 0 in every third; rule 4 off loses 3 / 1 points of recall, same false alarms.
+* Pre-registered (BACKLOG, committed before testing) `dest_online`: after a clean click (no alarm, screen changed) on a
+  rule-4 button, add its screen to that button's destinations (newest 200). Added as a `fa_fix_score.py` row.
+* Guardrails (`fa_fix_score.py reports/agent-dest-online-guard-real ...realpg56/57/58` and `reports/agent-dest-online-guard-sites`
+  C, site2 hard, C varied 48, site2 harsh dynamic, site3 51): dest_online all-fault recall 90->88, 97->94, 93->92 (Datasette);
+  98->90, 98->88, 83->72, 87->82, 97->96 (sites); false alarms equal or lower. Mostly bounce_back losses (C 90->60%,
+  site2 hard 95->55%).
+* Fresh: wiki rebuilt, fresh server, `node agentsim/realapp2/record_tw.js --out runs/agent_raw_tw68 --clean 120 --trap 120 --seed 68 --workers 8`
+  (2 unlabelled trap sessions), `to_npz.py`, PNGs deleted. `fa_fix_score.py reports/agent-dest-online-tw68 "TiddlyWiki seed 68 (fresh)=..tw68"`:
+  default 100% caught, precision 50%, false alarms 0.83; dest_online 100%, 0.72 (95%: -0.31 to +0.08); other variants 0.83.
+  `drift_check.py reports/agent-drift-tw68`: rule 4 off 0.64, spread 0.72; distance 25 / 28 / 37 (dest_T 49), share above
+  0.09 / 0.08 / 0.08.
+* Decision (pre-registered): dest_online fails both parts (guardrail recall drops up to 11 points; seed 68 false alarms
+  -13%, needed -50%) -> **rejected**, stays off.
+* Reading: seed 67 looks like an outlier among three TiddlyWiki recordings (0.78 / 5.86 / 0.83). Rule 4's sensitivity to
+  drift depends on how tight the warm-up threshold happens to be (39 bits vs drift of 46+ in seed 67). Why seed 67
+  drifted so much from the start is UNVERIFIED (next backlog item).
+* Housekeeping: deleted `runs/agent_*_tw66` (reports committed). `runs/` 3.2 GB. Wiki server stopped.
+* Reviewer: re-ran the seed-68 scoring into the scratchpad, identical bytes. pytest 26 passed.
