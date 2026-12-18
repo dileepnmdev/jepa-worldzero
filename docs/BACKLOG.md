@@ -22,15 +22,20 @@ Ordered: top item = next. Each run takes the top open item, then updates this li
 4. [~] **Repeat key results with a second recording seed.** Done for the per-button result (site B, seed 4, 2026-12-08). *Why: check
    that any future win holds on fresh data before trusting it.*
 
-5. [ ] **Re-check run 53's intent result on corrected labels (next).** Run 59: with `--goal-done 1` labels and noisy
-   intents (seed 56), reading the agent's notes adds nothing on dead buttons (60% -> 60%, all three matchers). Run 53's
-   +25 points was measured with normal-noise intents on the old labels. Measurement only: record seed 57 with
-   `--style persistent --human-typing 1 --intent 1 --goal-done 1` (normal noise), score with `intent_score.py`, and also
-   `dead_miss.py`. Written now: if word overlap is within +5 points of default on dead clicks there too, state in the docs
-   that the intent rule has no shown benefit on the real app (keep it, as it costs no false alarms), and move on to a
-   non-intent item. Free ~100 MB first (e.g. `runs/agent_*_realpn53`; its reports are committed).
+5. [ ] **Why popups get missed on the real app (next).** On honest labels the weakest real-app faults are dead buttons
+   (60% / 75%, seeds 56 / 57; short stuck windows with little evidence, run 59) and the blocking popup (80% / 95%). Diagnosis
+   only: generalise `dead_miss.py` to take the fault name (default dead_clicks, so its reports reproduce) and run it for
+   blocking_modal on `runs/*_realpg56` and `runs/*_realpg57`. Report per missed session what the agent did and which rule came
+   closest; check whether the popup's dimmed screen is counted as "changed" by rule 1 every step (e.g. a popup that re-appears
+   on each page load). Pick ONE candidate fix to pre-register for a later run.
 
 ## Done
+
+* [x] Re-check run 53's intent result on corrected labels (2026-12-18, run 60): seed 57, normal-noise notes, `--goal-done 1`
+  (`runs/*_realpg57`). Dead clicks: no notes 75%, exact 80%, word overlap 80% (+5, 1 session); all faults 95% -> 97% (95%
+  interval 0 to 4 points, exact vs none); false alarms 0.39 -> 0.42 exact, 0.39 word overlap. Pre-registered verdict: within
+  +5, so **no shown benefit of the intent rule on the real app**; kept (no false-alarm cost). Run 53's +25 is withdrawn
+  (old labels). `reports/agent-intent-goaldone-s57`, `reports/agent-dead-miss-goaldone-s57`.
 
 * [x] Fix the dead-button labels on the real app (2026-12-17, run 59): `record_real.js --goal-done 1` ends the stuck label
   when a stuck agent's address-bar visit to its goal URL loads the real goal page (same URL, no error page, no popup); the

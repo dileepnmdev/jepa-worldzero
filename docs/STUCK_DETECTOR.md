@@ -53,7 +53,9 @@ sessions). It catches agents that look busy but aren't getting anywhere, e.g. wo
   the same 0.31 false alarms; word-for-word matching gained nothing there. Notes paraphrased with different words (run 56): dead buttons 50% -> 75%, false alarms 0.31 -> 0.33.
   **Caveat (run 58):** real-app dead-button numbers are unreliable: the test agent often works around the fault by typing
   the goal address, while the session is still labelled stuck. Corrected labels (run 59, noisy intents): dead buttons
-  60% with or without the agent's notes, all faults 90%, 0.14 false alarms per 100 steps.
+  60% with or without the agent's notes, all faults 90%, 0.14 false alarms per 100 steps. Clean notes (run 60, seed 57):
+  dead buttons 75% -> 80% with notes, all faults 95% -> 97%, 0.39 false alarms either way. The notes input is harmless
+  but has no proven benefit yet; run 53's bigger gain came from faulty test labels.
 * **Speed:** about 5 seconds for 20 normal sessions plus 1,600 steps on one CPU core (run 45; 1 second before the
   sharper rule 1).
 

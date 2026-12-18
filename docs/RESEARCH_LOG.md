@@ -477,3 +477,23 @@ Earlier entries (setup to run 39): `docs/RESEARCH_LOG_ARCHIVE_1.md`.
   now since it costs no false alarms anywhere, but its benefit is UNVERIFIED. The dead-button misses that remain are
   short (about 5 steps) with little evidence on screen.
 * Reviewer: re-ran `intent_score.py` on seed 56 into the scratchpad, identical bytes. pytest 26 passed.
+
+## 2026-12-18 00:50 UTC: backlog item "re-check run 53's intent result on corrected labels" [continuous run 60]
+
+* Housekeeping: deleted `runs/agent_*_realpn53` (reports committed). `runs/` 2.8 GB before recording.
+* `node agentsim/realapp/record_real.js --db runs/realapp/data.db --out runs/agent_raw_realpg57 --clean 120 --trap 120 --seed 57 --workers 8 --style persistent --human-typing 1 --intent 1 --goal-done 1`
+  (normal-noise notes as in run 53), 0 unlabelled trap sessions, `to_npz.py`, PNGs deleted.
+* `PYTHONPATH=.:agentsim python agentsim/intent_score.py reports/agent-intent-goaldone-s57 "real app persistent + intents, goal-done labels, seed 57=runs/agent_npz_realpg57:runs/agent_raw_realpg57"`:
+  | | dead clicks | popup | all | false alarms | K |
+  |---|---|---|---|---|---|
+  | no notes | 75% | 95% | 95% | 0.39 | - |
+  | exact | 80% | 100% | 97% | 0.42 | 6 |
+  | first 3 words | 80% | 100% | 97% | 0.42 | 6 |
+  | word overlap (default) | 80% | 100% | 97% | 0.39 | 8 |
+  Exact vs none, 95% bootstrap: all-fault recall 0 to 4 points, false alarms 0.00 to 0.08. Dead clicks +5 (1 session
+  gained, 0 lost). Sanity True.
+* `dead_miss.py reports/agent-dead-miss-goaldone-s57 "...seed 57..."`: 4 missed dead-click sessions, stuck windows 5.2 steps,
+  0.8 low-effect clicks; rule-I1 alarm events on 90 normal sessions: word overlap 0, exact 1.
+* Decision (written in run 59's backlog): word overlap within +5 of no notes on dead clicks -> the intent rule has no shown
+  benefit on the real app. Kept on (no false-alarm cost on any seed). Run 53's +25 points is withdrawn in the docs.
+* Reviewer: re-ran `intent_score.py` on seed 57 into the scratchpad, identical bytes. pytest 26 passed.
