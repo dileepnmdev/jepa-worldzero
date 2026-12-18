@@ -1,0 +1,92 @@
+{
+ "noisy intents, goal-done labels, seed 56": {
+  "default": {
+   "recall_all": 0.9,
+   "precision": 0.9153846153846154,
+   "false_alarms_per_100_steps": 0.1388888888888889,
+   "median_delay_steps": 3.0,
+   "per_trap": {
+    "blocking_modal": 0.8,
+    "bounce_back": 1.0,
+    "dead_clicks": 0.6,
+    "request_hangs": 1.0,
+    "server_error": 1.0,
+    "slow_then_error": 1.0
+   },
+   "nav_paths_known": 0
+  },
+  "default + nav_dest": {
+   "recall_all": 0.9333333333333333,
+   "precision": 0.9083969465648855,
+   "false_alarms_per_100_steps": 0.16666666666666666,
+   "median_delay_steps": 3.0,
+   "per_trap": {
+    "blocking_modal": 1.0,
+    "bounce_back": 1.0,
+    "dead_clicks": 0.6,
+    "request_hangs": 1.0,
+    "server_error": 1.0,
+    "slow_then_error": 1.0
+   },
+   "nav_paths_known": 5
+  },
+  "ci95_nav_dest_minus_default": {
+   "diff_all": [
+    0.008333333333333333,
+    0.06666666666666667
+   ],
+   "diff_fa": [
+    0.0,
+    0.08333333333333333
+   ]
+  },
+  "sessions_gained": {
+   "blocking_modal": 4
+  },
+  "sessions_lost": {}
+ },
+ "intents, goal-done labels, seed 57": {
+  "default": {
+   "recall_all": 0.9666666666666667,
+   "precision": 0.946969696969697,
+   "false_alarms_per_100_steps": 0.3888888888888889,
+   "median_delay_steps": 3.0,
+   "per_trap": {
+    "blocking_modal": 1.0,
+    "bounce_back": 1.0,
+    "dead_clicks": 0.8,
+    "request_hangs": 1.0,
+    "server_error": 1.0,
+    "slow_then_error": 1.0
+   },
+   "nav_paths_known": 0
+  },
+  "default + nav_dest": {
+   "recall_all": 0.9666666666666667,
+   "precision": 0.9318181818181818,
+   "false_alarms_per_100_steps": 0.4722222222222222,
+   "median_delay_steps": 2.0,
+   "per_trap": {
+    "blocking_modal": 1.0,
+    "bounce_back": 1.0,
+    "dead_clicks": 0.8,
+    "request_hangs": 1.0,
+    "server_error": 1.0,
+    "slow_then_error": 1.0
+   },
+   "nav_paths_known": 5
+  },
+  "ci95_nav_dest_minus_default": {
+   "diff_all": [
+    0.0,
+    0.0
+   ],
+   "diff_fa": [
+    0.0,
+    0.19444444444444445
+   ]
+  },
+  "sessions_gained": {},
+  "sessions_lost": {}
+ }
+}

@@ -51,7 +51,8 @@ SETTINGS = {"hash_bits": 2, "hash_run": 3, "ratio": 0.5, "bad_clicks": 2, "click
             "clicks_only": False, "click_ns": (3, 4, 5),          # run 50 candidate for rule 2 (rejected, off)
             # rule I1, on since run 53: only active when warm-up actions carry an "intent" text (docs/INTENT_SIGNAL.md)
             "intent": True, "intent_ks": (4, 6, 8),
-            "intent_match": "jaccard"}   # run 55 default: word overlap >= 0.5 after filler words ("exact" was runs 53-54; "prefix3" rejected)
+            "intent_match": "jaccard",
+            "nav_dest": False}   # run 62 candidate: rule 4 also checks address-bar visits (per URL path)   # run 55 default: word overlap >= 0.5 after filler words ("exact" was runs 53-54; "prefix3" rejected)
 NO_REPEAT = ("type", "select", "start")
 
 
@@ -161,6 +162,11 @@ def intent_mask(acts: list, K: int, match: str = "exact") -> list[bool]:
     return out
 
 
+def nav_path(url: str) -> str:
+    """URL path of an address-bar visit, query and fragment dropped (run 62)."""
+    return url.split("#")[0].split("?")[0] or "/"
+
+
 def count_runs(mask: list[bool], merge_gap: int = 1) -> int:
     """Number of alarm events in a per-step mask (runs closer than merge_gap+1 steps count as one, as in common.py)."""
     n, last_end, t = 0, None, 0
@@ -190,6 +196,7 @@ class StuckDetector:
         self.s = {**SETTINGS, **settings}
         self.destination = destination
         self.dest_known: dict[str, np.ndarray] = {}
+        self.nav_known: dict[str, np.ndarray] = {}
         self.dest_T = 0.0
         self.fixed_mode = mode
         self.mode = mode or "all"
@@ -294,6 +301,13 @@ class StuckDetector:
                 if a.get("kind") == "click" and a.get("sel") and t < len(hs):
                     per[a["sel"]].append((i, hs[t]))
         self.dest_known = {b: np.array([h for _, h in v]) for b, v in per.items() if len(v) >= 3}
+        if self.s["nav_dest"]:   # run 62: screens right after address-bar visits, per URL path (query dropped)
+            nav = defaultdict(list)
+            for hs, a_s in zip(hashes, acts):
+                for t, a in enumerate(a_s):
+                    if a.get("kind") == "navigate" and isinstance(a.get("val"), str) and t < len(hs):
+                        nav[nav_path(a["val"])].append(hs[t])
+            self.nav_known = {p: np.array(v) for p, v in nav.items() if len(v) >= 3}
         loo = []
         for b, v in per.items():
             if b not in self.dest_known:
@@ -337,7 +351,10 @@ class StuckDetector:
         sel, typ = action.get("sel"), self.button_typical.get(action.get("sel"))
         self.bad.append(bool(action.get("kind") == "click" and typ and e < s["ratio"] * typ))
         known = self.dest_known.get(sel) if self.destination and action.get("kind") == "click" else None
-        self.miss.append(sel if known is not None and (known != h).sum(1).min() > self.dest_T else None)
+        tag = sel
+        if self.destination and s["nav_dest"] and action.get("kind") == "navigate" and isinstance(action.get("val"), str):
+            known, tag = self.nav_known.get(nav_path(action["val"])), "address bar"   # all address-bar misses count together
+        self.miss.append(tag if known is not None and (known != h).sum(1).min() > self.dest_T else None)
         k = key(action)
         self.keys.append(k)
         ks = list(self.keys)

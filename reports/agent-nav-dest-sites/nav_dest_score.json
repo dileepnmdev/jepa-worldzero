@@ -1,0 +1,134 @@
+{
+ "C": {
+  "default": {
+   "recall_all": 0.975,
+   "precision": 0.9919354838709677,
+   "false_alarms_per_100_steps": 0.027777777777777776,
+   "median_delay_steps": 2.0,
+   "per_trap": {
+    "blocking_modal": 1.0,
+    "bounce_back": 0.9,
+    "busy_but_stuck": 1.0,
+    "dead_button": 0.95,
+    "infinite_spinner": 1.0,
+    "silent_fail_toast": 1.0
+   },
+   "nav_paths_known": 0
+  },
+  "default + nav_dest": {
+   "recall_all": 0.975,
+   "precision": 0.9919354838709677,
+   "false_alarms_per_100_steps": 0.027777777777777776,
+   "median_delay_steps": 2.0,
+   "per_trap": {
+    "blocking_modal": 1.0,
+    "bounce_back": 0.9,
+    "busy_but_stuck": 1.0,
+    "dead_button": 0.95,
+    "infinite_spinner": 1.0,
+    "silent_fail_toast": 1.0
+   },
+   "nav_paths_known": 1
+  },
+  "ci95_nav_dest_minus_default": {
+   "diff_all": [
+    0.0,
+    0.0
+   ],
+   "diff_fa": [
+    0.0,
+    0.0
+   ]
+  },
+  "sessions_gained": {},
+  "sessions_lost": {}
+ },
+ "site2 hard": {
+  "default": {
+   "recall_all": 0.9833333333333333,
+   "precision": 0.984375,
+   "false_alarms_per_100_steps": 0.08333333333333333,
+   "median_delay_steps": 2.0,
+   "per_trap": {
+    "blocking_modal": 1.0,
+    "bounce_back": 0.95,
+    "busy_but_stuck": 1.0,
+    "dead_button": 0.95,
+    "infinite_spinner": 1.0,
+    "silent_fail_toast": 1.0
+   },
+   "nav_paths_known": 0
+  },
+  "default + nav_dest": {
+   "recall_all": 0.9833333333333333,
+   "precision": 0.984375,
+   "false_alarms_per_100_steps": 0.08333333333333333,
+   "median_delay_steps": 2.0,
+   "per_trap": {
+    "blocking_modal": 1.0,
+    "bounce_back": 0.95,
+    "busy_but_stuck": 1.0,
+    "dead_button": 0.95,
+    "infinite_spinner": 1.0,
+    "silent_fail_toast": 1.0
+   },
+   "nav_paths_known": 1
+  },
+  "ci95_nav_dest_minus_default": {
+   "diff_all": [
+    0.0,
+    0.0
+   ],
+   "diff_fa": [
+    0.0,
+    0.0
+   ]
+  },
+  "sessions_gained": {},
+  "sessions_lost": {}
+ },
+ "C varied seed 48": {
+  "default": {
+   "recall_all": 0.8333333333333334,
+   "precision": 0.9230769230769231,
+   "false_alarms_per_100_steps": 0.3611111111111111,
+   "median_delay_steps": 4.0,
+   "per_trap": {
+    "blocking_modal": 0.9,
+    "bounce_back": 0.9,
+    "busy_but_stuck": 0.9,
+    "dead_button": 0.75,
+    "infinite_spinner": 0.75,
+    "silent_fail_toast": 0.8
+   },
+   "nav_paths_known": 0
+  },
+  "default + nav_dest": {
+   "recall_all": 0.8333333333333334,
+   "precision": 0.9230769230769231,
+   "false_alarms_per_100_steps": 0.3611111111111111,
+   "median_delay_steps": 4.0,
+   "per_trap": {
+    "blocking_modal": 0.9,
+    "bounce_back": 0.9,
+    "busy_but_stuck": 0.9,
+    "dead_button": 0.75,
+    "infinite_spinner": 0.75,
+    "silent_fail_toast": 0.8
+   },
+   "nav_paths_known": 1
+  },
+  "ci95_nav_dest_minus_default": {
+   "diff_all": [
+    0.0,
+    0.0
+   ],
+   "diff_fa": [
+    0.0,
+    0.0
+   ]
+  },
+  "sessions_gained": {},
+  "sessions_lost": {}
+ }
+}
