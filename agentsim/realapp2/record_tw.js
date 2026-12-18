@@ -116,8 +116,10 @@ async function setRoute(page, fault, st) {
   await page.route("**/recipes/default/tiddlers/**", async (route) => {
     const req = route.request();
     const title = decodeURIComponent(new URL(req.url()).pathname.split("/tiddlers/")[1] || "");
-    if (req.method() === "PUT" && title === "$:/StoryList")          // sessions share one server: answer locally, with the
-      return route.fulfill({ status: 204, headers: { Etag: `"default/${encodeURIComponent(title)}/${++st.rev}:"` } });   // Etag the syncer needs (run 66)
+    if (req.method() === "PUT" && (title === "$:/StoryList" || title.startsWith("Draft of")))   // sessions share one server: answer
+      return route.fulfill({ status: 204, headers: { Etag: `"default/${encodeURIComponent(title)}/${++st.rev}:"` } });   // locally, with the
+    if (req.method() === "DELETE" && title.startsWith("Draft of")) return route.fulfill({ status: 204 });   // Etag (run 66). Drafts too
+    // (run 69): passed through, every abandoned edit stayed on the server as a red "Draft of" chip in all later sessions.
     if (req.method() !== "PUT" || title.startsWith("$:/") || title.startsWith("Draft of")) return route.continue();
     if (st.active && fault === "save_error") { st.saved[title] = "err"; return route.fulfill({ status: 500, body: "Internal Server Error" }); }
     if (st.active && fault === "save_hangs") { st.saved[title] = "pending"; return; }
