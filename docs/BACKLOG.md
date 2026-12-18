@@ -22,19 +22,21 @@ Ordered: top item = next. Each run takes the top open item, then updates this li
 4. [~] **Repeat key results with a second recording seed.** Done for the per-button result (site B, seed 4, 2026-12-08). *Why: check
    that any future win holds on fresh data before trusting it.*
 
-5. [ ] **Address-bar destinations (next; pre-registered).** Run 61: popup sessions are missed when the stuck agent keeps
-   typing addresses / reloading; every load changes the dimmed page behind the popup, so rules 1 and 2 never build up.
-   Candidate, fixed now (setting `nav_dest`, default off): rule 4 also covers address-bar navigations. Warm-up learns, per URL
-   path (query dropped), the screens seen right after an address-bar visit (paths with >= 3 warm-up visits only). A visit is a
-   "miss" if its screen is farther than rule 4's learned threshold (`dest_T`) from every known screen for that path. Misses
-   go into rule 4's existing window (2 misses within 6 steps; for navigations any path counts, not only the same one).
-   Test: record seed 58 (`--style persistent --human-typing 1 --intent 1 --goal-done 1`), compare default vs default +
-   nav_dest (new script `agentsim/nav_dest_score.py`, same layout as `intent_score.py`). Decision rule, written now: adopt
-   if on seed 58 popup recall rises >= 10 points OR all-fault recall rises >= 3 points, with false alarms <= +0.15 per 100
-   steps; AND on seeds 56 and 57 false alarms rise <= 0.15 and no fault loses recall. Also run the site-A/B/C test sets that
-   `fine_change.py` uses as a guardrail (no change expected: few address-bar steps there). Free ~100 MB first if needed.
+5. [ ] **Real-app summary on honest labels (next).** Seeds 56, 57, 58 all use `--goal-done 1`. Write
+   `agentsim/real_summary.py`: shipped detector on the three seeds pooled (per-fault recall with 95% bootstrap intervals over
+   sessions, false alarms per 100 steps, median delay), plus how many missed dead-click sessions had zero failed clicks in
+   their stuck window (is anything visible on screen at all?). Replace the real-app section of
+   `docs/AGENT_STUCK_RESULTS.md` and `docs/STUCK_DETECTOR.md` with these numbers (old-label numbers marked superseded). Then
+   choose the next research direction from items 2-4 and write it here as item 6. No new recordings needed.
 
 ## Done
+
+* [x] Address-bar destinations (2026-12-18, run 62): setting `nav_dest` (rule 4 also checks address-bar visits, per URL
+  path; default off), `agentsim/nav_dest_score.py`. **Not adopted** (pre-registered rule not met): fresh seed 58 had no room
+  to gain (popups 100% already; all faults 93% -> 93%, false alarms 0.14 -> 0.14). Guardrails passed: seed 56 popups 80% ->
+  100% (seed seen in run 61's diagnosis), false alarms +0.03; seed 57 no change in recall, false alarms 0.39 -> 0.47;
+  old seed 48 +3 sessions, 0 lost; five website test sets identical. Kept as an option, off.
+  `reports/agent-nav-dest-guard`, `-sites`, `-sites2`, `-s58`.
 
 * [x] Why popups get missed on the real app (2026-12-18, run 61, diagnosis): `dead_miss.py --fault=blocking_modal`
   (`reports/agent-popup-miss`). Seed 57: 0 of 20 missed; seed 56: 4 of 20. Missed sessions: ~10 steps, 4.2 address-bar

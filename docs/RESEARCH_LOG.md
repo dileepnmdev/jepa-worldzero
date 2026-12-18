@@ -513,3 +513,26 @@ Earlier entries (setup to run 39): `docs/RESEARCH_LOG_ARCHIVE_1.md`.
 * Candidate fix pre-registered in BACKLOG item 5 (address-bar destinations, `nav_dest`), with its decision rule; to be
   tested on a fresh seed 58 next run. Nothing changed in the detector this run.
 * Reviewer: re-ran the popup report into the scratchpad, identical bytes. pytest 26 passed.
+
+## 2026-12-18 04:50 UTC: backlog item "address-bar destinations" (pre-registered in run 61) [continuous run 62]
+
+* `stuck_detector.py`: setting `nav_dest` (default False). Warm-up stores, per URL path (`nav_path`: query dropped), the
+  screen hashes right after address-bar visits (paths with >= 3 visits); online, a visit whose screen is farther than
+  `dest_T` (learned from buttons, unchanged) from all known screens for its path is a rule-4 miss tagged "address bar", so
+  all address-bar misses count together (2 within 6 steps -> alarm). New `agentsim/nav_dest_score.py` (default vs
+  default + nav_dest, paired bootstrap, sessions gained/lost per fault).
+* Guardrails:
+  * `PYTHONPATH=.:agentsim python agentsim/nav_dest_score.py reports/agent-nav-dest-guard "noisy intents, goal-done labels, seed 56=runs/agent_npz_realpg56:runs/agent_raw_realpg56" "intents, goal-done labels, seed 57=runs/agent_npz_realpg57:runs/agent_raw_realpg57"`:
+    seed 56: popups 80% -> 100% (4 sessions gained, 0 lost), all 90% -> 93% (95%: 1 to 7), false alarms 0.14 -> 0.17.
+    Seed 57: no recall change, false alarms 0.39 -> 0.47 (95%: 0.00 to 0.19). Both within +0.15. 5 paths learned.
+  * `nav_dest_score.py reports/agent-nav-dest-sites "C=..crzf" "site2 hard=..s2hrzf" "C varied seed 48=..cwz48"` and
+    `reports/agent-nav-dest-sites2 "site2 harsh dynamic=..s2hd2rzf" "site3 seed 51=..s3r51" "real app persistent seed 48=..realp48"`:
+    websites identical (intervals 0 to 0); real-app seed 48 (old labels): +2 popup, +1 dead-click sessions, 0 lost.
+* Fresh test: `node agentsim/realapp/record_real.js --db runs/realapp/data.db --out runs/agent_raw_realpg58 --clean 120 --trap 120 --seed 58 --workers 8 --style persistent --human-typing 1 --intent 1 --goal-done 1`,
+  0 unlabelled, `to_npz.py`, PNGs deleted; `runs/` 3.0 GB.
+  `nav_dest_score.py reports/agent-nav-dest-s58 "intents, goal-done labels, seed 58 (fresh)=runs/agent_npz_realpg58:runs/agent_raw_realpg58"`:
+  identical recall (popups 100%, dead clicks 60%, all 93%), false alarms 0.14 both, precision 91% -> 90%.
+* Decision (pre-registered): needs popups +10 or all +3 on seed 58: got +0 -> **not adopted**; option stays off. The
+  test had no room (default already caught every popup); the rule is harmless on every set but its benefit is UNVERIFIED.
+  Not re-testing on another seed now (popup misses are 4 of 60 sessions across seeds 56-58).
+* Reviewer: re-ran seed 58 scoring into the scratchpad, identical bytes. pytest 26 passed.

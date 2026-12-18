@@ -1,17 +1,18 @@
 # Status (plain English)
 
-*Updated by every research run. Last update: 2026-12-18 ~03:30 UTC (continuous run 61).*
+*Updated by every research run. Last update: 2026-12-18 ~06:20 UTC (continuous run 62).*
 
 **Summary of everything so far:** `docs/AGENT_STUCK_RESULTS.md`. **How to use the detector:** `docs/STUCK_DETECTOR.md`.
 
-**This run:** looked at why blocking popups are sometimes missed (4 of 40 popup sessions across two test sets).
-- **Cause:** while the popup blocks it, the test agent keeps typing page addresses and reloading. Each reload changes the
-  page behind the popup, so the detector never sees an "unchanged screen" for long enough, and the blocked clicks are
-  too spread out to count.
-- **Idea for a fix (written down, not yet tested):** learn what each address normally looks like right after visiting
-  it; if visiting an address shows something very different twice in a short time, raise an alarm.
+**This run:** tested last run's fix for missed popups (learn what each web address normally looks like).
+- On the test set where popups had been missed, it caught all of them, with almost no extra false alarms. On five
+  website test sets it changed nothing.
+- **But** on the brand-new test set (the one that decides), the detector already caught every popup without the fix, so
+  it could not show a gain. By our own rule it is **not adopted**; it stays available as an option, switched off.
+- Popups are missed rarely anyway (4 of 60 sessions across three fresh test sets).
 
-**Next run:** test that fix on a brand-new recording, with the pass/fail rule already fixed.
+**Next run:** write up the real-app results on the corrected test data (three test sets together, with error bars),
+then choose the next research direction.
 
 **Needs you (one of these, it unblocks the learned model for busy websites):**
 1. **Allow downloads from huggingface.co for this cloud environment.** It's a single approval:
