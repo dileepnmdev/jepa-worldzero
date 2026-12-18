@@ -18,6 +18,9 @@ import sys
 import time
 from pathlib import Path
 
+import collections
+
+from big_test_b import per_session
 from common import evaluate, load_range
 from jepa_worldzero.config import Config
 from jepa_worldzero.pipeline import score_frames
@@ -65,7 +68,14 @@ def main(out_dir, trains, tests, steps=3000, pred_steps=1500):
             S = lambda eps: [score_frames(cfg, enc, pred, e["frames"], e["actions"] if act else None) for e in eps]  # noqa: E731
             cal = calibrate(S(warm), Q, cfg.cut_threshold, K, cfg.stagnation_min_len, cfg.calib_cut_threshold)
             d = lambda ss: [detect(s, cal, K, SIGNALS, True, cfg.merge_gap, cfg.fps) for s in ss]  # noqa: E731
-            rows[f"World model, {tag} (warm-up)"] = evaluate(d(S(trap)), trap, d(S(clean)), clean)
+            et = d(S(trap))
+            r = evaluate(et, trap, d(S(clean)), clean)
+            per = collections.defaultdict(lambda: [0, 0])   # per real-app fault (evaluate's dict only knows the practice faults)
+            for e, h in zip(trap, per_session(et, trap)):
+                per[e["trap"]][0] += h[2]
+                per[e["trap"]][1] += h[1]
+            r["recall"] = {t: a / b for t, (a, b) in sorted(per.items())}
+            rows[f"World model, {tag} (warm-up)"] = r
         res["tests"][spec] = {"rows": rows, "prediction_clean": pe}
         lines += [f"## {spec}", "", f"Prediction error, held-out normal sessions: {json.dumps(pe)}", "", table(rows), ""]
     res["runtime_min"] = (time.time() - t0) / 60

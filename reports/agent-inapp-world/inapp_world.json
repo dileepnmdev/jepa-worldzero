@@ -1,0 +1,126 @@
+{
+ "train": [
+  "runs/agent_npz_realp48:runs/agent_raw_realp48",
+  "runs/agent_npz_realp49:runs/agent_raw_realp49",
+  "runs/agent_npz_realp50:runs/agent_raw_realp50",
+  "runs/agent_npz_realpi51:runs/agent_raw_realpi51"
+ ],
+ "train_sessions": 360,
+ "tests": {
+  "runs/agent_npz_realpg56:runs/agent_raw_realpg56": {
+   "rows": {
+    "World model, screen only (warm-up)": {
+     "recall": {
+      "dead_button": NaN,
+      "blocking_modal": 0.35,
+      "infinite_spinner": NaN,
+      "silent_fail_toast": NaN,
+      "bounce_back": 0.1,
+      "busy_but_stuck": NaN
+     },
+     "recall_all": 0.44166666666666665,
+     "recall_hard": NaN,
+     "precision": 0.7971014492753623,
+     "false_alarms_per_100_steps": 0.3611111111111111,
+     "median_delay_steps": 1.0
+    },
+    "World model, + actions (warm-up)": {
+     "recall": {
+      "dead_button": NaN,
+      "blocking_modal": 0.35,
+      "infinite_spinner": NaN,
+      "silent_fail_toast": NaN,
+      "bounce_back": 0.15,
+      "busy_but_stuck": NaN
+     },
+     "recall_all": 0.525,
+     "recall_hard": NaN,
+     "precision": 0.7790697674418605,
+     "false_alarms_per_100_steps": 0.7222222222222222,
+     "median_delay_steps": 1.0
+    }
+   },
+   "prediction_clean": {
+    "pred_err": 0.028589341789484024,
+    "copy_last_err": 0.06123533099889755
+   }
+  },
+  "runs/agent_npz_realpg57:runs/agent_raw_realpg57": {
+   "rows": {
+    "World model, screen only (warm-up)": {
+     "recall": {
+      "dead_button": NaN,
+      "blocking_modal": 0.8,
+      "infinite_spinner": NaN,
+      "silent_fail_toast": NaN,
+      "bounce_back": 0.05,
+      "busy_but_stuck": NaN
+     },
+     "recall_all": 0.5083333333333333,
+     "recall_hard": NaN,
+     "precision": 0.8076923076923077,
+     "false_alarms_per_100_steps": 0.3611111111111111,
+     "median_delay_steps": 1.0
+    },
+    "World model, + actions (warm-up)": {
+     "recall": {
+      "dead_button": NaN,
+      "blocking_modal": 0.8,
+      "infinite_spinner": NaN,
+      "silent_fail_toast": NaN,
+      "bounce_back": 0.1,
+      "busy_but_stuck": NaN
+     },
+     "recall_all": 0.5416666666666666,
+     "recall_hard": NaN,
+     "precision": 0.7578947368421053,
+     "false_alarms_per_100_steps": 0.5277777777777778,
+     "median_delay_steps": 1.0
+    }
+   },
+   "prediction_clean": {
+    "pred_err": 0.02793305180966854,
+    "copy_last_err": 0.061454374343156815
+   }
+  },
+  "runs/agent_npz_realpg58:runs/agent_raw_realpg58": {
+   "rows": {
+    "World model, screen only (warm-up)": {
+     "recall": {
+      "dead_button": NaN,
+      "blocking_modal": 0.75,
+      "infinite_spinner": NaN,
+      "silent_fail_toast": NaN,
+      "bounce_back": 1.0,
+      "busy_but_stuck": NaN
+     },
+     "recall_all": 0.8166666666666667,
+     "recall_hard": NaN,
+     "precision": 0.7083333333333334,
+     "false_alarms_per_100_steps": 1.2222222222222223,
+     "median_delay_steps": 1.0
+    },
+    "World model, + actions (warm-up)": {
+     "recall": {
+      "dead_button": NaN,
+      "blocking_modal": 0.75,
+      "infinite_spinner": NaN,
+      "silent_fail_toast": NaN,
+      "bounce_back": 1.0,
+      "busy_but_stuck": NaN
+     },
+     "recall_all": 0.875,
+     "recall_hard": NaN,
+     "precision": 0.7152317880794702,
+     "false_alarms_per_100_steps": 1.25,
+     "median_delay_steps": 1.0
+    }
+   },
+   "prediction_clean": {
+    "pred_err": 0.02885841764509678,
+    "copy_last_err": 0.06291867792606354
+   }
+  }
+ },
+ "runtime_min": 24.281649068991342
+}
