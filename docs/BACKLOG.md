@@ -22,15 +22,22 @@ Ordered: top item = next. Each run takes the top open item, then updates this li
 4. [~] **Repeat key results with a second recording seed.** Done for the per-button result (site B, seed 4, 2026-12-08). *Why: check
    that any future win holds on fresh data before trusting it.*
 
-5. [ ] **Learned check inside one app (next, first slice).** The blocked item 1 needs a pretrained encoder; meanwhile
-   test whether the existing small model helps when trained and tested on the SAME app (it failed only across websites).
-   Slice 1 (no adoption decision): find which of `world_model.py` / `dest_learned2.py` / `cross_site.py` can train on
-   real-app npz files (`runs/agent_npz_realp48`, `-49`, `-50`, `-realpi51` normal sessions only; ~400 sessions) within ~45
-   minutes on CPU; train it; report its held-out next-screen error on normal vs dead-click steps of seeds 56-58. Write the
-   adoption test (OR with the shipped detector; dead clicks pooled +10 points, false alarms <= +0.15) as item 6 for the
-   next run, with thresholds set on warm-up data only. If no script fits in the time, log that and stop the slice.
+5. [ ] **A second real app with a different structure (next, slice 1).** Only one real app (Datasette, server-rendered
+   pages) so far. Candidate: TiddlyWiki (npm package `tiddlywiki` 5.4.1, BSD licence, runs offline with
+   `npx tiddlywiki <dir> --listen`): a single-page app where nothing reloads, the opposite of Datasette. Slice 1: install it
+   under `runs/realapp2/` (not committed), write `agentsim/realapp2/record_tw.js` modelled on `record_real.js` with 3-4 tasks
+   (open a tiddler from a list, search, create and save a tiddler, edit tags) and the same fault kinds where they make
+   sense (hanging save request, server error on save, dead clicks, blocking popup, bounce back); keep `--goal-done` style
+   honest labels from the start. Smoke-test 12 sessions; record a full set only if the smoke test labels look right.
 
 ## Done
+
+* [x] Learned check inside one app (2026-12-18, run 64): `agentsim/inapp_world.py`, small world model (as cross_site.py)
+  trained on 360 normal real-app sessions (seeds 48-51), thresholds from 30 warm-up sessions per test seed (56-58).
+  It does learn the app (next-screen error 0.028 vs 0.061 for "nothing changes"; across websites it was worse than that),
+  but as a detector it is far weaker than the shipped rules: all faults 44-88% (shipped 90-97%), dead clicks 15-50% (shipped
+  60-80%), false alarms 0.36-1.25 per 100 steps (shipped 0.14-0.39). Since its own false alarms already exceed the +0.15
+  bound, an OR with the shipped detector cannot pass; no adoption test run. `reports/agent-inapp-world`.
 
 * [x] Real-app summary on honest labels (2026-12-18, run 63): `agentsim/real_summary.py` on seeds 56-58
   (`reports/agent-real-summary`). Pooled: all 93% (95%: 91-96%), dead clicks 67% (55-78%), popups 93% (87-98%), the

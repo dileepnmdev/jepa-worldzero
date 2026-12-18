@@ -552,3 +552,23 @@ Earlier entries (setup to run 39): `docs/RESEARCH_LOG_ARCHIVE_1.md`.
 * Next direction chosen (BACKLOG item 5): learned check trained and tested inside the same app, while item 1 stays blocked.
 * Reviewer: re-ran `real_summary.py` into the scratchpad, identical bytes; per-seed numbers match the earlier per-seed
   reports. pytest below.
+
+## 2026-12-18 08:50 UTC: backlog item "learned check inside one app", slice 1 [continuous run 64]
+
+* New `agentsim/inapp_world.py`: same model and settings as `cross_site.py` (tiny encoder, conv predictor, 3,000 + 1,500
+  steps, seed 0, quantile 0.995), trained on normal sessions 0-89 of `realp48`, `realp49`, `realp50`, `realpi51` (360
+  sessions; normal sessions are unaffected by the run-58 label problem), model calibration on `realp48` normal 90-119.
+  Per test seed: thresholds from normal sessions 0-29, false alarms on 30-119, recall on traps.
+* `PYTHONPATH=.:agentsim python agentsim/inapp_world.py reports/agent-inapp-world runs/agent_npz_realp48:runs/agent_raw_realp48,runs/agent_npz_realp49:runs/agent_raw_realp49,runs/agent_npz_realp50:runs/agent_raw_realp50,runs/agent_npz_realpi51:runs/agent_raw_realpi51 runs/agent_npz_realpg56:runs/agent_raw_realpg56,runs/agent_npz_realpg57:runs/agent_raw_realpg57,runs/agent_npz_realpg58:runs/agent_raw_realpg58`
+  (25 min). First attempt crashed early on `common.table` (practice-site fault names) and was restarted; the second run
+  printed per-fault recall only for faults the practice sites share, so per-fault recall was added (via `per_session`) and
+  the script re-run: totals and false alarms identical to the second run (deterministic).
+  * Next-screen error on held-out normal sessions: 0.028-0.029 vs 0.061-0.063 for copying the last screen (all 3 seeds).
+  * Detection (screen only / + actions), seeds 56, 57, 58: all 44/52%, 51/54%, 82/88%; dead clicks 5/30%, 10/15%, 15/50%;
+    popups 35%, 80%, 75%; bounce_back 10-15%, 5-10%, 100%; hangs 20-35%, 20%, 100%; server errors 100%; slow errors 90-100%.
+    False alarms 0.36/0.72, 0.36/0.53, 1.22/1.25 per 100 steps. Median delay 1.
+  * Shipped detector on the same seeds (run 63): 90 / 97 / 93%, false alarms 0.14 / 0.39 / 0.14.
+* Reading: inside one app the model does predict (unlike across websites), but its alarms are noisier and it misses most
+  "nothing happens" faults. Its own false alarms already exceed the +0.15 bound planned for an OR test, so that test was
+  not run (it cannot pass). Recorded as negative; next direction: a second real app with a different structure.
+* Reviewer: the final run reproduced the previous run's totals and false alarms exactly. pytest 26 passed.

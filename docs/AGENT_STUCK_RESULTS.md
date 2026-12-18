@@ -182,6 +182,8 @@ stuck sessions (91-96%), dead buttons 67%, popups 93%, others 100%, at 0.22 fals
 * Two rule ideas for the real app tested with rules fixed in advance, both not adopted: letter-group note matching (run 57),
   address-bar destinations (run 62; no room to gain on the fresh test set).
 * Honest real-app summary (run 63, `agentsim/real_summary.py`): 93% caught (91-96%), 0.22 false alarms per 100 steps.
+* Small world model trained inside the real app (run 64): predicts the app's next screen well (half the error of "nothing
+  changes") but as a detector catches 44-88% at 0.36-1.25 false alarms; the simple rules stay far ahead.
 
 ## What doesn't work (yet)
 

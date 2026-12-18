@@ -1,17 +1,18 @@
 # Status (plain English)
 
-*Updated by every research run. Last update: 2026-12-18 ~07:40 UTC (continuous run 63).*
+*Updated by every research run. Last update: 2026-12-18 ~10:30 UTC (continuous run 64).*
 
 **Summary of everything so far:** `docs/AGENT_STUCK_RESULTS.md`. **How to use the detector:** `docs/STUCK_DETECTOR.md`.
 
-**This run:** wrote up how the detector does on the real web app, using the three corrected test sets together.
-- **Catches 93% of stuck sessions** (likely between 91% and 96%), with about **one false alarm every 450 steps** (0.22 per 100).
-- Four of the six kinds of problems: 100%. Blocking popups: 93%. Dead buttons: 67%, the weak spot. A third of the missed
-  dead-button cases show no failed click at all on screen, just the agent wandering for about 5 steps.
-- The summary documents now use these honest numbers; the older, inflated real-app numbers are marked as replaced.
+**This run:** trained our small learned model (the JEPA-style world model) on one real app and tested it on the same app.
+- **Good news:** inside one app it really learns how the app behaves: its guesses of the next screen are twice as good
+  as "nothing changes" (on a new website it had been worse than that).
+- **But as a stuck detector it is much weaker than the simple rules:** it catches 44-88% of problems with 3-6 times as
+  many false alarms (the rules: 90-97%). So it is not added to the product.
+- A pretrained image model (see "Needs you") remains the most likely way to make the learned approach competitive.
 
-**Next run:** try the small learned model again, but trained and tested on the same app (it only failed when moved to a
-new website). First a feasibility check.
+**Next run:** start a second, very different real app (TiddlyWiki, free and offline: a single-page app where nothing
+reloads), to check that the detector's results are not specific to one app.
 
 **Needs you (one of these, it unblocks the learned model for busy websites):**
 1. **Allow downloads from huggingface.co for this cloud environment.** It's a single approval:
