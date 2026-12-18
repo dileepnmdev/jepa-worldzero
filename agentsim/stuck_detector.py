@@ -51,8 +51,10 @@ SETTINGS = {"hash_bits": 2, "hash_run": 3, "ratio": 0.5, "bad_clicks": 2, "click
             "clicks_only": False, "click_ns": (3, 4, 5),          # run 50 candidate for rule 2 (rejected, off)
             # rule I1, on since run 53: only active when warm-up actions carry an "intent" text (docs/INTENT_SIGNAL.md)
             "intent": True, "intent_ks": (4, 6, 8),
-            "intent_match": "jaccard",
-            "nav_dest": False}   # run 62 candidate: rule 4 also checks address-bar visits (per URL path)   # run 55 default: word overlap >= 0.5 after filler words ("exact" was runs 53-54; "prefix3" rejected)
+            "intent_match": "jaccard",  # run 55: word overlap >= 0.5 after filler words (benefit unproven on honest labels, run 60)
+            "nav_dest": False,          # run 62 candidate (not adopted): rule 4 also checks address-bar visits (per URL path)
+            "dest_consistent": False,   # run 67 candidate: rule 4 only for buttons whose warm-up destinations look alike
+            "repeat_learned": False}    # run 67 candidate: action keys that repeat in warm-up are exempt from rule 3
 NO_REPEAT = ("type", "select", "start")
 
 
@@ -205,6 +207,7 @@ class StuckDetector:
         self.circle_W = None
         self.click_N = None
         self.intent_K = None
+        self.repeat_exempt: set = set()
         self.button_typical: dict[str, float] = {}
         self.warm_up_alarms: dict[str, int] = {}
         self.reset()
@@ -279,6 +282,14 @@ class StuckDetector:
         if fine:   # run 45 candidate (c): cells that change in most normal steps (the clock) are ignored by rule 1
             self.fine_keep = np.mean(fine, 0) <= 0.5
         self.button_typical = self._stats(grids, acts, self.mode, self.keep)
+        if self.s["repeat_learned"]:   # run 67: keys that already repeat rep_k times within rep_w steps in a warm-up session
+            w, kk = self.s["rep_w"], self.s["rep_k"]
+            for a_s in acts:
+                ks = [key(a) for a in a_s]
+                for t in range(len(ks)):
+                    win = ks[max(0, t - w + 1):t + 1]
+                    if ks[t][0] not in NO_REPEAT and win.count(ks[t]) >= kk:
+                        self.repeat_exempt.add(ks[t])
         if self.s["intent"]:   # run 53: smallest K with no I1 alarm on warm-up; off if the warm-up has no intents
             has = any(a.get("intent") for a_s in acts for a in a_s)
             self.intent_K = next((K for K in self.s["intent_ks"] if all(count_runs(intent_mask(a_s, K, self.s["intent_match"])) == 0 for a_s in acts)),
@@ -317,6 +328,15 @@ class StuckDetector:
                 if others:
                     loo.append(int((np.array(others) != h).sum(1).min()))
         self.dest_T = float(np.percentile(loo, self.s["dest_pct"])) if loo else 0.0
+        if self.s["dest_consistent"]:   # run 67: drop buttons whose median leave-one-out destination distance exceeds dest_T
+            keep = {}
+            for b, v in per.items():
+                if b not in self.dest_known:
+                    continue
+                d = [int((np.array([g for j, g in v if j != i]) != h).sum(1).min()) for i, h in v if any(j != i for j, _ in v)]
+                if d and float(np.median(d)) <= self.dest_T:
+                    keep[b] = self.dest_known[b]
+            self.dest_known = keep
 
     def reset(self):
         self.prev, self.prev_hash, self.run, self.prev_grid, self.t = None, None, 0, None, 0
@@ -358,7 +378,7 @@ class StuckDetector:
         k = key(action)
         self.keys.append(k)
         ks = list(self.keys)
-        repeat = k[0] not in NO_REPEAT and ks[-s["rep_w"]:].count(k) >= s["rep_k"]
+        repeat = k[0] not in NO_REPEAT and ks[-s["rep_w"]:].count(k) >= s["rep_k"] and k not in self.repeat_exempt
         osc = len(ks) >= 4 and ks[-1] == ks[-3] and ks[-2] == ks[-4] and ks[-1] != ks[-2]
         reasons = []
         if s["circles"]:
