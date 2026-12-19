@@ -56,7 +56,8 @@ SETTINGS = {"hash_bits": 2, "hash_run": 3, "ratio": 0.5, "bad_clicks": 2, "click
             "dest_consistent": False,   # run 67 candidate (rejected): rule 4 only for buttons whose warm-up destinations look alike
             "repeat_learned": False,    # run 67 candidate (rejected): action keys that repeat in warm-up are exempt from rule 3
             "dest_online": False,       # run 68 candidate: rule 4 keeps learning destinations from clean, changing clicks
-            "look_guard": False}        # run 76 candidate (rejected): rule 4 skips screens whose brightness make-up is unlike any warm-up screen
+            "look_guard": False,        # run 76 candidate (rejected): rule 4 skips screens whose brightness make-up is unlike any warm-up screen
+            "look_session": True}       # run 77, adopted (pre-registered): rule 4 off for a session whose first 3 screens all look unlike warm-up
 NO_REPEAT = ("type", "select", "start")
 
 
@@ -263,7 +264,7 @@ class StuckDetector:
             looks.append([])
             for img in frames:
                 cur = to64(img)
-                if self.s["look_guard"]:
+                if self.s["look_guard"] or self.s["look_session"]:
                     looks[-1].append(grey_hist(cur))
                 g.append(changed_patches(prev, cur))
                 hs.append(ahash(cur))
@@ -278,7 +279,7 @@ class StuckDetector:
             acts.append(list(actions))
         if self.destination or self.s["circles"]:
             self._learn_destinations(hashes, acts)
-        if self.s["look_guard"]:   # run 76: look_T = largest distance of a warm-up screen to the nearest one of other sessions
+        if self.s["look_guard"] or self.s["look_session"]:   # run 76: look_T = largest distance of a warm-up screen to the nearest one of other sessions
             allh = np.vstack([np.array(x) for x in looks if x])
             sid = np.concatenate([np.full(len(x), i) for i, x in enumerate(looks) if x])
             d = np.abs(allh[:, None, :] - allh[None, :, :]).sum(-1)
@@ -366,6 +367,7 @@ class StuckDetector:
         self.bad = deque(maxlen=self.s["click_window"])
         self.keys = deque(maxlen=max(self.s["rep_w"], 4))
         self.miss = deque(maxlen=self.s["dest_window"])
+        self.look_far, self.look_off = [], False   # run 77 look_session
 
     def update(self, screenshot, action: dict) -> dict:
         s, cur = self.s, to64(screenshot)
@@ -393,6 +395,11 @@ class StuckDetector:
         tag = sel
         if self.destination and s["nav_dest"] and action.get("kind") == "navigate" and isinstance(action.get("val"), str):
             known, tag = self.nav_known.get(nav_path(action["val"])), "address bar"   # all address-bar misses count together
+        if self.s["look_session"] and self.look_T is not None and self.t < 3:   # run 77: judge the look on screens 0-2 only
+            self.look_far.append(bool(np.abs(self.look_hists - grey_hist(cur)).sum(1).min() > self.look_T))
+            self.look_off = len(self.look_far) == 3 and all(self.look_far)
+        if self.look_off and self.t >= 3:
+            known = None   # run 77: this session started with a look unlike warm-up (theme change?): rule 4 is off for it
         if known is not None and self.s["look_guard"] and self.look_T is not None and \
                 np.abs(self.look_hists - grey_hist(cur)).sum(1).min() > self.look_T:
             known = None   # run 76: this screen looks unlike every warm-up screen (theme change?): rule 4 does not judge it

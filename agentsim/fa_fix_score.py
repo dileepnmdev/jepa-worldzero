@@ -23,7 +23,8 @@ from stuck_detector import StuckDetector
 VARIANTS = {"default": {}, "dest_consistent": {"dest_consistent": True}, "repeat_learned": {"repeat_learned": True},
             "both": {"dest_consistent": True, "repeat_learned": True},
             "dest_online": {"dest_online": True},   # run 68 row
-            "look_guard": {"look_guard": True}}     # run 76 row
+            "look_guard": {"look_guard": True},     # run 76 row
+            "look_session": {"look_session": True}}  # run 77 row
 
 
 def score(eps):

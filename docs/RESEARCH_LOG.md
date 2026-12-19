@@ -862,3 +862,21 @@ Earlier entries (setup to run 39): `docs/RESEARCH_LOG_ARCHIVE_1.md`.
   whole session, a popup does not), pre-registered in BACKLOG item 5.
 * REVIEWER: re-ran the guarded `look_shift.py` rows into the scratchpad: identical bytes; re-ran `fa_fix_score.py` for
   Datasette 56: same two rows. pytest 28 passed.
+
+## 2026-12-19 — Run 77 (continuous): look check once per session — adopted
+
+* WORKER. Backlog item 5, as pre-registered and committed in run 76 (commit "Run 76: per-step look guard ... rejected").
+  Setting `look_session` in `stuck_detector.py`: reuses run 76's grey-level histograms and `look_T`; on screens 0-2 of a
+  session records whether each is further than `look_T` from every warm-up screen; if all 3 are, rule 4 is off from step
+  3 to the end of the session. `fa_fix_score.py` row `look_session`. Unit test `test_look_session_turns_rule4_off_only_for_a_different_look`.
+* (a) `PYTHONPATH=.:agentsim python agentsim/look_shift.py reports/agent-look-session-dj --set=look_session=1 <the six run-75 rows>`:
+  light 73 (or 74) warm-up / dark 76 test **0.06 false alarms (0.00-0.14)**, caught 93% (88-97), precision 99%
+  (unguarded 6.92, 97%, 36%); reverse 0.08 (unguarded 7.11); dark/dark 0.11 and light/light controls 0.08 / 0.14
+  unchanged. Passes (at most 0.22; caught -4 points vs the unguarded row).
+* (b) `fa_fix_score.py reports/agent-look-session-guard-real --only=default,look_session` (Datasette 56-58, TiddlyWiki
+  69-71, Django 73-75) and `reports/agent-look-session-guard-sites` (C, site2 hard, C varied 48, site2 harsh dynamic,
+  site3 51): the `look_session` row equals the default row in every column on all 14 sets. Passes.
+* Decision (pre-registered): **adopted**, `look_session` on by default. Docs updated (`STUCK_DETECTOR.md`,
+  `AGENT_STUCK_RESULTS.md`).
+* REVIEWER: with the new default and no `--set`, re-ran the six `look_shift.py` rows into the scratchpad: all rows identical
+  to the report (title line differs only). pytest 29 passed.

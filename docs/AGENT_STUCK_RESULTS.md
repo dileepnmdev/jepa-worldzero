@@ -219,7 +219,10 @@ These are simple rules, not the world model; see "Recommended decision".
 **Limit found in run 75: the warm-up must match the app's look.** Warmed up on Django admin in light mode and tested in
 dark mode, the detector still catches 97% but raises 6.92 false alarms per 100 steps instead of 0.11 (the reverse is
 just as bad). All of them come from one rule, "the button did not lead where it usually leads", which remembers
-destination screens as pictures. Until fixed: re-run the warm-up whenever the app's theme or look changes.
+destination screens as pictures. **Fixed in run 77** (rule fixed in advance, tested on all 14 earlier test sets): the
+detector now checks the first 3 screens of each session; if they all look unlike anything in warm-up, that one rule
+sits out the session. Light warm-up, dark use: 0.06 false alarms per 100 steps (was 6.92), 93% caught; nothing changed
+on any earlier test. Other look changes (window size, zoom) are untested.
 
 ## What doesn't work (yet)
 
@@ -235,7 +238,8 @@ destination screens as pictures. Until fixed: re-run the warm-up whenever the ap
   scripted agent and faults we injected.
 * Small numbers: 10 stuck sessions per trap type.
 * The practice websites share the same pages and buttons; real websites differ far more. Three real apps so far
-  (runs 63-74), each with its own warm-up. When the look changes after warm-up (dark mode, run 75), false alarms jump.
+  (runs 63-74), each with its own warm-up. A theme change after warm-up (dark mode) is handled since run 77; window
+  size and zoom changes are untested.
 
 ## Recommended decision
 

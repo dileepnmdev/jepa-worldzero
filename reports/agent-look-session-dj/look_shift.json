@@ -1,0 +1,163 @@
+{
+ "dark 76 warm-up, dark 76 test": {
+  "caught": {
+   "dead_clicks": 0.7083333333333334,
+   "all": 0.940677966101695,
+   "blocking_modal": 1.0,
+   "save_error": 1.0,
+   "save_hangs": 1.0,
+   "bounce_back": 1.0
+  },
+  "caught_ci95": [
+   0.8983050847457628,
+   0.9747881355932192
+  ],
+  "precision": 0.9663865546218487,
+  "false_alarms_per_100_steps": 0.1111111111111111,
+  "fa_ci95": [
+   0.027777777777777776,
+   0.2222222222222222
+  ],
+  "normal_alarm_step_reasons": {
+   "screen unchanged": 2,
+   "clicks did not lead anywhere expected (last: filter)": 2,
+   "clicks did not lead anywhere expected (last: home)": 2,
+   "clicks did not lead anywhere expected (last: add-order)": 1,
+   "clicks did not lead anywhere expected (last: link:orders)": 1
+  },
+  "n_trap": 118,
+  "n_normal": 90
+ },
+ "light 73 warm-up, dark 76 test": {
+  "caught": {
+   "dead_clicks": 0.6666666666666666,
+   "all": 0.9322033898305084,
+   "blocking_modal": 1.0,
+   "save_error": 1.0,
+   "save_hangs": 1.0,
+   "bounce_back": 1.0
+  },
+  "caught_ci95": [
+   0.8813559322033898,
+   0.9745762711864406
+  ],
+  "precision": 0.9915254237288136,
+  "false_alarms_per_100_steps": 0.05555555555555555,
+  "fa_ci95": [
+   0.0,
+   0.1388888888888889
+  ],
+  "normal_alarm_step_reasons": {
+   "screen unchanged": 2
+  },
+  "n_trap": 118,
+  "n_normal": 90
+ },
+ "light 74 warm-up, dark 76 test": {
+  "caught": {
+   "dead_clicks": 0.6666666666666666,
+   "all": 0.9322033898305084,
+   "blocking_modal": 1.0,
+   "save_error": 1.0,
+   "save_hangs": 1.0,
+   "bounce_back": 1.0
+  },
+  "caught_ci95": [
+   0.8813559322033898,
+   0.9745762711864406
+  ],
+  "precision": 0.9915254237288136,
+  "false_alarms_per_100_steps": 0.05555555555555555,
+  "fa_ci95": [
+   0.0,
+   0.1388888888888889
+  ],
+  "normal_alarm_step_reasons": {
+   "screen unchanged": 2
+  },
+  "n_trap": 118,
+  "n_normal": 90
+ },
+ "control: light 73 on light 73": {
+  "caught": {
+   "dead_clicks": 0.7916666666666666,
+   "all": 0.9482758620689655,
+   "blocking_modal": 1.0,
+   "save_error": 1.0,
+   "save_hangs": 0.9523809523809523,
+   "bounce_back": 1.0
+  },
+  "caught_ci95": [
+   0.9051724137931034,
+   0.9827586206896551
+  ],
+  "precision": 0.9827586206896551,
+  "false_alarms_per_100_steps": 0.08333333333333333,
+  "fa_ci95": [
+   0.0,
+   0.19444444444444445
+  ],
+  "normal_alarm_step_reasons": {
+   "clicks did nothing (last: filter)": 1,
+   "same action repeated": 1,
+   "screen unchanged": 1
+  },
+  "n_trap": 116,
+  "n_normal": 90
+ },
+ "control: light 74 warm-up, light 73 test": {
+  "caught": {
+   "dead_clicks": 0.7916666666666666,
+   "all": 0.9482758620689655,
+   "blocking_modal": 1.0,
+   "save_error": 1.0,
+   "save_hangs": 0.9523809523809523,
+   "bounce_back": 1.0
+  },
+  "caught_ci95": [
+   0.9051724137931034,
+   0.9827586206896551
+  ],
+  "precision": 0.9743589743589743,
+  "false_alarms_per_100_steps": 0.1388888888888889,
+  "fa_ci95": [
+   0.027777777777777776,
+   0.2777777777777778
+  ],
+  "normal_alarm_step_reasons": {
+   "clicks did nothing (last: filter)": 3,
+   "clicks did nothing (last: home)": 2,
+   "same action repeated": 1,
+   "screen unchanged": 1
+  },
+  "n_trap": 116,
+  "n_normal": 90
+ },
+ "reverse: dark 76 warm-up, light 73 test": {
+  "caught": {
+   "dead_clicks": 0.7916666666666666,
+   "all": 0.9482758620689655,
+   "blocking_modal": 1.0,
+   "save_error": 1.0,
+   "save_hangs": 0.9523809523809523,
+   "bounce_back": 1.0
+  },
+  "caught_ci95": [
+   0.9051724137931034,
+   0.9827586206896551
+  ],
+  "precision": 0.9758064516129032,
+  "false_alarms_per_100_steps": 0.08333333333333333,
+  "fa_ci95": [
+   0.0,
+   0.19444444444444445
+  ],
+  "normal_alarm_step_reasons": {
+   "clicks did nothing (last: filter)": 1,
+   "same action repeated": 1,
+   "screen unchanged": 1
+  },
+  "n_trap": 116,
+  "n_normal": 90
+ }
+}

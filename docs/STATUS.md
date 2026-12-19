@@ -1,20 +1,20 @@
 # Status (plain English)
 
-*Updated by every research run. Last update: 2026-12-19 ~09:30 UTC (continuous run 76).*
+*Updated by every research run. Last update: 2026-12-19 ~11:20 UTC (continuous run 77).*
 
 **Summary of everything so far:** `docs/AGENT_STUCK_RESULTS.md`. **How to use the detector:** `docs/STUCK_DETECTOR.md`.
 
-**This run:** tried a fix for last run's problem (false alarms when the app switches to dark mode after the warm-up).
-- **The fix:** switch off the "usual destination" rule whenever the screen's overall brightness looks unlike anything
-  seen in warm-up.
-- **It solved the dark-mode problem** (false alarms from about 7 down to 0.06 per 100 steps) **but failed our pre-set
-  safety test:** on the first real app it missed more "popup blocks the page" cases (for example 80% caught down to 65%).
-  The popup darkens the whole screen, so the fix mistook it for a dark theme. Not adopted.
-- **Next idea, written down before testing:** decide once, from the first few screens of a session, whether the app's look
-  changed. A theme lasts the whole session; a popup comes later and goes away.
+**This run:** fixed the dark-mode problem, and the fix is now switched on.
+- **How it works:** the detector looks at the first 3 screens of each session. If they all look unlike anything it saw
+  while learning, the one rule that remembers "where each button leads" sits out that session.
+- **Result:** learned in light mode, used in dark mode: 0.06 false alarms per 100 steps (was about 7), 93% of stuck
+  sessions still caught.
+- **Safety check passed:** on all 14 earlier test sets (3 real apps, practice sites) the results are exactly the same as
+  before, so it never switched on by mistake. The pass/fail rule was written down before the test.
 
-**Still true:** with warm-up and use in the same look, the detector catches 93-96% of stuck sessions on three real apps.
-For now, re-run the warm-up when an app's look changes.
+**Three-app results (unchanged):** 93-96% of stuck sessions caught, 0.12-0.54 false alarms per 100 normal steps.
+
+**Next run:** test other look changes the fix may not notice: a different window size or zoom level.
 
 **Needs you (one of these, it unblocks the learned model for busy websites):**
 1. **Allow downloads from huggingface.co for this cloud environment.** It's a single approval:

@@ -22,18 +22,22 @@ Ordered: top item = next. Each run takes the top open item, then updates this li
 4. [~] **Repeat key results with a second recording seed.** Done for the per-button result (site B, seed 4, 2026-12-08). *Why: check
    that any future win holds on fresh data before trusting it.*
 
-5. [ ] **Look check once per session, from its first screens (next, pre-register before testing).** Run 76's per-step
-   guard was rejected because a dark popup overlay looks like a theme change. A theme change lasts the whole session
-   from its first screen, a popup does not. Candidate `look_session` (off): reuse run 76's grey-level histograms and
-   `look_T`; after the first 3 screens of a session, if all 3 are further than `look_T` from every warm-up screen, rule 4
-   is off for the rest of that session (nothing else changes; faults start at step 6 or later in every recorder, so the
-   check never sees a fault). Pre-register before running: adopt only if (a) light-73 warm-up / dark-76 test false
-   alarms at most 0.22 per 100 steps and caught within 5 points of the unguarded row, and (b) every guardrail set
-   (`fa_fix_score.py --only=default,look_session`, the 9 real-app seeds and 5 practice sets as run 76) gives identical
-   or better numbers.
+5. [ ] **Other look changes: window size and zoom (next).** Run 77's session look check handles a theme switch
+   (brightness). A different window size or browser zoom keeps brightness but moves everything, so rule 4 (pictures of
+   destinations) and rule 2 (per-button click effect) may misfire without the check noticing. Slice 1: add `--zoom Z`
+   (Playwright `deviceScaleFactor` is not zoom; use `page.evaluate(() => document.body.style.zoom = Z)` after each load,
+   or a context with a different viewport, frames still saved at 512x512) to `record_dj.js`; record seed 77 at zoom 1.25;
+   `look_shift.py` rows: zoom/zoom, light-73 warm-up on zoom-77, controls. Pre-register in the same way as run 75 (a real
+   limit if false alarms more than 2x the same-look row or caught drops more than 5 points). No rule changes in slice 1.
 
 ## Done
 
+* [x] Look check once per session (2026-12-19, run 77, pre-registered in run 76): setting `look_session`,
+  **adopted, on by default.** Rule 4 is off for a session whose first 3 screens are all further than `look_T` from every
+  warm-up screen (grey-level histograms, as run 76). (a) light-73 warm-up / dark-76 test: **0.06 false alarms per 100
+  steps** (was 6.92), caught 93% (was 97% with precision 36%); reverse dark-76 / light-73: 0.08 (was 7.11)
+  (`reports/agent-look-session-dj`). (b) all 14 guardrail sets byte-identical to the default
+  (`reports/agent-look-session-guard-real`, `-guard-sites`): it never switched on when the look had not changed.
 * [x] Look-change guard for rule 4, per step (2026-12-19, run 76, pre-registered design pinned before testing):
   setting `look_guard` (off). **Rejected.** (a) passed: light-73 warm-up / dark-76 test 6.92 -> **0.06** false alarms
   per 100 steps, caught 97% -> 93% (`reports/agent-look-guard-dj`); same-look rows unchanged. (b) failed: guardrails
