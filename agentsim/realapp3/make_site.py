@@ -43,7 +43,7 @@ TEMPLATES = [{"BACKEND": "django.template.backends.django.DjangoTemplates", "DIR
               "OPTIONS": {"context_processors": ["django.template.context_processors.request",
                           "django.contrib.auth.context_processors.auth", "django.contrib.messages.context_processors.messages"]}}]
 DATABASES = {"default": {"ENGINE": "django.db.backends.sqlite3", "NAME": BASE_DIR / "db.sqlite3",
-                         "OPTIONS": {"timeout": 20}}}
+                         "OPTIONS": {"timeout": 20, "transaction_mode": "IMMEDIATE"}}}   # run 73: no "database is locked"
 PASSWORD_HASHERS = ["django.contrib.auth.hashers.MD5PasswordHasher"]   # local test logins only: fast
 USE_TZ = True
 STATIC_URL = "static/"
