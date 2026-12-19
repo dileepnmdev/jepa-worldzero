@@ -33,6 +33,10 @@ Ordered: top item = next. Each run takes the top open item, then updates this li
    69-71, Django 73-75, practice C / site2 hard / C varied 48 / site2 harsh dynamic / site3 51) gives identical or
    better numbers (the guard should never fire when the look did not change). Script: extend `look_shift.py` or
    `fa_fix_score.py` with a guard row.
+   **Exact design (pinned in run 76 before any test):** per screen, an 8-bin grey-level histogram of the 64x64 copy
+   (shares summing to 1); distance = L1 between histograms; threshold `look_T` = the largest, over all warm-up screens, of
+   the distance to the nearest screen in the *other* warm-up sessions; at test time rule 4 records no miss for a step
+   whose screen is further than `look_T` from every warm-up screen. Nothing else changes; setting `look_guard`, off.
 
 ## Done
 
