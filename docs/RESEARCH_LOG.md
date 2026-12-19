@@ -961,3 +961,23 @@ Earlier entries (setup to run 39): `docs/RESEARCH_LOG_ARCHIVE_1.md`.
   case (an agent that stays on an unfamiliar start page) is untested: next item, pre-registered in BACKLOG.
 * Housekeeping: deleted `runs/agent_*_brz` (old reader set). `runs/` 3.1 GB. Server stopped.
 * REVIEWER: re-ran the five `look_shift.py` rows into the scratchpad: identical bytes. pytest 30 passed.
+
+## 2026-12-19 — Run 82 (continuous): agent that lingers on an unfamiliar start page — look check fine; pauses cause alarms
+
+* WORKER. Backlog item 5 (pre-registered in run 81). `record_dj.js --linger N` (with `--start random`: the first N actions
+  are waits/scrolls on the start page; goals begin after). Smoke test 11 sessions (scratchpad): 3 idle steps, then goals;
+  normal 0 failed steps. `START=random LINGER=3 bash agentsim/realapp3/record_seeds.sh 80`: 1 unlabelled trap session,
+  server 0 errors of 390 saves, normal sessions 0 failed steps of 3,281.
+* `PYTHONPATH=.:agentsim python agentsim/look_shift.py reports/agent-look-linger-dj "linger warm-up, linger test=..dj80=..dj80" "home-start warm-up (73), linger test=..dj73=..dj80" "... (74) ..." "control: 74 warm-up, 73 test" "reverse: linger warm-up, home-start test (73)=..dj80=..dj73"`:
+  * linger/linger: 93% caught (89-97), dead clicks 83%, precision 62%, **2.06 false alarms (1.64-2.50)**; rule 4 off in 0.
+  * home-start warm-up dj73 / dj74, linger test: 92% / 93%, dead clicks 83% / 83%, **1.28 / 1.36**; rule 4 off in 19 / 0
+    of 209 sessions.
+  * control 74 on 73: 95%, 0.14. Reverse (linger warm-up, home-start test): 95%, 0.42.
+* Decision (pre-registered: limit if dead clicks >10 points or caught >5 points below linger/linger, or false alarms >2x):
+  **not a limit** for the look check.
+* New finding (alarm reasons in normal sessions, from the report): every lingering row has "screen unchanged" 46 and
+  "same action repeated" 17 alarm steps; linger/linger adds "clicks did nothing" (~70 steps; warm-up on lingering
+  sessions learns smaller typical click effects: cause UNVERIFIED). An agent pausing 3 steps on a static page looks like a
+  hang to rules 1 and 3. Next item (diagnosis first): deliberate pauses vs hangs.
+* Housekeeping: deleted `runs/agent_*_br` (old reader set). `runs/` ~3.1 GB. Server stopped.
+* REVIEWER: re-ran the five `look_shift.py` rows into the scratchpad: identical bytes. pytest 30 passed.

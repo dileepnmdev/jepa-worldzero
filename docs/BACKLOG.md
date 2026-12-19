@@ -22,17 +22,24 @@ Ordered: top item = next. Each run takes the top open item, then updates this li
 4. [~] **Repeat key results with a second recording seed.** Done for the per-button result (site B, seed 4, 2026-12-08). *Why: check
    that any future win holds on fresh data before trusting it.*
 
-5. [ ] **Worst case for the look check: an agent that lingers on an unfamiliar first page (next).** Run 81: random
-   start pages did not matter because the agent clicks "Home" at once, so its second screen is familiar and the look
-   check never switched rule 4 off (0 of 208). Slice: add `--linger N` to `record_dj.js` (with `--start random`, the first
-   N actions are waits/scrolls on the start page before the first goal); record seed 80 with `--linger 3`; `look_shift.py`
-   rows: home-start warm-up (dj73) on dj80, dj80/dj80, share of sessions with rule 4 off, dead-click recall.
-   **Pre-registered (run 81):** a real limit if, with dj73 warm-up and dj80 test, dead-click recall is more than 10 points
-   below the dj80/dj80 row, or caught more than 5 points below it, or false alarms more than 2x it. If a limit: the fix to
-   test next is to decide the look on the first 3 screens *after the first click* instead of screens 0-2.
+5. [ ] **Deliberate pauses vs hangs (next, diagnosis first).** Run 82: an agent that waits/scrolls 3 times in a row
+   on a static page triggers "screen unchanged" (rule 1) and "same action repeated" (rule 3) in normal sessions:
+   1.3-2.1 false alarms per 100 steps on Django seed 80 (vs about 0.1 without the pauses). Rule 1 is also what catches
+   pages that hang, so the two look alike on screen. Slice 1 (no rule changes): small script over the existing sets
+   (practice C / site2 hard with request_hangs and slow_then_error, Datasette 56-58 with request_hangs, Django 73-75 and 80
+   with save_hangs): for each hang label, how many of its steps are waits and how many steps pass before rule 1 fires;
+   for Django 80 normal sessions, how long the pause runs that cause alarms are. Then decide (and pre-register) whether a
+   candidate such as "a wait step counts as half a step for rules 1 and 3" could keep hang recall while sparing 3-step
+   pauses, or whether this is an inherent limit to document (the agent's notes, rule I1, could tell the two apart).
 
 ## Done
 
+* [x] Worst case for the look check: an agent that lingers on an unfamiliar first page (2026-12-19, run 82,
+  pre-registered in run 81): `record_dj.js --start random --linger 3`, seed 80 (0 server errors of 390 saves, 0 failed
+  normal steps), `look_shift.py reports/agent-look-linger-dj`. Home-start warm-up (dj73 / dj74) on lingering test: 92% /
+  93% caught, dead clicks 83% / 83%, 1.28 / 1.36 false alarms; linger/linger: 93%, 83%, 2.06. **Not a limit** for the look
+  check (it switched rule 4 off in only 19 / 0 of 209 sessions; no recall lost). New finding: the 3 idle steps
+  themselves cause the false alarms in every row (rules 1 and 3) -> next item.
 * [x] Sessions that start on different pages (2026-12-19, run 81, pre-registered in run 80): `record_dj.js --start
   random`, seed 79 (0 server errors of 449 saves, 0 failed normal steps), `look_shift.py reports/agent-look-start-dj`.
   Home-start warm-up (dj73 / dj74), random-start test: 91% / 92% caught, 0.08 / 0.19 false alarms per 100 steps;
@@ -411,7 +418,7 @@ Ordered: top item = next. Each run takes the top open item, then updates this li
 
 ## Housekeeping
 
-* `runs/` is 3.1 GB (limit ~3 GB; run 81 deleted `agent_*_brz`; run 80 deleted `agent_*_brf`, `brzf` (old reader sets; commands in the log archive); delete a superseded set before the next recording; run 73 deleted `agent_*_dj72`, `brz10/25/40f`; run 72 deleted `agent_*_realpi51`; runs 69-70 deleted `agent_*_realp48/49/50`, `agent_*_tw67`, `agent_*_tw68`). Before the next big recording delete a dataset no open item uses, e.g.
+* `runs/` is 3.1 GB (limit ~3 GB; run 82 deleted `agent_*_br`; run 81 deleted `agent_*_brz`; run 80 deleted `agent_*_brf`, `brzf` (old reader sets; commands in the log archive); delete a superseded set before the next recording; run 73 deleted `agent_*_dj72`, `brz10/25/40f`; run 72 deleted `agent_*_realpi51`; runs 69-70 deleted `agent_*_realp48/49/50`, `agent_*_tw67`, `agent_*_tw68`). Before the next big recording delete a dataset no open item uses, e.g.
   `runs/agent_npz_s2hd2train` (118 MB; only the parked learned model of runs 37-38 used it; regenerate with run 38's command).
 
 ## Ideas when the backlog is empty

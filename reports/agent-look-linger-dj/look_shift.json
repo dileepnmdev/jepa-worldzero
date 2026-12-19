@@ -1,0 +1,159 @@
+{
+ "linger warm-up, linger test": {
+  "caught": {
+   "dead_clicks": 0.8333333333333334,
+   "all": 0.9327731092436975,
+   "blocking_modal": 0.9583333333333334,
+   "save_error": 0.9130434782608695,
+   "save_hangs": 1.0,
+   "bounce_back": 0.9583333333333334
+  },
+  "caught_ci95": [
+   0.8907563025210085,
+   0.9747899159663865
+  ],
+  "precision": 0.6243386243386243,
+  "false_alarms_per_100_steps": 2.0555555555555554,
+  "fa_ci95": [
+   1.6388888888888888,
+   2.5
+  ],
+  "normal_alarm_step_reasons": {
+   "screen unchanged": 46,
+   "clicks did nothing (last: link:orders)": 24,
+   "same action repeated": 17,
+   "clicks did nothing (last: home)": 10,
+   "clicks did nothing (last: filter)": 10,
+   "clicks did nothing (last: search)": 8,
+   "clicks did nothing (last: enter)": 4,
+   "clicks did nothing (last: add-order)": 3,
+   "clicks did nothing (last: link:customers)": 3,
+   "clicks did nothing (last: result)": 2,
+   "clicks did nothing (last: customer)": 2,
+   "clicks did nothing": 2,
+   "clicks did nothing (last: item)": 1
+  },
+  "n_trap": 119,
+  "n_normal": 90,
+  "look_off_sessions": 0
+ },
+ "home-start warm-up (73), linger test": {
+  "caught": {
+   "dead_clicks": 0.8333333333333334,
+   "all": 0.9243697478991597,
+   "blocking_modal": 0.9583333333333334,
+   "save_error": 0.8695652173913043,
+   "save_hangs": 1.0,
+   "bounce_back": 0.9583333333333334
+  },
+  "caught_ci95": [
+   0.8739495798319328,
+   0.9663865546218487
+  ],
+  "precision": 0.6589595375722543,
+  "false_alarms_per_100_steps": 1.2777777777777777,
+  "fa_ci95": [
+   1.0,
+   1.5555555555555556
+  ],
+  "normal_alarm_step_reasons": {
+   "screen unchanged": 46,
+   "same action repeated": 17
+  },
+  "n_trap": 119,
+  "n_normal": 90,
+  "look_off_sessions": 19
+ },
+ "home-start warm-up (74), linger test": {
+  "caught": {
+   "dead_clicks": 0.8333333333333334,
+   "all": 0.9327731092436975,
+   "blocking_modal": 0.9583333333333334,
+   "save_error": 0.9130434782608695,
+   "save_hangs": 1.0,
+   "bounce_back": 0.9583333333333334
+  },
+  "caught_ci95": [
+   0.8907563025210085,
+   0.9747899159663865
+  ],
+  "precision": 0.6353591160220995,
+  "false_alarms_per_100_steps": 1.3611111111111112,
+  "fa_ci95": [
+   1.0833333333333333,
+   1.6388888888888888
+  ],
+  "normal_alarm_step_reasons": {
+   "screen unchanged": 46,
+   "same action repeated": 17,
+   "clicks did nothing (last: filter)": 3,
+   "clicks did nothing (last: home)": 2
+  },
+  "n_trap": 119,
+  "n_normal": 90,
+  "look_off_sessions": 0
+ },
+ "control: 74 warm-up, 73 test": {
+  "caught": {
+   "dead_clicks": 0.7916666666666666,
+   "all": 0.9482758620689655,
+   "blocking_modal": 1.0,
+   "save_error": 1.0,
+   "save_hangs": 0.9523809523809523,
+   "bounce_back": 1.0
+  },
+  "caught_ci95": [
+   0.9051724137931034,
+   0.9827586206896551
+  ],
+  "precision": 0.9743589743589743,
+  "false_alarms_per_100_steps": 0.1388888888888889,
+  "fa_ci95": [
+   0.027777777777777776,
+   0.2777777777777778
+  ],
+  "normal_alarm_step_reasons": {
+   "clicks did nothing (last: filter)": 3,
+   "clicks did nothing (last: home)": 2,
+   "same action repeated": 1,
+   "screen unchanged": 1
+  },
+  "n_trap": 116,
+  "n_normal": 90,
+  "look_off_sessions": 0
+ },
+ "reverse: linger warm-up, home-start test (73)": {
+  "caught": {
+   "dead_clicks": 0.7916666666666666,
+   "all": 0.9482758620689655,
+   "blocking_modal": 1.0,
+   "save_error": 1.0,
+   "save_hangs": 0.9523809523809523,
+   "bounce_back": 1.0
+  },
+  "caught_ci95": [
+   0.9051724137931034,
+   0.9827586206896551
+  ],
+  "precision": 0.9421487603305785,
+  "false_alarms_per_100_steps": 0.4166666666666667,
+  "fa_ci95": [
+   0.2222222222222222,
+   0.6388888888888888
+  ],
+  "normal_alarm_step_reasons": {
+   "clicks did nothing (last: link:orders)": 11,
+   "clicks did nothing (last: filter)": 5,
+   "clicks did nothing (last: home)": 3,
+   "clicks did nothing (last: link:customers)": 3,
+   "clicks did nothing (last: search)": 3,
+   "clicks did nothing (last: enter)": 3,
+   "same action repeated": 1,
+   "clicks did nothing": 1,
+   "screen unchanged": 1
+  },
+  "n_trap": 116,
+  "n_normal": 90,
+  "look_off_sessions": 0
+ }
+}

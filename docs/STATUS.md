@@ -1,14 +1,16 @@
 # Status (plain English)
 
-*Updated by every research run. Last update: 2026-12-19 ~19:40 UTC (continuous run 81).*
+*Updated by every research run. Last update: 2026-12-19 ~21:40 UTC (continuous run 82).*
 
 **Summary of everything so far:** `docs/AGENT_STUCK_RESULTS.md`. **How to use the detector:** `docs/STUCK_DETECTOR.md`.
 
-**This run:** tested agent sessions that start on a random page instead of the home page (Django admin).
-- **No effect:** 91-92% of stuck sessions caught and 0.08-0.19 false alarms per 100 steps, the same as when the detector
-  also learned from random-start sessions (91%, 0.11).
-- **Honest caveat:** our test agent goes to the home page as its first action, so the risky case, an agent that stays
-  on an unfamiliar first page for a while, was not really tested. That is next, with the pass/fail rule already written.
+**This run:** tested the worst case for the look check: an agent that starts on an unfamiliar page and pauses there
+(waits or scrolls 3 times) before doing anything.
+- **The look check is fine:** stuck sessions caught stay at 92-93%, the same as when the detector learned from such
+  sessions.
+- **New problem found:** the pause itself causes false alarms (1.3-2.1 per 100 steps instead of about 0.1). To the
+  detector, an agent waiting on purpose looks like an agent waiting for a page that never loads.
+- **Next:** measure how hangs and harmless pauses differ (how long, what the agent does) before trying any fix.
 
 **Look changes tested so far:** dark mode, zoom, window size, start page. All handled.
 

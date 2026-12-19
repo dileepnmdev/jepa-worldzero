@@ -226,7 +226,9 @@ on any earlier test. Browser zoom (run 78): learned at 100%, used at 125%: 0.33 
 0.06; **fixed in run 79** by also comparing the layout of the first 3 screens: 0.06, 93% caught, earlier tests unchanged.
 Window size (run 80): learned at 512x512, used at 768x512: no change (97%, 0.06); the other way round 0.25 false alarms
 instead of 0.08 (a different rule, small). Sessions starting on a random page (run 81): no change (91%, 0.08-0.19 vs 91%, 0.11), but our agent goes to the home
-page first, so an agent that stays on an unfamiliar first page is still untested.
+page first. An agent that first waits 3 steps on an unfamiliar page (run 82): the look check costs nothing (92-93%
+caught), but the 3 idle steps themselves raise false alarms to 1.3-2.1 per 100 steps: on screen, an agent pausing on
+purpose looks like an agent waiting for a page that never loads.
 
 ## What doesn't work (yet)
 
