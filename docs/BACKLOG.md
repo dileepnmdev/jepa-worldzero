@@ -22,19 +22,25 @@ Ordered: top item = next. Each run takes the top open item, then updates this li
 4. [~] **Repeat key results with a second recording seed.** Done for the per-button result (site B, seed 4, 2026-12-08). *Why: check
    that any future win holds on fresh data before trusting it.*
 
-5. [ ] **Does the warm-up have to match how the app looks? (next)** Every real-app test so far warmed up and tested on
-   the same look. Django admin has a built-in dark mode (and users resize windows). Slice 1: add `--theme dark` (Django's
-   own theme switch: localStorage "theme" = "dark" before the first page) and `--size W` (e.g. 640 wide, frames still
-   saved as recorded size; check `to_npz.py` resizes) to `record_dj.js`; record seed 76 in dark mode; write a small
-   script that warms up on seed 73's first 30 normal sessions (light) and tests on seed 76 (dark), next to warm-up and test
-   both on seed 76. Report caught / false alarms for both, default detector, no rule changes. If false alarms jump,
-   that is a real limit to document (re-run warm-up when the look changes), not something to tune away on this data.
-   **Pre-registered (run 75, before recording seed 76):** a look change counts as a real limit if, with warm-up on
-   light seed 73 and test on dark seed 76, false alarms per 100 steps are more than 2x those of warm-up and test both
-   on seed 76, or caught sessions drop by more than 5 points. (`--size` deferred to a later slice.)
+5. [ ] **Look-change guard for rule 4 (next, pre-register before testing).** Run 75: when the app's look changes
+   (light warm-up, dark test), false alarms go from 0.11 to 6.92 per 100 steps, all from rule 4 ("clicks did not lead
+   anywhere expected"); rules 1-3 are unaffected. Candidate setting `look_guard` (off by default): during warm-up,
+   store the overall colour make-up of warm-up screens (e.g. a coarse brightness histogram per frame) and its spread;
+   at test time, if the current screen's histogram is further from the warm-up ones than any warm-up frame was from the
+   rest (or a fixed high percentile), skip rule 4 for that step. No online learning (run 68 rejected that). Pre-register
+   before running: adopt only if (a) light-73 warm-up / dark-76 test false alarms drop to at most 2x the same-look row
+   (0.11 -> at most 0.22) and caught stays within 5 points, AND (b) every guardrail set (Datasette 56-58, TiddlyWiki
+   69-71, Django 73-75, practice C / site2 hard / C varied 48 / site2 harsh dynamic / site3 51) gives identical or
+   better numbers (the guard should never fire when the look did not change). Script: extend `look_shift.py` or
+   `fa_fix_score.py` with a guard row.
 
 ## Done
 
+* [x] Does the warm-up have to match the app's look? (2026-12-19, run 75, pre-registered): Django dark mode
+  (`record_dj.js --theme dark`, seed 76), `look_shift.py reports/agent-look-shift-dj`. Same look: 94% caught, 0.11 false
+  alarms per 100 steps (dark/dark); 95%, 0.08-0.14 (light/light controls). Light warm-up, dark test: 97% caught but
+  **6.92 false alarms (6.08-7.72)**, 63x; reverse 7.11. **A real limit** by the pre-registered rule: re-run the warm-up
+  when the app's look changes. Cause: all extra alarms are rule 4 (usual destinations are remembered as pictures).
 * [x] Django admin third seed and three-app table (2026-12-19, run 74): seed 75 (0 server errors of 451 saves, 0
   failed steps in normal sessions); seeds 73-75 pooled (`reports/agent-real-summary-dj`, now replacing the seed-72
   report): **95% caught (93-97%), 0.12 false alarms per 100 steps (0.06-0.19)**, dead clicks 79% (69-89%); stuck 5+
@@ -371,7 +377,7 @@ Ordered: top item = next. Each run takes the top open item, then updates this li
 
 ## Housekeeping
 
-* `runs/` is 3.0 GB (limit ~3 GB; run 73 deleted `agent_*_dj72`, `brz10/25/40f`; run 72 deleted `agent_*_realpi51`; runs 69-70 deleted `agent_*_realp48/49/50`, `agent_*_tw67`, `agent_*_tw68`). Before the next big recording delete a dataset no open item uses, e.g.
+* `runs/` is 3.1 GB (limit ~3 GB; delete a superseded set before the next recording; run 73 deleted `agent_*_dj72`, `brz10/25/40f`; run 72 deleted `agent_*_realpi51`; runs 69-70 deleted `agent_*_realp48/49/50`, `agent_*_tw67`, `agent_*_tw68`). Before the next big recording delete a dataset no open item uses, e.g.
   `runs/agent_npz_s2hd2train` (118 MB; only the parked learned model of runs 37-38 used it; regenerate with run 38's command).
 
 ## Ideas when the backlog is empty

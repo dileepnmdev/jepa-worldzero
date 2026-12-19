@@ -216,6 +216,11 @@ Reports: `reports/agent-real-summary` (Datasette seeds 56-58), `agent-real-summa
 mostly a dead button the agent gives up on after 1-2 tries; on Datasette also dead buttons the agent hardly presses.
 These are simple rules, not the world model; see "Recommended decision".
 
+**Limit found in run 75: the warm-up must match the app's look.** Warmed up on Django admin in light mode and tested in
+dark mode, the detector still catches 97% but raises 6.92 false alarms per 100 steps instead of 0.11 (the reverse is
+just as bad). All of them come from one rule, "the button did not lead where it usually leads", which remembers
+destination screens as pictures. Until fixed: re-run the warm-up whenever the app's theme or look changes.
+
 ## What doesn't work (yet)
 
 * **Our small world model, trained from scratch, is not a product.** Its early win came from noticing
@@ -230,7 +235,7 @@ These are simple rules, not the world model; see "Recommended decision".
   scripted agent and faults we injected.
 * Small numbers: 10 stuck sessions per trap type.
 * The practice websites share the same pages and buttons; real websites differ far more. Three real apps so far
-  (runs 63-74), each with its own warm-up; the app's look never changed between warm-up and test.
+  (runs 63-74), each with its own warm-up. When the look changes after warm-up (dark mode, run 75), false alarms jump.
 
 ## Recommended decision
 

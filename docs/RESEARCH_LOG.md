@@ -816,3 +816,26 @@ Earlier entries (setup to run 39): `docs/RESEARCH_LOG_ARCHIVE_1.md`.
 * REVIEWER: re-ran `window_recall.py` for seeds 73-75 into the scratchpad: identical bytes (`real_summary.py` was
   re-checked for 73-74 in run 73; the 75 per-seed row is new and not separately re-run: UNVERIFIED beyond the pooled
   agreement of both scripts on 351 sessions). pytest 27 passed. `runs/` 3.0 GB. Server stopped.
+
+## 2026-12-19 — Run 75 (continuous): does the warm-up have to match the app's look? Yes (dark mode)
+
+* WORKER. Backlog item 5. `record_dj.js --theme dark` (browser asks for dark mode; Django admin follows it by default;
+  `THEME=dark bash agentsim/realapp3/record_seeds.sh 76`). Smoke test (4 sessions, scratchpad): screens render dark.
+* Pre-registered in BACKLOG and committed before recording (commit "Run 75 (interim)"): a real limit if light-73 warm-up
+  / dark-76 test false alarms are more than 2x the dark/dark row, or caught drops more than 5 points.
+* Seed 76 (dark): 2 unlabelled trap sessions; server 0 errors of 448 saves; normal sessions 0 failed steps of 3,553.
+* New `agentsim/look_shift.py` (warm up on one recording's first 30 normal sessions, test on another's trap sessions and
+  normal sessions 30+; also counts which rule raised alarm steps in normal sessions). Check: "73 on 73" reproduces
+  seed 73's `real_summary.py` row (95%, 0.08).
+  `PYTHONPATH=.:agentsim python agentsim/look_shift.py reports/agent-look-shift-dj "dark 76 warm-up, dark 76 test=runs/agent_npz_dj76:runs/agent_raw_dj76=runs/agent_npz_dj76:runs/agent_raw_dj76" ...`
+  (six rows, see the report):
+  * dark/dark: 94% caught (90-97), precision 97%, **0.11 false alarms (0.03-0.22)**.
+  * light 73 (or 74) warm-up, dark 76 test: 97% caught (93-99), precision 36%, **6.92 false alarms (6.08-7.72)**.
+  * controls light/light: 73 on 73 95%, 0.08; 74 warm-up on 73 95%, 0.14 (a different recording alone changes little).
+  * reverse, dark 76 warm-up, light 73 test: 96%, 7.11 (6.28-7.94).
+  * Alarm steps in normal sessions, cross-look rows: all but 2 are rule 4 "clicks did not lead anywhere expected"
+    (e.g. 209 after "home", 80 after "link:customers"); same-look rows: 3-8 steps in total.
+* Decision (pre-registered): 63x the false alarms -> **a real limit**. Documented in `STUCK_DETECTOR.md` (re-run the
+  warm-up when the look changes) and `AGENT_STUCK_RESULTS.md`. Next: a pre-registered look-change guard for rule 4.
+* REVIEWER: re-ran the six-row `look_shift.py` command into the scratchpad: identical bytes. pytest 27 passed.
+  `runs/` 3.1 GB. Server stopped.

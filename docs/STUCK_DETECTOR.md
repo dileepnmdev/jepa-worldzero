@@ -59,6 +59,8 @@ sessions). It catches agents that look busy but aren't getting anywhere, e.g. wo
   If a real app's look changes a lot over time, re-run the warm-up.
 * **A third real app, Django admin** (forms and saves; runs 72-74): 95% caught (93-97%), 0.12 false alarms per 100
   steps (0.06-0.19). Same detector, own warm-up. Table of all three apps: `docs/AGENT_STUCK_RESULTS.md`.
+* **Re-run the warm-up if the app's look changes** (theme, dark mode, redesign). Run 75: warm-up in light mode, use in
+  dark mode -> false alarms 6.92 per 100 steps instead of 0.11, all from the "usual destination" rule (rule 4).
 * **The agent's notes ("intent", optional):** harmless (no extra false alarms on any test set) but no proven benefit on
   honest labels (dead buttons 75% -> 80% on one fresh set, 60% -> 60% on another; runs 59-60).
 * **Speed:** about 5 seconds for 20 normal sessions plus 1,600 steps on one CPU core (run 45; 1 second before the
