@@ -944,3 +944,20 @@ Earlier entries (setup to run 39): `docs/RESEARCH_LOG_ARCHIVE_1.md`.
   pre-registration is in BACKLOG item 5.
 * Housekeeping: deleted `runs/agent_*_brf`, `brzf` (old reader-agent sets, regenerable). `runs/` 3.1 GB.
 * REVIEWER: re-ran the five `look_shift.py` rows into the scratchpad: identical bytes. pytest 30 passed.
+
+## 2026-12-19 — Run 81 (continuous): sessions that start on random pages — no effect (with a caveat)
+
+* WORKER. Backlog item 5 (pre-registered in run 80). `record_dj.js --start random` (written in run 80): smoke test 11
+  sessions (scratchpad): normal 0 failed steps, all 5 trap sessions labelled; the first action was "Home" in 9 of 11.
+  `START=random bash agentsim/realapp3/record_seeds.sh 79`: 2 unlabelled trap sessions, server 0 errors of 449 saves,
+  normal sessions 0 failed steps of 3,552.
+* `PYTHONPATH=.:agentsim python agentsim/look_shift.py reports/agent-look-start-dj "random start warm-up, random start test=..dj79=..dj79" "home-start warm-up (73), random-start test=..dj73=..dj79" "... (74) ..." "control: 74 warm-up, 73 test" "reverse: random-start warm-up, home-start test (73)=..dj79=..dj73"`:
+  * random/random: 91% caught (86-96), dead clicks 67%, **0.11 false alarms (0.00-0.25)**.
+  * home-start warm-up dj73 / dj74, random-start test: 91% / 92% caught, dead clicks 67% / 71%, **0.08 / 0.19**.
+  * control 74 on 73: 95%, 0.14; reverse: 95%, 0.08.
+  * Rule 4 switched off by the look check: 0 sessions in every row.
+* Decision (pre-registered): **not a limit** (caught within 1 point, false alarms at most 1.7x). Caveat: the agent's
+  first action is almost always "Home", so the look check's first 3 screens include the familiar home page; the worst
+  case (an agent that stays on an unfamiliar start page) is untested: next item, pre-registered in BACKLOG.
+* Housekeeping: deleted `runs/agent_*_brz` (old reader set). `runs/` 3.1 GB. Server stopped.
+* REVIEWER: re-ran the five `look_shift.py` rows into the scratchpad: identical bytes. pytest 30 passed.

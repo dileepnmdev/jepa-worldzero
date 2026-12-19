@@ -1,17 +1,16 @@
 # Status (plain English)
 
-*Updated by every research run. Last update: 2026-12-19 ~17:35 UTC (continuous run 80).*
+*Updated by every research run. Last update: 2026-12-19 ~19:40 UTC (continuous run 81).*
 
 **Summary of everything so far:** `docs/AGENT_STUCK_RESULTS.md`. **How to use the detector:** `docs/STUCK_DETECTOR.md`.
 
-**This run:** tested a different browser window size after the warm-up (Django admin, 512 wide vs 768 wide).
-- **Learned on the narrow window, used on the wide one: no change at all** (97% of stuck sessions caught, 0.06 false
-  alarms per 100 steps). The look check added in runs 77-79 noticed the change in every session.
-- **The other way round is slightly worse:** 0.25 false alarms instead of 0.08, from a different rule. Small; noted.
-- Look changes now tested: dark mode, zoom, window size. All handled, apart from that one small case.
+**This run:** tested agent sessions that start on a random page instead of the home page (Django admin).
+- **No effect:** 91-92% of stuck sessions caught and 0.08-0.19 false alarms per 100 steps, the same as when the detector
+  also learned from random-start sessions (91%, 0.11).
+- **Honest caveat:** our test agent goes to the home page as its first action, so the risky case, an agent that stays
+  on an unfamiliar first page for a while, was not really tested. That is next, with the pass/fail rule already written.
 
-**Next run:** test sessions that start somewhere other than the home page. Every test so far started on the home page,
-and the look check could wrongly switch a rule off there.
+**Look changes tested so far:** dark mode, zoom, window size, start page. All handled.
 
 **Three-app results (unchanged):** 93-96% of stuck sessions caught, 0.12-0.54 false alarms per 100 normal steps.
 

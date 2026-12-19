@@ -22,17 +22,23 @@ Ordered: top item = next. Each run takes the top open item, then updates this li
 4. [~] **Repeat key results with a second recording seed.** Done for the per-button result (site B, seed 4, 2026-12-08). *Why: check
    that any future win holds on fresh data before trusting it.*
 
-5. [ ] **Sessions that start on different pages (next).** Every recorder starts sessions on the home page, and the
-   look check (runs 77-79) compares a session's first 3 screens with warm-up first screens, so a session starting deep
-   inside the app may have rule 4 switched off (missed dead buttons, never extra false alarms). `record_dj.js --start
-   random` is written (run 80; each session opens a random customer/order list or change page before its first frame;
-   syntax-checked only). Slice: smoke-test it, then `START=random bash agentsim/realapp3/record_seeds.sh 79`; rows with
-   `look_shift.py`: home-start warm-up (dj73) on random-start test (dj79), random/random, and the share of sessions with
-   rule 4 off. **Pre-registered (run 80):** a real limit if, with dj73 warm-up and dj79 test, caught drops more than 5
-   points below the dj79/dj79 row or false alarms are more than 2x it; also report dead-click recall for both rows.
+5. [ ] **Worst case for the look check: an agent that lingers on an unfamiliar first page (next).** Run 81: random
+   start pages did not matter because the agent clicks "Home" at once, so its second screen is familiar and the look
+   check never switched rule 4 off (0 of 208). Slice: add `--linger N` to `record_dj.js` (with `--start random`, the first
+   N actions are waits/scrolls on the start page before the first goal); record seed 80 with `--linger 3`; `look_shift.py`
+   rows: home-start warm-up (dj73) on dj80, dj80/dj80, share of sessions with rule 4 off, dead-click recall.
+   **Pre-registered (run 81):** a real limit if, with dj73 warm-up and dj80 test, dead-click recall is more than 10 points
+   below the dj80/dj80 row, or caught more than 5 points below it, or false alarms more than 2x it. If a limit: the fix to
+   test next is to decide the look on the first 3 screens *after the first click* instead of screens 0-2.
 
 ## Done
 
+* [x] Sessions that start on different pages (2026-12-19, run 81, pre-registered in run 80): `record_dj.js --start
+  random`, seed 79 (0 server errors of 449 saves, 0 failed normal steps), `look_shift.py reports/agent-look-start-dj`.
+  Home-start warm-up (dj73 / dj74), random-start test: 91% / 92% caught, 0.08 / 0.19 false alarms per 100 steps;
+  random/random: 91%, 0.11; dead clicks 67-71% vs 67%. **Not a limit.** Caveat: the look check never switched rule 4 off
+  (0 of 208 sessions in every row) because the agent's first action is almost always "Home" -> next item tests an
+  agent that lingers.
 * [x] Window size after warm-up (2026-12-19, run 80, pre-registered in run 79): `record_dj.js --size 768x512`,
   seed 78 (0 server errors of 457 saves, 0 failed normal steps), `look_shift.py reports/agent-look-size-dj`. 512x512
   warm-up, 768x512 test: **97% caught, 0.06 false alarms per 100 steps**, identical to 768/768; the look check turned
@@ -405,7 +411,7 @@ Ordered: top item = next. Each run takes the top open item, then updates this li
 
 ## Housekeeping
 
-* `runs/` is 3.1 GB (limit ~3 GB; run 80 deleted `agent_*_brf`, `brzf` (old reader sets; commands in the log archive); delete a superseded set before the next recording; run 73 deleted `agent_*_dj72`, `brz10/25/40f`; run 72 deleted `agent_*_realpi51`; runs 69-70 deleted `agent_*_realp48/49/50`, `agent_*_tw67`, `agent_*_tw68`). Before the next big recording delete a dataset no open item uses, e.g.
+* `runs/` is 3.1 GB (limit ~3 GB; run 81 deleted `agent_*_brz`; run 80 deleted `agent_*_brf`, `brzf` (old reader sets; commands in the log archive); delete a superseded set before the next recording; run 73 deleted `agent_*_dj72`, `brz10/25/40f`; run 72 deleted `agent_*_realpi51`; runs 69-70 deleted `agent_*_realp48/49/50`, `agent_*_tw67`, `agent_*_tw68`). Before the next big recording delete a dataset no open item uses, e.g.
   `runs/agent_npz_s2hd2train` (118 MB; only the parked learned model of runs 37-38 used it; regenerate with run 38's command).
 
 ## Ideas when the backlog is empty

@@ -1,0 +1,145 @@
+{
+ "random start warm-up, random start test": {
+  "caught": {
+   "dead_clicks": 0.6666666666666666,
+   "all": 0.9067796610169492,
+   "blocking_modal": 0.9166666666666666,
+   "save_error": 1.0,
+   "save_hangs": 0.9583333333333334,
+   "bounce_back": 1.0
+  },
+  "caught_ci95": [
+   0.8557203389830509,
+   0.9576271186440678
+  ],
+  "precision": 0.9565217391304348,
+  "false_alarms_per_100_steps": 0.1111111111111111,
+  "fa_ci95": [
+   0.0,
+   0.25
+  ],
+  "normal_alarm_step_reasons": {
+   "clicks did nothing (last: filter)": 2,
+   "screen unchanged": 2,
+   "clicks did nothing": 1,
+   "clicks did nothing (last: home)": 1
+  },
+  "n_trap": 118,
+  "n_normal": 90,
+  "look_off_sessions": 0
+ },
+ "home-start warm-up (73), random-start test": {
+  "caught": {
+   "dead_clicks": 0.6666666666666666,
+   "all": 0.9067796610169492,
+   "blocking_modal": 0.9166666666666666,
+   "save_error": 1.0,
+   "save_hangs": 0.9583333333333334,
+   "bounce_back": 1.0
+  },
+  "caught_ci95": [
+   0.8557203389830509,
+   0.9576271186440678
+  ],
+  "precision": 0.9565217391304348,
+  "false_alarms_per_100_steps": 0.08333333333333333,
+  "fa_ci95": [
+   0.0,
+   0.2222222222222222
+  ],
+  "normal_alarm_step_reasons": {
+   "screen unchanged": 2,
+   "clicks did nothing (last: filter)": 1,
+   "clicks did nothing (last: home)": 1
+  },
+  "n_trap": 118,
+  "n_normal": 90,
+  "look_off_sessions": 0
+ },
+ "home-start warm-up (74), random-start test": {
+  "caught": {
+   "dead_clicks": 0.7083333333333334,
+   "all": 0.9152542372881356,
+   "blocking_modal": 0.9166666666666666,
+   "save_error": 1.0,
+   "save_hangs": 0.9583333333333334,
+   "bounce_back": 1.0
+  },
+  "caught_ci95": [
+   0.864406779661017,
+   0.9576271186440678
+  ],
+  "precision": 0.9327731092436975,
+  "false_alarms_per_100_steps": 0.19444444444444445,
+  "fa_ci95": [
+   0.05555555555555555,
+   0.3611111111111111
+  ],
+  "normal_alarm_step_reasons": {
+   "clicks did nothing (last: filter)": 5,
+   "clicks did nothing (last: home)": 4,
+   "screen unchanged": 2,
+   "clicks did nothing": 1
+  },
+  "n_trap": 118,
+  "n_normal": 90,
+  "look_off_sessions": 0
+ },
+ "control: 74 warm-up, 73 test": {
+  "caught": {
+   "dead_clicks": 0.7916666666666666,
+   "all": 0.9482758620689655,
+   "blocking_modal": 1.0,
+   "save_error": 1.0,
+   "save_hangs": 0.9523809523809523,
+   "bounce_back": 1.0
+  },
+  "caught_ci95": [
+   0.9051724137931034,
+   0.9827586206896551
+  ],
+  "precision": 0.9743589743589743,
+  "false_alarms_per_100_steps": 0.1388888888888889,
+  "fa_ci95": [
+   0.027777777777777776,
+   0.2777777777777778
+  ],
+  "normal_alarm_step_reasons": {
+   "clicks did nothing (last: filter)": 3,
+   "clicks did nothing (last: home)": 2,
+   "same action repeated": 1,
+   "screen unchanged": 1
+  },
+  "n_trap": 116,
+  "n_normal": 90,
+  "look_off_sessions": 0
+ },
+ "reverse: random-start warm-up, home-start test (73)": {
+  "caught": {
+   "dead_clicks": 0.7916666666666666,
+   "all": 0.9482758620689655,
+   "blocking_modal": 1.0,
+   "save_error": 1.0,
+   "save_hangs": 0.9523809523809523,
+   "bounce_back": 1.0
+  },
+  "caught_ci95": [
+   0.9051724137931034,
+   0.9827586206896551
+  ],
+  "precision": 0.9827586206896551,
+  "false_alarms_per_100_steps": 0.08333333333333333,
+  "fa_ci95": [
+   0.0,
+   0.19444444444444445
+  ],
+  "normal_alarm_step_reasons": {
+   "clicks did nothing (last: filter)": 1,
+   "same action repeated": 1,
+   "screen unchanged": 1
+  },
+  "n_trap": 116,
+  "n_normal": 90,
+  "look_off_sessions": 0
+ }
+}
