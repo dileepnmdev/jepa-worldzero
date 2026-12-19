@@ -195,6 +195,8 @@ stuck sessions (91-96%), dead buttons 67%, popups 93%, others 100%, at 0.22 fals
   per 100 steps (0.40-0.69); dead clicks 88% (79-94%).
 * By how long the agent was stuck (run 71): stuck 5+ steps, 97% caught on Datasette and 98% on TiddlyWiki; most misses
   are 1-2 step moments, except Datasette dead buttons (3+ steps: 69%), where the agent barely touches the dead button.
+* Third real app, Django admin (run 72, one recording so far, detector unchanged): 97% caught (94-100%) at 0.08 false
+  alarms per 100 steps (0.00-0.19); every session stuck 5+ steps caught.
 
 ## What doesn't work (yet)
 

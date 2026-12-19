@@ -746,3 +746,29 @@ Earlier entries (setup to run 39): `docs/RESEARCH_LOG_ARCHIVE_1.md`.
   sign of being stuck (consistent with runs 58-61).
 * Next: a third real app of a different kind (backlog item 5), to check the detector generalises beyond two apps.
 * REVIEWER: re-ran `window_recall.py` into the scratchpad: identical bytes. pytest 27 passed.
+
+## 2026-12-19 — Run 72 (continuous): third real app, Django admin, first recording
+
+* WORKER. Backlog item 5, slice 1. Chose Django's stock admin (django 5.2.20 from PyPI, no sign-up, own venv in
+  `runs/realapp3`): a very common form-heavy admin UI, different from Datasette (read-only browser) and TiddlyWiki
+  (single-page notes). New `agentsim/realapp3/make_site.py` (shop: 40 customers, 60 orders, 300 local logins
+  `agent0..299` so each session is a fresh user and no session sees another's "Recent actions") and
+  `agentsim/realapp3/record_dj.js` (goals: open customer via search, filter orders by status, add order, change order
+  status; faults: dead_clicks, blocking_modal, save_error = 500 page, save_hangs, bounce_back; persistent agent and
+  honest labels as `record_tw.js`). Setup lines added to `docs/RESEARCH_PLAN.md`.
+* Probe at 512x512 (scratchpad): login, search, change page, add form, success message, filter links all work.
+  Smoke test 16 sessions (seed 720, scratchpad): normal sessions 0 failed steps, all 10 trap sessions labelled; frames
+  show the 500 page, the hung save, the bounce and the popup.
+* Recording: site rebuilt, fresh server,
+  `node agentsim/realapp3/record_dj.js --out runs/agent_raw_dj72 --clean 120 --trap 120 --seed 72 --workers 8`
+  (3 unlabelled trap sessions), `to_npz.py`, PNGs deleted. Normal sessions: 30 failed steps of 3,559 (26 are the
+  breadcrumb "Home" click; cause UNVERIFIED, next slice).
+* `PYTHONPATH=.:agentsim python agentsim/real_summary.py reports/agent-real-summary-dj "Django admin seed 72=runs/agent_npz_dj72:runs/agent_raw_dj72"`:
+  **97% caught (94-100%)**, precision 94%, **0.08 false alarms per 100 steps (0.00-0.19)**, median delay 2 steps.
+  Popups, bounce back, save error, save hangs 100%; dead clicks 88% (75-100), 3 missed with mean stuck window 2.7 steps.
+  `window_recall.py reports/agent-window-recall-dj "Django admin=..dj72"`: stuck 5+ steps 100% of 109; 3-4 steps 83%
+  of 6; 1-2 steps 0% of 2.
+* Reading: on a third, never-seen kind of real app, the detector works without any change. One seed only: two more
+  are next before calling it a result.
+* Housekeeping: deleted `runs/agent_*_realpi51` (the withdrawn run-53 intent result). `runs/` 3.1 GB. Server stopped.
+* REVIEWER: re-ran `real_summary.py` into the scratchpad: identical bytes. pytest 27 passed.

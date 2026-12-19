@@ -1,16 +1,17 @@
 # Status (plain English)
 
-*Updated by every research run. Last update: 2026-12-18 ~23:15 UTC (continuous run 71).*
+*Updated by every research run. Last update: 2026-12-19 ~01:45 UTC (continuous run 72).*
 
 **Summary of everything so far:** `docs/AGENT_STUCK_RESULTS.md`. **How to use the detector:** `docs/STUCK_DETECTOR.md`.
 
-**This run:** checked what the detector misses on the two real apps, by how long the agent was actually stuck.
-- **When the agent is stuck for 5 or more steps, the detector catches 97% (Datasette) and 98% (notes app).**
-- On the notes app, almost every miss is a moment of only 1-2 steps where the agent moved on right away.
-- On Datasette, "dead button" cases are a real weak spot (about 7 in 10 caught even when stuck 3+ steps): in the missed
-  ones the agent barely presses the dead button and mostly goes around it, so the screen gives little sign of trouble.
+**This run:** set up a third real app of a new kind, Django's built-in admin pages (forms for adding and editing
+records, used by many real websites), and recorded 240 agent sessions on it.
+- **Result, with no changes to the detector:** 97% of stuck sessions caught, and only 0.08 false alarms per 100 steps.
+  Every session where the agent was stuck for 5 or more steps was caught.
+- This is one recording; two more are needed before it counts as a firm result.
 
-**Next run:** start on a third real app of a different kind, to check the detector still works without changes.
+**Next run:** check one small oddity in the recording tool (a "Home" link click that sometimes does not register),
+then record two more Django sessions sets and report a combined result with error ranges.
 
 **Needs you (one of these, it unblocks the learned model for busy websites):**
 1. **Allow downloads from huggingface.co for this cloud environment.** It's a single approval:

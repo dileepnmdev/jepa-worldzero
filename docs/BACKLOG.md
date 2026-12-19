@@ -22,17 +22,20 @@ Ordered: top item = next. Each run takes the top open item, then updates this li
 4. [~] **Repeat key results with a second recording seed.** Done for the per-button result (site B, seed 4, 2026-12-08). *Why: check
    that any future win holds on fresh data before trusting it.*
 
-5. [ ] **A third real app, of a different kind (next; first slice = choose and install).** Two real apps so far
-   (Datasette: read-only data browser with page loads; TiddlyWiki: single-page notes app). Pick one more free,
-   self-hosted, no-sign-up app that installs from npm or PyPI and runs on CPU, of a third kind (e.g. a form-heavy
-   admin/dashboard or a board app; candidates to check: Uptime Kuma, Etherpad, a kanban app from npm). Slice 1: install
-   it under `runs/realapp3` (git-ignored), write `agentsim/realapp3/` setup notes and a recorder skeleton with 3-4 goals and
-   the usual faults (dead clicks, popup, save error, save hangs), and smoke-test 16 sessions. Later slices: record three
-   seeds and run `real_summary.py` and `window_recall.py`, default detector, no rule changes. Abandon (and log why) if
-   no candidate installs within the slice.
+5. [~] **Third real app, Django admin: two more seeds and a pooled summary (next).** Slice 1 done (run 72): Django 5.2
+   admin on a small shop (`agentsim/realapp3/make_site.py`, `record_dj.js`), seed 72: 97% caught, 0.08 false alarms per
+   100 steps, unchanged detector. Next slice: first check why the breadcrumb "Home" click fails 26 times in seed 72's
+   normal sessions (of 3,559 steps; fix the recorder if it is a timing artefact, before recording more), then record
+   seeds 73 and 74 (rebuild the site and restart the server before each) and run `real_summary.py` and
+   `window_recall.py` over seeds 72-74. Default detector, no rule changes.
 
 ## Done
 
+* [x] Third real app, slice 1 (2026-12-19, run 72): Django's stock admin (django 5.2 from PyPI, own venv in
+  `runs/realapp3`), a shop with 40 customers and 60 orders, one login per session. Goals: open a customer by search,
+  filter orders by status, add an order, change an order's status. Faults: dead clicks, popup, save error (500), save
+  hangs, bounce back. Seed 72 (`reports/agent-real-summary-dj`): **97% caught (94-100%), 0.08 false alarms per 100 steps
+  (0.00-0.19)**, dead clicks 88%, everything else 100%; stuck 5+ steps: 100% of 109.
 * [x] Short stuck windows (2026-12-18, run 71): `window_recall.py reports/agent-window-recall` (Datasette seeds
   56-58, TiddlyWiki 69-71). Stuck 5+ steps: **97% caught (Datasette), 98% (TiddlyWiki)**; 3+ steps: 94% / 98%.
   TiddlyWiki: 7 of 9 dead-click misses lasted 1-2 steps (3+ steps: 97% caught), so the short-window explanation holds.
@@ -353,7 +356,7 @@ Ordered: top item = next. Each run takes the top open item, then updates this li
 
 ## Housekeeping
 
-* `runs/` is 3.0 GB (limit ~3 GB; runs 69-70 deleted `agent_*_realp48/49/50`, `agent_*_tw67`, `agent_*_tw68`). Before the next big recording delete a dataset no open item uses, e.g.
+* `runs/` is 3.1 GB (limit ~3 GB; run 72 deleted `agent_*_realpi51`; runs 69-70 deleted `agent_*_realp48/49/50`, `agent_*_tw67`, `agent_*_tw68`). Before the next big recording delete a dataset no open item uses, e.g.
   `runs/agent_npz_s2hd2train` (118 MB; only the parked learned model of runs 37-38 used it; regenerate with run 38's command).
 
 ## Ideas when the backlog is empty

@@ -100,6 +100,9 @@ python3 -m venv .venv && .venv/bin/pip install -q torch numpy pyyaml pytest matp
 .venv/bin/pip install -q datasette==0.65.7 && .venv/bin/python agentsim/realapp/make_db.py runs/realapp/data.db
 # second real app (run 65+), only when a backlog item needs it:
 mkdir -p runs/realapp2 && (cd runs/realapp2 && npm init -y >/dev/null && npm install tiddlywiki@5.4.1 && npx tiddlywiki wiki --init server) && .venv/bin/python agentsim/realapp2/make_wiki.py runs/realapp2/wiki
+# third real app (run 72+), Django admin in its own venv; rebuild the site before every recording, then restart the server:
+python3 -m venv runs/realapp3/venv && runs/realapp3/venv/bin/pip install -q "django==5.2.*" && runs/realapp3/venv/bin/python agentsim/realapp3/make_site.py runs/realapp3/site
+# serve: runs/realapp3/venv/bin/python runs/realapp3/site/manage.py runserver 127.0.0.1:8970 --noreload
 ```
 
 Large generated data (`*.npz`, `*.mp4`, `runs/`) is git-ignored: regenerate it with the
