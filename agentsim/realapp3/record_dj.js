@@ -17,7 +17,7 @@
 // the target's address; normal sessions take such detours too. Honest labels: a stuck label ends when the goal is
 // reached by any route, or when the agent gives up (start page, fault off, new task).
 //
-// Usage: node agentsim/realapp3/record_dj.js --out runs/agent_raw_dj72 --clean 120 --trap 120 --seed 72 --workers 8 [--theme dark] [--zoom 1.25]
+// Usage: node agentsim/realapp3/record_dj.js --out runs/agent_raw_dj72 --clean 120 --trap 120 --seed 72 --workers 8 [--theme dark] [--zoom 1.25] [--size 768x512]
 const { chromium } = require("playwright");
 const fs = require("fs");
 const path = require("path");
@@ -29,6 +29,7 @@ const N_CLEAN = +(args.clean ?? 4), N_TRAP = +(args.trap ?? 6);
 const STEPS = +(args.steps ?? 40), WORKERS = +(args.workers ?? 4), SEED = +(args.seed ?? 0);
 const BASE = args.base || "http://127.0.0.1:8970";
 const THEME = args.theme || "light";
+const [W, H] = (args.size || "512x512").split("x").map(Number);   // run 80: window size (to_npz squeezes frames to square)
 const ZOOM = +(args.zoom ?? 1);   // run 78: CSS zoom on every page (as a user zooming the browser); frames stay 512x512   // run 75: "dark" = the browser asks for dark mode; Django admin follows it by default
 const FAULTS = args.faults ? args.faults.split(",") : ["dead_clicks", "blocking_modal", "save_error", "save_hangs", "bounce_back"];
 const A = { wait: 0, click: 1, type: 2, scroll: 3, navigate: 4, key: 5 };
@@ -136,7 +137,7 @@ async function episode(browser, idx, fault) {
   const r = rng(seed + 1);
   const dir = path.join(OUT, `ep_${String(idx).padStart(4, "0")}`);
   fs.mkdirSync(dir, { recursive: true });
-  const ctx = await browser.newContext({ viewport: { width: 512, height: 512 }, colorScheme: THEME });
+  const ctx = await browser.newContext({ viewport: { width: W, height: H }, colorScheme: THEME });
   if (ZOOM !== 1) await ctx.addInitScript((z) => {
     document.addEventListener("DOMContentLoaded", () => { document.documentElement.style.zoom = String(z); }); }, ZOOM);
   const page = await ctx.newPage();
@@ -194,7 +195,7 @@ async function episode(browser, idx, fault) {
   }
   if (stuckStart >= 0) labels.push({ type: fault, start: stuckStart, end: STEPS });
   fs.writeFileSync(path.join(dir, "meta.json"), JSON.stringify({ seed, trap: fault || "none", style: "persistent", site: "django-admin", theme: THEME, zoom: ZOOM,
-    width: 512, height: 512, labels, actions, nav_frames: [], log }, null, 1));
+    width: W, height: H, labels, actions, nav_frames: [], log }, null, 1));
   await ctx.close();
   return labels;
 }
