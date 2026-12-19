@@ -29,6 +29,9 @@ Ordered: top item = next. Each run takes the top open item, then updates this li
    or a context with a different viewport, frames still saved at 512x512) to `record_dj.js`; record seed 77 at zoom 1.25;
    `look_shift.py` rows: zoom/zoom, light-73 warm-up on zoom-77, controls. Pre-register in the same way as run 75 (a real
    limit if false alarms more than 2x the same-look row or caught drops more than 5 points). No rule changes in slice 1.
+   **Pre-registered (run 78, before recording):** zoom 1.25 via CSS zoom on every page (an init script), seed 77. Real
+   limit if, with light-73 warm-up (zoom 1) and zoom-77 test, false alarms per 100 steps are more than 2x the
+   zoom-77/zoom-77 row or caught drops more than 5 points below it. Also report whether `look_session` switched on.
 
 ## Done
 
