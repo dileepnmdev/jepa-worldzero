@@ -17,7 +17,7 @@
 // the target's address; normal sessions take such detours too. Honest labels: a stuck label ends when the goal is
 // reached by any route, or when the agent gives up (start page, fault off, new task).
 //
-// Usage: node agentsim/realapp3/record_dj.js --out runs/agent_raw_dj72 --clean 120 --trap 120 --seed 72 --workers 8
+// Usage: node agentsim/realapp3/record_dj.js --out runs/agent_raw_dj72 --clean 120 --trap 120 --seed 72 --workers 8 [--theme dark]
 const { chromium } = require("playwright");
 const fs = require("fs");
 const path = require("path");
@@ -28,6 +28,7 @@ const OUT = args.out || "runs/agent_raw_dj";
 const N_CLEAN = +(args.clean ?? 4), N_TRAP = +(args.trap ?? 6);
 const STEPS = +(args.steps ?? 40), WORKERS = +(args.workers ?? 4), SEED = +(args.seed ?? 0);
 const BASE = args.base || "http://127.0.0.1:8970";
+const THEME = args.theme || "light";   // run 75: "dark" = the browser asks for dark mode; Django admin follows it by default
 const FAULTS = args.faults ? args.faults.split(",") : ["dead_clicks", "blocking_modal", "save_error", "save_hangs", "bounce_back"];
 const A = { wait: 0, click: 1, type: 2, scroll: 3, navigate: 4, key: 5 };
 // The shop's data, as make_site.py builds it (customer ids 1-40 in this order; orders "Order 1".."Order 60").
@@ -134,7 +135,7 @@ async function episode(browser, idx, fault) {
   const r = rng(seed + 1);
   const dir = path.join(OUT, `ep_${String(idx).padStart(4, "0")}`);
   fs.mkdirSync(dir, { recursive: true });
-  const ctx = await browser.newContext({ viewport: { width: 512, height: 512 } });
+  const ctx = await browser.newContext({ viewport: { width: 512, height: 512 }, colorScheme: THEME });
   const page = await ctx.newPage();
   const st = { active: false };
   await page.goto(BASE + "/admin/login/?next=/admin/");                  // log in before the first frame, own user
@@ -189,7 +190,7 @@ async function episode(browser, idx, fault) {
     await snap();
   }
   if (stuckStart >= 0) labels.push({ type: fault, start: stuckStart, end: STEPS });
-  fs.writeFileSync(path.join(dir, "meta.json"), JSON.stringify({ seed, trap: fault || "none", style: "persistent", site: "django-admin",
+  fs.writeFileSync(path.join(dir, "meta.json"), JSON.stringify({ seed, trap: fault || "none", style: "persistent", site: "django-admin", theme: THEME,
     width: 512, height: 512, labels, actions, nav_frames: [], log }, null, 1));
   await ctx.close();
   return labels;

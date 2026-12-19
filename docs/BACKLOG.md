@@ -29,6 +29,9 @@ Ordered: top item = next. Each run takes the top open item, then updates this li
    script that warms up on seed 73's first 30 normal sessions (light) and tests on seed 76 (dark), next to warm-up and test
    both on seed 76. Report caught / false alarms for both, default detector, no rule changes. If false alarms jump,
    that is a real limit to document (re-run warm-up when the look changes), not something to tune away on this data.
+   **Pre-registered (run 75, before recording seed 76):** a look change counts as a real limit if, with warm-up on
+   light seed 73 and test on dark seed 76, false alarms per 100 steps are more than 2x those of warm-up and test both
+   on seed 76, or caught sessions drop by more than 5 points. (`--size` deferred to a later slice.)
 
 ## Done
 
