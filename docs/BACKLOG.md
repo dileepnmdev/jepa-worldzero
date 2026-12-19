@@ -22,18 +22,25 @@ Ordered: top item = next. Each run takes the top open item, then updates this li
 4. [~] **Repeat key results with a second recording seed.** Done for the per-button result (site B, seed 4, 2026-12-08). *Why: check
    that any future win holds on fresh data before trusting it.*
 
-5. [ ] **Look check that also notices layout changes (next, pre-register before testing).** Run 78: at 125% zoom the
-   brightness-based look check switched rule 4 off in 200 of 208 sessions; the other 8 caused all remaining rule-4
-   false alarms (0.33 vs 0.06 per 100 steps). Candidate `look_layout` (off): in addition to the grey-level histogram,
-   compare each of a session's first 3 screens to warm-up screens by the existing 16x16 average hash (`ahash`); layout
-   threshold = largest distance of a warm-up session's first-3 screens to the nearest first-3 screen of the other
-   warm-up sessions; rule 4 is off for the session if all 3 first screens are beyond the brightness threshold OR all 3
-   beyond the layout threshold. Pre-register: adopt only if (a) light-73 warm-up / zoom-77 test false alarms at most
-   0.12 (2x the zoom/zoom row) with caught within 5 points, dark-76 rows no worse than run 77; and (b) all 14
-   guardrail sets identical or better (`fa_fix_score.py --only=default,look_layout`). Window size (`--size`) after that.
+5. [ ] **Window size after warm-up, and sessions that start on different pages (next).** The look check (runs
+   77-79) handles dark mode and zoom. Two untested risks: (1) a different window size (e.g. 768x512 instead of
+   512x512; frames are shrunk to 256x256 so the page is squeezed sideways); (2) agents whose sessions start on
+   different pages: the layout check compares a session's first 3 screens with warm-up first screens, so if warm-up
+   always started on the home page and a test session starts deep inside the app, rule 4 may be switched off for it
+   (missed dead buttons, never false alarms). Slice 1: add `--size WxH` to `record_dj.js`, record seed 78 at 768x512;
+   `look_shift.py` rows as run 78 plus the share of sessions with rule 4 off. Pre-register as run 78 (real limit if false
+   alarms more than 2x the same-size row or caught more than 5 points below it). Slice 2: `--start random` (each session
+   starts on a random list/change page) and measure rule-4-off share and dead-click recall.
 
 ## Done
 
+* [x] Look check that also notices layout (2026-12-19, run 79, pre-registered in run 78): setting `look_layout`,
+  **adopted, on by default.** The session look check also compares the first 3 screens with warm-up sessions' first 3
+  screens by 16x16 average hash (threshold = largest leave-one-session-out distance among warm-up first screens); rule 4 is
+  off if all 3 are beyond the brightness OR all 3 beyond the layout threshold. (a) zoom-1 warm-up / zoom-1.25 test:
+  **0.06 false alarms per 100 steps (was 0.33)**, 93% caught, rule 4 off in 208 of 208 sessions; dark-mode rows as run 77
+  (0.06 / 0.08); same-look controls: rule 4 off in 0 sessions (`reports/agent-look-layout-dj`). (b) all 14 guardrail
+  sets identical to the default (`reports/agent-look-layout-guard-real`, `-guard-sites`).
 * [x] Zoom (2026-12-19, run 78, pre-registered): `record_dj.js --zoom 1.25` (CSS zoom on every page), seed 77,
   `look_shift.py reports/agent-look-zoom-dj`. Same zoom: 93% caught, 0.06 false alarms per 100 steps. Warm-up at zoom 1,
   test at 1.25: 93% caught, **0.33 (0.08-0.64)**: 5.5x, **a real limit** by the pre-registered rule (small in absolute

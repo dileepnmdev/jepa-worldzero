@@ -900,3 +900,25 @@ Earlier entries (setup to run 39): `docs/RESEARCH_LOG_ARCHIVE_1.md`.
   unchanged). Documented. Next: a look check that also compares layout (backlog item 5, pre-registered there).
 * Housekeeping: deleted `runs/agent_*_v2` (Dec-08 data; regenerable). `runs/` 3.1 GB. Server stopped.
 * REVIEWER: re-ran the five `look_shift.py` rows into the scratchpad: identical bytes. pytest 29 passed.
+
+## 2026-12-19 — Run 79 (continuous): look check also compares layout — adopted
+
+* WORKER. Backlog item 5, as pre-registered in run 78 (commit "Run 78: zoom 1.25 ..."). Setting `look_layout` in
+  `stuck_detector.py`: warm-up stores the 16x16 average hashes of every warm-up session's first 3 screens; `layout_T` =
+  largest distance of one of them to the nearest first-3 hash of the other warm-up sessions; at test time rule 4 is off
+  for the session if all of its first 3 screens are beyond `look_T` (brightness, run 77) or all beyond `layout_T`.
+  `fa_fix_score.py` row `look_layout`; unit test with a moved layout of equal brightness.
+* (a) `PYTHONPATH=.:agentsim python agentsim/look_shift.py reports/agent-look-layout-dj --set=look_layout=1` with eight rows
+  (zoom 77 / zoom 77; dj73 and dj74 warm-up on zoom 77; dark 76 / dark 76; dj73 on dark 76; reverse dark 76 on dj73;
+  control dj74 on dj73; dj73 on dj73):
+  * zoom-1 warm-up, zoom-1.25 test: 93% caught (88-97), precision 99%, **0.06 false alarms (0.00-0.14)** (run 78: 0.33);
+    rule 4 off in 208 of 208 sessions.
+  * dark: light-73 warm-up / dark test 0.06, reverse 0.08 (as run 77); same-look rows unchanged (zoom/zoom 0.06, dark/dark
+    0.11, controls 0.14 and 0.08) with rule 4 off in 0 sessions.
+  Passes (at most 0.12; caught unchanged; dark rows no worse).
+* (b) `fa_fix_score.py reports/agent-look-layout-guard-real --only=default,look_layout` (9 real-app seeds) and
+  `reports/agent-look-layout-guard-sites` (5 practice sets): `look_layout` row equals the default row on all 14. Passes.
+* Decision (pre-registered): **adopted**, on by default. Caveat written into the user guide and BACKLOG: every recorder
+  starts sessions on the home page; a session starting on an unfamiliar page would have rule 4 switched off (next item).
+* REVIEWER: with the new default and no `--set`, re-ran the eight rows into the scratchpad: rows identical to the report.
+  pytest 30 passed.

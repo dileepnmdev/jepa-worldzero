@@ -57,6 +57,7 @@ SETTINGS = {"hash_bits": 2, "hash_run": 3, "ratio": 0.5, "bad_clicks": 2, "click
             "repeat_learned": False,    # run 67 candidate (rejected): action keys that repeat in warm-up are exempt from rule 3
             "dest_online": False,       # run 68 candidate: rule 4 keeps learning destinations from clean, changing clicks
             "look_guard": False,        # run 76 candidate (rejected): rule 4 skips screens whose brightness make-up is unlike any warm-up screen
+            "look_layout": True,        # run 79, adopted (pre-registered): the session look check also compares the first 3 screens' layout (ahash)
             "look_session": True}       # run 77, adopted (pre-registered): rule 4 off for a session whose first 3 screens all look unlike warm-up
 NO_REPEAT = ("type", "select", "start")
 
@@ -210,6 +211,7 @@ class StuckDetector:
         self.nav_known: dict[str, np.ndarray] = {}
         self.dest_T = 0.0
         self.look_hists, self.look_T = None, None
+        self.layout_first, self.layout_T = None, None
         self.fixed_mode = mode
         self.mode = mode or "all"
         self.keep = np.ones((8, 8), bool)
@@ -286,6 +288,14 @@ class StuckDetector:
             d[sid[:, None] == sid[None, :]] = np.inf
             nn = d.min(1)
             self.look_hists, self.look_T = allh, float(nn[np.isfinite(nn)].max()) if np.isfinite(nn).any() else None
+        if self.s["look_layout"]:   # run 79: layout_T = largest distance of a warm-up session's first-3 screen to the nearest
+            firsts = [(i, h) for i, hs in enumerate(hashes) for h in hs[:3]]   # first-3 screen of the other warm-up sessions
+            fh, fs = np.array([h for _, h in firsts]), np.array([i for i, _ in firsts])
+            d = (fh[:, None, :] != fh[None, :, :]).sum(-1).astype(float)
+            d[fs[:, None] == fs[None, :]] = np.inf
+            nn = d.min(1)
+            self.layout_first = fh
+            self.layout_T = float(nn[np.isfinite(nn)].max()) if np.isfinite(nn).any() else None
         if self.s["circles"]:   # run 49: smallest window with no rule-5 alarm on the warm-up sessions, else rule 5 stays off
             self.circle_W = next((W for W in self.s["circle_windows"]
                                   if all(count_runs(circle_mask(hs, self.dest_T, W)) == 0 for hs in hashes)), None)
@@ -368,6 +378,7 @@ class StuckDetector:
         self.keys = deque(maxlen=max(self.s["rep_w"], 4))
         self.miss = deque(maxlen=self.s["dest_window"])
         self.look_far, self.look_off = [], False   # run 77 look_session
+        self.layout_far = []                       # run 79 look_layout
 
     def update(self, screenshot, action: dict) -> dict:
         s, cur = self.s, to64(screenshot)
@@ -398,6 +409,9 @@ class StuckDetector:
         if self.s["look_session"] and self.look_T is not None and self.t < 3:   # run 77: judge the look on screens 0-2 only
             self.look_far.append(bool(np.abs(self.look_hists - grey_hist(cur)).sum(1).min() > self.look_T))
             self.look_off = len(self.look_far) == 3 and all(self.look_far)
+            if self.s["look_layout"] and self.layout_T is not None:
+                self.layout_far.append(bool((self.layout_first != h).sum(1).min() > self.layout_T))
+                self.look_off = self.look_off or (len(self.layout_far) == 3 and all(self.layout_far))
         if self.look_off and self.t >= 3:
             known = None   # run 77: this session started with a look unlike warm-up (theme change?): rule 4 is off for it
         if known is not None and self.s["look_guard"] and self.look_T is not None and \

@@ -32,3 +32,23 @@ def test_look_session_turns_rule4_off_only_for_a_different_look():
         for a in acts[:4]:
             det.update(make(), a)
         assert det.look_off is off
+
+
+def test_look_layout_notices_a_moved_layout_with_the_same_brightness():
+    import numpy as np
+    from stuck_detector import StuckDetector
+    rng = np.random.default_rng(1)
+
+    def page(shift):   # dark bars on a light page; shift moves them, brightness make-up stays the same
+        img = np.full((64, 64, 3), 230, np.uint8)
+        for y in range(4, 64, 16):
+            img[(y + shift) % 64:(y + shift) % 64 + 4] = 40
+        return np.clip(img.astype(int) + rng.integers(-3, 4, img.shape), 0, 255).astype(np.uint8)
+    acts = [{"kind": "click", "sel": "a"}] * 6
+    det = StuckDetector()
+    det.warm_up([([page(0) for _ in range(6)], acts) for _ in range(4)])
+    for shift, off in ((0, False), (8, True)):
+        det.reset()
+        for a in acts[:4]:
+            det.update(page(shift), a)
+        assert det.look_off is off

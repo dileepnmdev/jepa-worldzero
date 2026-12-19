@@ -223,7 +223,8 @@ destination screens as pictures. **Fixed in run 77** (rule fixed in advance, tes
 detector now checks the first 3 screens of each session; if they all look unlike anything in warm-up, that one rule
 sits out the session. Light warm-up, dark use: 0.06 false alarms per 100 steps (was 6.92), 93% caught; nothing changed
 on any earlier test. Browser zoom (run 78): learned at 100%, used at 125%: 0.33 false alarms per 100 steps instead of
-0.06 (93% caught either way); small, but still more than the 2x we allow. Window size is untested.
+0.06; **fixed in run 79** by also comparing the layout of the first 3 screens: 0.06, 93% caught, earlier tests unchanged.
+Window size is untested, and so far every session started on the app's home page.
 
 ## What doesn't work (yet)
 
@@ -240,7 +241,7 @@ on any earlier test. Browser zoom (run 78): learned at 100%, used at 125%: 0.33 
 * Small numbers: 10 stuck sessions per trap type.
 * The practice websites share the same pages and buttons; real websites differ far more. Three real apps so far
   (runs 63-74), each with its own warm-up. A theme change after warm-up (dark mode) is handled since run 77; window
-  size is untested; a zoom change raises false alarms a little (run 78).
+  size is untested; zoom is handled since run 79.
 
 ## Recommended decision
 

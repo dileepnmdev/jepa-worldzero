@@ -1,17 +1,17 @@
 # Status (plain English)
 
-*Updated by every research run. Last update: 2026-12-19 ~13:40 UTC (continuous run 78).*
+*Updated by every research run. Last update: 2026-12-19 ~15:15 UTC (continuous run 79).*
 
 **Summary of everything so far:** `docs/AGENT_STUCK_RESULTS.md`. **How to use the detector:** `docs/STUCK_DETECTOR.md`.
 
-**This run:** tested a browser zoom change after the warm-up (learned at 100%, used at 125%) on Django admin.
-- **Still catches the same share of stuck sessions (93%).**
-- **False alarms rise a little:** 0.33 per 100 steps instead of 0.06. That is small, but more than the 2x we allow, so it
-  counts as a limit.
-- Why: last run's look check spots a dark theme by brightness; zoom changes the layout but barely the brightness, so it
-  missed 8 of 208 sessions, and those caused all the extra alarms.
-
-**Next run:** try a look check that also compares the page layout, with the pass/fail rule written down before testing.
+**This run:** fixed the zoom problem from last run, and the fix is now on.
+- The detector's start-of-session look check now compares the page layout as well as brightness.
+- **Learned at 100% zoom, used at 125%:** 0.06 false alarms per 100 steps (was 0.33), 93% of stuck sessions caught.
+  Dark mode stays fixed (0.06).
+- **Safety check passed:** all 14 earlier test sets give exactly the same results; the pass/fail rule was written down
+  before the test.
+- **Honest caveat:** every test so far started sessions on the app's home page. A session that starts somewhere
+  unfamiliar would have one rule switched off. That is the next thing to test, along with a different window size.
 
 **Three-app results (unchanged):** 93-96% of stuck sessions caught, 0.12-0.54 false alarms per 100 normal steps.
 
