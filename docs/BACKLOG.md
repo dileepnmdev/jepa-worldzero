@@ -22,14 +22,21 @@ Ordered: top item = next. Each run takes the top open item, then updates this li
 4. [~] **Repeat key results with a second recording seed.** Done for the per-button result (site B, seed 4, 2026-12-08). *Why: check
    that any future win holds on fresh data before trusting it.*
 
-5. [~] **Third real app, Django admin: third clean seed, then a three-app headline (next).** Seeds 73-74 (fixed site,
-   0 server errors, 0 failed steps in normal sessions): 95% caught (92-97%), 0.14 false alarms per 100 steps. Next
-   slice: record seed 75 the same way (rebuild site, restart server, check the server log has no 500s), run
-   `real_summary.py` and `window_recall.py` over seeds 73-75, then write one plain three-app table (Datasette 56-58,
-   TiddlyWiki 69-71, Django 73-75) in `docs/AGENT_STUCK_RESULTS.md`. Default detector, no rule changes.
+5. [ ] **Does the warm-up have to match how the app looks? (next)** Every real-app test so far warmed up and tested on
+   the same look. Django admin has a built-in dark mode (and users resize windows). Slice 1: add `--theme dark` (Django's
+   own theme switch: localStorage "theme" = "dark" before the first page) and `--size W` (e.g. 640 wide, frames still
+   saved as recorded size; check `to_npz.py` resizes) to `record_dj.js`; record seed 76 in dark mode; write a small
+   script that warms up on seed 73's first 30 normal sessions (light) and tests on seed 76 (dark), next to warm-up and test
+   both on seed 76. Report caught / false alarms for both, default detector, no rule changes. If false alarms jump,
+   that is a real limit to document (re-run warm-up when the look changes), not something to tune away on this data.
 
 ## Done
 
+* [x] Django admin third seed and three-app table (2026-12-19, run 74): seed 75 (0 server errors of 451 saves, 0
+  failed steps in normal sessions); seeds 73-75 pooled (`reports/agent-real-summary-dj`, now replacing the seed-72
+  report): **95% caught (93-97%), 0.12 false alarms per 100 steps (0.06-0.19)**, dead clicks 79% (69-89%); stuck 5+
+  steps 98% of 330. Three-app table added to `docs/AGENT_STUCK_RESULTS.md`. Recording loop saved as
+  `agentsim/realapp3/record_seeds.sh`.
 * [x] Django admin seeds 73-74 (2026-12-19, run 73): the 26 failing "Home" clicks of seed 72 were a recorder
   artefact: SQLite refused 6 of 485 saves ("database is locked") when sessions saved at once, so some normal sessions
   really hit an error page. Fixed with `transaction_mode: IMMEDIATE` in the test site; seeds 73 and 74: 0 server errors
@@ -361,7 +368,7 @@ Ordered: top item = next. Each run takes the top open item, then updates this li
 
 ## Housekeeping
 
-* `runs/` is 3.1 GB (limit ~3 GB; run 72 deleted `agent_*_realpi51`; runs 69-70 deleted `agent_*_realp48/49/50`, `agent_*_tw67`, `agent_*_tw68`). Before the next big recording delete a dataset no open item uses, e.g.
+* `runs/` is 3.0 GB (limit ~3 GB; run 73 deleted `agent_*_dj72`, `brz10/25/40f`; run 72 deleted `agent_*_realpi51`; runs 69-70 deleted `agent_*_realp48/49/50`, `agent_*_tw67`, `agent_*_tw68`). Before the next big recording delete a dataset no open item uses, e.g.
   `runs/agent_npz_s2hd2train` (118 MB; only the parked learned model of runs 37-38 used it; regenerate with run 38's command).
 
 ## Ideas when the backlog is empty

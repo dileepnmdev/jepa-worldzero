@@ -10,18 +10,18 @@
   "ci95": null
  },
  "Django admin|blocking_modal|5+": {
-  "n": 24,
-  "caught": 1.0,
+  "n": 72,
+  "caught": 0.9722222222222222,
   "ci95": [
-   1.0,
+   0.9305555555555556,
    1.0
   ]
  },
  "Django admin|blocking_modal|any": {
-  "n": 24,
-  "caught": 1.0,
+  "n": 72,
+  "caught": 0.9722222222222222,
   "ci95": [
-   1.0,
+   0.9305555555555556,
    1.0
   ]
  },
@@ -36,7 +36,7 @@
   "ci95": null
  },
  "Django admin|bounce_back|5+": {
-  "n": 24,
+  "n": 72,
   "caught": 1.0,
   "ci95": [
    1.0,
@@ -44,7 +44,7 @@
   ]
  },
  "Django admin|bounce_back|any": {
-  "n": 24,
+  "n": 72,
   "caught": 1.0,
   "ci95": [
    1.0,
@@ -52,7 +52,7 @@
   ]
  },
  "Django admin|dead_clicks|1-2": {
-  "n": 2,
+  "n": 10,
   "caught": 0.0,
   "ci95": [
    0.0,
@@ -60,27 +60,27 @@
   ]
  },
  "Django admin|dead_clicks|3-4": {
-  "n": 4,
+  "n": 8,
   "caught": 0.75,
   "ci95": [
-   0.25,
+   0.375,
    1.0
   ]
  },
  "Django admin|dead_clicks|5+": {
-  "n": 18,
-  "caught": 1.0,
+  "n": 54,
+  "caught": 0.9444444444444444,
   "ci95": [
-   1.0,
+   0.8703703703703703,
    1.0
   ]
  },
  "Django admin|dead_clicks|any": {
-  "n": 24,
-  "caught": 0.875,
+  "n": 72,
+  "caught": 0.7916666666666666,
   "ci95": [
-   0.75,
-   1.0
+   0.6944444444444444,
+   0.8888888888888888
   ]
  },
  "Django admin|save_error|1-2": {
@@ -97,7 +97,7 @@
   ]
  },
  "Django admin|save_error|5+": {
-  "n": 22,
+  "n": 67,
   "caught": 1.0,
   "ci95": [
    1.0,
@@ -105,7 +105,7 @@
   ]
  },
  "Django admin|save_error|any": {
-  "n": 23,
+  "n": 68,
   "caught": 1.0,
   "ci95": [
    1.0,
@@ -113,9 +113,12 @@
   ]
  },
  "Django admin|save_hangs|1-2": {
-  "n": 0,
-  "caught": null,
-  "ci95": null
+  "n": 1,
+  "caught": 0.0,
+  "ci95": [
+   0.0,
+   0.0
+  ]
  },
  "Django admin|save_hangs|3-4": {
   "n": 1,
@@ -126,7 +129,7 @@
   ]
  },
  "Django admin|save_hangs|5+": {
-  "n": 21,
+  "n": 65,
   "caught": 1.0,
   "ci95": [
    1.0,
@@ -134,15 +137,15 @@
   ]
  },
  "Django admin|save_hangs|any": {
-  "n": 22,
-  "caught": 1.0,
+  "n": 67,
+  "caught": 0.9850746268656716,
   "ci95": [
-   1.0,
+   0.9552238805970149,
    1.0
   ]
  },
  "Django admin|all|1-2": {
-  "n": 2,
+  "n": 11,
   "caught": 0.0,
   "ci95": [
    0.0,
@@ -150,27 +153,27 @@
   ]
  },
  "Django admin|all|3-4": {
-  "n": 6,
-  "caught": 0.8333333333333334,
+  "n": 10,
+  "caught": 0.8,
   "ci95": [
    0.5,
    1.0
   ]
  },
  "Django admin|all|5+": {
-  "n": 109,
-  "caught": 1.0,
+  "n": 330,
+  "caught": 0.9848484848484849,
   "ci95": [
-   1.0,
-   1.0
+   0.9727272727272728,
+   0.996969696969697
   ]
  },
  "Django admin|all|any": {
-  "n": 117,
-  "caught": 0.9743589743589743,
+  "n": 351,
+  "caught": 0.9487179487179487,
   "ci95": [
-   0.9401709401709402,
-   1.0
+   0.9259259259259259,
+   0.9715099715099715
   ]
  }
 }

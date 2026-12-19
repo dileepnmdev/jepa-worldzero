@@ -797,3 +797,22 @@ Earlier entries (setup to run 39): `docs/RESEARCH_LOG_ARCHIVE_1.md`.
 * Housekeeping: deleted `runs/agent_*_dj72` (superseded) and the run-30s reader-retry sets `runs/agent_*_brz10`, `brz25`,
   `brz40f` (no open item uses them; commands in `RESEARCH_LOG_ARCHIVE_1.md`). `runs/` ~2.8 GB. Server stopped.
 * REVIEWER: re-ran `real_summary.py` into the scratchpad: identical bytes. pytest 27 passed.
+
+## 2026-12-19 — Run 74 (continuous): third clean Django seed and a three-app table
+
+* WORKER. Backlog item 5, last slice. Recorded seed 75 the run-73 way (now saved as `agentsim/realapp3/record_seeds.sh`;
+  this run used the identical scratchpad loop before saving it): site rebuilt, fresh server,
+  `record_dj.js --out runs/agent_raw_dj75 --clean 120 --trap 120 --seed 75 --workers 8`; 4 unlabelled trap sessions;
+  server: 0 errors of 451 saves; normal sessions 0 failed steps of 3,587; `to_npz.py`; PNGs deleted.
+* `PYTHONPATH=.:agentsim python agentsim/real_summary.py reports/agent-real-summary-dj "Django admin seed 73=runs/agent_npz_dj73:runs/agent_raw_dj73" "... seed 74=..dj74" "... seed 75=..dj75"`
+  (overwrites the seed-72 report of run 72, which is superseded): per seed 95 / 95 / 95% caught, false alarms
+  0.08 / 0.19 / 0.08. Pooled (351 trap, 270 normal sessions): **95% caught (93-97%), 0.12 false alarms per 100 steps
+  (0.06-0.19)**; popups 97% (93-100), bounce back 100%, save error 100%, save hangs 99% (96-100), dead clicks 79% (69-89).
+  `window_recall.py reports/agent-window-recall-dj "Django admin=..dj73" "Django admin=..dj74" "Django admin=..dj75"`:
+  all faults 1-2 steps 0% of 11, 3-4 steps 80% of 10, 5+ steps **98% of 330**; dead clicks 0% of 10 / 75% of 8 / 94% of 54.
+* Three-app table in `docs/AGENT_STUCK_RESULTS.md` (from the three committed `real_summary.md` and `window_recall.md`
+  files): Datasette 93% / 0.22, TiddlyWiki 96% / 0.54, Django admin 95% / 0.12; stuck 5+ steps 97 / 98 / 98%.
+* Next: whether the warm-up must match the app's look (Django dark mode), backlog item 5.
+* REVIEWER: re-ran `window_recall.py` for seeds 73-75 into the scratchpad: identical bytes (`real_summary.py` was
+  re-checked for 73-74 in run 73; the 75 per-seed row is new and not separately re-run: UNVERIFIED beyond the pooled
+  agreement of both scripts on 351 sessions). pytest 27 passed. `runs/` 3.0 GB. Server stopped.

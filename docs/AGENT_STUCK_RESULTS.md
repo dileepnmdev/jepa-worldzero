@@ -1,6 +1,6 @@
 # Can our world model tell when an AI agent is stuck? Results so far
 
-*Plain-English summary of all experiments up to 2026-12-16 (plan steps 1–4 and continuous runs 1–40; last section added after run 40).
+*Plain-English summary of all experiments up to 2026-12-19 (plan steps 1–4 and continuous runs 1–74; sections added as runs went on).
 Every number comes from a saved report in `reports/` that a script in `agentsim/` can recreate; the
 details and commands are in `docs/RESEARCH_LOG.md`.*
 
@@ -195,9 +195,26 @@ stuck sessions (91-96%), dead buttons 67%, popups 93%, others 100%, at 0.22 fals
   per 100 steps (0.40-0.69); dead clicks 88% (79-94%).
 * By how long the agent was stuck (run 71): stuck 5+ steps, 97% caught on Datasette and 98% on TiddlyWiki; most misses
   are 1-2 step moments, except Datasette dead buttons (3+ steps: 69%), where the agent barely touches the dead button.
-* Third real app, Django admin (runs 72-73, detector unchanged): two clean recordings pooled, 95% caught (92-97%) at
-  0.14 false alarms per 100 steps (0.06-0.22); stuck 5+ steps 99% caught. (Run 72's first recording had a few real
+* Third real app, Django admin (runs 72-74, detector unchanged): three clean recordings pooled, 95% caught (93-97%) at
+  0.12 false alarms per 100 steps (0.06-0.19); stuck 5+ steps 98% caught. (Run 72's first recording had a few real
   database errors in normal sessions, a test-setup bug, fixed and superseded.)
+
+## Three real apps, same detector, no changes between them (run 74)
+
+Each row: three recordings of 240 sessions (120 normal, 120 with a fault switched on part-way), our scripted agent,
+honest labels (a stuck period ends when the agent reaches its goal any way or gives up). Warm-up = the first 30 normal
+sessions of each recording. Ranges are 95% bootstrap intervals.
+
+| Real app (kind) | Stuck sessions caught | Caught when stuck 5+ steps | False alarms per 100 normal steps | Weakest fault |
+|---|---|---|---|---|
+| Datasette (data browser, page loads) | 93% (91-96%) | 97% | 0.22 (0.14-0.31) | dead buttons 67% |
+| TiddlyWiki (notes, single page) | 96% (94-98%) | 98% | 0.54 (0.40-0.69) | dead buttons 88% |
+| Django admin (forms, saves) | 95% (93-97%) | 98% | 0.12 (0.06-0.19) | dead buttons 79% |
+
+Reports: `reports/agent-real-summary` (Datasette seeds 56-58), `agent-real-summary-tw` (69-71), `agent-real-summary-dj`
+(73-75); stuck-length split in `reports/agent-window-recall` and `agent-window-recall-dj`. What still gets through is
+mostly a dead button the agent gives up on after 1-2 tries; on Datasette also dead buttons the agent hardly presses.
+These are simple rules, not the world model; see "Recommended decision".
 
 ## What doesn't work (yet)
 
@@ -212,7 +229,8 @@ stuck sessions (91-96%), dead buttons 67%, popups 93%, others 100%, at 0.22 fals
 * Scripted agents, not real AI agents. Since run 47 one test uses a real open-source app (Datasette), but still with our
   scripted agent and faults we injected.
 * Small numbers: 10 stuck sessions per trap type.
-* The practice websites share the same pages and buttons; real websites differ far more. Only one real app so far.
+* The practice websites share the same pages and buttons; real websites differ far more. Three real apps so far
+  (runs 63-74), each with its own warm-up; the app's look never changed between warm-up and test.
 
 ## Recommended decision
 
