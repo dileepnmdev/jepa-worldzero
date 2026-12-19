@@ -3,7 +3,8 @@ the first 30 normal sessions of WARM (npz:raw), test on all labelled trap sessio
 from index 30 on (so the test sessions are the same whatever the warm-up). Reports caught (all faults, per fault),
 precision, which rules raised alarms in normal sessions, false alarms per 100 steps with 95% bootstrap intervals (as real_summary.py).
 
-Usage: PYTHONPATH=.:agentsim python agentsim/look_shift.py OUT_DIR "name=warm_npz:warm_raw=test_npz:test_raw" ...
+Usage: PYTHONPATH=.:agentsim python agentsim/look_shift.py OUT_DIR [--set=look_guard=1,...] "name=warm_npz:warm_raw=test_npz:test_raw" ...
+(--set: detector settings for every row, integers; run 76)
 """
 from __future__ import annotations
 
@@ -22,8 +23,8 @@ from real_summary import ci
 from stuck_detector import StuckDetector
 
 
-def score(warm_eps, test_eps):
-    det = StuckDetector()
+def score(warm_eps, test_eps, **settings):
+    det = StuckDetector(**settings)
     det.warm_up((e[FRAMES], e["log"]) for e in [e for e in warm_eps if e["trap"] == "none"][:30])
     clean = [e for e in test_eps if e["trap"] == "none"][30:]
     trap = [e for e in test_eps if e["trap"] != "none" and e["labels"]]
@@ -44,14 +45,17 @@ def score(warm_eps, test_eps):
 
 
 def main(out_dir, *specs):
-    cache, res = {}, {}
+    cache, res, settings = {}, {}, {}
+    if specs and specs[0].startswith("--set="):
+        settings = {k: int(v) for k, v in (x.split("=") for x in specs[0][6:].split(","))}
+        specs = specs[1:]
     get = lambda p: cache.setdefault(p, load(*p.split(":")))  # noqa: E731
     for spec in specs:
         name, paths = spec.split("=", 1)
         warm, test = paths.split("=")
-        res[name] = score(get(warm), get(test))
+        res[name] = score(get(warm), get(test), **settings)
     faults = sorted({f for v in res.values() for f in v["caught"] if f != "all"})
-    lines = ["# Warm-up look vs test look (run 75)", "",
+    lines = ["# Warm-up look vs test look (run 75)" + (f", settings {settings}" if settings else ""), "",
              "| row | caught (95%) | " + " | ".join(faults) + " | precision | false alarms /100 steps (95%) |",
              "|---|---|" + "---|" * len(faults) + "---|---|"]
     for name, v in res.items():

@@ -55,7 +55,8 @@ SETTINGS = {"hash_bits": 2, "hash_run": 3, "ratio": 0.5, "bad_clicks": 2, "click
             "nav_dest": False,          # run 62 candidate (not adopted): rule 4 also checks address-bar visits (per URL path)
             "dest_consistent": False,   # run 67 candidate (rejected): rule 4 only for buttons whose warm-up destinations look alike
             "repeat_learned": False,    # run 67 candidate (rejected): action keys that repeat in warm-up are exempt from rule 3
-            "dest_online": False}       # run 68 candidate: rule 4 keeps learning destinations from clean, changing clicks
+            "dest_online": False,       # run 68 candidate: rule 4 keeps learning destinations from clean, changing clicks
+            "look_guard": False}        # run 76 candidate (rejected): rule 4 skips screens whose brightness make-up is unlike any warm-up screen
 NO_REPEAT = ("type", "select", "start")
 
 
@@ -81,6 +82,12 @@ def fine_changed(prev: np.ndarray | None, cur: np.ndarray) -> np.ndarray:
         return np.ones((32, 32), bool)
     d = np.abs(cur.astype(np.float32) / 255 - prev.astype(np.float32) / 255).mean(-1)
     return d.reshape(32, 8, 32, 8).mean((1, 3)) > 8 / 255
+
+
+def grey_hist(f64: np.ndarray, bins: int = 8) -> np.ndarray:
+    """Run 76 look guard: share of pixels in each of 8 grey levels (sums to 1)."""
+    g = np.asarray(f64, float)[..., :3].mean(-1)
+    return np.histogram(g, bins=bins, range=(0, 256))[0] / g.size
 
 
 def ahash(f64: np.ndarray, n: int = 16) -> np.ndarray:
@@ -201,6 +208,7 @@ class StuckDetector:
         self.dest_known: dict[str, np.ndarray] = {}
         self.nav_known: dict[str, np.ndarray] = {}
         self.dest_T = 0.0
+        self.look_hists, self.look_T = None, None
         self.fixed_mode = mode
         self.mode = mode or "all"
         self.keep = np.ones((8, 8), bool)
@@ -249,11 +257,14 @@ class StuckDetector:
         """sessions: iterable of (screenshots, actions) from normal use. Learns each button's typical click effect and, unless
         a mode was given, picks the effect mode with the fewest alarms on these normal sessions (leave-one-out; ties in the
         order all, masked, new). Returns the typical effects."""
-        grids, acts, hashes, fine = [], [], [], []
+        grids, acts, hashes, fine, looks = [], [], [], [], []
         for frames, actions in sessions:
             prev, g, hs, p256 = None, [], [], None
+            looks.append([])
             for img in frames:
                 cur = to64(img)
+                if self.s["look_guard"]:
+                    looks[-1].append(grey_hist(cur))
                 g.append(changed_patches(prev, cur))
                 hs.append(ahash(cur))
                 prev = cur
@@ -267,6 +278,13 @@ class StuckDetector:
             acts.append(list(actions))
         if self.destination or self.s["circles"]:
             self._learn_destinations(hashes, acts)
+        if self.s["look_guard"]:   # run 76: look_T = largest distance of a warm-up screen to the nearest one of other sessions
+            allh = np.vstack([np.array(x) for x in looks if x])
+            sid = np.concatenate([np.full(len(x), i) for i, x in enumerate(looks) if x])
+            d = np.abs(allh[:, None, :] - allh[None, :, :]).sum(-1)
+            d[sid[:, None] == sid[None, :]] = np.inf
+            nn = d.min(1)
+            self.look_hists, self.look_T = allh, float(nn[np.isfinite(nn)].max()) if np.isfinite(nn).any() else None
         if self.s["circles"]:   # run 49: smallest window with no rule-5 alarm on the warm-up sessions, else rule 5 stays off
             self.circle_W = next((W for W in self.s["circle_windows"]
                                   if all(count_runs(circle_mask(hs, self.dest_T, W)) == 0 for hs in hashes)), None)
@@ -375,6 +393,9 @@ class StuckDetector:
         tag = sel
         if self.destination and s["nav_dest"] and action.get("kind") == "navigate" and isinstance(action.get("val"), str):
             known, tag = self.nav_known.get(nav_path(action["val"])), "address bar"   # all address-bar misses count together
+        if known is not None and self.s["look_guard"] and self.look_T is not None and \
+                np.abs(self.look_hists - grey_hist(cur)).sum(1).min() > self.look_T:
+            known = None   # run 76: this screen looks unlike every warm-up screen (theme change?): rule 4 does not judge it
         self.miss.append(tag if known is not None and (known != h).sum(1).min() > self.dest_T else None)
         k = key(action)
         self.keys.append(k)

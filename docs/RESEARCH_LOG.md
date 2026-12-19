@@ -839,3 +839,26 @@ Earlier entries (setup to run 39): `docs/RESEARCH_LOG_ARCHIVE_1.md`.
   warm-up when the look changes) and `AGENT_STUCK_RESULTS.md`. Next: a pre-registered look-change guard for rule 4.
 * REVIEWER: re-ran the six-row `look_shift.py` command into the scratchpad: identical bytes. pytest 27 passed.
   `runs/` 3.1 GB. Server stopped.
+
+## 2026-12-19 — Run 76 (continuous): per-step look-change guard for rule 4 — rejected
+
+* WORKER. Backlog item 5. Exact design pinned and committed before any test (commit "Run 76 (interim): pin the
+  look-guard design"): per screen an 8-bin grey-level histogram of the 64x64 copy; `look_T` = largest distance (L1) of a
+  warm-up screen to the nearest screen of the other warm-up sessions; at test time rule 4 records no miss for a screen
+  further than `look_T` from every warm-up screen. Setting `look_guard` in `stuck_detector.py` (off), `grey_hist()`,
+  unit test. `look_shift.py` gained `--set=KEY=INT,...`; `fa_fix_score.py` gained a `look_guard` row and `--only=`.
+* (a) `PYTHONPATH=.:agentsim python agentsim/look_shift.py reports/agent-look-guard-dj --set=look_guard=1 <the six run-75 rows>`:
+  light 73 (or 74) warm-up / dark 76 test **0.06 false alarms (0.00-0.14)**, caught 93% (88-97) (unguarded: 6.92, 97%);
+  dark/dark 94%, 0.11 (unchanged); controls light/light unchanged (95%, 0.08 and 0.14); reverse dark 76 warm-up / light
+  73 test 95%, 0.08 (unguarded 7.11). Passes (at most 0.22; caught -4 points, within 5).
+* (b) `fa_fix_score.py reports/agent-look-guard-guard-real --only=default,look_guard` (Datasette 56-58, TiddlyWiki 69-71,
+  Django 73-75) and `reports/agent-look-guard-guard-sites` (C, site2 hard, C varied 48, site2 harsh dynamic, site3 51):
+  false alarms identical everywhere; recall lower on Datasette 56 90 -> 88% (blocking_modal 80 -> 65%), Datasette 57
+  97 -> 95% (blocking_modal 100 -> 90%), practice C 98 -> 96%, site3 97 -> 96%; site2 hard, C varied, site2 harsh dynamic,
+  Datasette 58, all TiddlyWiki and Django seeds identical. Fails ("identical or better").
+* Decision (pre-registered): **rejected**, `look_guard` stays off. Reading: the injected popup covers the page with a
+  dark overlay, so the screen's brightness make-up changes like a theme change; the guard then mutes rule 4 during
+  exactly the popup periods. Next candidate: decide the look once per session from its first screens (a theme lasts the
+  whole session, a popup does not), pre-registered in BACKLOG item 5.
+* REVIEWER: re-ran the guarded `look_shift.py` rows into the scratchpad: identical bytes; re-ran `fa_fix_score.py` for
+  Datasette 56: same two rows. pytest 28 passed.

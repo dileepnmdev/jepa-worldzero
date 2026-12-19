@@ -22,24 +22,25 @@ Ordered: top item = next. Each run takes the top open item, then updates this li
 4. [~] **Repeat key results with a second recording seed.** Done for the per-button result (site B, seed 4, 2026-12-08). *Why: check
    that any future win holds on fresh data before trusting it.*
 
-5. [ ] **Look-change guard for rule 4 (next, pre-register before testing).** Run 75: when the app's look changes
-   (light warm-up, dark test), false alarms go from 0.11 to 6.92 per 100 steps, all from rule 4 ("clicks did not lead
-   anywhere expected"); rules 1-3 are unaffected. Candidate setting `look_guard` (off by default): during warm-up,
-   store the overall colour make-up of warm-up screens (e.g. a coarse brightness histogram per frame) and its spread;
-   at test time, if the current screen's histogram is further from the warm-up ones than any warm-up frame was from the
-   rest (or a fixed high percentile), skip rule 4 for that step. No online learning (run 68 rejected that). Pre-register
-   before running: adopt only if (a) light-73 warm-up / dark-76 test false alarms drop to at most 2x the same-look row
-   (0.11 -> at most 0.22) and caught stays within 5 points, AND (b) every guardrail set (Datasette 56-58, TiddlyWiki
-   69-71, Django 73-75, practice C / site2 hard / C varied 48 / site2 harsh dynamic / site3 51) gives identical or
-   better numbers (the guard should never fire when the look did not change). Script: extend `look_shift.py` or
-   `fa_fix_score.py` with a guard row.
-   **Exact design (pinned in run 76 before any test):** per screen, an 8-bin grey-level histogram of the 64x64 copy
-   (shares summing to 1); distance = L1 between histograms; threshold `look_T` = the largest, over all warm-up screens, of
-   the distance to the nearest screen in the *other* warm-up sessions; at test time rule 4 records no miss for a step
-   whose screen is further than `look_T` from every warm-up screen. Nothing else changes; setting `look_guard`, off.
+5. [ ] **Look check once per session, from its first screens (next, pre-register before testing).** Run 76's per-step
+   guard was rejected because a dark popup overlay looks like a theme change. A theme change lasts the whole session
+   from its first screen, a popup does not. Candidate `look_session` (off): reuse run 76's grey-level histograms and
+   `look_T`; after the first 3 screens of a session, if all 3 are further than `look_T` from every warm-up screen, rule 4
+   is off for the rest of that session (nothing else changes; faults start at step 6 or later in every recorder, so the
+   check never sees a fault). Pre-register before running: adopt only if (a) light-73 warm-up / dark-76 test false
+   alarms at most 0.22 per 100 steps and caught within 5 points of the unguarded row, and (b) every guardrail set
+   (`fa_fix_score.py --only=default,look_session`, the 9 real-app seeds and 5 practice sets as run 76) gives identical
+   or better numbers.
 
 ## Done
 
+* [x] Look-change guard for rule 4, per step (2026-12-19, run 76, pre-registered design pinned before testing):
+  setting `look_guard` (off). **Rejected.** (a) passed: light-73 warm-up / dark-76 test 6.92 -> **0.06** false alarms
+  per 100 steps, caught 97% -> 93% (`reports/agent-look-guard-dj`); same-look rows unchanged. (b) failed: guardrails
+  (`reports/agent-look-guard-guard-real`, `-guard-sites`) lost recall: Datasette 56 90% -> 88% (popups 80% -> 65%),
+  57 97% -> 95% (popups 100% -> 90%), practice C 98% -> 96%, site3 97% -> 96%; TiddlyWiki and Django identical. Cause:
+  the injected popup darkens the whole screen, which the guard takes for a theme change, so rule 4 goes quiet exactly
+  when a popup blocks the agent.
 * [x] Does the warm-up have to match the app's look? (2026-12-19, run 75, pre-registered): Django dark mode
   (`record_dj.js --theme dark`, seed 76), `look_shift.py reports/agent-look-shift-dj`. Same look: 94% caught, 0.11 false
   alarms per 100 steps (dark/dark); 95%, 0.08-0.14 (light/light controls). Light warm-up, dark test: 97% caught but

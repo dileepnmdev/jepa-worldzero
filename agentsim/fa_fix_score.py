@@ -2,7 +2,8 @@
 in run 66). Variants: the shipped default; each fix; both. Warm-up = first 30 normal sessions; test = the other 90 normal
 sessions + all labelled trap sessions (as intent_score.py / nav_dest_score.py).
 
-Usage: PYTHONPATH=.:agentsim python agentsim/fa_fix_score.py OUT_DIR "name=npz:raw" [...]
+Usage: PYTHONPATH=.:agentsim python agentsim/fa_fix_score.py OUT_DIR [--only=default,look_guard] "name=npz:raw" [...]
+(--only, run 76: score just these variants; "default" must be first)
 """
 from __future__ import annotations
 
@@ -21,7 +22,8 @@ from stuck_detector import StuckDetector
 
 VARIANTS = {"default": {}, "dest_consistent": {"dest_consistent": True}, "repeat_learned": {"repeat_learned": True},
             "both": {"dest_consistent": True, "repeat_learned": True},
-            "dest_online": {"dest_online": True}}   # run 68 row
+            "dest_online": {"dest_online": True},   # run 68 row
+            "look_guard": {"look_guard": True}}     # run 76 row
 
 
 def score(eps):
@@ -55,6 +57,10 @@ def score(eps):
 
 
 def main(out_dir, *specs):
+    global VARIANTS
+    if specs and specs[0].startswith("--only="):
+        VARIANTS = {k: VARIANTS[k] for k in specs[0][7:].split(",")}
+        specs = specs[1:]
     out, lines = {}, ["# False-alarm fixes dest_consistent and repeat_learned (run 67)", ""]
     for spec in specs:
         name, paths = spec.split("=", 1)
@@ -73,7 +79,8 @@ def main(out_dir, *specs):
             c = res[f"ci95_{v}_minus_default"]
             lines.append(f"* {v} minus default, 95%: all-fault recall {100 * c['diff_all'][0]:.0f} to {100 * c['diff_all'][1]:.0f} points; "
                          f"false alarms {c['diff_fa'][0]:.2f} to {c['diff_fa'][1]:.2f} per 100 steps")
-        lines.append(f"* exempt keys (repeat_learned): {', '.join(res['repeat_learned']['repeat_exempt']) or 'none'}")
+        if "repeat_learned" in res:
+            lines.append(f"* exempt keys (repeat_learned): {', '.join(res['repeat_learned']['repeat_exempt']) or 'none'}")
         lines.append("")
     o = Path(out_dir)
     o.mkdir(parents=True, exist_ok=True)

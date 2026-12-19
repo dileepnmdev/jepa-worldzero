@@ -1,22 +1,20 @@
 # Status (plain English)
 
-*Updated by every research run. Last update: 2026-12-19 ~07:35 UTC (continuous run 75).*
+*Updated by every research run. Last update: 2026-12-19 ~09:30 UTC (continuous run 76).*
 
 **Summary of everything so far:** `docs/AGENT_STUCK_RESULTS.md`. **How to use the detector:** `docs/STUCK_DETECTOR.md`.
 
-**This run:** tested what happens when the app looks different from when the detector learned it (Django admin in dark
-mode after a warm-up in light mode).
-- **It breaks, in one specific way:** it still catches stuck sessions (97%), but false alarms jump from about 0.1 to
-  about 7 per 100 steps. With the same look for warm-up and use, it is fine (0.08-0.14).
-- **The cause is one rule:** "this button usually leads to that screen" remembers screens as pictures, so a dark version
-  of the same page looks unfamiliar. The other rules are unaffected.
-- **For now:** re-run the warm-up when an app's look changes (written into the user guide).
+**This run:** tried a fix for last run's problem (false alarms when the app switches to dark mode after the warm-up).
+- **The fix:** switch off the "usual destination" rule whenever the screen's overall brightness looks unlike anything
+  seen in warm-up.
+- **It solved the dark-mode problem** (false alarms from about 7 down to 0.06 per 100 steps) **but failed our pre-set
+  safety test:** on the first real app it missed more "popup blocks the page" cases (for example 80% caught down to 65%).
+  The popup darkens the whole screen, so the fix mistook it for a dark theme. Not adopted.
+- **Next idea, written down before testing:** decide once, from the first few screens of a session, whether the app's look
+  changed. A theme lasts the whole session; a popup comes later and goes away.
 
-**Three-app results (runs 63-74):** 93-96% of stuck sessions caught, 97-98% when stuck 5+ steps, 0.12-0.54 false alarms
-per 100 normal steps.
-
-**Next run:** try a simple guard that switches that one rule off when the whole screen looks unlike the warm-up, with
-the pass/fail rule written down before testing.
+**Still true:** with warm-up and use in the same look, the detector catches 93-96% of stuck sessions on three real apps.
+For now, re-run the warm-up when an app's look changes.
 
 **Needs you (one of these, it unblocks the learned model for busy websites):**
 1. **Allow downloads from huggingface.co for this cloud environment.** It's a single approval:
