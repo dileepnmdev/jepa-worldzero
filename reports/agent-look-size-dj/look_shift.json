@@ -1,0 +1,138 @@
+{
+ "768x512 warm-up, 768x512 test": {
+  "caught": {
+   "dead_clicks": 0.8333333333333334,
+   "all": 0.9658119658119658,
+   "blocking_modal": 1.0,
+   "save_error": 1.0,
+   "save_hangs": 1.0,
+   "bounce_back": 1.0
+  },
+  "caught_ci95": [
+   0.9316239316239316,
+   0.9914529914529915
+  ],
+  "precision": 0.9914529914529915,
+  "false_alarms_per_100_steps": 0.05555555555555555,
+  "fa_ci95": [
+   0.0,
+   0.1388888888888889
+  ],
+  "normal_alarm_step_reasons": {
+   "screen unchanged": 2
+  },
+  "n_trap": 117,
+  "n_normal": 90,
+  "look_off_sessions": 0
+ },
+ "512x512 warm-up (73), 768x512 test": {
+  "caught": {
+   "dead_clicks": 0.8333333333333334,
+   "all": 0.9658119658119658,
+   "blocking_modal": 1.0,
+   "save_error": 1.0,
+   "save_hangs": 1.0,
+   "bounce_back": 1.0
+  },
+  "caught_ci95": [
+   0.9316239316239316,
+   0.9914529914529915
+  ],
+  "precision": 0.9914529914529915,
+  "false_alarms_per_100_steps": 0.05555555555555555,
+  "fa_ci95": [
+   0.0,
+   0.1388888888888889
+  ],
+  "normal_alarm_step_reasons": {
+   "screen unchanged": 2
+  },
+  "n_trap": 117,
+  "n_normal": 90,
+  "look_off_sessions": 207
+ },
+ "512x512 warm-up (74), 768x512 test": {
+  "caught": {
+   "dead_clicks": 0.8333333333333334,
+   "all": 0.9658119658119658,
+   "blocking_modal": 1.0,
+   "save_error": 1.0,
+   "save_hangs": 1.0,
+   "bounce_back": 1.0
+  },
+  "caught_ci95": [
+   0.9316239316239316,
+   0.9914529914529915
+  ],
+  "precision": 0.9914529914529915,
+  "false_alarms_per_100_steps": 0.05555555555555555,
+  "fa_ci95": [
+   0.0,
+   0.1388888888888889
+  ],
+  "normal_alarm_step_reasons": {
+   "screen unchanged": 2
+  },
+  "n_trap": 117,
+  "n_normal": 90,
+  "look_off_sessions": 207
+ },
+ "control: 74 warm-up, 73 test": {
+  "caught": {
+   "dead_clicks": 0.7916666666666666,
+   "all": 0.9482758620689655,
+   "blocking_modal": 1.0,
+   "save_error": 1.0,
+   "save_hangs": 0.9523809523809523,
+   "bounce_back": 1.0
+  },
+  "caught_ci95": [
+   0.9051724137931034,
+   0.9827586206896551
+  ],
+  "precision": 0.9743589743589743,
+  "false_alarms_per_100_steps": 0.1388888888888889,
+  "fa_ci95": [
+   0.027777777777777776,
+   0.2777777777777778
+  ],
+  "normal_alarm_step_reasons": {
+   "clicks did nothing (last: filter)": 3,
+   "clicks did nothing (last: home)": 2,
+   "same action repeated": 1,
+   "screen unchanged": 1
+  },
+  "n_trap": 116,
+  "n_normal": 90,
+  "look_off_sessions": 0
+ },
+ "reverse: 768x512 warm-up, 512x512 test (73)": {
+  "caught": {
+   "dead_clicks": 0.7916666666666666,
+   "all": 0.9482758620689655,
+   "blocking_modal": 1.0,
+   "save_error": 1.0,
+   "save_hangs": 0.9523809523809523,
+   "bounce_back": 1.0
+  },
+  "caught_ci95": [
+   0.9051724137931034,
+   0.9827586206896551
+  ],
+  "precision": 0.967479674796748,
+  "false_alarms_per_100_steps": 0.25,
+  "fa_ci95": [
+   0.1111111111111111,
+   0.4166666666666667
+  ],
+  "normal_alarm_step_reasons": {
+   "clicks did nothing (last: filter)": 7,
+   "clicks did nothing (last: home)": 5,
+   "same action repeated": 1,
+   "screen unchanged": 1
+  },
+  "n_trap": 116,
+  "n_normal": 90,
+  "look_off_sessions": 206
+ }
+}

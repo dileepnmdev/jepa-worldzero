@@ -224,7 +224,8 @@ detector now checks the first 3 screens of each session; if they all look unlike
 sits out the session. Light warm-up, dark use: 0.06 false alarms per 100 steps (was 6.92), 93% caught; nothing changed
 on any earlier test. Browser zoom (run 78): learned at 100%, used at 125%: 0.33 false alarms per 100 steps instead of
 0.06; **fixed in run 79** by also comparing the layout of the first 3 screens: 0.06, 93% caught, earlier tests unchanged.
-Window size is untested, and so far every session started on the app's home page.
+Window size (run 80): learned at 512x512, used at 768x512: no change (97%, 0.06); the other way round 0.25 false alarms
+instead of 0.08 (a different rule, small). So far every session started on the app's home page.
 
 ## What doesn't work (yet)
 
@@ -241,7 +242,7 @@ Window size is untested, and so far every session started on the app's home page
 * Small numbers: 10 stuck sessions per trap type.
 * The practice websites share the same pages and buttons; real websites differ far more. Three real apps so far
   (runs 63-74), each with its own warm-up. A theme change after warm-up (dark mode) is handled since run 77; window
-  size is untested; zoom is handled since run 79.
+  size is handled (run 80, small effect the other way round); zoom since run 79.
 
 ## Recommended decision
 

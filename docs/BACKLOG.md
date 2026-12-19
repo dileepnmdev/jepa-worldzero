@@ -22,18 +22,23 @@ Ordered: top item = next. Each run takes the top open item, then updates this li
 4. [~] **Repeat key results with a second recording seed.** Done for the per-button result (site B, seed 4, 2026-12-08). *Why: check
    that any future win holds on fresh data before trusting it.*
 
-5. [ ] **Window size after warm-up, and sessions that start on different pages (next).** The look check (runs
-   77-79) handles dark mode and zoom. Two untested risks: (1) a different window size (e.g. 768x512 instead of
-   512x512; frames are shrunk to 256x256 so the page is squeezed sideways); (2) agents whose sessions start on
-   different pages: the layout check compares a session's first 3 screens with warm-up first screens, so if warm-up
-   always started on the home page and a test session starts deep inside the app, rule 4 may be switched off for it
-   (missed dead buttons, never false alarms). Slice 1: add `--size WxH` to `record_dj.js`, record seed 78 at 768x512;
-   `look_shift.py` rows as run 78 plus the share of sessions with rule 4 off. Pre-register as run 78 (real limit if false
-   alarms more than 2x the same-size row or caught more than 5 points below it). Slice 2: `--start random` (each session
-   starts on a random list/change page) and measure rule-4-off share and dead-click recall.
+5. [ ] **Sessions that start on different pages (next).** Every recorder starts sessions on the home page, and the
+   look check (runs 77-79) compares a session's first 3 screens with warm-up first screens, so a session starting deep
+   inside the app may have rule 4 switched off (missed dead buttons, never extra false alarms). `record_dj.js --start
+   random` is written (run 80; each session opens a random customer/order list or change page before its first frame;
+   syntax-checked only). Slice: smoke-test it, then `START=random bash agentsim/realapp3/record_seeds.sh 79`; rows with
+   `look_shift.py`: home-start warm-up (dj73) on random-start test (dj79), random/random, and the share of sessions with
+   rule 4 off. **Pre-registered (run 80):** a real limit if, with dj73 warm-up and dj79 test, caught drops more than 5
+   points below the dj79/dj79 row or false alarms are more than 2x it; also report dead-click recall for both rows.
 
 ## Done
 
+* [x] Window size after warm-up (2026-12-19, run 80, pre-registered in run 79): `record_dj.js --size 768x512`,
+  seed 78 (0 server errors of 457 saves, 0 failed normal steps), `look_shift.py reports/agent-look-size-dj`. 512x512
+  warm-up, 768x512 test: **97% caught, 0.06 false alarms per 100 steps**, identical to 768/768; the look check turned
+  rule 4 off in 207 of 207 sessions. **Not a limit.** Reverse (768 warm-up, 512 test): 95%, 0.25 (vs 0.08 for 512/512);
+  the extra alarms are rule 2 ("clicks did nothing": a button's usual amount of change is learned on squeezed frames)
+  -> a minor limit in that direction, not fixed.
 * [x] Look check that also notices layout (2026-12-19, run 79, pre-registered in run 78): setting `look_layout`,
   **adopted, on by default.** The session look check also compares the first 3 screens with warm-up sessions' first 3
   screens by 16x16 average hash (threshold = largest leave-one-session-out distance among warm-up first screens); rule 4 is
@@ -400,7 +405,7 @@ Ordered: top item = next. Each run takes the top open item, then updates this li
 
 ## Housekeeping
 
-* `runs/` is 3.1 GB (limit ~3 GB; delete a superseded set before the next recording; run 73 deleted `agent_*_dj72`, `brz10/25/40f`; run 72 deleted `agent_*_realpi51`; runs 69-70 deleted `agent_*_realp48/49/50`, `agent_*_tw67`, `agent_*_tw68`). Before the next big recording delete a dataset no open item uses, e.g.
+* `runs/` is 3.1 GB (limit ~3 GB; run 80 deleted `agent_*_brf`, `brzf` (old reader sets; commands in the log archive); delete a superseded set before the next recording; run 73 deleted `agent_*_dj72`, `brz10/25/40f`; run 72 deleted `agent_*_realpi51`; runs 69-70 deleted `agent_*_realp48/49/50`, `agent_*_tw67`, `agent_*_tw68`). Before the next big recording delete a dataset no open item uses, e.g.
   `runs/agent_npz_s2hd2train` (118 MB; only the parked learned model of runs 37-38 used it; regenerate with run 38's command).
 
 ## Ideas when the backlog is empty

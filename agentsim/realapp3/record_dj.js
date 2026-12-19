@@ -17,7 +17,7 @@
 // the target's address; normal sessions take such detours too. Honest labels: a stuck label ends when the goal is
 // reached by any route, or when the agent gives up (start page, fault off, new task).
 //
-// Usage: node agentsim/realapp3/record_dj.js --out runs/agent_raw_dj72 --clean 120 --trap 120 --seed 72 --workers 8 [--theme dark] [--zoom 1.25] [--size 768x512]
+// Usage: node agentsim/realapp3/record_dj.js --out runs/agent_raw_dj72 --clean 120 --trap 120 --seed 72 --workers 8 [--theme dark] [--zoom 1.25] [--size 768x512] [--start random]
 const { chromium } = require("playwright");
 const fs = require("fs");
 const path = require("path");
@@ -30,7 +30,8 @@ const STEPS = +(args.steps ?? 40), WORKERS = +(args.workers ?? 4), SEED = +(args
 const BASE = args.base || "http://127.0.0.1:8970";
 const THEME = args.theme || "light";
 const [W, H] = (args.size || "512x512").split("x").map(Number);   // run 80: window size (to_npz squeezes frames to square)
-const ZOOM = +(args.zoom ?? 1);   // run 78: CSS zoom on every page (as a user zooming the browser); frames stay 512x512   // run 75: "dark" = the browser asks for dark mode; Django admin follows it by default
+const ZOOM = +(args.zoom ?? 1);
+const START = args.start || "home";   // run 80: "random" = each session starts on a random list or change page, not the home page   // run 78: CSS zoom on every page (as a user zooming the browser); frames stay 512x512   // run 75: "dark" = the browser asks for dark mode; Django admin follows it by default
 const FAULTS = args.faults ? args.faults.split(",") : ["dead_clicks", "blocking_modal", "save_error", "save_hangs", "bounce_back"];
 const A = { wait: 0, click: 1, type: 2, scroll: 3, navigate: 4, key: 5 };
 // The shop's data, as make_site.py builds it (customer ids 1-40 in this order; orders "Order 1".."Order 60").
@@ -147,6 +148,12 @@ async function episode(browser, idx, fault) {
   await Promise.all([page.waitForURL("**/admin/"), page.click("input[type=submit]")]);
   await setRoute(page, fault, st);
   page.on("load", () => { if (st.active) injectFault(page, fault); });
+  if (START === "random") {   // run 80 (for slice 2): open a random page before the first frame (rng from this session's seed)
+    const rs = rng(seed + 7), u = rs();
+    const where = u < 0.25 ? "/admin/shop/customer/" : u < 0.5 ? "/admin/shop/order/" : u < 0.75
+      ? `/admin/shop/customer/${1 + Math.floor(rs() * 40)}/change/` : `/admin/shop/order/${1 + Math.floor(rs() * 60)}/change/`;
+    await page.goto(BASE + where);
+  }
   await page.waitForTimeout(500);
   const log = [{ kind: "start" }], actions = [A.wait], labels = [];
   let frame = 0;
@@ -194,7 +201,7 @@ async function episode(browser, idx, fault) {
     await snap();
   }
   if (stuckStart >= 0) labels.push({ type: fault, start: stuckStart, end: STEPS });
-  fs.writeFileSync(path.join(dir, "meta.json"), JSON.stringify({ seed, trap: fault || "none", style: "persistent", site: "django-admin", theme: THEME, zoom: ZOOM,
+  fs.writeFileSync(path.join(dir, "meta.json"), JSON.stringify({ seed, trap: fault || "none", style: "persistent", site: "django-admin", theme: THEME, zoom: ZOOM, start: START,
     width: W, height: H, labels, actions, nav_frames: [], log }, null, 1));
   await ctx.close();
   return labels;

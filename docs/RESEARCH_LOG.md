@@ -922,3 +922,25 @@ Earlier entries (setup to run 39): `docs/RESEARCH_LOG_ARCHIVE_1.md`.
   starts sessions on the home page; a session starting on an unfamiliar page would have rule 4 switched off (next item).
 * REVIEWER: with the new default and no `--set`, re-ran the eight rows into the scratchpad: rows identical to the report.
   pytest 30 passed.
+
+## 2026-12-19 — Run 80 (continuous): window size after warm-up — handled one way, small effect the other
+
+* WORKER. Backlog item 5, slice 1 (pre-registration in BACKLOG since run 79: real limit if false alarms more than 2x the
+  same-size row or caught more than 5 points below it). `record_dj.js --size WxH` (`to_npz.py` already squeezes other
+  sizes to square); smoke test 11 sessions at 768x512 (scratchpad): normal 0 failed steps, all 5 trap sessions labelled.
+  `SIZE=768x512 bash agentsim/realapp3/record_seeds.sh 78`: 3 unlabelled trap sessions, server 0 errors of 457 saves,
+  normal sessions 0 failed steps of 3,554.
+* Process slip, no effect on data: I edited `record_seeds.sh` while bash was still running it, then restored it; bash
+  printed two errors after the loop ("-1: command not found", "syntax error near done"). Everything in the loop had
+  run (npz written, PNGs deleted); the server was stopped by hand. Rule for later runs: never edit a running script.
+* `PYTHONPATH=.:agentsim python agentsim/look_shift.py reports/agent-look-size-dj "768x512 warm-up, 768x512 test=..dj78=..dj78" "512x512 warm-up (73), 768x512 test=..dj73=..dj78" "... (74) ..." "control: 74 warm-up, 73 test" "reverse: 768x512 warm-up, 512x512 test (73)=..dj78=..dj73"`:
+  * 768/768: 97% caught (93-99), 0.06 (0.00-0.14); rule 4 off in 0 of 207.
+  * 512 warm-up (73 or 74), 768 test: **97%, 0.06** (identical); rule 4 off in 207 of 207.
+  * reverse 768 warm-up, 512 test: 95% (91-98), **0.25 (0.11-0.42)** vs 0.08 for 73/73; rule 4 off in 206 of 206; alarm
+    steps in normal sessions: "clicks did nothing" 12 (filter 7, home 5), repeat 1, unchanged 1 (rule 2).
+* Decision (pre-registered, forward direction): **not a limit**. The reverse direction is ~3x via rule 2: noted as a
+  minor limit, not fixed (rule 2 is the main dead-button rule; switching it off with the look check would cost recall).
+* Prepared for the next slice (not run): `record_dj.js --start random` and `START=` in `record_seeds.sh`; the
+  pre-registration is in BACKLOG item 5.
+* Housekeeping: deleted `runs/agent_*_brf`, `brzf` (old reader-agent sets, regenerable). `runs/` 3.1 GB.
+* REVIEWER: re-ran the five `look_shift.py` rows into the scratchpad: identical bytes. pytest 30 passed.

@@ -62,7 +62,8 @@ sessions). It catches agents that look busy but aren't getting anywhere, e.g. wo
 * **Theme changes (dark mode) are handled since run 77** (setting `look_session`, on): if the first 3 screens of a session
   all look unlike the warm-up, rule 4 sits out that session (light warm-up, dark use: 0.06 false alarms per 100 steps
   instead of 6.92). Since run 79 it also compares the layout of those first screens, which handles browser zoom
-  (125%: 0.06 instead of 0.33). For other big changes (redesign, window size) still re-run the warm-up. Warm up on
+  (125%: 0.06 instead of 0.33). A wider window than in warm-up was fine (run 80); a narrower one raised false alarms slightly (0.25 vs 0.08).
+  For other big changes (redesign) still re-run the warm-up. Warm up on
   sessions that start where real sessions will start: a session starting on an unfamiliar page has rule 4 switched off.
 * **The agent's notes ("intent", optional):** harmless (no extra false alarms on any test set) but no proven benefit on
   honest labels (dead buttons 75% -> 80% on one fresh set, 60% -> 60% on another; runs 59-60).
