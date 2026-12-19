@@ -61,7 +61,8 @@ sessions). It catches agents that look busy but aren't getting anywhere, e.g. wo
   steps (0.06-0.19). Same detector, own warm-up. Table of all three apps: `docs/AGENT_STUCK_RESULTS.md`.
 * **Theme changes (dark mode) are handled since run 77** (setting `look_session`, on): if the first 3 screens of a session
   all look unlike the warm-up, rule 4 sits out that session (light warm-up, dark use: 0.06 false alarms per 100 steps
-  instead of 6.92). For other big changes (redesign, window size, zoom) still re-run the warm-up.
+  instead of 6.92). For other big changes (redesign, window size, zoom: 0.33 instead of 0.06 at 125%, run 78) still
+  re-run the warm-up.
 * **The agent's notes ("intent", optional):** harmless (no extra false alarms on any test set) but no proven benefit on
   honest labels (dead buttons 75% -> 80% on one fresh set, 60% -> 60% on another; runs 59-60).
 * **Speed:** about 5 seconds for 20 normal sessions plus 1,600 steps on one CPU core (run 45; 1 second before the

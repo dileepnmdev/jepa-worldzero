@@ -1,0 +1,151 @@
+{
+ "zoom 77 warm-up, zoom 77 test": {
+  "caught": {
+   "dead_clicks": 0.7916666666666666,
+   "all": 0.9322033898305084,
+   "blocking_modal": 0.9166666666666666,
+   "save_error": 1.0,
+   "save_hangs": 0.9583333333333334,
+   "bounce_back": 1.0
+  },
+  "caught_ci95": [
+   0.8813559322033898,
+   0.9745762711864406
+  ],
+  "precision": 0.9913793103448276,
+  "false_alarms_per_100_steps": 0.05555555555555555,
+  "fa_ci95": [
+   0.0,
+   0.1388888888888889
+  ],
+  "normal_alarm_step_reasons": {
+   "screen unchanged": 2
+  },
+  "n_trap": 118,
+  "n_normal": 90,
+  "look_off_sessions": 0
+ },
+ "light 73 warm-up (zoom 1), zoom 77 test": {
+  "caught": {
+   "dead_clicks": 0.7916666666666666,
+   "all": 0.9322033898305084,
+   "blocking_modal": 0.9166666666666666,
+   "save_error": 1.0,
+   "save_hangs": 0.9583333333333334,
+   "bounce_back": 1.0
+  },
+  "caught_ci95": [
+   0.8813559322033898,
+   0.9745762711864406
+  ],
+  "precision": 0.9672131147540983,
+  "false_alarms_per_100_steps": 0.3333333333333333,
+  "fa_ci95": [
+   0.08333333333333333,
+   0.6388888888888888
+  ],
+  "normal_alarm_step_reasons": {
+   "clicks did not lead anywhere expected (last: home)": 9,
+   "clicks did not lead anywhere expected": 4,
+   "clicks did not lead anywhere expected (last: result)": 3,
+   "screen unchanged": 2,
+   "clicks did not lead anywhere expected (last: link:customers)": 2,
+   "clicks did not lead anywhere expected (last: link:orders)": 1,
+   "clicks did not lead anywhere expected (last: filter)": 1,
+   "clicks did not lead anywhere expected (last: add-order)": 1
+  },
+  "n_trap": 118,
+  "n_normal": 90,
+  "look_off_sessions": 200
+ },
+ "light 74 warm-up (zoom 1), zoom 77 test": {
+  "caught": {
+   "dead_clicks": 0.7916666666666666,
+   "all": 0.9322033898305084,
+   "blocking_modal": 0.9166666666666666,
+   "save_error": 1.0,
+   "save_hangs": 0.9583333333333334,
+   "bounce_back": 1.0
+  },
+  "caught_ci95": [
+   0.8813559322033898,
+   0.9745762711864406
+  ],
+  "precision": 0.9672131147540983,
+  "false_alarms_per_100_steps": 0.3333333333333333,
+  "fa_ci95": [
+   0.08333333333333333,
+   0.6388888888888888
+  ],
+  "normal_alarm_step_reasons": {
+   "clicks did not lead anywhere expected (last: home)": 9,
+   "clicks did not lead anywhere expected": 4,
+   "clicks did not lead anywhere expected (last: result)": 3,
+   "screen unchanged": 2,
+   "clicks did not lead anywhere expected (last: link:customers)": 2,
+   "clicks did not lead anywhere expected (last: link:orders)": 1,
+   "clicks did not lead anywhere expected (last: filter)": 1,
+   "clicks did not lead anywhere expected (last: add-order)": 1
+  },
+  "n_trap": 118,
+  "n_normal": 90,
+  "look_off_sessions": 200
+ },
+ "control: 74 warm-up, 73 test": {
+  "caught": {
+   "dead_clicks": 0.7916666666666666,
+   "all": 0.9482758620689655,
+   "blocking_modal": 1.0,
+   "save_error": 1.0,
+   "save_hangs": 0.9523809523809523,
+   "bounce_back": 1.0
+  },
+  "caught_ci95": [
+   0.9051724137931034,
+   0.9827586206896551
+  ],
+  "precision": 0.9743589743589743,
+  "false_alarms_per_100_steps": 0.1388888888888889,
+  "fa_ci95": [
+   0.027777777777777776,
+   0.2777777777777778
+  ],
+  "normal_alarm_step_reasons": {
+   "clicks did nothing (last: filter)": 3,
+   "clicks did nothing (last: home)": 2,
+   "same action repeated": 1,
+   "screen unchanged": 1
+  },
+  "n_trap": 116,
+  "n_normal": 90,
+  "look_off_sessions": 0
+ },
+ "reverse: zoom 77 warm-up, 73 test": {
+  "caught": {
+   "dead_clicks": 0.8333333333333334,
+   "all": 0.9568965517241379,
+   "blocking_modal": 1.0,
+   "save_error": 1.0,
+   "save_hangs": 0.9523809523809523,
+   "bounce_back": 1.0
+  },
+  "caught_ci95": [
+   0.9137931034482759,
+   0.9913793103448276
+  ],
+  "precision": 0.9836065573770492,
+  "false_alarms_per_100_steps": 0.08333333333333333,
+  "fa_ci95": [
+   0.0,
+   0.19444444444444445
+  ],
+  "normal_alarm_step_reasons": {
+   "clicks did nothing (last: filter)": 1,
+   "same action repeated": 1,
+   "screen unchanged": 1
+  },
+  "n_trap": 116,
+  "n_normal": 90,
+  "look_off_sessions": 205
+ }
+}

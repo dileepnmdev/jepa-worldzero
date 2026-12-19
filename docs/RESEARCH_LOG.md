@@ -880,3 +880,23 @@ Earlier entries (setup to run 39): `docs/RESEARCH_LOG_ARCHIVE_1.md`.
   `AGENT_STUCK_RESULTS.md`).
 * REVIEWER: with the new default and no `--set`, re-ran the six `look_shift.py` rows into the scratchpad: all rows identical
   to the report (title line differs only). pytest 29 passed.
+
+## 2026-12-19 — Run 78 (continuous): browser zoom after warm-up — a small real limit
+
+* WORKER. Backlog item 5. Pre-registered and committed before recording (commit "Run 78 (interim): pre-register the zoom
+  test"). `record_dj.js --zoom Z` (an init script sets CSS zoom on every page; frames stay 512x512);
+  `record_seeds.sh` takes `ZOOM=`. Smoke test 11 sessions at 1.25 (scratchpad): normal sessions 0 failed steps, all 5 trap
+  sessions labelled, frames visibly zoomed. `ZOOM=1.25 bash agentsim/realapp3/record_seeds.sh 77`: 2 unlabelled trap
+  sessions, server 0 errors of 434 saves, normal sessions 0 failed steps of 3,560.
+* `look_shift.py` now also counts the test sessions where `look_session` turned rule 4 off.
+  `PYTHONPATH=.:agentsim python agentsim/look_shift.py reports/agent-look-zoom-dj "zoom 77 warm-up, zoom 77 test=..dj77=..dj77" "light 73 warm-up (zoom 1), zoom 77 test=..dj73=..dj77" "light 74 ...=..dj74=..dj77" "control: 74 warm-up, 73 test=..dj74=..dj73" "reverse: zoom 77 warm-up, 73 test=..dj77=..dj73"`:
+  * zoom/zoom: 93% caught (88-97), **0.06 false alarms (0.00-0.14)**; look check on in 0 of 208 sessions.
+  * zoom-1 warm-up (73 or 74), zoom-1.25 test: 93% caught (88-97), precision 97%, **0.33 (0.08-0.64)**; look check on in
+    200 of 208 sessions.
+  * control 74 on 73: 95%, 0.14, look check on in 0 of 206. Reverse: 96%, 0.08, on in 205 of 206.
+* Where the remaining alarms come from (one-off inline check, light-73 warm-up / zoom-77 normal test sessions): all 21
+  rule-4 alarm steps are in sessions where the look check stayed off, all after step 9.
+* Decision (pre-registered): 5.5x the same-zoom false alarms -> **a real limit** (small in absolute terms; caught
+  unchanged). Documented. Next: a look check that also compares layout (backlog item 5, pre-registered there).
+* Housekeeping: deleted `runs/agent_*_v2` (Dec-08 data; regenerable). `runs/` 3.1 GB. Server stopped.
+* REVIEWER: re-ran the five `look_shift.py` rows into the scratchpad: identical bytes. pytest 29 passed.

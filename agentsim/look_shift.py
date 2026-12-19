@@ -28,7 +28,10 @@ def score(warm_eps, test_eps, **settings):
     det.warm_up((e[FRAMES], e["log"]) for e in [e for e in warm_eps if e["trap"] == "none"][:30])
     clean = [e for e in test_eps if e["trap"] == "none"][30:]
     trap = [e for e in test_eps if e["trap"] != "none" and e["labels"]]
-    traces = {id(e): trace(det, e) for e in trap + clean}
+    traces, off = {}, 0
+    for e in trap + clean:
+        traces[id(e)] = trace(det, e)
+        off += bool(getattr(det, "look_off", False))   # run 78: sessions where look_session turned rule 4 off
     ev = lambda e: runs_to_events(np.array([r["alarm"] for r in traces[id(e)]]))  # noqa: E731
     et, ec = [ev(e) for e in trap], [ev(e) for e in clean]
     why = collections.Counter(x for e in clean for r in traces[id(e)] if r["alarm"] for x in (r["reasons"] or ["?"]))
@@ -41,7 +44,8 @@ def score(warm_eps, test_eps, **settings):
     fa = [100 * len(x) / steps for x in ec]
     return {"caught": {f: float(np.mean(v)) for f, v in hits.items()}, "caught_ci95": ci(hits["all"]),
             "precision": r["precision"], "false_alarms_per_100_steps": float(np.mean(fa)), "fa_ci95": ci(fa),
-            "normal_alarm_step_reasons": dict(why.most_common()), "n_trap": len(trap), "n_normal": len(clean)}
+            "normal_alarm_step_reasons": dict(why.most_common()), "n_trap": len(trap), "n_normal": len(clean),
+            "look_off_sessions": off}
 
 
 def main(out_dir, *specs):
@@ -63,6 +67,8 @@ def main(out_dir, *specs):
         lines.append(f"| {name} | {100 * c['all']:.0f}% ({100 * v['caught_ci95'][0]:.0f}-{100 * v['caught_ci95'][1]:.0f}) | "
                      + " | ".join(f"{100 * c.get(f, float('nan')):.0f}%" for f in faults)
                      + f" | {100 * v['precision']:.0f}% | {v['false_alarms_per_100_steps']:.2f} ({v['fa_ci95'][0]:.2f}-{v['fa_ci95'][1]:.2f}) |")
+    lines += ["", "Test sessions where the look check turned rule 4 off: " +
+              ", ".join(f"{name} {v['look_off_sessions']} of {v['n_trap'] + v['n_normal']}" for name, v in res.items())]
     lines += ["", "Alarm steps in normal test sessions, by the rule that raised them (a step can have several):", ""]
     lines += [f"* {name}: " + ", ".join(f"{k} {n}" for k, n in v["normal_alarm_step_reasons"].items()) for name, v in res.items()]
     o = Path(out_dir)

@@ -1,20 +1,19 @@
 # Status (plain English)
 
-*Updated by every research run. Last update: 2026-12-19 ~11:20 UTC (continuous run 77).*
+*Updated by every research run. Last update: 2026-12-19 ~13:40 UTC (continuous run 78).*
 
 **Summary of everything so far:** `docs/AGENT_STUCK_RESULTS.md`. **How to use the detector:** `docs/STUCK_DETECTOR.md`.
 
-**This run:** fixed the dark-mode problem, and the fix is now switched on.
-- **How it works:** the detector looks at the first 3 screens of each session. If they all look unlike anything it saw
-  while learning, the one rule that remembers "where each button leads" sits out that session.
-- **Result:** learned in light mode, used in dark mode: 0.06 false alarms per 100 steps (was about 7), 93% of stuck
-  sessions still caught.
-- **Safety check passed:** on all 14 earlier test sets (3 real apps, practice sites) the results are exactly the same as
-  before, so it never switched on by mistake. The pass/fail rule was written down before the test.
+**This run:** tested a browser zoom change after the warm-up (learned at 100%, used at 125%) on Django admin.
+- **Still catches the same share of stuck sessions (93%).**
+- **False alarms rise a little:** 0.33 per 100 steps instead of 0.06. That is small, but more than the 2x we allow, so it
+  counts as a limit.
+- Why: last run's look check spots a dark theme by brightness; zoom changes the layout but barely the brightness, so it
+  missed 8 of 208 sessions, and those caused all the extra alarms.
+
+**Next run:** try a look check that also compares the page layout, with the pass/fail rule written down before testing.
 
 **Three-app results (unchanged):** 93-96% of stuck sessions caught, 0.12-0.54 false alarms per 100 normal steps.
-
-**Next run:** test other look changes the fix may not notice: a different window size or zoom level.
 
 **Needs you (one of these, it unblocks the learned model for busy websites):**
 1. **Allow downloads from huggingface.co for this cloud environment.** It's a single approval:
