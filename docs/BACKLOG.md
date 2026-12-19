@@ -22,15 +22,20 @@ Ordered: top item = next. Each run takes the top open item, then updates this li
 4. [~] **Repeat key results with a second recording seed.** Done for the per-button result (site B, seed 4, 2026-12-08). *Why: check
    that any future win holds on fresh data before trusting it.*
 
-5. [~] **Third real app, Django admin: two more seeds and a pooled summary (next).** Slice 1 done (run 72): Django 5.2
-   admin on a small shop (`agentsim/realapp3/make_site.py`, `record_dj.js`), seed 72: 97% caught, 0.08 false alarms per
-   100 steps, unchanged detector. Next slice: first check why the breadcrumb "Home" click fails 26 times in seed 72's
-   normal sessions (of 3,559 steps; fix the recorder if it is a timing artefact, before recording more), then record
-   seeds 73 and 74 (rebuild the site and restart the server before each) and run `real_summary.py` and
-   `window_recall.py` over seeds 72-74. Default detector, no rule changes.
+5. [~] **Third real app, Django admin: third clean seed, then a three-app headline (next).** Seeds 73-74 (fixed site,
+   0 server errors, 0 failed steps in normal sessions): 95% caught (92-97%), 0.14 false alarms per 100 steps. Next
+   slice: record seed 75 the same way (rebuild site, restart server, check the server log has no 500s), run
+   `real_summary.py` and `window_recall.py` over seeds 73-75, then write one plain three-app table (Datasette 56-58,
+   TiddlyWiki 69-71, Django 73-75) in `docs/AGENT_STUCK_RESULTS.md`. Default detector, no rule changes.
 
 ## Done
 
+* [x] Django admin seeds 73-74 (2026-12-19, run 73): the 26 failing "Home" clicks of seed 72 were a recorder
+  artefact: SQLite refused 6 of 485 saves ("database is locked") when sessions saved at once, so some normal sessions
+  really hit an error page. Fixed with `transaction_mode: IMMEDIATE` in the test site; seeds 73 and 74: 0 server errors
+  of 473 / 480 saves, 0 failed steps in normal sessions. Pooled (`reports/agent-real-summary-dj7374`): **95% caught
+  (92-97%), 0.14 false alarms per 100 steps (0.06-0.22)**; dead clicks 77% (65-88%), everything else 98-100%; stuck 5+
+  steps 99% of 221. Seed 72 superseded (data deleted, report kept).
 * [x] Third real app, slice 1 (2026-12-19, run 72): Django's stock admin (django 5.2 from PyPI, own venv in
   `runs/realapp3`), a shop with 40 customers and 60 orders, one login per session. Goals: open a customer by search,
   filter orders by status, add an order, change an order's status. Faults: dead clicks, popup, save error (500), save

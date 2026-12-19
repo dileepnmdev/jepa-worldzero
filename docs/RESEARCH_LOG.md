@@ -772,3 +772,28 @@ Earlier entries (setup to run 39): `docs/RESEARCH_LOG_ARCHIVE_1.md`.
   are next before calling it a result.
 * Housekeeping: deleted `runs/agent_*_realpi51` (the withdrawn run-53 intent result). `runs/` 3.1 GB. Server stopped.
 * REVIEWER: re-ran `real_summary.py` into the scratchpad: identical bytes. pytest 27 passed.
+
+## 2026-12-19 — Run 73 (continuous): Django "Home" click failures were real database errors; two clean seeds
+
+* WORKER. Backlog item 5, slice 2. Seed 72's 26 failing "Home" clicks: 23 in one normal session (ep_0035) right after a
+  save that did not progress; the server log of that recording shows 6 `500` answers, all
+  `django.db.utils.OperationalError: database is locked` (6 of 485 form saves; SQLite with 8 sessions saving at once).
+  The 500 debug page has no breadcrumb, so "Home" could not be clicked. **Recorder/test-site artefact**: normal sessions
+  must not hit real errors.
+* Fix: `make_site.py` sets SQLite `transaction_mode: "IMMEDIATE"` (Django 5.1+; takes the write lock at the start of a
+  transaction, so waiting writers use the 20 s timeout instead of failing). Check: 40 normal sessions with 12 workers
+  (scratchpad): 0 server errors of 103 saves, 0 failed steps of 1,454.
+* Recorded seeds 73 and 74 (site rebuilt and server restarted before each; `record_dj.js --clean 120 --trap 120 --workers 8`;
+  4 and 1 unlabelled trap sessions; `to_npz.py`; PNGs deleted). Server logs: 0 errors of 473 and 480 saves. Normal
+  sessions: 0 failed steps of 3,583 and 3,562.
+* `PYTHONPATH=.:agentsim python agentsim/real_summary.py reports/agent-real-summary-dj7374 "Django admin seed 73=runs/agent_npz_dj73:runs/agent_raw_dj73" "Django admin seed 74=runs/agent_npz_dj74:runs/agent_raw_dj74"`:
+  per seed 95% / 95% caught, precision 98% / 98%, false alarms 0.08 / 0.19. Pooled (235 trap, 180 normal sessions):
+  **95% caught (92-97%), 0.14 false alarms per 100 steps (0.06-0.22)**; popups, bounce back, save error 100%, save hangs
+  98% (93-100), dead clicks 77% (65-88); 11 dead-click misses, mean stuck window 2.7 steps (caught 9.8).
+  `window_recall.py reports/agent-window-recall-dj7374 "Django admin=..dj73" "Django admin=..dj74"`: all faults 1-2 steps
+  0% of 9, 3-4 steps 80% of 5, 5+ steps 99% of 221.
+* Reading: seed 72's 97% / 0.08 is superseded (it is close anyway). Django admin behaves like TiddlyWiki: almost all
+  misses are dead-button moments of 1-2 steps.
+* Housekeeping: deleted `runs/agent_*_dj72` (superseded) and the run-30s reader-retry sets `runs/agent_*_brz10`, `brz25`,
+  `brz40f` (no open item uses them; commands in `RESEARCH_LOG_ARCHIVE_1.md`). `runs/` ~2.8 GB. Server stopped.
+* REVIEWER: re-ran `real_summary.py` into the scratchpad: identical bytes. pytest 27 passed.
