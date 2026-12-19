@@ -981,3 +981,24 @@ Earlier entries (setup to run 39): `docs/RESEARCH_LOG_ARCHIVE_1.md`.
   hang to rules 1 and 3. Next item (diagnosis first): deliberate pauses vs hangs.
 * Housekeeping: deleted `runs/agent_*_br` (old reader set). `runs/` ~3.1 GB. Server stopped.
 * REVIEWER: re-ran the five `look_shift.py` rows into the scratchpad: identical bytes. pytest 30 passed.
+
+## 2026-12-19 — Run 83 (continuous): hangs vs harmless pauses — diagnosis
+
+* WORKER. Backlog item 5, diagnosis only (no rule changes). New `agentsim/pause_hang.py`: for every stuck label of a
+  hang-type fault (request_hangs, slow_then_error, save_hangs, infinite_spinner): length, share of wait/scroll steps,
+  share of key presses (Escape/reload), steps to first alarm and its rules, whether caught by any alarm that is not only
+  rule 1/3; for normal test sessions, alarm steps by rule and the 3 actions before each "screen unchanged" alarm.
+  `PYTHONPATH=.:agentsim python agentsim/pause_hang.py reports/agent-pause-hang "practice C=..crzf" "site2 hard=..s2hrzf" "Datasette 56=..realpg56" "... 57" "... 58" "TiddlyWiki 69=..tw69" "Django 73=..dj73" "... 74" "... 75" "Django 80 (lingering start)=..dj80"`:
+  * Idle share in hang windows: 0.05-0.09 (Datasette), 0.13-0.16 (practice, TiddlyWiki, Django); Escape/reload share
+    0.04-0.28. Median steps to first alarm 1-3.
+  * Caught without rules 1/3: practice C 20/20, site2 hard 19/20, Datasette request_hangs 16/20, 18/20, 19/20 and
+    slow_then_error 12/20, 17/20, 19/20; TiddlyWiki save_hangs 20/24; Django save_hangs 20/21, 24/24, 21/22, 24/24.
+    First alarm by rules 1/3 only: Datasette 9-16 of 20 per fault and seed; Django 0-1; practice 0-1; TiddlyWiki 8.
+  * Normal sessions: Django 80 alarm steps "clicks did nothing" 69, "screen unchanged" 46, "same action repeated" 17;
+    the 3 actions before a "screen unchanged" alarm were all idle in 45 of 46. Other sets: 0-15 "screen unchanged"
+    steps, mostly "some idle".
+* Reading: in our recordings, harmless pauses are pure idling, while the agent mostly keeps acting during hangs. That
+  difference comes from how the scripted agent was written; a real agent may just wait during a hang. So any "pause
+  grace" fix must be tested against a patient agent: pre-registered next item (BACKLOG 5) with three gates.
+* REVIEWER: re-ran `pause_hang.py` for Datasette 56 and Django 80 into the scratchpad: both sections identical.
+  pytest 30 passed.

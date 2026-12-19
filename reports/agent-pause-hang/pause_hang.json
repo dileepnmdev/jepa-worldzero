@@ -1,0 +1,3526 @@
+{
+ "practice C": {
+  "hang_labels": [
+   {
+    "fault": "infinite_spinner",
+    "steps": 13,
+    "idle_share": 0.15384615384615385,
+    "key_share": 0.07692307692307693,
+    "first_alarm": 2,
+    "first_reasons": [
+     "clicks did nothing (last: #add)",
+     "clicks did not lead anywhere expected (last: #add)"
+    ],
+    "caught": true,
+    "caught_without_r13": true
+   },
+   {
+    "fault": "infinite_spinner",
+    "steps": 8,
+    "idle_share": 0.25,
+    "key_share": 0.0,
+    "first_alarm": 2,
+    "first_reasons": [
+     "clicks did nothing (last: #submit)",
+     "clicks did not lead anywhere expected (last: #submit)"
+    ],
+    "caught": true,
+    "caught_without_r13": true
+   },
+   {
+    "fault": "infinite_spinner",
+    "steps": 14,
+    "idle_share": 0.14285714285714285,
+    "key_share": 0.0,
+    "first_alarm": 1,
+    "first_reasons": [
+     "clicks did not lead anywhere expected (last: #add)"
+    ],
+    "caught": true,
+    "caught_without_r13": true
+   },
+   {
+    "fault": "infinite_spinner",
+    "steps": 14,
+    "idle_share": 0.14285714285714285,
+    "key_share": 0.07142857142857142,
+    "first_alarm": 2,
+    "first_reasons": [
+     "clicks did nothing (last: #add)",
+     "clicks did not lead anywhere expected (last: #add)"
+    ],
+    "caught": true,
+    "caught_without_r13": true
+   },
+   {
+    "fault": "infinite_spinner",
+    "steps": 11,
+    "idle_share": 0.09090909090909091,
+    "key_share": 0.0,
+    "first_alarm": 0,
+    "first_reasons": [
+     "clicks did not lead anywhere expected (last: #add)"
+    ],
+    "caught": true,
+    "caught_without_r13": true
+   },
+   {
+    "fault": "infinite_spinner",
+    "steps": 9,
+    "idle_share": 0.0,
+    "key_share": 0.0,
+    "first_alarm": 1,
+    "first_reasons": [
+     "clicks did nothing (last: #submit)",
+     "clicks did not lead anywhere expected (last: #submit)"
+    ],
+    "caught": true,
+    "caught_without_r13": true
+   },
+   {
+    "fault": "infinite_spinner",
+    "steps": 14,
+    "idle_share": 0.14285714285714285,
+    "key_share": 0.0,
+    "first_alarm": 2,
+    "first_reasons": [
+     "clicks did nothing (last: #submit)",
+     "clicks did not lead anywhere expected (last: #submit)"
+    ],
+    "caught": true,
+    "caught_without_r13": true
+   },
+   {
+    "fault": "infinite_spinner",
+    "steps": 9,
+    "idle_share": 0.3333333333333333,
+    "key_share": 0.0,
+    "first_alarm": 3,
+    "first_reasons": [
+     "clicks did nothing (last: #submit)",
+     "clicks did not lead anywhere expected (last: #submit)"
+    ],
+    "caught": true,
+    "caught_without_r13": true
+   },
+   {
+    "fault": "infinite_spinner",
+    "steps": 13,
+    "idle_share": 0.07692307692307693,
+    "key_share": 0.07692307692307693,
+    "first_alarm": 2,
+    "first_reasons": [
+     "clicks did nothing (last: #add)",
+     "clicks did not lead anywhere expected (last: #add)"
+    ],
+    "caught": true,
+    "caught_without_r13": true
+   },
+   {
+    "fault": "infinite_spinner",
+    "steps": 11,
+    "idle_share": 0.18181818181818182,
+    "key_share": 0.0,
+    "first_alarm": 1,
+    "first_reasons": [
+     "clicks did nothing (last: #submit)",
+     "clicks did not lead anywhere expected (last: #submit)"
+    ],
+    "caught": true,
+    "caught_without_r13": true
+   },
+   {
+    "fault": "infinite_spinner",
+    "steps": 14,
+    "idle_share": 0.2857142857142857,
+    "key_share": 0.0,
+    "first_alarm": 2,
+    "first_reasons": [
+     "clicks did nothing (last: #submit)",
+     "clicks did not lead anywhere expected (last: #submit)"
+    ],
+    "caught": true,
+    "caught_without_r13": true
+   },
+   {
+    "fault": "infinite_spinner",
+    "steps": 12,
+    "idle_share": 0.08333333333333333,
+    "key_share": 0.08333333333333333,
+    "first_alarm": 2,
+    "first_reasons": [
+     "clicks did nothing (last: #submit)",
+     "clicks did not lead anywhere expected (last: #submit)"
+    ],
+    "caught": true,
+    "caught_without_r13": true
+   },
+   {
+    "fault": "infinite_spinner",
+    "steps": 13,
+    "idle_share": 0.23076923076923078,
+    "key_share": 0.15384615384615385,
+    "first_alarm": 2,
+    "first_reasons": [
+     "clicks did nothing (last: #submit)",
+     "clicks did not lead anywhere expected (last: #submit)"
+    ],
+    "caught": true,
+    "caught_without_r13": true
+   },
+   {
+    "fault": "infinite_spinner",
+    "steps": 8,
+    "idle_share": 0.125,
+    "key_share": 0.125,
+    "first_alarm": 2,
+    "first_reasons": [
+     "clicks did nothing (last: #add)",
+     "clicks did not lead anywhere expected (last: #add)"
+    ],
+    "caught": true,
+    "caught_without_r13": true
+   },
+   {
+    "fault": "infinite_spinner",
+    "steps": 8,
+    "idle_share": 0.375,
+    "key_share": 0.125,
+    "first_alarm": 2,
+    "first_reasons": [
+     "clicks did not lead anywhere expected (last: #next1)"
+    ],
+    "caught": true,
+    "caught_without_r13": true
+   },
+   {
+    "fault": "infinite_spinner",
+    "steps": 11,
+    "idle_share": 0.18181818181818182,
+    "key_share": 0.0,
+    "first_alarm": 1,
+    "first_reasons": [
+     "clicks did not lead anywhere expected (last: #next1)"
+    ],
+    "caught": true,
+    "caught_without_r13": true
+   },
+   {
+    "fault": "infinite_spinner",
+    "steps": 13,
+    "idle_share": 0.07692307692307693,
+    "key_share": 0.07692307692307693,
+    "first_alarm": 2,
+    "first_reasons": [
+     "clicks did not lead anywhere expected (last: #next1)"
+    ],
+    "caught": true,
+    "caught_without_r13": true
+   },
+   {
+    "fault": "infinite_spinner",
+    "steps": 8,
+    "idle_share": 0.0,
+    "key_share": 0.0,
+    "first_alarm": 1,
+    "first_reasons": [
+     "clicks did nothing (last: #add)",
+     "clicks did not lead anywhere expected (last: #add)"
+    ],
+    "caught": true,
+    "caught_without_r13": true
+   },
+   {
+    "fault": "infinite_spinner",
+    "steps": 14,
+    "idle_share": 0.07142857142857142,
+    "key_share": 0.0,
+    "first_alarm": 1,
+    "first_reasons": [
+     "clicks did nothing (last: #add)",
+     "clicks did not lead anywhere expected (last: #add)"
+    ],
+    "caught": true,
+    "caught_without_r13": true
+   },
+   {
+    "fault": "infinite_spinner",
+    "steps": 13,
+    "idle_share": 0.15384615384615385,
+    "key_share": 0.0,
+    "first_alarm": 2,
+    "first_reasons": [
+     "clicks did nothing (last: #submit)",
+     "clicks did not lead anywhere expected (last: #submit)"
+    ],
+    "caught": true,
+    "caught_without_r13": true
+   }
+  ],
+  "normal_alarm_reasons": {
+   "clicks did not lead anywhere expected": 1
+  },
+  "unchanged_alarm_context": {}
+ },
+ "site2 hard": {
+  "hang_labels": [
+   {
+    "fault": "infinite_spinner",
+    "steps": 13,
+    "idle_share": 0.07692307692307693,
+    "key_share": 0.07692307692307693,
+    "first_alarm": 1,
+    "first_reasons": [
+     "clicks did not lead anywhere expected (last: #save-settings)"
+    ],
+    "caught": true,
+    "caught_without_r13": true
+   },
+   {
+    "fault": "infinite_spinner",
+    "steps": 13,
+    "idle_share": 0.0,
+    "key_share": 0.07692307692307693,
+    "first_alarm": 1,
+    "first_reasons": [
+     "clicks did not lead anywhere expected (last: #export)"
+    ],
+    "caught": true,
+    "caught_without_r13": true
+   },
+   {
+    "fault": "infinite_spinner",
+    "steps": 8,
+    "idle_share": 0.25,
+    "key_share": 0.125,
+    "first_alarm": 4,
+    "first_reasons": [
+     "clicks did not lead anywhere expected (last: #search)"
+    ],
+    "caught": true,
+    "caught_without_r13": true
+   },
+   {
+    "fault": "infinite_spinner",
+    "steps": 10,
+    "idle_share": 0.2,
+    "key_share": 0.1,
+    "first_alarm": 1,
+    "first_reasons": [
+     "clicks did not lead anywhere expected (last: #save-settings)"
+    ],
+    "caught": true,
+    "caught_without_r13": true
+   },
+   {
+    "fault": "infinite_spinner",
+    "steps": 12,
+    "idle_share": 0.16666666666666666,
+    "key_share": 0.16666666666666666,
+    "first_alarm": 2,
+    "first_reasons": [
+     "clicks did not lead anywhere expected (last: #save-settings)"
+    ],
+    "caught": true,
+    "caught_without_r13": true
+   },
+   {
+    "fault": "infinite_spinner",
+    "steps": 12,
+    "idle_share": 0.16666666666666666,
+    "key_share": 0.0,
+    "first_alarm": 9,
+    "first_reasons": [
+     "clicks did nothing (last: #save-settings)",
+     "clicks did not lead anywhere expected (last: #save-settings)"
+    ],
+    "caught": true,
+    "caught_without_r13": true
+   },
+   {
+    "fault": "infinite_spinner",
+    "steps": 13,
+    "idle_share": 0.15384615384615385,
+    "key_share": 0.0,
+    "first_alarm": 1,
+    "first_reasons": [
+     "clicks did not lead anywhere expected (last: #export)"
+    ],
+    "caught": true,
+    "caught_without_r13": true
+   },
+   {
+    "fault": "infinite_spinner",
+    "steps": 11,
+    "idle_share": 0.18181818181818182,
+    "key_share": 0.0,
+    "first_alarm": 1,
+    "first_reasons": [
+     "clicks did not lead anywhere expected (last: #save-settings)"
+    ],
+    "caught": true,
+    "caught_without_r13": true
+   },
+   {
+    "fault": "infinite_spinner",
+    "steps": 9,
+    "idle_share": 0.0,
+    "key_share": 0.0,
+    "first_alarm": 1,
+    "first_reasons": [
+     "clicks did not lead anywhere expected (last: #search)"
+    ],
+    "caught": true,
+    "caught_without_r13": true
+   },
+   {
+    "fault": "infinite_spinner",
+    "steps": 9,
+    "idle_share": 0.1111111111111111,
+    "key_share": 0.1111111111111111,
+    "first_alarm": 2,
+    "first_reasons": [
+     "clicks did not lead anywhere expected (last: #save-settings)"
+    ],
+    "caught": true,
+    "caught_without_r13": true
+   },
+   {
+    "fault": "infinite_spinner",
+    "steps": 11,
+    "idle_share": 0.0,
+    "key_share": 0.0,
+    "first_alarm": 1,
+    "first_reasons": [
+     "clicks did not lead anywhere expected (last: #export)"
+    ],
+    "caught": true,
+    "caught_without_r13": true
+   },
+   {
+    "fault": "infinite_spinner",
+    "steps": 9,
+    "idle_share": 0.1111111111111111,
+    "key_share": 0.2222222222222222,
+    "first_alarm": 1,
+    "first_reasons": [
+     "clicks did not lead anywhere expected (last: #search)"
+    ],
+    "caught": true,
+    "caught_without_r13": true
+   },
+   {
+    "fault": "infinite_spinner",
+    "steps": 12,
+    "idle_share": 0.0,
+    "key_share": 0.08333333333333333,
+    "first_alarm": 1,
+    "first_reasons": [
+     "clicks did not lead anywhere expected (last: #export)"
+    ],
+    "caught": true,
+    "caught_without_r13": true
+   },
+   {
+    "fault": "infinite_spinner",
+    "steps": 11,
+    "idle_share": 0.2727272727272727,
+    "key_share": 0.18181818181818182,
+    "first_alarm": 2,
+    "first_reasons": [
+     "clicks did not lead anywhere expected (last: #search)"
+    ],
+    "caught": true,
+    "caught_without_r13": true
+   },
+   {
+    "fault": "infinite_spinner",
+    "steps": 8,
+    "idle_share": 0.25,
+    "key_share": 0.125,
+    "first_alarm": 2,
+    "first_reasons": [
+     "clicks did not lead anywhere expected (last: #search)"
+    ],
+    "caught": true,
+    "caught_without_r13": true
+   },
+   {
+    "fault": "infinite_spinner",
+    "steps": 13,
+    "idle_share": 0.15384615384615385,
+    "key_share": 0.0,
+    "first_alarm": 5,
+    "first_reasons": [
+     "clicks did not lead anywhere expected (last: #search)"
+    ],
+    "caught": true,
+    "caught_without_r13": true
+   },
+   {
+    "fault": "infinite_spinner",
+    "steps": 14,
+    "idle_share": 0.14285714285714285,
+    "key_share": 0.07142857142857142,
+    "first_alarm": 9,
+    "first_reasons": [
+     "same action repeated"
+    ],
+    "caught": true,
+    "caught_without_r13": false
+   },
+   {
+    "fault": "infinite_spinner",
+    "steps": 13,
+    "idle_share": 0.07692307692307693,
+    "key_share": 0.15384615384615385,
+    "first_alarm": 2,
+    "first_reasons": [
+     "clicks did not lead anywhere expected (last: #search)"
+    ],
+    "caught": true,
+    "caught_without_r13": true
+   },
+   {
+    "fault": "infinite_spinner",
+    "steps": 12,
+    "idle_share": 0.08333333333333333,
+    "key_share": 0.0,
+    "first_alarm": 2,
+    "first_reasons": [
+     "clicks did not lead anywhere expected (last: #search)"
+    ],
+    "caught": true,
+    "caught_without_r13": true
+   },
+   {
+    "fault": "infinite_spinner",
+    "steps": 13,
+    "idle_share": 0.23076923076923078,
+    "key_share": 0.07692307692307693,
+    "first_alarm": 11,
+    "first_reasons": [
+     "clicks did not lead anywhere expected (last: #search)"
+    ],
+    "caught": true,
+    "caught_without_r13": true
+   }
+  ],
+  "normal_alarm_reasons": {
+   "same action repeated": 2,
+   "clicks did not lead anywhere expected": 1,
+   "screen unchanged": 1
+  },
+  "unchanged_alarm_context": {
+   "some idle": 1
+  }
+ },
+ "Datasette 56": {
+  "hang_labels": [
+   {
+    "fault": "request_hangs",
+    "steps": 8,
+    "idle_share": 0.0,
+    "key_share": 0.0,
+    "first_alarm": 3,
+    "first_reasons": [
+     "screen unchanged"
+    ],
+    "caught": true,
+    "caught_without_r13": false
+   },
+   {
+    "fault": "slow_then_error",
+    "steps": 13,
+    "idle_share": 0.0,
+    "key_share": 0.23076923076923078,
+    "first_alarm": 3,
+    "first_reasons": [
+     "screen unchanged"
+    ],
+    "caught": true,
+    "caught_without_r13": true
+   },
+   {
+    "fault": "request_hangs",
+    "steps": 9,
+    "idle_share": 0.0,
+    "key_share": 0.2222222222222222,
+    "first_alarm": 2,
+    "first_reasons": [
+     "clicks did nothing (last: facet:status)",
+     "clicks did not lead anywhere expected (last: facet:status)"
+    ],
+    "caught": true,
+    "caught_without_r13": true
+   },
+   {
+    "fault": "slow_then_error",
+    "steps": 10,
+    "idle_share": 0.2,
+    "key_share": 0.0,
+    "first_alarm": 2,
+    "first_reasons": [
+     "clicks did nothing (last: link:orders)",
+     "clicks did not lead anywhere expected (last: link:orders)"
+    ],
+    "caught": true,
+    "caught_without_r13": true
+   },
+   {
+    "fault": "request_hangs",
+    "steps": 14,
+    "idle_share": 0.0,
+    "key_share": 0.14285714285714285,
+    "first_alarm": 2,
+    "first_reasons": [
+     "screen unchanged"
+    ],
+    "caught": true,
+    "caught_without_r13": false
+   },
+   {
+    "fault": "slow_then_error",
+    "steps": 9,
+    "idle_share": 0.1111111111111111,
+    "key_share": 0.0,
+    "first_alarm": 1,
+    "first_reasons": [
+     "clicks did not lead anywhere expected (last: facet:city)"
+    ],
+    "caught": true,
+    "caught_without_r13": true
+   },
+   {
+    "fault": "request_hangs",
+    "steps": 8,
+    "idle_share": 0.0,
+    "key_share": 0.25,
+    "first_alarm": 1,
+    "first_reasons": [
+     "screen unchanged"
+    ],
+    "caught": true,
+    "caught_without_r13": true
+   },
+   {
+    "fault": "slow_then_error",
+    "steps": 13,
+    "idle_share": 0.0,
+    "key_share": 0.3076923076923077,
+    "first_alarm": 3,
+    "first_reasons": [
+     "screen unchanged",
+     "clicks did nothing (last: home)",
+     "clicks did not lead anywhere expected (last: home)"
+    ],
+    "caught": true,
+    "caught_without_r13": true
+   },
+   {
+    "fault": "request_hangs",
+    "steps": 14,
+    "idle_share": 0.0,
+    "key_share": 0.35714285714285715,
+    "first_alarm": 3,
+    "first_reasons": [
+     "screen unchanged"
+    ],
+    "caught": true,
+    "caught_without_r13": false
+   },
+   {
+    "fault": "slow_then_error",
+    "steps": 12,
+    "idle_share": 0.08333333333333333,
+    "key_share": 0.16666666666666666,
+    "first_alarm": 3,
+    "first_reasons": [
+     "screen unchanged"
+    ],
+    "caught": true,
+    "caught_without_r13": false
+   },
+   {
+    "fault": "request_hangs",
+    "steps": 14,
+    "idle_share": 0.21428571428571427,
+    "key_share": 0.07142857142857142,
+    "first_alarm": 3,
+    "first_reasons": [
+     "screen unchanged"
+    ],
+    "caught": true,
+    "caught_without_r13": true
+   },
+   {
+    "fault": "slow_then_error",
+    "steps": 10,
+    "idle_share": 0.1,
+    "key_share": 0.2,
+    "first_alarm": 3,
+    "first_reasons": [
+     "screen unchanged"
+    ],
+    "caught": true,
+    "caught_without_r13": true
+   },
+   {
+    "fault": "request_hangs",
+    "steps": 11,
+    "idle_share": 0.18181818181818182,
+    "key_share": 0.2727272727272727,
+    "first_alarm": 3,
+    "first_reasons": [
+     "screen unchanged"
+    ],
+    "caught": true,
+    "caught_without_r13": true
+   },
+   {
+    "fault": "slow_then_error",
+    "steps": 8,
+    "idle_share": 0.25,
+    "key_share": 0.25,
+    "first_alarm": 3,
+    "first_reasons": [
+     "screen unchanged"
+    ],
+    "caught": true,
+    "caught_without_r13": false
+   },
+   {
+    "fault": "request_hangs",
+    "steps": 14,
+    "idle_share": 0.07142857142857142,
+    "key_share": 0.14285714285714285,
+    "first_alarm": 2,
+    "first_reasons": [
+     "clicks did nothing (last: facet-value)",
+     "clicks did not lead anywhere expected (last: facet-value)"
+    ],
+    "caught": true,
+    "caught_without_r13": true
+   },
+   {
+    "fault": "slow_then_error",
+    "steps": 14,
+    "idle_share": 0.21428571428571427,
+    "key_share": 0.0,
+    "first_alarm": 3,
+    "first_reasons": [
+     "screen unchanged"
+    ],
+    "caught": true,
+    "caught_without_r13": true
+   },
+   {
+    "fault": "request_hangs",
+    "steps": 13,
+    "idle_share": 0.07692307692307693,
+    "key_share": 0.23076923076923078,
+    "first_alarm": 2,
+    "first_reasons": [
+     "clicks did not lead anywhere expected (last: filter-apply)"
+    ],
+    "caught": true,
+    "caught_without_r13": true
+   },
+   {
+    "fault": "slow_then_error",
+    "steps": 10,
+    "idle_share": 0.0,
+    "key_share": 0.3,
+    "first_alarm": 3,
+    "first_reasons": [
+     "screen unchanged"
+    ],
+    "caught": true,
+    "caught_without_r13": false
+   },
+   {
+    "fault": "request_hangs",
+    "steps": 14,
+    "idle_share": 0.07142857142857142,
+    "key_share": 0.14285714285714285,
+    "first_alarm": 3,
+    "first_reasons": [
+     "screen unchanged"
+    ],
+    "caught": true,
+    "caught_without_r13": true
+   },
+   {
+    "fault": "slow_then_error",
+    "steps": 14,
+    "idle_share": 0.21428571428571427,
+    "key_share": 0.14285714285714285,
+    "first_alarm": 3,
+    "first_reasons": [
+     "screen unchanged"
+    ],
+    "caught": true,
+    "caught_without_r13": false
+   },
+   {
+    "fault": "request_hangs",
+    "steps": 10,
+    "idle_share": 0.1,
+    "key_share": 0.2,
+    "first_alarm": 1,
+    "first_reasons": [
+     "clicks did nothing (last: link:products)",
+     "clicks did not lead anywhere expected (last: link:products)"
+    ],
+    "caught": true,
+    "caught_without_r13": true
+   },
+   {
+    "fault": "slow_then_error",
+    "steps": 12,
+    "idle_share": 0.08333333333333333,
+    "key_share": 0.16666666666666666,
+    "first_alarm": 3,
+    "first_reasons": [
+     "screen unchanged"
+    ],
+    "caught": true,
+    "caught_without_r13": false
+   },
+   {
+    "fault": "request_hangs",
+    "steps": 11,
+    "idle_share": 0.09090909090909091,
+    "key_share": 0.2727272727272727,
+    "first_alarm": 3,
+    "first_reasons": [
+     "screen unchanged"
+    ],
+    "caught": true,
+    "caught_without_r13": true
+   },
+   {
+    "fault": "slow_then_error",
+    "steps": 10,
+    "idle_share": 0.1,
+    "key_share": 0.2,
+    "first_alarm": 2,
+    "first_reasons": [
+     "clicks did not lead anywhere expected (last: link:products)"
+    ],
+    "caught": true,
+    "caught_without_r13": true
+   },
+   {
+    "fault": "request_hangs",
+    "steps": 13,
+    "idle_share": 0.07692307692307693,
+    "key_share": 0.15384615384615385,
+    "first_alarm": 1,
+    "first_reasons": [
+     "screen unchanged"
+    ],
+    "caught": true,
+    "caught_without_r13": true
+   },
+   {
+    "fault": "slow_then_error",
+    "steps": 13,
+    "idle_share": 0.07692307692307693,
+    "key_share": 0.07692307692307693,
+    "first_alarm": 3,
+    "first_reasons": [
+     "screen unchanged",
+     "clicks did nothing (last: home)",
+     "clicks did not lead anywhere expected (last: home)"
+    ],
+    "caught": true,
+    "caught_without_r13": true
+   },
+   {
+    "fault": "request_hangs",
+    "steps": 8,
+    "idle_share": 0.0,
+    "key_share": 0.25,
+    "first_alarm": 1,
+    "first_reasons": [
+     "clicks did nothing (last: home)"
+    ],
+    "caught": true,
+    "caught_without_r13": true
+   },
+   {
+    "fault": "slow_then_error",
+    "steps": 9,
+    "idle_share": 0.0,
+    "key_share": 0.1111111111111111,
+    "first_alarm": 3,
+    "first_reasons": [
+     "screen unchanged"
+    ],
+    "caught": true,
+    "caught_without_r13": true
+   },
+   {
+    "fault": "request_hangs",
+    "steps": 10,
+    "idle_share": 0.0,
+    "key_share": 0.1,
+    "first_alarm": 2,
+    "first_reasons": [
+     "screen unchanged",
+     "clicks did nothing (last: home)"
+    ],
+    "caught": true,
+    "caught_without_r13": true
+   },
+   {
+    "fault": "slow_then_error",
+    "steps": 12,
+    "idle_share": 0.0,
+    "key_share": 0.16666666666666666,
+    "first_alarm": 3,
+    "first_reasons": [
+     "screen unchanged"
+    ],
+    "caught": true,
+    "caught_without_r13": false
+   },
+   {
+    "fault": "request_hangs",
+    "steps": 13,
+    "idle_share": 0.15384615384615385,
+    "key_share": 0.07692307692307693,
+    "first_alarm": 2,
+    "first_reasons": [
+     "screen unchanged"
+    ],
+    "caught": true,
+    "caught_without_r13": true
+   },
+   {
+    "fault": "slow_then_error",
+    "steps": 13,
+    "idle_share": 0.23076923076923078,
+    "key_share": 0.15384615384615385,
+    "first_alarm": 3,
+    "first_reasons": [
+     "screen unchanged"
+    ],
+    "caught": true,
+    "caught_without_r13": false
+   },
+   {
+    "fault": "request_hangs",
+    "steps": 12,
+    "idle_share": 0.16666666666666666,
+    "key_share": 0.16666666666666666,
+    "first_alarm": 2,
+    "first_reasons": [
+     "screen unchanged"
+    ],
+    "caught": true,
+    "caught_without_r13": false
+   },
+   {
+    "fault": "slow_then_error",
+    "steps": 9,
+    "idle_share": 0.1111111111111111,
+    "key_share": 0.2222222222222222,
+    "first_alarm": 3,
+    "first_reasons": [
+     "screen unchanged"
+    ],
+    "caught": true,
+    "caught_without_r13": false
+   },
+   {
+    "fault": "request_hangs",
+    "steps": 13,
+    "idle_share": 0.23076923076923078,
+    "key_share": 0.15384615384615385,
+    "first_alarm": 2,
+    "first_reasons": [
+     "screen unchanged"
+    ],
+    "caught": true,
+    "caught_without_r13": true
+   },
+   {
+    "fault": "slow_then_error",
+    "steps": 12,
+    "idle_share": 0.08333333333333333,
+    "key_share": 0.08333333333333333,
+    "first_alarm": 3,
+    "first_reasons": [
+     "screen unchanged"
+    ],
+    "caught": true,
+    "caught_without_r13": true
+   },
+   {
+    "fault": "request_hangs",
+    "steps": 11,
+    "idle_share": 0.09090909090909091,
+    "key_share": 0.09090909090909091,
+    "first_alarm": 1,
+    "first_reasons": [
+     "clicks did nothing (last: home)"
+    ],
+    "caught": true,
+    "caught_without_r13": true
+   },
+   {
+    "fault": "slow_then_error",
+    "steps": 14,
+    "idle_share": 0.0,
+    "key_share": 0.21428571428571427,
+    "first_alarm": 3,
+    "first_reasons": [
+     "screen unchanged"
+    ],
+    "caught": true,
+    "caught_without_r13": true
+   },
+   {
+    "fault": "request_hangs",
+    "steps": 11,
+    "idle_share": 0.0,
+    "key_share": 0.18181818181818182,
+    "first_alarm": 3,
+    "first_reasons": [
+     "clicks did nothing (last: link:products)",
+     "clicks did not lead anywhere expected (last: link:products)"
+    ],
+    "caught": true,
+    "caught_without_r13": true
+   },
+   {
+    "fault": "slow_then_error",
+    "steps": 8,
+    "idle_share": 0.0,
+    "key_share": 0.125,
+    "first_alarm": 1,
+    "first_reasons": [
+     "clicks did not lead anywhere expected (last: link:orders)"
+    ],
+    "caught": true,
+    "caught_without_r13": true
+   }
+  ],
+  "normal_alarm_reasons": {
+   "screen unchanged": 4,
+   "same action repeated": 1
+  },
+  "unchanged_alarm_context": {
+   "some idle": 3,
+   "no idle": 1
+  }
+ },
+ "Datasette 57": {
+  "hang_labels": [
+   {
+    "fault": "request_hangs",
+    "steps": 9,
+    "idle_share": 0.2222222222222222,
+    "key_share": 0.1111111111111111,
+    "first_alarm": 3,
+    "first_reasons": [
+     "screen unchanged"
+    ],
+    "caught": true,
+    "caught_without_r13": true
+   },
+   {
+    "fault": "slow_then_error",
+    "steps": 11,
+    "idle_share": 0.0,
+    "key_share": 0.18181818181818182,
+    "first_alarm": 3,
+    "first_reasons": [
+     "screen unchanged"
+    ],
+    "caught": true,
+    "caught_without_r13": true
+   },
+   {
+    "fault": "request_hangs",
+    "steps": 8,
+    "idle_share": 0.25,
+    "key_share": 0.125,
+    "first_alarm": 4,
+    "first_reasons": [
+     "screen unchanged"
+    ],
+    "caught": true,
+    "caught_without_r13": true
+   },
+   {
+    "fault": "slow_then_error",
+    "steps": 12,
+    "idle_share": 0.0,
+    "key_share": 0.16666666666666666,
+    "first_alarm": 3,
+    "first_reasons": [
+     "screen unchanged"
+    ],
+    "caught": true,
+    "caught_without_r13": true
+   },
+   {
+    "fault": "request_hangs",
+    "steps": 9,
+    "idle_share": 0.0,
+    "key_share": 0.2222222222222222,
+    "first_alarm": 2,
+    "first_reasons": [
+     "screen unchanged"
+    ],
+    "caught": true,
+    "caught_without_r13": true
+   },
+   {
+    "fault": "slow_then_error",
+    "steps": 13,
+    "idle_share": 0.0,
+    "key_share": 0.23076923076923078,
+    "first_alarm": 3,
+    "first_reasons": [
+     "screen unchanged"
+    ],
+    "caught": true,
+    "caught_without_r13": true
+   },
+   {
+    "fault": "request_hangs",
+    "steps": 9,
+    "idle_share": 0.1111111111111111,
+    "key_share": 0.1111111111111111,
+    "first_alarm": 2,
+    "first_reasons": [
+     "screen unchanged"
+    ],
+    "caught": true,
+    "caught_without_r13": true
+   },
+   {
+    "fault": "slow_then_error",
+    "steps": 11,
+    "idle_share": 0.0,
+    "key_share": 0.18181818181818182,
+    "first_alarm": 3,
+    "first_reasons": [
+     "screen unchanged"
+    ],
+    "caught": true,
+    "caught_without_r13": true
+   },
+   {
+    "fault": "request_hangs",
+    "steps": 14,
+    "idle_share": 0.14285714285714285,
+    "key_share": 0.21428571428571427,
+    "first_alarm": 2,
+    "first_reasons": [
+     "screen unchanged"
+    ],
+    "caught": true,
+    "caught_without_r13": false
+   },
+   {
+    "fault": "slow_then_error",
+    "steps": 12,
+    "idle_share": 0.08333333333333333,
+    "key_share": 0.08333333333333333,
+    "first_alarm": 2,
+    "first_reasons": [
+     "clicks did not lead anywhere expected (last: facet:city)"
+    ],
+    "caught": true,
+    "caught_without_r13": true
+   },
+   {
+    "fault": "request_hangs",
+    "steps": 9,
+    "idle_share": 0.1111111111111111,
+    "key_share": 0.2222222222222222,
+    "first_alarm": 1,
+    "first_reasons": [
+     "screen unchanged"
+    ],
+    "caught": true,
+    "caught_without_r13": true
+   },
+   {
+    "fault": "slow_then_error",
+    "steps": 9,
+    "idle_share": 0.2222222222222222,
+    "key_share": 0.1111111111111111,
+    "first_alarm": 3,
+    "first_reasons": [
+     "screen unchanged"
+    ],
+    "caught": true,
+    "caught_without_r13": false
+   },
+   {
+    "fault": "request_hangs",
+    "steps": 13,
+    "idle_share": 0.15384615384615385,
+    "key_share": 0.23076923076923078,
+    "first_alarm": 2,
+    "first_reasons": [
+     "screen unchanged"
+    ],
+    "caught": true,
+    "caught_without_r13": true
+   },
+   {
+    "fault": "slow_then_error",
+    "steps": 13,
+    "idle_share": 0.23076923076923078,
+    "key_share": 0.15384615384615385,
+    "first_alarm": 3,
+    "first_reasons": [
+     "screen unchanged"
+    ],
+    "caught": true,
+    "caught_without_r13": true
+   },
+   {
+    "fault": "request_hangs",
+    "steps": 10,
+    "idle_share": 0.0,
+    "key_share": 0.2,
+    "first_alarm": 2,
+    "first_reasons": [
+     "screen unchanged"
+    ],
+    "caught": true,
+    "caught_without_r13": true
+   },
+   {
+    "fault": "slow_then_error",
+    "steps": 11,
+    "idle_share": 0.18181818181818182,
+    "key_share": 0.18181818181818182,
+    "first_alarm": 3,
+    "first_reasons": [
+     "screen unchanged"
+    ],
+    "caught": true,
+    "caught_without_r13": false
+   },
+   {
+    "fault": "request_hangs",
+    "steps": 12,
+    "idle_share": 0.0,
+    "key_share": 0.0,
+    "first_alarm": 3,
+    "first_reasons": [
+     "screen unchanged"
+    ],
+    "caught": true,
+    "caught_without_r13": true
+   },
+   {
+    "fault": "slow_then_error",
+    "steps": 8,
+    "idle_share": 0.125,
+    "key_share": 0.0,
+    "first_alarm": 3,
+    "first_reasons": [
+     "screen unchanged"
+    ],
+    "caught": true,
+    "caught_without_r13": true
+   },
+   {
+    "fault": "request_hangs",
+    "steps": 11,
+    "idle_share": 0.0,
+    "key_share": 0.09090909090909091,
+    "first_alarm": 1,
+    "first_reasons": [
+     "clicks did nothing (last: link:data)",
+     "clicks did not lead anywhere expected (last: link:data)"
+    ],
+    "caught": true,
+    "caught_without_r13": true
+   },
+   {
+    "fault": "slow_then_error",
+    "steps": 14,
+    "idle_share": 0.0,
+    "key_share": 0.14285714285714285,
+    "first_alarm": 1,
+    "first_reasons": [
+     "clicks did not lead anywhere expected (last: run-sql)"
+    ],
+    "caught": true,
+    "caught_without_r13": true
+   },
+   {
+    "fault": "request_hangs",
+    "steps": 12,
+    "idle_share": 0.08333333333333333,
+    "key_share": 0.0,
+    "first_alarm": 2,
+    "first_reasons": [
+     "clicks did nothing (last: home)"
+    ],
+    "caught": true,
+    "caught_without_r13": true
+   },
+   {
+    "fault": "slow_then_error",
+    "steps": 8,
+    "idle_share": 0.125,
+    "key_share": 0.125,
+    "first_alarm": 3,
+    "first_reasons": [
+     "screen unchanged"
+    ],
+    "caught": true,
+    "caught_without_r13": true
+   },
+   {
+    "fault": "request_hangs",
+    "steps": 14,
+    "idle_share": 0.07142857142857142,
+    "key_share": 0.0,
+    "first_alarm": 1,
+    "first_reasons": [
+     "screen unchanged"
+    ],
+    "caught": true,
+    "caught_without_r13": true
+   },
+   {
+    "fault": "slow_then_error",
+    "steps": 12,
+    "idle_share": 0.08333333333333333,
+    "key_share": 0.08333333333333333,
+    "first_alarm": 3,
+    "first_reasons": [
+     "screen unchanged"
+    ],
+    "caught": true,
+    "caught_without_r13": false
+   },
+   {
+    "fault": "request_hangs",
+    "steps": 9,
+    "idle_share": 0.2222222222222222,
+    "key_share": 0.2222222222222222,
+    "first_alarm": 2,
+    "first_reasons": [
+     "clicks did nothing (last: home)"
+    ],
+    "caught": true,
+    "caught_without_r13": true
+   },
+   {
+    "fault": "slow_then_error",
+    "steps": 13,
+    "idle_share": 0.0,
+    "key_share": 0.07692307692307693,
+    "first_alarm": 3,
+    "first_reasons": [
+     "screen unchanged",
+     "clicks did nothing (last: row-link)",
+     "clicks did not lead anywhere expected (last: row-link)"
+    ],
+    "caught": true,
+    "caught_without_r13": true
+   },
+   {
+    "fault": "request_hangs",
+    "steps": 11,
+    "idle_share": 0.0,
+    "key_share": 0.0,
+    "first_alarm": 1,
+    "first_reasons": [
+     "screen unchanged"
+    ],
+    "caught": true,
+    "caught_without_r13": true
+   },
+   {
+    "fault": "slow_then_error",
+    "steps": 10,
+    "idle_share": 0.1,
+    "key_share": 0.2,
+    "first_alarm": 2,
+    "first_reasons": [
+     "clicks did not lead anywhere expected (last: link:products)"
+    ],
+    "caught": true,
+    "caught_without_r13": true
+   },
+   {
+    "fault": "request_hangs",
+    "steps": 12,
+    "idle_share": 0.0,
+    "key_share": 0.08333333333333333,
+    "first_alarm": 3,
+    "first_reasons": [
+     "screen unchanged"
+    ],
+    "caught": true,
+    "caught_without_r13": true
+   },
+   {
+    "fault": "slow_then_error",
+    "steps": 13,
+    "idle_share": 0.07692307692307693,
+    "key_share": 0.23076923076923078,
+    "first_alarm": 3,
+    "first_reasons": [
+     "screen unchanged",
+     "clicks did not lead anywhere expected (last: filter-apply)"
+    ],
+    "caught": true,
+    "caught_without_r13": true
+   },
+   {
+    "fault": "request_hangs",
+    "steps": 8,
+    "idle_share": 0.0,
+    "key_share": 0.0,
+    "first_alarm": 3,
+    "first_reasons": [
+     "screen unchanged",
+     "clicks did nothing (last: home)"
+    ],
+    "caught": true,
+    "caught_without_r13": true
+   },
+   {
+    "fault": "slow_then_error",
+    "steps": 11,
+    "idle_share": 0.09090909090909091,
+    "key_share": 0.18181818181818182,
+    "first_alarm": 3,
+    "first_reasons": [
+     "screen unchanged"
+    ],
+    "caught": true,
+    "caught_without_r13": true
+   },
+   {
+    "fault": "request_hangs",
+    "steps": 13,
+    "idle_share": 0.07692307692307693,
+    "key_share": 0.15384615384615385,
+    "first_alarm": 0,
+    "first_reasons": [
+     "clicks did nothing (last: link:data)"
+    ],
+    "caught": true,
+    "caught_without_r13": true
+   },
+   {
+    "fault": "slow_then_error",
+    "steps": 13,
+    "idle_share": 0.07692307692307693,
+    "key_share": 0.23076923076923078,
+    "first_alarm": 3,
+    "first_reasons": [
+     "screen unchanged"
+    ],
+    "caught": true,
+    "caught_without_r13": true
+   },
+   {
+    "fault": "request_hangs",
+    "steps": 10,
+    "idle_share": 0.1,
+    "key_share": 0.2,
+    "first_alarm": 0,
+    "first_reasons": [
+     "clicks did nothing (last: link:orders)"
+    ],
+    "caught": true,
+    "caught_without_r13": true
+   },
+   {
+    "fault": "slow_then_error",
+    "steps": 12,
+    "idle_share": 0.08333333333333333,
+    "key_share": 0.08333333333333333,
+    "first_alarm": 3,
+    "first_reasons": [
+     "screen unchanged"
+    ],
+    "caught": true,
+    "caught_without_r13": true
+   },
+   {
+    "fault": "request_hangs",
+    "steps": 13,
+    "idle_share": 0.07692307692307693,
+    "key_share": 0.0,
+    "first_alarm": 5,
+    "first_reasons": [
+     "clicks did nothing (last: home)",
+     "clicks did not lead anywhere expected (last: home)"
+    ],
+    "caught": true,
+    "caught_without_r13": true
+   },
+   {
+    "fault": "slow_then_error",
+    "steps": 9,
+    "idle_share": 0.0,
+    "key_share": 0.0,
+    "first_alarm": 3,
+    "first_reasons": [
+     "screen unchanged"
+    ],
+    "caught": true,
+    "caught_without_r13": true
+   },
+   {
+    "fault": "request_hangs",
+    "steps": 9,
+    "idle_share": 0.1111111111111111,
+    "key_share": 0.1111111111111111,
+    "first_alarm": 3,
+    "first_reasons": [
+     "screen unchanged"
+    ],
+    "caught": true,
+    "caught_without_r13": false
+   },
+   {
+    "fault": "slow_then_error",
+    "steps": 8,
+    "idle_share": 0.0,
+    "key_share": 0.125,
+    "first_alarm": 3,
+    "first_reasons": [
+     "screen unchanged"
+    ],
+    "caught": true,
+    "caught_without_r13": true
+   }
+  ],
+  "normal_alarm_reasons": {
+   "screen unchanged": 15,
+   "going back and forth": 2,
+   "same action repeated": 1
+  },
+  "unchanged_alarm_context": {
+   "some idle": 11,
+   "no idle": 4
+  }
+ },
+ "Datasette 58": {
+  "hang_labels": [
+   {
+    "fault": "request_hangs",
+    "steps": 10,
+    "idle_share": 0.0,
+    "key_share": 0.2,
+    "first_alarm": 2,
+    "first_reasons": [
+     "screen unchanged"
+    ],
+    "caught": true,
+    "caught_without_r13": true
+   },
+   {
+    "fault": "slow_then_error",
+    "steps": 13,
+    "idle_share": 0.0,
+    "key_share": 0.07692307692307693,
+    "first_alarm": 3,
+    "first_reasons": [
+     "screen unchanged"
+    ],
+    "caught": true,
+    "caught_without_r13": true
+   },
+   {
+    "fault": "request_hangs",
+    "steps": 12,
+    "idle_share": 0.08333333333333333,
+    "key_share": 0.08333333333333333,
+    "first_alarm": 1,
+    "first_reasons": [
+     "clicks did nothing (last: home)"
+    ],
+    "caught": true,
+    "caught_without_r13": true
+   },
+   {
+    "fault": "slow_then_error",
+    "steps": 12,
+    "idle_share": 0.08333333333333333,
+    "key_share": 0.16666666666666666,
+    "first_alarm": 1,
+    "first_reasons": [
+     "same goal for many steps"
+    ],
+    "caught": true,
+    "caught_without_r13": true
+   },
+   {
+    "fault": "request_hangs",
+    "steps": 12,
+    "idle_share": 0.25,
+    "key_share": 0.0,
+    "first_alarm": 1,
+    "first_reasons": [
+     "screen unchanged"
+    ],
+    "caught": true,
+    "caught_without_r13": true
+   },
+   {
+    "fault": "slow_then_error",
+    "steps": 14,
+    "idle_share": 0.0,
+    "key_share": 0.14285714285714285,
+    "first_alarm": 3,
+    "first_reasons": [
+     "screen unchanged"
+    ],
+    "caught": true,
+    "caught_without_r13": true
+   },
+   {
+    "fault": "request_hangs",
+    "steps": 13,
+    "idle_share": 0.0,
+    "key_share": 0.23076923076923078,
+    "first_alarm": 1,
+    "first_reasons": [
+     "clicks did nothing (last: row-link)",
+     "clicks did not lead anywhere expected (last: row-link)"
+    ],
+    "caught": true,
+    "caught_without_r13": true
+   },
+   {
+    "fault": "slow_then_error",
+    "steps": 12,
+    "idle_share": 0.16666666666666666,
+    "key_share": 0.16666666666666666,
+    "first_alarm": 3,
+    "first_reasons": [
+     "screen unchanged"
+    ],
+    "caught": true,
+    "caught_without_r13": true
+   },
+   {
+    "fault": "request_hangs",
+    "steps": 8,
+    "idle_share": 0.125,
+    "key_share": 0.25,
+    "first_alarm": 3,
+    "first_reasons": [
+     "screen unchanged"
+    ],
+    "caught": true,
+    "caught_without_r13": false
+   },
+   {
+    "fault": "slow_then_error",
+    "steps": 8,
+    "idle_share": 0.125,
+    "key_share": 0.125,
+    "first_alarm": 3,
+    "first_reasons": [
+     "screen unchanged"
+    ],
+    "caught": true,
+    "caught_without_r13": true
+   },
+   {
+    "fault": "request_hangs",
+    "steps": 14,
+    "idle_share": 0.14285714285714285,
+    "key_share": 0.07142857142857142,
+    "first_alarm": 2,
+    "first_reasons": [
+     "screen unchanged"
+    ],
+    "caught": true,
+    "caught_without_r13": true
+   },
+   {
+    "fault": "slow_then_error",
+    "steps": 10,
+    "idle_share": 0.0,
+    "key_share": 0.0,
+    "first_alarm": 3,
+    "first_reasons": [
+     "screen unchanged"
+    ],
+    "caught": true,
+    "caught_without_r13": true
+   },
+   {
+    "fault": "request_hangs",
+    "steps": 14,
+    "idle_share": 0.07142857142857142,
+    "key_share": 0.0,
+    "first_alarm": 1,
+    "first_reasons": [
+     "clicks did nothing (last: link:orders)",
+     "clicks did not lead anywhere expected (last: link:orders)"
+    ],
+    "caught": true,
+    "caught_without_r13": true
+   },
+   {
+    "fault": "slow_then_error",
+    "steps": 11,
+    "idle_share": 0.0,
+    "key_share": 0.09090909090909091,
+    "first_alarm": 3,
+    "first_reasons": [
+     "same goal for many steps",
+     "screen unchanged"
+    ],
+    "caught": true,
+    "caught_without_r13": true
+   },
+   {
+    "fault": "request_hangs",
+    "steps": 11,
+    "idle_share": 0.0,
+    "key_share": 0.0,
+    "first_alarm": 3,
+    "first_reasons": [
+     "screen unchanged"
+    ],
+    "caught": true,
+    "caught_without_r13": true
+   },
+   {
+    "fault": "slow_then_error",
+    "steps": 11,
+    "idle_share": 0.09090909090909091,
+    "key_share": 0.18181818181818182,
+    "first_alarm": 3,
+    "first_reasons": [
+     "screen unchanged",
+     "clicks did not lead anywhere expected (last: run-sql)"
+    ],
+    "caught": true,
+    "caught_without_r13": true
+   },
+   {
+    "fault": "request_hangs",
+    "steps": 10,
+    "idle_share": 0.0,
+    "key_share": 0.3,
+    "first_alarm": 1,
+    "first_reasons": [
+     "clicks did nothing (last: link:orders)",
+     "clicks did not lead anywhere expected (last: link:orders)"
+    ],
+    "caught": true,
+    "caught_without_r13": true
+   },
+   {
+    "fault": "slow_then_error",
+    "steps": 11,
+    "idle_share": 0.0,
+    "key_share": 0.18181818181818182,
+    "first_alarm": 3,
+    "first_reasons": [
+     "screen unchanged"
+    ],
+    "caught": true,
+    "caught_without_r13": true
+   },
+   {
+    "fault": "request_hangs",
+    "steps": 10,
+    "idle_share": 0.1,
+    "key_share": 0.2,
+    "first_alarm": 2,
+    "first_reasons": [
+     "screen unchanged"
+    ],
+    "caught": true,
+    "caught_without_r13": true
+   },
+   {
+    "fault": "slow_then_error",
+    "steps": 11,
+    "idle_share": 0.09090909090909091,
+    "key_share": 0.09090909090909091,
+    "first_alarm": 3,
+    "first_reasons": [
+     "screen unchanged"
+    ],
+    "caught": true,
+    "caught_without_r13": false
+   },
+   {
+    "fault": "request_hangs",
+    "steps": 10,
+    "idle_share": 0.1,
+    "key_share": 0.1,
+    "first_alarm": 1,
+    "first_reasons": [
+     "clicks did nothing (last: home)"
+    ],
+    "caught": true,
+    "caught_without_r13": true
+   },
+   {
+    "fault": "slow_then_error",
+    "steps": 9,
+    "idle_share": 0.0,
+    "key_share": 0.2222222222222222,
+    "first_alarm": 2,
+    "first_reasons": [
+     "clicks did not lead anywhere expected (last: facet-value)"
+    ],
+    "caught": true,
+    "caught_without_r13": true
+   },
+   {
+    "fault": "request_hangs",
+    "steps": 9,
+    "idle_share": 0.0,
+    "key_share": 0.1111111111111111,
+    "first_alarm": 1,
+    "first_reasons": [
+     "same goal for many steps",
+     "clicks did not lead anywhere expected (last: filter-apply)"
+    ],
+    "caught": true,
+    "caught_without_r13": true
+   },
+   {
+    "fault": "slow_then_error",
+    "steps": 11,
+    "idle_share": 0.09090909090909091,
+    "key_share": 0.09090909090909091,
+    "first_alarm": 3,
+    "first_reasons": [
+     "screen unchanged"
+    ],
+    "caught": true,
+    "caught_without_r13": true
+   },
+   {
+    "fault": "request_hangs",
+    "steps": 10,
+    "idle_share": 0.0,
+    "key_share": 0.0,
+    "first_alarm": 2,
+    "first_reasons": [
+     "clicks did nothing (last: row-link)",
+     "clicks did not lead anywhere expected (last: row-link)"
+    ],
+    "caught": true,
+    "caught_without_r13": true
+   },
+   {
+    "fault": "slow_then_error",
+    "steps": 14,
+    "idle_share": 0.07142857142857142,
+    "key_share": 0.21428571428571427,
+    "first_alarm": 3,
+    "first_reasons": [
+     "screen unchanged"
+    ],
+    "caught": true,
+    "caught_without_r13": true
+   },
+   {
+    "fault": "request_hangs",
+    "steps": 14,
+    "idle_share": 0.07142857142857142,
+    "key_share": 0.07142857142857142,
+    "first_alarm": 1,
+    "first_reasons": [
+     "screen unchanged",
+     "clicks did nothing (last: link:orders)",
+     "clicks did not lead anywhere expected (last: link:orders)"
+    ],
+    "caught": true,
+    "caught_without_r13": true
+   },
+   {
+    "fault": "slow_then_error",
+    "steps": 10,
+    "idle_share": 0.0,
+    "key_share": 0.1,
+    "first_alarm": 3,
+    "first_reasons": [
+     "screen unchanged"
+    ],
+    "caught": true,
+    "caught_without_r13": true
+   },
+   {
+    "fault": "request_hangs",
+    "steps": 9,
+    "idle_share": 0.0,
+    "key_share": 0.3333333333333333,
+    "first_alarm": 1,
+    "first_reasons": [
+     "screen unchanged"
+    ],
+    "caught": true,
+    "caught_without_r13": true
+   },
+   {
+    "fault": "slow_then_error",
+    "steps": 9,
+    "idle_share": 0.0,
+    "key_share": 0.1111111111111111,
+    "first_alarm": 3,
+    "first_reasons": [
+     "screen unchanged"
+    ],
+    "caught": true,
+    "caught_without_r13": true
+   },
+   {
+    "fault": "request_hangs",
+    "steps": 13,
+    "idle_share": 0.15384615384615385,
+    "key_share": 0.15384615384615385,
+    "first_alarm": 3,
+    "first_reasons": [
+     "screen unchanged"
+    ],
+    "caught": true,
+    "caught_without_r13": true
+   },
+   {
+    "fault": "slow_then_error",
+    "steps": 12,
+    "idle_share": 0.0,
+    "key_share": 0.0,
+    "first_alarm": 3,
+    "first_reasons": [
+     "screen unchanged"
+    ],
+    "caught": true,
+    "caught_without_r13": true
+   },
+   {
+    "fault": "request_hangs",
+    "steps": 11,
+    "idle_share": 0.0,
+    "key_share": 0.0,
+    "first_alarm": 3,
+    "first_reasons": [
+     "screen unchanged"
+    ],
+    "caught": true,
+    "caught_without_r13": true
+   },
+   {
+    "fault": "slow_then_error",
+    "steps": 12,
+    "idle_share": 0.08333333333333333,
+    "key_share": 0.25,
+    "first_alarm": 3,
+    "first_reasons": [
+     "screen unchanged"
+    ],
+    "caught": true,
+    "caught_without_r13": true
+   },
+   {
+    "fault": "request_hangs",
+    "steps": 9,
+    "idle_share": 0.0,
+    "key_share": 0.2222222222222222,
+    "first_alarm": 3,
+    "first_reasons": [
+     "screen unchanged",
+     "clicks did not lead anywhere expected (last: next-page)"
+    ],
+    "caught": true,
+    "caught_without_r13": true
+   },
+   {
+    "fault": "slow_then_error",
+    "steps": 8,
+    "idle_share": 0.25,
+    "key_share": 0.125,
+    "first_alarm": 3,
+    "first_reasons": [
+     "screen unchanged"
+    ],
+    "caught": true,
+    "caught_without_r13": true
+   },
+   {
+    "fault": "request_hangs",
+    "steps": 10,
+    "idle_share": 0.0,
+    "key_share": 0.1,
+    "first_alarm": 2,
+    "first_reasons": [
+     "screen unchanged",
+     "clicks did nothing (last: home)"
+    ],
+    "caught": true,
+    "caught_without_r13": true
+   },
+   {
+    "fault": "slow_then_error",
+    "steps": 12,
+    "idle_share": 0.08333333333333333,
+    "key_share": 0.16666666666666666,
+    "first_alarm": 3,
+    "first_reasons": [
+     "screen unchanged"
+    ],
+    "caught": true,
+    "caught_without_r13": true
+   },
+   {
+    "fault": "request_hangs",
+    "steps": 11,
+    "idle_share": 0.0,
+    "key_share": 0.2727272727272727,
+    "first_alarm": 2,
+    "first_reasons": [
+     "screen unchanged",
+     "clicks did nothing (last: run-sql)",
+     "clicks did not lead anywhere expected (last: run-sql)"
+    ],
+    "caught": true,
+    "caught_without_r13": true
+   },
+   {
+    "fault": "slow_then_error",
+    "steps": 11,
+    "idle_share": 0.0,
+    "key_share": 0.2727272727272727,
+    "first_alarm": 3,
+    "first_reasons": [
+     "screen unchanged"
+    ],
+    "caught": true,
+    "caught_without_r13": true
+   }
+  ],
+  "normal_alarm_reasons": {
+   "screen unchanged": 5,
+   "going back and forth": 2,
+   "same action repeated": 1
+  },
+  "unchanged_alarm_context": {
+   "some idle": 4,
+   "no idle": 1
+  }
+ },
+ "TiddlyWiki 69": {
+  "hang_labels": [
+   {
+    "fault": "save_hangs",
+    "steps": 12,
+    "idle_share": 0.16666666666666666,
+    "key_share": 0.3333333333333333,
+    "first_alarm": 6,
+    "first_reasons": [
+     "screen unchanged",
+     "clicks did nothing (last: confirm)"
+    ],
+    "caught": true,
+    "caught_without_r13": true
+   },
+   {
+    "fault": "save_hangs",
+    "steps": 9,
+    "idle_share": 0.1111111111111111,
+    "key_share": 0.3333333333333333,
+    "first_alarm": 7,
+    "first_reasons": [
+     "same action repeated"
+    ],
+    "caught": true,
+    "caught_without_r13": false
+   },
+   {
+    "fault": "save_hangs",
+    "steps": 14,
+    "idle_share": 0.14285714285714285,
+    "key_share": 0.07142857142857142,
+    "first_alarm": 2,
+    "first_reasons": [
+     "clicks did nothing (last: confirm)",
+     "same action repeated"
+    ],
+    "caught": true,
+    "caught_without_r13": true
+   },
+   {
+    "fault": "save_hangs",
+    "steps": 9,
+    "idle_share": 0.1111111111111111,
+    "key_share": 0.3333333333333333,
+    "first_alarm": 2,
+    "first_reasons": [
+     "clicks did not lead anywhere expected (last: confirm)"
+    ],
+    "caught": true,
+    "caught_without_r13": true
+   },
+   {
+    "fault": "save_hangs",
+    "steps": 14,
+    "idle_share": 0.14285714285714285,
+    "key_share": 0.2857142857142857,
+    "first_alarm": 3,
+    "first_reasons": [
+     "screen unchanged",
+     "going back and forth"
+    ],
+    "caught": true,
+    "caught_without_r13": true
+   },
+   {
+    "fault": "save_hangs",
+    "steps": 11,
+    "idle_share": 0.0,
+    "key_share": 0.36363636363636365,
+    "first_alarm": 4,
+    "first_reasons": [
+     "screen unchanged",
+     "same action repeated"
+    ],
+    "caught": true,
+    "caught_without_r13": true
+   },
+   {
+    "fault": "save_hangs",
+    "steps": 12,
+    "idle_share": 0.0,
+    "key_share": 0.3333333333333333,
+    "first_alarm": 3,
+    "first_reasons": [
+     "clicks did nothing (last: confirm)",
+     "same action repeated"
+    ],
+    "caught": true,
+    "caught_without_r13": true
+   },
+   {
+    "fault": "save_hangs",
+    "steps": 8,
+    "idle_share": 0.0,
+    "key_share": 0.125,
+    "first_alarm": 3,
+    "first_reasons": [
+     "clicks did nothing (last: confirm)",
+     "same action repeated",
+     "clicks did not lead anywhere expected (last: confirm)"
+    ],
+    "caught": true,
+    "caught_without_r13": true
+   },
+   {
+    "fault": "save_hangs",
+    "steps": 8,
+    "idle_share": 0.25,
+    "key_share": 0.0,
+    "first_alarm": 1,
+    "first_reasons": [
+     "clicks did not lead anywhere expected (last: confirm)"
+    ],
+    "caught": true,
+    "caught_without_r13": true
+   },
+   {
+    "fault": "save_hangs",
+    "steps": 11,
+    "idle_share": 0.2727272727272727,
+    "key_share": 0.36363636363636365,
+    "first_alarm": 3,
+    "first_reasons": [
+     "going back and forth"
+    ],
+    "caught": true,
+    "caught_without_r13": false
+   },
+   {
+    "fault": "save_hangs",
+    "steps": 11,
+    "idle_share": 0.2727272727272727,
+    "key_share": 0.18181818181818182,
+    "first_alarm": 8,
+    "first_reasons": [
+     "clicks did nothing (last: tab-recent)"
+    ],
+    "caught": true,
+    "caught_without_r13": true
+   },
+   {
+    "fault": "save_hangs",
+    "steps": 11,
+    "idle_share": 0.18181818181818182,
+    "key_share": 0.18181818181818182,
+    "first_alarm": 2,
+    "first_reasons": [
+     "clicks did nothing (last: confirm)",
+     "same action repeated"
+    ],
+    "caught": true,
+    "caught_without_r13": true
+   },
+   {
+    "fault": "save_hangs",
+    "steps": 14,
+    "idle_share": 0.07142857142857142,
+    "key_share": 0.07142857142857142,
+    "first_alarm": 2,
+    "first_reasons": [
+     "clicks did not lead anywhere expected (last: confirm)"
+    ],
+    "caught": true,
+    "caught_without_r13": true
+   },
+   {
+    "fault": "save_hangs",
+    "steps": 14,
+    "idle_share": 0.21428571428571427,
+    "key_share": 0.14285714285714285,
+    "first_alarm": 2,
+    "first_reasons": [
+     "clicks did nothing (last: confirm)",
+     "same action repeated"
+    ],
+    "caught": true,
+    "caught_without_r13": true
+   },
+   {
+    "fault": "save_hangs",
+    "steps": 13,
+    "idle_share": 0.23076923076923078,
+    "key_share": 0.23076923076923078,
+    "first_alarm": 6,
+    "first_reasons": [
+     "screen unchanged"
+    ],
+    "caught": true,
+    "caught_without_r13": true
+   },
+   {
+    "fault": "save_hangs",
+    "steps": 11,
+    "idle_share": 0.18181818181818182,
+    "key_share": 0.36363636363636365,
+    "first_alarm": 3,
+    "first_reasons": [
+     "clicks did nothing (last: confirm)",
+     "same action repeated",
+     "clicks did not lead anywhere expected (last: confirm)"
+    ],
+    "caught": true,
+    "caught_without_r13": true
+   },
+   {
+    "fault": "save_hangs",
+    "steps": 8,
+    "idle_share": 0.375,
+    "key_share": 0.25,
+    "first_alarm": null,
+    "first_reasons": [],
+    "caught": false,
+    "caught_without_r13": false
+   },
+   {
+    "fault": "save_hangs",
+    "steps": 11,
+    "idle_share": 0.09090909090909091,
+    "key_share": 0.36363636363636365,
+    "first_alarm": 4,
+    "first_reasons": [
+     "screen unchanged"
+    ],
+    "caught": true,
+    "caught_without_r13": true
+   },
+   {
+    "fault": "save_hangs",
+    "steps": 12,
+    "idle_share": 0.08333333333333333,
+    "key_share": 0.5,
+    "first_alarm": 4,
+    "first_reasons": [
+     "screen unchanged",
+     "clicks did nothing (last: confirm)",
+     "clicks did not lead anywhere expected (last: confirm)"
+    ],
+    "caught": true,
+    "caught_without_r13": true
+   },
+   {
+    "fault": "save_hangs",
+    "steps": 10,
+    "idle_share": 0.2,
+    "key_share": 0.1,
+    "first_alarm": 3,
+    "first_reasons": [
+     "clicks did nothing (last: confirm)",
+     "same action repeated",
+     "clicks did not lead anywhere expected (last: confirm)"
+    ],
+    "caught": true,
+    "caught_without_r13": true
+   },
+   {
+    "fault": "save_hangs",
+    "steps": 12,
+    "idle_share": 0.16666666666666666,
+    "key_share": 0.25,
+    "first_alarm": 1,
+    "first_reasons": [
+     "clicks did not lead anywhere expected (last: confirm)"
+    ],
+    "caught": true,
+    "caught_without_r13": true
+   },
+   {
+    "fault": "save_hangs",
+    "steps": 10,
+    "idle_share": 0.3,
+    "key_share": 0.2,
+    "first_alarm": 5,
+    "first_reasons": [
+     "screen unchanged",
+     "clicks did nothing (last: confirm)",
+     "clicks did not lead anywhere expected (last: confirm)"
+    ],
+    "caught": true,
+    "caught_without_r13": true
+   },
+   {
+    "fault": "save_hangs",
+    "steps": 14,
+    "idle_share": 0.07142857142857142,
+    "key_share": 0.2857142857142857,
+    "first_alarm": 4,
+    "first_reasons": [
+     "screen unchanged"
+    ],
+    "caught": true,
+    "caught_without_r13": true
+   },
+   {
+    "fault": "save_hangs",
+    "steps": 8,
+    "idle_share": 0.25,
+    "key_share": 0.375,
+    "first_alarm": 6,
+    "first_reasons": [
+     "screen unchanged"
+    ],
+    "caught": true,
+    "caught_without_r13": false
+   }
+  ],
+  "normal_alarm_reasons": {
+   "screen unchanged": 9,
+   "clicks did not lead anywhere expected": 17,
+   "same action repeated": 6,
+   "going back and forth": 6,
+   "clicks did nothing": 3
+  },
+  "unchanged_alarm_context": {
+   "some idle": 6,
+   "no idle": 2,
+   "all 3 idle": 1
+  }
+ },
+ "Django 73": {
+  "hang_labels": [
+   {
+    "fault": "save_hangs",
+    "steps": 11,
+    "idle_share": 0.36363636363636365,
+    "key_share": 0.18181818181818182,
+    "first_alarm": 1,
+    "first_reasons": [
+     "clicks did not lead anywhere expected (last: save)"
+    ],
+    "caught": true,
+    "caught_without_r13": true
+   },
+   {
+    "fault": "save_hangs",
+    "steps": 10,
+    "idle_share": 0.1,
+    "key_share": 0.3,
+    "first_alarm": 2,
+    "first_reasons": [
+     "clicks did not lead anywhere expected (last: save)"
+    ],
+    "caught": true,
+    "caught_without_r13": true
+   },
+   {
+    "fault": "save_hangs",
+    "steps": 8,
+    "idle_share": 0.25,
+    "key_share": 0.125,
+    "first_alarm": 2,
+    "first_reasons": [
+     "clicks did not lead anywhere expected (last: save)"
+    ],
+    "caught": true,
+    "caught_without_r13": true
+   },
+   {
+    "fault": "save_hangs",
+    "steps": 11,
+    "idle_share": 0.2727272727272727,
+    "key_share": 0.18181818181818182,
+    "first_alarm": 1,
+    "first_reasons": [
+     "clicks did not lead anywhere expected (last: save)"
+    ],
+    "caught": true,
+    "caught_without_r13": true
+   },
+   {
+    "fault": "save_hangs",
+    "steps": 14,
+    "idle_share": 0.35714285714285715,
+    "key_share": 0.21428571428571427,
+    "first_alarm": 1,
+    "first_reasons": [
+     "clicks did not lead anywhere expected (last: save)"
+    ],
+    "caught": true,
+    "caught_without_r13": true
+   },
+   {
+    "fault": "save_hangs",
+    "steps": 8,
+    "idle_share": 0.125,
+    "key_share": 0.125,
+    "first_alarm": 2,
+    "first_reasons": [
+     "clicks did not lead anywhere expected (last: save)"
+    ],
+    "caught": true,
+    "caught_without_r13": true
+   },
+   {
+    "fault": "save_hangs",
+    "steps": 8,
+    "idle_share": 0.125,
+    "key_share": 0.25,
+    "first_alarm": 2,
+    "first_reasons": [
+     "clicks did not lead anywhere expected (last: save)"
+    ],
+    "caught": true,
+    "caught_without_r13": true
+   },
+   {
+    "fault": "save_hangs",
+    "steps": 11,
+    "idle_share": 0.2727272727272727,
+    "key_share": 0.18181818181818182,
+    "first_alarm": 2,
+    "first_reasons": [
+     "clicks did nothing (last: save)",
+     "clicks did not lead anywhere expected (last: save)"
+    ],
+    "caught": true,
+    "caught_without_r13": true
+   },
+   {
+    "fault": "save_hangs",
+    "steps": 8,
+    "idle_share": 0.0,
+    "key_share": 0.375,
+    "first_alarm": 2,
+    "first_reasons": [
+     "clicks did nothing (last: save)",
+     "clicks did not lead anywhere expected (last: save)"
+    ],
+    "caught": true,
+    "caught_without_r13": true
+   },
+   {
+    "fault": "save_hangs",
+    "steps": 9,
+    "idle_share": 0.1111111111111111,
+    "key_share": 0.3333333333333333,
+    "first_alarm": 1,
+    "first_reasons": [
+     "clicks did nothing (last: save)",
+     "clicks did not lead anywhere expected (last: save)"
+    ],
+    "caught": true,
+    "caught_without_r13": true
+   },
+   {
+    "fault": "save_hangs",
+    "steps": 12,
+    "idle_share": 0.16666666666666666,
+    "key_share": 0.16666666666666666,
+    "first_alarm": 1,
+    "first_reasons": [
+     "clicks did not lead anywhere expected (last: save)"
+    ],
+    "caught": true,
+    "caught_without_r13": true
+   },
+   {
+    "fault": "save_hangs",
+    "steps": 11,
+    "idle_share": 0.09090909090909091,
+    "key_share": 0.36363636363636365,
+    "first_alarm": 1,
+    "first_reasons": [
+     "clicks did nothing (last: save)",
+     "clicks did not lead anywhere expected (last: save)"
+    ],
+    "caught": true,
+    "caught_without_r13": true
+   },
+   {
+    "fault": "save_hangs",
+    "steps": 11,
+    "idle_share": 0.0,
+    "key_share": 0.45454545454545453,
+    "first_alarm": 1,
+    "first_reasons": [
+     "clicks did not lead anywhere expected (last: save)"
+    ],
+    "caught": true,
+    "caught_without_r13": true
+   },
+   {
+    "fault": "save_hangs",
+    "steps": 10,
+    "idle_share": 0.1,
+    "key_share": 0.2,
+    "first_alarm": 1,
+    "first_reasons": [
+     "clicks did not lead anywhere expected (last: save)"
+    ],
+    "caught": true,
+    "caught_without_r13": true
+   },
+   {
+    "fault": "save_hangs",
+    "steps": 8,
+    "idle_share": 0.0,
+    "key_share": 0.125,
+    "first_alarm": 1,
+    "first_reasons": [
+     "clicks did not lead anywhere expected (last: save)"
+    ],
+    "caught": true,
+    "caught_without_r13": true
+   },
+   {
+    "fault": "save_hangs",
+    "steps": 14,
+    "idle_share": 0.07142857142857142,
+    "key_share": 0.21428571428571427,
+    "first_alarm": 2,
+    "first_reasons": [
+     "clicks did not lead anywhere expected (last: save)"
+    ],
+    "caught": true,
+    "caught_without_r13": true
+   },
+   {
+    "fault": "save_hangs",
+    "steps": 8,
+    "idle_share": 0.0,
+    "key_share": 0.5,
+    "first_alarm": 1,
+    "first_reasons": [
+     "clicks did not lead anywhere expected (last: save)"
+    ],
+    "caught": true,
+    "caught_without_r13": true
+   },
+   {
+    "fault": "save_hangs",
+    "steps": 10,
+    "idle_share": 0.1,
+    "key_share": 0.2,
+    "first_alarm": 2,
+    "first_reasons": [
+     "clicks did nothing (last: save)",
+     "clicks did not lead anywhere expected (last: save)"
+    ],
+    "caught": true,
+    "caught_without_r13": true
+   },
+   {
+    "fault": "save_hangs",
+    "steps": 12,
+    "idle_share": 0.0,
+    "key_share": 0.3333333333333333,
+    "first_alarm": 1,
+    "first_reasons": [
+     "clicks did not lead anywhere expected (last: save)"
+    ],
+    "caught": true,
+    "caught_without_r13": true
+   },
+   {
+    "fault": "save_hangs",
+    "steps": 8,
+    "idle_share": 0.125,
+    "key_share": 0.125,
+    "first_alarm": 3,
+    "first_reasons": [
+     "clicks did nothing (last: save)",
+     "clicks did not lead anywhere expected (last: save)"
+    ],
+    "caught": true,
+    "caught_without_r13": true
+   },
+   {
+    "fault": "save_hangs",
+    "steps": 1,
+    "idle_share": 0.0,
+    "key_share": 0.0,
+    "first_alarm": null,
+    "first_reasons": [],
+    "caught": false,
+    "caught_without_r13": false
+   }
+  ],
+  "normal_alarm_reasons": {
+   "clicks did nothing": 1,
+   "same action repeated": 1,
+   "screen unchanged": 1
+  },
+  "unchanged_alarm_context": {
+   "some idle": 1
+  }
+ },
+ "Django 74": {
+  "hang_labels": [
+   {
+    "fault": "save_hangs",
+    "steps": 11,
+    "idle_share": 0.09090909090909091,
+    "key_share": 0.2727272727272727,
+    "first_alarm": 1,
+    "first_reasons": [
+     "clicks did nothing (last: save)",
+     "clicks did not lead anywhere expected (last: save)"
+    ],
+    "caught": true,
+    "caught_without_r13": true
+   },
+   {
+    "fault": "save_hangs",
+    "steps": 12,
+    "idle_share": 0.25,
+    "key_share": 0.25,
+    "first_alarm": 1,
+    "first_reasons": [
+     "clicks did nothing (last: save)",
+     "clicks did not lead anywhere expected (last: save)"
+    ],
+    "caught": true,
+    "caught_without_r13": true
+   },
+   {
+    "fault": "save_hangs",
+    "steps": 13,
+    "idle_share": 0.07692307692307693,
+    "key_share": 0.3076923076923077,
+    "first_alarm": 1,
+    "first_reasons": [
+     "clicks did not lead anywhere expected (last: save)"
+    ],
+    "caught": true,
+    "caught_without_r13": true
+   },
+   {
+    "fault": "save_hangs",
+    "steps": 11,
+    "idle_share": 0.36363636363636365,
+    "key_share": 0.0,
+    "first_alarm": 1,
+    "first_reasons": [
+     "clicks did not lead anywhere expected (last: save)"
+    ],
+    "caught": true,
+    "caught_without_r13": true
+   },
+   {
+    "fault": "save_hangs",
+    "steps": 9,
+    "idle_share": 0.0,
+    "key_share": 0.1111111111111111,
+    "first_alarm": 1,
+    "first_reasons": [
+     "clicks did not lead anywhere expected (last: save)"
+    ],
+    "caught": true,
+    "caught_without_r13": true
+   },
+   {
+    "fault": "save_hangs",
+    "steps": 8,
+    "idle_share": 0.0,
+    "key_share": 0.25,
+    "first_alarm": 2,
+    "first_reasons": [
+     "clicks did nothing (last: save)",
+     "clicks did not lead anywhere expected (last: save)"
+    ],
+    "caught": true,
+    "caught_without_r13": true
+   },
+   {
+    "fault": "save_hangs",
+    "steps": 8,
+    "idle_share": 0.125,
+    "key_share": 0.5,
+    "first_alarm": 1,
+    "first_reasons": [
+     "clicks did nothing (last: save)",
+     "clicks did not lead anywhere expected (last: save)"
+    ],
+    "caught": true,
+    "caught_without_r13": true
+   },
+   {
+    "fault": "save_hangs",
+    "steps": 13,
+    "idle_share": 0.07692307692307693,
+    "key_share": 0.46153846153846156,
+    "first_alarm": 1,
+    "first_reasons": [
+     "clicks did nothing (last: save)",
+     "clicks did not lead anywhere expected (last: save)"
+    ],
+    "caught": true,
+    "caught_without_r13": true
+   },
+   {
+    "fault": "save_hangs",
+    "steps": 13,
+    "idle_share": 0.07692307692307693,
+    "key_share": 0.07692307692307693,
+    "first_alarm": 1,
+    "first_reasons": [
+     "clicks did nothing (last: save)",
+     "clicks did not lead anywhere expected (last: save)"
+    ],
+    "caught": true,
+    "caught_without_r13": true
+   },
+   {
+    "fault": "save_hangs",
+    "steps": 12,
+    "idle_share": 0.0,
+    "key_share": 0.3333333333333333,
+    "first_alarm": 1,
+    "first_reasons": [
+     "clicks did nothing (last: save)",
+     "clicks did not lead anywhere expected (last: save)"
+    ],
+    "caught": true,
+    "caught_without_r13": true
+   },
+   {
+    "fault": "save_hangs",
+    "steps": 13,
+    "idle_share": 0.07692307692307693,
+    "key_share": 0.23076923076923078,
+    "first_alarm": 1,
+    "first_reasons": [
+     "clicks did not lead anywhere expected (last: save)"
+    ],
+    "caught": true,
+    "caught_without_r13": true
+   },
+   {
+    "fault": "save_hangs",
+    "steps": 13,
+    "idle_share": 0.07692307692307693,
+    "key_share": 0.23076923076923078,
+    "first_alarm": 3,
+    "first_reasons": [
+     "clicks did nothing (last: save)",
+     "clicks did not lead anywhere expected (last: save)"
+    ],
+    "caught": true,
+    "caught_without_r13": true
+   },
+   {
+    "fault": "save_hangs",
+    "steps": 13,
+    "idle_share": 0.15384615384615385,
+    "key_share": 0.15384615384615385,
+    "first_alarm": 1,
+    "first_reasons": [
+     "clicks did nothing (last: save)",
+     "clicks did not lead anywhere expected (last: save)"
+    ],
+    "caught": true,
+    "caught_without_r13": true
+   },
+   {
+    "fault": "save_hangs",
+    "steps": 10,
+    "idle_share": 0.1,
+    "key_share": 0.4,
+    "first_alarm": 1,
+    "first_reasons": [
+     "clicks did nothing (last: save)",
+     "clicks did not lead anywhere expected (last: save)"
+    ],
+    "caught": true,
+    "caught_without_r13": true
+   },
+   {
+    "fault": "save_hangs",
+    "steps": 12,
+    "idle_share": 0.08333333333333333,
+    "key_share": 0.16666666666666666,
+    "first_alarm": 2,
+    "first_reasons": [
+     "clicks did not lead anywhere expected (last: save)"
+    ],
+    "caught": true,
+    "caught_without_r13": true
+   },
+   {
+    "fault": "save_hangs",
+    "steps": 9,
+    "idle_share": 0.3333333333333333,
+    "key_share": 0.3333333333333333,
+    "first_alarm": 4,
+    "first_reasons": [
+     "clicks did not lead anywhere expected (last: save)"
+    ],
+    "caught": true,
+    "caught_without_r13": true
+   },
+   {
+    "fault": "save_hangs",
+    "steps": 8,
+    "idle_share": 0.0,
+    "key_share": 0.25,
+    "first_alarm": 1,
+    "first_reasons": [
+     "clicks did nothing (last: save)",
+     "clicks did not lead anywhere expected (last: save)"
+    ],
+    "caught": true,
+    "caught_without_r13": true
+   },
+   {
+    "fault": "save_hangs",
+    "steps": 10,
+    "idle_share": 0.1,
+    "key_share": 0.2,
+    "first_alarm": 1,
+    "first_reasons": [
+     "clicks did not lead anywhere expected (last: save)"
+    ],
+    "caught": true,
+    "caught_without_r13": true
+   },
+   {
+    "fault": "save_hangs",
+    "steps": 9,
+    "idle_share": 0.2222222222222222,
+    "key_share": 0.2222222222222222,
+    "first_alarm": 3,
+    "first_reasons": [
+     "clicks did nothing (last: save)",
+     "clicks did not lead anywhere expected (last: save)"
+    ],
+    "caught": true,
+    "caught_without_r13": true
+   },
+   {
+    "fault": "save_hangs",
+    "steps": 7,
+    "idle_share": 0.14285714285714285,
+    "key_share": 0.14285714285714285,
+    "first_alarm": 1,
+    "first_reasons": [
+     "clicks did not lead anywhere expected (last: save)"
+    ],
+    "caught": true,
+    "caught_without_r13": true
+   },
+   {
+    "fault": "save_hangs",
+    "steps": 13,
+    "idle_share": 0.23076923076923078,
+    "key_share": 0.3076923076923077,
+    "first_alarm": 1,
+    "first_reasons": [
+     "clicks did nothing (last: save)",
+     "clicks did not lead anywhere expected (last: save)"
+    ],
+    "caught": true,
+    "caught_without_r13": true
+   },
+   {
+    "fault": "save_hangs",
+    "steps": 12,
+    "idle_share": 0.16666666666666666,
+    "key_share": 0.4166666666666667,
+    "first_alarm": 3,
+    "first_reasons": [
+     "clicks did nothing (last: save)",
+     "clicks did not lead anywhere expected (last: save)"
+    ],
+    "caught": true,
+    "caught_without_r13": true
+   },
+   {
+    "fault": "save_hangs",
+    "steps": 13,
+    "idle_share": 0.23076923076923078,
+    "key_share": 0.15384615384615385,
+    "first_alarm": 1,
+    "first_reasons": [
+     "clicks did not lead anywhere expected (last: save)"
+    ],
+    "caught": true,
+    "caught_without_r13": true
+   },
+   {
+    "fault": "save_hangs",
+    "steps": 10,
+    "idle_share": 0.2,
+    "key_share": 0.3,
+    "first_alarm": 3,
+    "first_reasons": [
+     "clicks did nothing (last: save)",
+     "clicks did not lead anywhere expected (last: save)"
+    ],
+    "caught": true,
+    "caught_without_r13": true
+   }
+  ],
+  "normal_alarm_reasons": {
+   "clicks did nothing": 6,
+   "screen unchanged": 2,
+   "same action repeated": 1
+  },
+  "unchanged_alarm_context": {
+   "some idle": 1,
+   "all 3 idle": 1
+  }
+ },
+ "Django 75": {
+  "hang_labels": [
+   {
+    "fault": "save_hangs",
+    "steps": 6,
+    "idle_share": 0.16666666666666666,
+    "key_share": 0.3333333333333333,
+    "first_alarm": 1,
+    "first_reasons": [
+     "clicks did not lead anywhere expected (last: save)"
+    ],
+    "caught": true,
+    "caught_without_r13": true
+   },
+   {
+    "fault": "save_hangs",
+    "steps": 14,
+    "idle_share": 0.07142857142857142,
+    "key_share": 0.5,
+    "first_alarm": 1,
+    "first_reasons": [
+     "clicks did not lead anywhere expected (last: save)"
+    ],
+    "caught": true,
+    "caught_without_r13": true
+   },
+   {
+    "fault": "save_hangs",
+    "steps": 13,
+    "idle_share": 0.15384615384615385,
+    "key_share": 0.23076923076923078,
+    "first_alarm": 1,
+    "first_reasons": [
+     "clicks did not lead anywhere expected (last: save)"
+    ],
+    "caught": true,
+    "caught_without_r13": true
+   },
+   {
+    "fault": "save_hangs",
+    "steps": 14,
+    "idle_share": 0.07142857142857142,
+    "key_share": 0.14285714285714285,
+    "first_alarm": 1,
+    "first_reasons": [
+     "clicks did not lead anywhere expected (last: save)"
+    ],
+    "caught": true,
+    "caught_without_r13": true
+   },
+   {
+    "fault": "save_hangs",
+    "steps": 4,
+    "idle_share": 0.25,
+    "key_share": 0.0,
+    "first_alarm": 2,
+    "first_reasons": [
+     "clicks did nothing (last: save)",
+     "clicks did not lead anywhere expected (last: save)"
+    ],
+    "caught": true,
+    "caught_without_r13": true
+   },
+   {
+    "fault": "save_hangs",
+    "steps": 11,
+    "idle_share": 0.2727272727272727,
+    "key_share": 0.18181818181818182,
+    "first_alarm": 2,
+    "first_reasons": [
+     "clicks did not lead anywhere expected (last: save)"
+    ],
+    "caught": true,
+    "caught_without_r13": true
+   },
+   {
+    "fault": "save_hangs",
+    "steps": 11,
+    "idle_share": 0.09090909090909091,
+    "key_share": 0.09090909090909091,
+    "first_alarm": 1,
+    "first_reasons": [
+     "clicks did not lead anywhere expected (last: save)"
+    ],
+    "caught": true,
+    "caught_without_r13": true
+   },
+   {
+    "fault": "save_hangs",
+    "steps": 8,
+    "idle_share": 0.0,
+    "key_share": 0.0,
+    "first_alarm": 1,
+    "first_reasons": [
+     "clicks did nothing (last: save)",
+     "clicks did not lead anywhere expected (last: save)"
+    ],
+    "caught": true,
+    "caught_without_r13": true
+   },
+   {
+    "fault": "save_hangs",
+    "steps": 14,
+    "idle_share": 0.21428571428571427,
+    "key_share": 0.35714285714285715,
+    "first_alarm": 2,
+    "first_reasons": [
+     "clicks did nothing (last: save)",
+     "clicks did not lead anywhere expected (last: save)"
+    ],
+    "caught": true,
+    "caught_without_r13": true
+   },
+   {
+    "fault": "save_hangs",
+    "steps": 10,
+    "idle_share": 0.2,
+    "key_share": 0.4,
+    "first_alarm": 1,
+    "first_reasons": [
+     "clicks did nothing (last: save)",
+     "clicks did not lead anywhere expected (last: save)"
+    ],
+    "caught": true,
+    "caught_without_r13": true
+   },
+   {
+    "fault": "save_hangs",
+    "steps": 14,
+    "idle_share": 0.07142857142857142,
+    "key_share": 0.2857142857142857,
+    "first_alarm": 1,
+    "first_reasons": [
+     "clicks did not lead anywhere expected (last: save)"
+    ],
+    "caught": true,
+    "caught_without_r13": true
+   },
+   {
+    "fault": "save_hangs",
+    "steps": 10,
+    "idle_share": 0.0,
+    "key_share": 0.5,
+    "first_alarm": 1,
+    "first_reasons": [
+     "clicks did not lead anywhere expected (last: save)"
+    ],
+    "caught": true,
+    "caught_without_r13": true
+   },
+   {
+    "fault": "save_hangs",
+    "steps": 13,
+    "idle_share": 0.07692307692307693,
+    "key_share": 0.3076923076923077,
+    "first_alarm": 3,
+    "first_reasons": [
+     "clicks did nothing (last: save)",
+     "clicks did not lead anywhere expected (last: save)"
+    ],
+    "caught": true,
+    "caught_without_r13": true
+   },
+   {
+    "fault": "save_hangs",
+    "steps": 11,
+    "idle_share": 0.0,
+    "key_share": 0.36363636363636365,
+    "first_alarm": 1,
+    "first_reasons": [
+     "clicks did nothing (last: save)",
+     "clicks did not lead anywhere expected (last: save)"
+    ],
+    "caught": true,
+    "caught_without_r13": true
+   },
+   {
+    "fault": "save_hangs",
+    "steps": 12,
+    "idle_share": 0.16666666666666666,
+    "key_share": 0.3333333333333333,
+    "first_alarm": 1,
+    "first_reasons": [
+     "clicks did nothing (last: save)",
+     "clicks did not lead anywhere expected (last: save)"
+    ],
+    "caught": true,
+    "caught_without_r13": true
+   },
+   {
+    "fault": "save_hangs",
+    "steps": 10,
+    "idle_share": 0.2,
+    "key_share": 0.2,
+    "first_alarm": 3,
+    "first_reasons": [
+     "clicks did nothing (last: save)",
+     "clicks did not lead anywhere expected (last: save)"
+    ],
+    "caught": true,
+    "caught_without_r13": true
+   },
+   {
+    "fault": "save_hangs",
+    "steps": 11,
+    "idle_share": 0.0,
+    "key_share": 0.2727272727272727,
+    "first_alarm": 1,
+    "first_reasons": [
+     "clicks did not lead anywhere expected (last: save)"
+    ],
+    "caught": true,
+    "caught_without_r13": true
+   },
+   {
+    "fault": "save_hangs",
+    "steps": 11,
+    "idle_share": 0.36363636363636365,
+    "key_share": 0.18181818181818182,
+    "first_alarm": 3,
+    "first_reasons": [
+     "clicks did nothing (last: save)",
+     "clicks did not lead anywhere expected (last: save)"
+    ],
+    "caught": true,
+    "caught_without_r13": true
+   },
+   {
+    "fault": "save_hangs",
+    "steps": 12,
+    "idle_share": 0.16666666666666666,
+    "key_share": 0.4166666666666667,
+    "first_alarm": 1,
+    "first_reasons": [
+     "clicks did nothing (last: save)",
+     "clicks did not lead anywhere expected (last: save)"
+    ],
+    "caught": true,
+    "caught_without_r13": true
+   },
+   {
+    "fault": "save_hangs",
+    "steps": 14,
+    "idle_share": 0.14285714285714285,
+    "key_share": 0.2857142857142857,
+    "first_alarm": 1,
+    "first_reasons": [
+     "clicks did not lead anywhere expected (last: save)"
+    ],
+    "caught": true,
+    "caught_without_r13": true
+   },
+   {
+    "fault": "save_hangs",
+    "steps": 14,
+    "idle_share": 0.14285714285714285,
+    "key_share": 0.6428571428571429,
+    "first_alarm": 3,
+    "first_reasons": [
+     "same action repeated"
+    ],
+    "caught": true,
+    "caught_without_r13": false
+   },
+   {
+    "fault": "save_hangs",
+    "steps": 10,
+    "idle_share": 0.0,
+    "key_share": 0.2,
+    "first_alarm": 1,
+    "first_reasons": [
+     "clicks did nothing (last: save)",
+     "clicks did not lead anywhere expected (last: save)"
+    ],
+    "caught": true,
+    "caught_without_r13": true
+   }
+  ],
+  "normal_alarm_reasons": {
+   "same action repeated": 2,
+   "clicks did nothing": 1
+  },
+  "unchanged_alarm_context": {}
+ },
+ "Django 80 (lingering start)": {
+  "hang_labels": [
+   {
+    "fault": "save_hangs",
+    "steps": 9,
+    "idle_share": 0.1111111111111111,
+    "key_share": 0.1111111111111111,
+    "first_alarm": 2,
+    "first_reasons": [
+     "clicks did nothing (last: save)",
+     "clicks did not lead anywhere expected (last: save)"
+    ],
+    "caught": true,
+    "caught_without_r13": true
+   },
+   {
+    "fault": "save_hangs",
+    "steps": 9,
+    "idle_share": 0.2222222222222222,
+    "key_share": 0.3333333333333333,
+    "first_alarm": 3,
+    "first_reasons": [
+     "clicks did nothing (last: save)",
+     "clicks did not lead anywhere expected (last: save)"
+    ],
+    "caught": true,
+    "caught_without_r13": true
+   },
+   {
+    "fault": "save_hangs",
+    "steps": 13,
+    "idle_share": 0.15384615384615385,
+    "key_share": 0.23076923076923078,
+    "first_alarm": 1,
+    "first_reasons": [
+     "clicks did nothing (last: save)",
+     "clicks did not lead anywhere expected (last: save)"
+    ],
+    "caught": true,
+    "caught_without_r13": true
+   },
+   {
+    "fault": "save_hangs",
+    "steps": 12,
+    "idle_share": 0.0,
+    "key_share": 0.25,
+    "first_alarm": 1,
+    "first_reasons": [
+     "clicks did nothing (last: save)",
+     "clicks did not lead anywhere expected (last: save)"
+    ],
+    "caught": true,
+    "caught_without_r13": true
+   },
+   {
+    "fault": "save_hangs",
+    "steps": 10,
+    "idle_share": 0.1,
+    "key_share": 0.3,
+    "first_alarm": 3,
+    "first_reasons": [
+     "clicks did not lead anywhere expected (last: save)"
+    ],
+    "caught": true,
+    "caught_without_r13": true
+   },
+   {
+    "fault": "save_hangs",
+    "steps": 14,
+    "idle_share": 0.14285714285714285,
+    "key_share": 0.21428571428571427,
+    "first_alarm": 1,
+    "first_reasons": [
+     "clicks did not lead anywhere expected (last: save)"
+    ],
+    "caught": true,
+    "caught_without_r13": true
+   },
+   {
+    "fault": "save_hangs",
+    "steps": 8,
+    "idle_share": 0.125,
+    "key_share": 0.25,
+    "first_alarm": 3,
+    "first_reasons": [
+     "clicks did not lead anywhere expected (last: save)"
+    ],
+    "caught": true,
+    "caught_without_r13": true
+   },
+   {
+    "fault": "save_hangs",
+    "steps": 14,
+    "idle_share": 0.14285714285714285,
+    "key_share": 0.14285714285714285,
+    "first_alarm": 1,
+    "first_reasons": [
+     "clicks did nothing (last: save)",
+     "clicks did not lead anywhere expected (last: save)"
+    ],
+    "caught": true,
+    "caught_without_r13": true
+   },
+   {
+    "fault": "save_hangs",
+    "steps": 8,
+    "idle_share": 0.375,
+    "key_share": 0.125,
+    "first_alarm": 1,
+    "first_reasons": [
+     "clicks did nothing (last: save)",
+     "clicks did not lead anywhere expected (last: save)"
+    ],
+    "caught": true,
+    "caught_without_r13": true
+   },
+   {
+    "fault": "save_hangs",
+    "steps": 13,
+    "idle_share": 0.07692307692307693,
+    "key_share": 0.23076923076923078,
+    "first_alarm": 1,
+    "first_reasons": [
+     "clicks did nothing (last: save)",
+     "clicks did not lead anywhere expected (last: save)"
+    ],
+    "caught": true,
+    "caught_without_r13": true
+   },
+   {
+    "fault": "save_hangs",
+    "steps": 10,
+    "idle_share": 0.3,
+    "key_share": 0.2,
+    "first_alarm": 2,
+    "first_reasons": [
+     "clicks did nothing (last: save)",
+     "clicks did not lead anywhere expected (last: save)"
+    ],
+    "caught": true,
+    "caught_without_r13": true
+   },
+   {
+    "fault": "save_hangs",
+    "steps": 12,
+    "idle_share": 0.3333333333333333,
+    "key_share": 0.3333333333333333,
+    "first_alarm": 5,
+    "first_reasons": [
+     "clicks did not lead anywhere expected (last: save)"
+    ],
+    "caught": true,
+    "caught_without_r13": true
+   },
+   {
+    "fault": "save_hangs",
+    "steps": 11,
+    "idle_share": 0.18181818181818182,
+    "key_share": 0.0,
+    "first_alarm": 1,
+    "first_reasons": [
+     "clicks did nothing (last: save)",
+     "clicks did not lead anywhere expected (last: save)"
+    ],
+    "caught": true,
+    "caught_without_r13": true
+   },
+   {
+    "fault": "save_hangs",
+    "steps": 8,
+    "idle_share": 0.125,
+    "key_share": 0.125,
+    "first_alarm": 1,
+    "first_reasons": [
+     "clicks did nothing (last: save)",
+     "clicks did not lead anywhere expected (last: save)"
+    ],
+    "caught": true,
+    "caught_without_r13": true
+   },
+   {
+    "fault": "save_hangs",
+    "steps": 14,
+    "idle_share": 0.14285714285714285,
+    "key_share": 0.21428571428571427,
+    "first_alarm": 3,
+    "first_reasons": [
+     "clicks did nothing (last: save)",
+     "clicks did not lead anywhere expected (last: save)"
+    ],
+    "caught": true,
+    "caught_without_r13": true
+   },
+   {
+    "fault": "save_hangs",
+    "steps": 4,
+    "idle_share": 0.0,
+    "key_share": 0.25,
+    "first_alarm": 1,
+    "first_reasons": [
+     "clicks did not lead anywhere expected (last: save)"
+    ],
+    "caught": true,
+    "caught_without_r13": true
+   },
+   {
+    "fault": "save_hangs",
+    "steps": 13,
+    "idle_share": 0.15384615384615385,
+    "key_share": 0.15384615384615385,
+    "first_alarm": 1,
+    "first_reasons": [
+     "clicks did not lead anywhere expected (last: save)"
+    ],
+    "caught": true,
+    "caught_without_r13": true
+   },
+   {
+    "fault": "save_hangs",
+    "steps": 8,
+    "idle_share": 0.125,
+    "key_share": 0.25,
+    "first_alarm": 3,
+    "first_reasons": [
+     "clicks did not lead anywhere expected (last: save)"
+    ],
+    "caught": true,
+    "caught_without_r13": true
+   },
+   {
+    "fault": "save_hangs",
+    "steps": 14,
+    "idle_share": 0.2857142857142857,
+    "key_share": 0.2857142857142857,
+    "first_alarm": 3,
+    "first_reasons": [
+     "clicks did not lead anywhere expected (last: save)"
+    ],
+    "caught": true,
+    "caught_without_r13": true
+   },
+   {
+    "fault": "save_hangs",
+    "steps": 11,
+    "idle_share": 0.18181818181818182,
+    "key_share": 0.18181818181818182,
+    "first_alarm": 2,
+    "first_reasons": [
+     "clicks did not lead anywhere expected (last: save)"
+    ],
+    "caught": true,
+    "caught_without_r13": true
+   },
+   {
+    "fault": "save_hangs",
+    "steps": 11,
+    "idle_share": 0.18181818181818182,
+    "key_share": 0.18181818181818182,
+    "first_alarm": 1,
+    "first_reasons": [
+     "clicks did not lead anywhere expected (last: save)"
+    ],
+    "caught": true,
+    "caught_without_r13": true
+   },
+   {
+    "fault": "save_hangs",
+    "steps": 10,
+    "idle_share": 0.0,
+    "key_share": 0.0,
+    "first_alarm": 1,
+    "first_reasons": [
+     "clicks did not lead anywhere expected (last: save)"
+    ],
+    "caught": true,
+    "caught_without_r13": true
+   },
+   {
+    "fault": "save_hangs",
+    "steps": 12,
+    "idle_share": 0.08333333333333333,
+    "key_share": 0.25,
+    "first_alarm": 1,
+    "first_reasons": [
+     "clicks did nothing (last: save)",
+     "clicks did not lead anywhere expected (last: save)"
+    ],
+    "caught": true,
+    "caught_without_r13": true
+   },
+   {
+    "fault": "save_hangs",
+    "steps": 8,
+    "idle_share": 0.0,
+    "key_share": 0.25,
+    "first_alarm": 1,
+    "first_reasons": [
+     "clicks did nothing (last: save)",
+     "clicks did not lead anywhere expected (last: save)"
+    ],
+    "caught": true,
+    "caught_without_r13": true
+   }
+  ],
+  "normal_alarm_reasons": {
+   "screen unchanged": 46,
+   "clicks did nothing": 69,
+   "same action repeated": 17
+  },
+  "unchanged_alarm_context": {
+   "all 3 idle": 45,
+   "some idle": 1
+  }
+ }
+}

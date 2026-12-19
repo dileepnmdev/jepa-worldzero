@@ -22,18 +22,24 @@ Ordered: top item = next. Each run takes the top open item, then updates this li
 4. [~] **Repeat key results with a second recording seed.** Done for the per-button result (site B, seed 4, 2026-12-08). *Why: check
    that any future win holds on fresh data before trusting it.*
 
-5. [ ] **Deliberate pauses vs hangs (next, diagnosis first).** Run 82: an agent that waits/scrolls 3 times in a row
-   on a static page triggers "screen unchanged" (rule 1) and "same action repeated" (rule 3) in normal sessions:
-   1.3-2.1 false alarms per 100 steps on Django seed 80 (vs about 0.1 without the pauses). Rule 1 is also what catches
-   pages that hang, so the two look alike on screen. Slice 1 (no rule changes): small script over the existing sets
-   (practice C / site2 hard with request_hangs and slow_then_error, Datasette 56-58 with request_hangs, Django 73-75 and 80
-   with save_hangs): for each hang label, how many of its steps are waits and how many steps pass before rule 1 fires;
-   for Django 80 normal sessions, how long the pause runs that cause alarms are. Then decide (and pre-register) whether a
-   candidate such as "a wait step counts as half a step for rules 1 and 3" could keep hang recall while sparing 3-step
-   pauses, or whether this is an inherent limit to document (the agent's notes, rule I1, could tell the two apart).
+5. [ ] **Pause grace for rules 1 and 3, tested against a patient agent (next; pre-registered in run 83).** Candidate
+   setting `pause_grace` (off): a run of steps that are ALL waits/scrolls needs 5 steps (not 3) before rule 1 ("screen
+   unchanged") or rule 3 ("same action repeated") may fire; runs containing any other action are unchanged. Slice 1:
+   implement it; add `--patience P` to `record_dj.js` (when stuck, the agent waits/scrolls with probability P instead of
+   the usual mix; P = 0.6) and record Django seed 81 with it, so hangs are met with real waiting. Adopt only if ALL of:
+   (a) Django 80 (lingering) false alarms drop by at least half (2.06 -> at most 1.03 with its own warm-up);
+   (b) on the patient seed 81, save_hangs recall drops at most 5 points and all-fault recall at most 2 points;
+   (c) every guardrail set (9 real-app seeds + 5 practice sets, `fa_fix_score.py --only=default,pause_grace`) loses at
+   most 1 point of all-fault recall and gains no false alarms. Otherwise document the trade-off as a limit.
 
 ## Done
 
+* [x] Hangs vs harmless pauses, diagnosis (2026-12-19, run 83): `pause_hang.py reports/agent-pause-hang` (practice
+  C, site2 hard, Datasette 56-58, TiddlyWiki 69, Django 73-75, 80). In hang windows our agent is idle (wait/scroll) in only
+  5-16% of steps; it mostly retries, reloads or presses Escape. Rules 1/3 raise the first alarm in 9-16 of 20 Datasette
+  hang labels, and 1-8 of 20 would be missed without them; on Django and the practice sites other rules catch every hang.
+  In normal sessions, "screen unchanged" false alarms come right after 3 idle steps in 45 of 46 cases on Django 80, and
+  mostly after some idle steps elsewhere. Caveat: a real agent may simply wait during a hang -> next item tests that.
 * [x] Worst case for the look check: an agent that lingers on an unfamiliar first page (2026-12-19, run 82,
   pre-registered in run 81): `record_dj.js --start random --linger 3`, seed 80 (0 server errors of 390 saves, 0 failed
   normal steps), `look_shift.py reports/agent-look-linger-dj`. Home-start warm-up (dj73 / dj74) on lingering test: 92% /
