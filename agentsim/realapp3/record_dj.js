@@ -17,7 +17,7 @@
 // the target's address; normal sessions take such detours too. Honest labels: a stuck label ends when the goal is
 // reached by any route, or when the agent gives up (start page, fault off, new task).
 //
-// Usage: node agentsim/realapp3/record_dj.js --out runs/agent_raw_dj72 --clean 120 --trap 120 --seed 72 --workers 8 [--theme dark] [--zoom 1.25] [--size 768x512] [--start random]
+// Usage: node agentsim/realapp3/record_dj.js --out runs/agent_raw_dj72 --clean 120 --trap 120 --seed 72 --workers 8 [--theme dark] [--zoom 1.25] [--size 768x512] [--start random] [--linger 3]
 const { chromium } = require("playwright");
 const fs = require("fs");
 const path = require("path");
@@ -31,7 +31,8 @@ const BASE = args.base || "http://127.0.0.1:8970";
 const THEME = args.theme || "light";
 const [W, H] = (args.size || "512x512").split("x").map(Number);   // run 80: window size (to_npz squeezes frames to square)
 const ZOOM = +(args.zoom ?? 1);
-const START = args.start || "home";   // run 80: "random" = each session starts on a random list or change page, not the home page   // run 78: CSS zoom on every page (as a user zooming the browser); frames stay 512x512   // run 75: "dark" = the browser asks for dark mode; Django admin follows it by default
+const START = args.start || "home";
+const LINGER = +(args.linger ?? 0);   // run 82: the first N actions are waits/scrolls on the start page (worst case for the look check)   // run 80: "random" = each session starts on a random list or change page, not the home page   // run 78: CSS zoom on every page (as a user zooming the browser); frames stay 512x512   // run 75: "dark" = the browser asks for dark mode; Django admin follows it by default
 const FAULTS = args.faults ? args.faults.split(",") : ["dead_clicks", "blocking_modal", "save_error", "save_hangs", "bounce_back"];
 const A = { wait: 0, click: 1, type: 2, scroll: 3, navigate: 4, key: 5 };
 // The shop's data, as make_site.py builds it (customer ids 1-40 in this order; orders "Order 1".."Order 60").
@@ -166,9 +167,11 @@ async function episode(browser, idx, fault) {
   let goal = null, steps = [], k = 0, last = null, stuckStart = -1, stuckSteps = 0, giveUp = 6 + Math.floor(r() * 7), done = false, restart = false;
   while (frame < STEPS) {
     if (frame === trapAt) { st.active = true; await injectFault(page, fault); }
-    if (!steps.length && !restart && stuckStart < 0) { goal = makeGoal(r, idx, k++, page.url()); steps = goal.steps.slice(); }
+    if (!steps.length && !restart && stuckStart < 0 && frame > LINGER) { goal = makeGoal(r, idx, k++, page.url()); steps = goal.steps.slice(); }
     let kind, sel = null, css = null, val = null, check = async () => true, intent = goal ? goal.text : "";
-    if (restart || (stuckStart >= 0 && stuckSteps >= giveUp)) {           // give up (or goal reached another way): fresh start, fault off
+    if (frame <= LINGER) {                                                 // run 82: linger on the start page first
+      kind = r() < 0.5 ? "wait" : "scroll"; val = kind === "scroll" ? (r() < 0.5 ? 150 : -150) : null; intent = "look around";
+    } else if (restart || (stuckStart >= 0 && stuckSteps >= giveUp)) {           // give up (or goal reached another way): fresh start, fault off
       if (!restart) labels.push({ type: fault, start: stuckStart, end: frame + 1 });
       st.active = false; done = true; stuckStart = -1; steps = []; restart = false;
       kind = "navigate"; val = "/admin/"; intent = "start again from the start page";
@@ -201,7 +204,7 @@ async function episode(browser, idx, fault) {
     await snap();
   }
   if (stuckStart >= 0) labels.push({ type: fault, start: stuckStart, end: STEPS });
-  fs.writeFileSync(path.join(dir, "meta.json"), JSON.stringify({ seed, trap: fault || "none", style: "persistent", site: "django-admin", theme: THEME, zoom: ZOOM, start: START,
+  fs.writeFileSync(path.join(dir, "meta.json"), JSON.stringify({ seed, trap: fault || "none", style: "persistent", site: "django-admin", theme: THEME, zoom: ZOOM, start: START, linger: LINGER,
     width: W, height: H, labels, actions, nav_frames: [], log }, null, 1));
   await ctx.close();
   return labels;
