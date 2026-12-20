@@ -59,6 +59,7 @@ SETTINGS = {"hash_bits": 2, "hash_run": 3, "ratio": 0.5, "bad_clicks": 2, "click
             "look_guard": False,        # run 76 candidate (rejected): rule 4 skips screens whose brightness make-up is unlike any warm-up screen
             "look_layout": True,        # run 79, adopted (pre-registered): the session look check also compares the first 3 screens' layout (ahash)
             "pause_grace": False,       # run 84 candidate: runs made only of waits/scrolls need 5 steps before rules 1 and 3 fire
+            "click_shift": False,       # run 88 candidate: a click whose screen change is only a vertical scroll counts as no effect
             "start_grace": True,        # run 85 (adopted): waits/scrolls before the session's first other action need 5 steps before rules 1 and 3 fire
             "look_session": True}       # run 77, adopted (pre-registered): rule 4 off for a session whose first 3 screens all look unlike warm-up
 NO_REPEAT = ("type", "select", "start")
@@ -105,6 +106,21 @@ def changed_patches(prev: np.ndarray | None, cur: np.ndarray) -> np.ndarray:
         return np.ones((8, 8), bool)
     d = np.abs(cur.astype(np.float32) / 255 - prev.astype(np.float32) / 255).mean(-1)
     return d.reshape(8, 8, 8, 8).mean((1, 3)) > 8 / 255
+
+
+def pure_shift(prev: np.ndarray | None, cur: np.ndarray, tol: float = 4 / 255, min_rows: int = 32) -> bool:
+    """Run 88 click_shift: True if cur is prev moved up or down (some shift != 0 matches on the overlap within tol,
+    and no shift is needed: the unshifted screens differ by more than tol)."""
+    if prev is None:
+        return False
+    a, b = prev.astype(np.float32).mean(-1) / 255, cur.astype(np.float32).mean(-1) / 255
+    if np.abs(a - b).mean() <= tol:
+        return False
+    n = a.shape[0]
+    for dy in range(1, n - min_rows + 1):
+        if np.abs(a[dy:] - b[:n - dy]).mean() <= tol or np.abs(a[:n - dy] - b[dy:]).mean() <= tol:
+            return True
+    return False
 
 
 def effect(prev: np.ndarray | None, cur: np.ndarray) -> float:
@@ -409,6 +425,8 @@ class StuckDetector:
         grace = s["pause_grace"] or (s["start_grace"] and not self.acted)
         e = mode_effect(g, self.prev_grid if self.t >= 2 else None, self.mode, self.keep)
         sel, typ = action.get("sel"), self.button_typical.get(action.get("sel"))
+        if s["click_shift"] and action.get("kind") == "click" and pure_shift(self.prev, cur):
+            e = 0.0   # run 88: the screen only scrolled (e.g. to a dead link below the fold)
         self.last_effect, self.last_typ = e, typ   # run 87 diagnosis (dead_effect.py)
         self.bad.append(bool(action.get("kind") == "click" and typ and e < s["ratio"] * typ))
         known = self.dest_known.get(sel) if self.destination and action.get("kind") == "click" else None

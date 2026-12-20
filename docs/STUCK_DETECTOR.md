@@ -72,6 +72,9 @@ sessions). It catches agents that look busy but aren't getting anywhere, e.g. wo
   (92% -> 89%; run 84), so it stays off. Since run 85 a pause at the very start of a session (before the agent's
   first real action) gets 5 steps (`start_grace`, on): 2.06 -> 0.81 on that test, nothing else changed. Pauses later
   in a session can still raise false alarms.
+* **Dead links below the fold** (run 88): clicking a dead link far down the page makes the browser scroll to it, so
+  the screen changes a lot and the click does not count as "did nothing". On Datasette about 2 in 3 dead-button
+  sessions are caught (68%); most misses are short (one dead click). A scroll-aware check did not help enough.
 * **The agent's notes ("intent", optional):** harmless (no extra false alarms on any test set) but no proven benefit on
   honest labels (dead buttons 75% -> 80% on one fresh set, 60% -> 60% on another; runs 59-60).
 * **Speed:** about 5 seconds for 20 normal sessions plus 1,600 steps on one CPU core (run 45; 1 second before the

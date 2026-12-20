@@ -22,20 +22,22 @@ Ordered: top item = next. Each run takes the top open item, then updates this li
 4. [~] **Repeat key results with a second recording seed.** Done for the per-button result (site B, seed 4, 2026-12-08). *Why: check
    that any future win holds on fresh data before trusting it.*
 
-5. [ ] **Scroll-aware click check (next; pre-registered in run 88).** Run 88 found that a dead click on a link below the
-   fold makes the browser scroll to it, so the screen changes a lot although the click did nothing (next-page, seeds
-   57-58). Candidate setting `click_shift` (off): for a click, if the new screen is the old one moved up or down (best
-   vertical shift on the 64x64 grey screen; mean pixel difference on the overlap < 4/255, overlap at least 32 rows,
-   shift not 0), the click's effect counts as 0 for rule 2. Adopt only if ALL of: (a) Datasette dead-click recall pooled
-   over seeds 56, 57, 58, 86 rises by at least 3 points; (b) every guardrail set (9 real-app seeds + 5 practice sets +
-   Django 80, 81 + Datasette 86 + TiddlyWiki 87) loses at most 1 point of all-fault recall; (c) false alarms rise by at
-   most 0.05 per 100 steps on every set. Otherwise document as a limit.
+5. [ ] **Fourth real app with a different structure: Wagtail CMS admin (next).** All real-app numbers come from three
+   apps; a page-tree CMS editor adds deep menus, rich-text editing and publish flows. Slice 1: install `wagtail` from PyPI
+   into its own venv under `runs/realapp4/venv` (free, no sign-up), a site builder script with seeded pages and users,
+   and a smoke test with a recorder copied from `record_dj.js` (12 sessions, scratchpad). Slice 2: three seeds, default
+   detector, `real_summary.py`. Stop and log as blocked if the install needs a host the network refuses.
 
 ## Done
 
+* [x] Scroll-aware click check (2026-12-20, run 88): **rejected**, `click_shift` stays off. Gate (a) Datasette
+  dead-click recall pooled over 56, 57, 58, 86: 67.5% -> 70.0% (+2.5, needed +3; only seed 58 changed, 60 -> 70%),
+  false alarms unchanged (`reports/agent-click-shift-ds`); (b) and (c) not run since (a) failed. Reason (frames of seed
+  57 session 177): the browser scrolls more than a full screen to reach the dead link, so old and new screens do not
+  overlap and no shift can match. Which clicks gave seed 58's 2 extra sessions: UNVERIFIED. Documented as a limit.
 * [x] Datasette next-page check (2026-12-20, run 88): not a recorder slip. All 7 next-page clicks in dead-click
   windows logged `progressed: false` and an unchanged URL; frames (seed 57, session 177, steps 5-7) show the browser
-  scrolled down to the "Next page" link and back. The big screen change is the scroll. Real limit of rule 2.
+  scrolled down to the "Next page" link (then the agent used the address bar). The big screen change is the scroll. Real limit of rule 2.
 * [x] Datasette dead clicks diagnosis (2026-12-20, run 87): new `dead_effect.py`, `reports/agent-dead-effect`
   (seeds 56-58, 86). Missed sessions (26): stuck 4.6 steps, 1.7 clicks, 13 have only 1 click (rule 2 needs 2). Of 45
   clicks in missed windows 19 were measured "did nothing"; the rest hit top-bar links that the fault does not block (home

@@ -1080,3 +1080,19 @@ Earlier entries (setup to run 39): `docs/RESEARCH_LOG_ARCHIVE_1.md`.
   clicks under the fault changed the screen 5-6x typical; suspected recorder race (fault script re-added on load),
   UNVERIFIED. Next item (BACKLOG 5) checks it.
 * REVIEWER: re-ran `dead_effect.py` (same four seeds) into the scratchpad: identical bytes. pytest 31 passed.
+
+## 2026-12-20 — Run 88 (continuous): next-page clicks under dead buttons; scroll-aware click check — rejected
+
+* WORKER. Backlog item 5 (recorder check). All 7 next-page clicks inside Datasette dead-click windows (seeds 56-58)
+  logged `progressed: false` with an unchanged URL (read from `runs/agent_raw_realpg5*/ep_*/meta.json`). Frames of seed 57
+  session 177 steps 5-7 (scratchpad image): the browser scrolled down to the "Next page" link. So the 5-6x screen change
+  is the scroll, not a slipped click; no recorder bug.
+* Pre-registered (committed before testing) `click_shift`: a click whose new screen is the old one shifted vertically
+  (64x64 grey, overlap >= 32 rows, mean difference <= 4/255) counts as no effect for rule 2. New `pure_shift()`.
+  Check on the example: the best shift needs >230 of 256 rows (no real overlap): the scroll is more than a screen.
+* `PYTHONPATH=.:agentsim python agentsim/fa_fix_score.py reports/agent-click-shift-ds --only=default,click_shift "Datasette seed 56=..realpg56" "Datasette seed 57=..realpg57" "Datasette seed 58=..realpg58" "Datasette seed 86 (patient)=..realpg86"`:
+  dead clicks 60/80/60/70% -> 60/80/70/70% (pooled 67.5 -> 70.0, needed +3), all faults seed 58 93.33 -> 95.00,
+  false alarms unchanged. Gate (a) FAIL; (b), (c) not run. **Rejected**, stays off; limit written into STUCK_DETECTOR.
+  Which clicks made seed 58's gain: UNVERIFIED.
+* Next (BACKLOG 5): fourth real app, Wagtail CMS admin.
+* REVIEWER: re-ran `fa_fix_score.py --only=default,click_shift` for seed 58 into the scratchpad: rows identical to the report. pytest 31 passed.

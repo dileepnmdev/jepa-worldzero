@@ -1,15 +1,16 @@
 # Status (plain English)
 
-*Updated by every research run. Last update: 2026-12-20 ~07:40 UTC (continuous run 87).*
+*Updated by every research run. Last update: 2026-12-20 ~09:45 UTC (continuous run 88).*
 
 **Summary of everything so far:** `docs/AGENT_STUCK_RESULTS.md`. **How to use the detector:** `docs/STUCK_DETECTOR.md`.
 
-**This run:** looked at why about 1 in 3 dead-button cases on Datasette are missed.
-- **Main reason:** in the missed cases the test agent is stuck only briefly (about 5 steps) and clicks a dead button
-  once; the detector needs two "did nothing" clicks. The other clicks go to top-bar links, which still work.
-- **No easy fix:** making the "did nothing" check looser would wrongly flag about 120 normal clicks to win back 3.
-- **Odd detail:** some "next page" clicks seemed to work although they should be dead. That may be a bug in our test
-  recorder; the next run checks it.
+**This run:** checked the odd "next page" clicks from last time.
+- **Not a test bug:** the clicks really did nothing, but the browser scrolled down to the link first, so the screen
+  changed a lot and the detector thought the click worked.
+- **Tried a fix** ("ignore clicks that only scroll the page"): dead buttons caught went from 67.5% to 70%, short of
+  the +3 points set beforehand, because the scroll jumps more than a whole screen. Not used; written down as a limit.
+- **Next:** start a fourth real app with a different shape (a website editor, Wagtail) so results rest on more than
+  three apps.
 
 **Three-app results (unchanged):** 93-96% of stuck sessions caught, 0.12-0.54 false alarms per 100 normal steps.
 
