@@ -22,16 +22,19 @@ Ordered: top item = next. Each run takes the top open item, then updates this li
 4. [~] **Repeat key results with a second recording seed.** Done for the per-button result (site B, seed 4, 2026-12-08). *Why: check
    that any future win holds on fresh data before trusting it.*
 
-5. [ ] **Start grace: pauses only at the very start of a session (next; pre-registered in run 84).** Run 84 showed a
-   general pause grace costs recall when a patient agent waits during real problems. Candidate setting `start_grace`
-   (off): only a run of waits/scrolls that begins at the session's first step, before any other action, needs 5 steps
-   (not 3) before rule 1 or rule 3 may fire; everything else as default. Adopt only if ALL of: (a) Django 80 false alarms
-   at most 1.03 (own warm-up); (b) patient Django 81 all-fault recall drops at most 2 points and save_hangs at most 5;
-   (c) every guardrail set (9 real-app seeds + 5 practice sets) loses at most 1 point and gains no false alarms. Caveat
-   to log either way: the lingering start in seed 80 is a scripted habit, so a pass is narrow evidence.
+5. [ ] **Patient agents on the other two apps (next; measurement only).** Run 84 showed a patient agent (waits when
+   stuck) is caught less often on Django (92% vs 95%; dead clicks 75%). Slice 1: add `--patience P` to the Datasette and
+   TiddlyWiki recorders (same rule as `record_dj.js`), record one seed each with P = 0.6 (seeds 86, 87), and score the
+   default detector (`real_summary.py`-style: caught per fault, false alarms, own warm-up). Report as a limit if all-fault
+   recall is more than 3 points below that app's normal seeds; no detector change in this item.
 
 ## Done
 
+* [x] Start grace (2026-12-20, run 85): **adopted, on by default** (`start_grace`). Waits/scrolls before a session's
+  first other action need 5 steps before rules 1 and 3 fire. (a) Django 80 false alarms 2.06 -> 0.81, recall 93.3% ->
+  93.3%; (b) patient Django 81 unchanged (92.4%, 0.11); (c) all 14 guardrail sets identical
+  (`reports/agent-start-grace-dj`, `-guard-real`, `-guard-sites`). Caveat: only the lingering-start recording has such
+  pauses, so the evidence is narrow; pauses later in a session still raise false alarms.
 * [x] Pause grace for rules 1 and 3 (2026-12-20, run 84): **rejected, stays off** (`pause_grace`). (a) PASS Django 80
   false alarms 2.06 -> 0.81, recall unchanged (`reports/agent-pause-grace-dj80`). (b) FAIL on the patient seed 81
   (`--patience 0.6`, `reports/agent-pause-grace-dj81`): save_hangs 100% -> 100%, but all faults 92.4% -> 89.1% (-3.4,

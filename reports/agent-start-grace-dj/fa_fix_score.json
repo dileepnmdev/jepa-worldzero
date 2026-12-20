@@ -1,0 +1,86 @@
+{
+ "Django 80 (lingering start)": {
+  "default": {
+   "recall_all": 0.9327731092436975,
+   "precision": 0.6243386243386243,
+   "false_alarms_per_100_steps": 2.0555555555555554,
+   "median_delay_steps": 1.0,
+   "per_trap": {
+    "blocking_modal": 0.9583333333333334,
+    "bounce_back": 0.9583333333333334,
+    "dead_clicks": 0.8333333333333334,
+    "save_error": 0.9130434782608695,
+    "save_hangs": 1.0
+   },
+   "buttons_rule4": 7,
+   "repeat_exempt": []
+  },
+  "start_grace": {
+   "recall_all": 0.9327731092436975,
+   "precision": 0.8872180451127819,
+   "false_alarms_per_100_steps": 0.8055555555555556,
+   "median_delay_steps": 1.0,
+   "per_trap": {
+    "blocking_modal": 0.9583333333333334,
+    "bounce_back": 0.9583333333333334,
+    "dead_clicks": 0.8333333333333334,
+    "save_error": 0.9130434782608695,
+    "save_hangs": 1.0
+   },
+   "buttons_rule4": 7,
+   "repeat_exempt": []
+  },
+  "ci95_start_grace_minus_default": {
+   "diff_all": [
+    0.0,
+    0.0
+   ],
+   "diff_fa": [
+    -1.5,
+    -1.0
+   ]
+  }
+ },
+ "Django 81 (patient agent)": {
+  "default": {
+   "recall_all": 0.9243697478991597,
+   "precision": 0.9763779527559056,
+   "false_alarms_per_100_steps": 0.1111111111111111,
+   "median_delay_steps": 3.0,
+   "per_trap": {
+    "blocking_modal": 0.9166666666666666,
+    "bounce_back": 0.9583333333333334,
+    "dead_clicks": 0.75,
+    "save_error": 1.0,
+    "save_hangs": 1.0
+   },
+   "buttons_rule4": 7,
+   "repeat_exempt": []
+  },
+  "start_grace": {
+   "recall_all": 0.9243697478991597,
+   "precision": 0.9763779527559056,
+   "false_alarms_per_100_steps": 0.1111111111111111,
+   "median_delay_steps": 3.0,
+   "per_trap": {
+    "blocking_modal": 0.9166666666666666,
+    "bounce_back": 0.9583333333333334,
+    "dead_clicks": 0.75,
+    "save_error": 1.0,
+    "save_hangs": 1.0
+   },
+   "buttons_rule4": 7,
+   "repeat_exempt": []
+  },
+  "ci95_start_grace_minus_default": {
+   "diff_all": [
+    0.0,
+    0.0
+   ],
+   "diff_fa": [
+    0.0,
+    0.0
+   ]
+  }
+ }
+}

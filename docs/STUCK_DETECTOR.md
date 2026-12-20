@@ -69,7 +69,9 @@ sessions). It catches agents that look busy but aren't getting anywhere, e.g. wo
   not change gets flagged ("screen unchanged", "same action repeated"): 1.3-2.1 false alarms per 100 steps in a test
   where every session started with such a pause. A setting that gives pure waiting 5 steps instead of 3
   (`pause_grace`, off) cuts those to 0.81 but, with an agent that mostly waits when stuck, catches fewer real problems
-  (92% -> 89%; run 84), so it stays off.
+  (92% -> 89%; run 84), so it stays off. Since run 85 a pause at the very start of a session (before the agent's
+  first real action) gets 5 steps (`start_grace`, on): 2.06 -> 0.81 on that test, nothing else changed. Pauses later
+  in a session can still raise false alarms.
 * **The agent's notes ("intent", optional):** harmless (no extra false alarms on any test set) but no proven benefit on
   honest labels (dead buttons 75% -> 80% on one fresh set, 60% -> 60% on another; runs 59-60).
 * **Speed:** about 5 seconds for 20 normal sessions plus 1,600 steps on one CPU core (run 45; 1 second before the

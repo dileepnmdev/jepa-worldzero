@@ -248,7 +248,8 @@ purpose looks like an agent waiting for a page that never loads.
   size is handled (run 80, small effect the other way round); zoom since run 79.
 * An agent that pauses (waits or scrolls 3+ times in a row) on a still page gets false alarms (1.3-2.1 per 100 steps,
   run 82). Giving pure waiting more time (run 84) halves them but misses more real problems when the agent waits
-  patiently while stuck (all faults 92% -> 89%), so it is not used.
+  patiently while stuck (all faults 92% -> 89%), so it is not used. Since run 85 only a pause at the very start
+  of a session gets more time (0.81 instead of 2.06; nothing else changed).
 
 ## Recommended decision
 

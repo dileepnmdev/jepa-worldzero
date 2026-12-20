@@ -59,7 +59,7 @@ SETTINGS = {"hash_bits": 2, "hash_run": 3, "ratio": 0.5, "bad_clicks": 2, "click
             "look_guard": False,        # run 76 candidate (rejected): rule 4 skips screens whose brightness make-up is unlike any warm-up screen
             "look_layout": True,        # run 79, adopted (pre-registered): the session look check also compares the first 3 screens' layout (ahash)
             "pause_grace": False,       # run 84 candidate: runs made only of waits/scrolls need 5 steps before rules 1 and 3 fire
-            "start_grace": False,       # run 85 candidate: the same, but only for waits/scrolls before the session's first other action
+            "start_grace": True,        # run 85 (adopted): waits/scrolls before the session's first other action need 5 steps before rules 1 and 3 fire
             "look_session": True}       # run 77, adopted (pre-registered): rule 4 off for a session whose first 3 screens all look unlike warm-up
 NO_REPEAT = ("type", "select", "start")
 

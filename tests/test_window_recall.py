@@ -52,3 +52,24 @@ def test_look_layout_notices_a_moved_layout_with_the_same_brightness():
         for a in acts[:4]:
             det.update(page(shift), a)
         assert det.look_off is off
+
+
+def test_start_grace_only_covers_waiting_before_the_first_real_action():
+    import numpy as np
+    from stuck_detector import StuckDetector
+    img = np.full((64, 64, 3), 200, np.uint8)
+    warm = [([img] * 6, [{"kind": "start"}] + [{"kind": "click", "sel": "a"}] * 5)] * 4
+    det = StuckDetector()
+    det.warm_up(warm)
+
+    def alarms(kinds):
+        det.reset()
+        out = []
+        for k in kinds:
+            r = det.update(img, {"kind": k, "sel": "a"} if k == "click" else {"kind": k})
+            out.append("screen unchanged" in r.get("reasons", []))
+        return out
+    at_start = alarms(["start", "wait", "wait", "wait", "wait"])
+    assert not any(at_start)                     # 4 idle steps at the start: no "screen unchanged"
+    later = alarms(["start", "click", "wait", "wait", "wait", "wait"])
+    assert any(later)                            # the same pause after a real action still alarms

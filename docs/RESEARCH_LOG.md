@@ -1023,3 +1023,19 @@ Earlier entries (setup to run 39): `docs/RESEARCH_LOG_ARCHIVE_1.md`.
 * Next (pre-registered, BACKLOG 5): `start_grace`, grace only for a pause at the very start of a session.
 * Housekeeping: deleted `runs/agent_*_dj79` (random-start set, finished). `runs/` 3.1 GB. Server stopped.
 * REVIEWER: re-ran `fa_fix_score.py` for Django 80 and 81 into the scratchpad: identical tables. pytest 30 passed.
+
+## 2026-12-20 — Run 85 (continuous): start grace — adopted
+
+* WORKER. Backlog item 5 (pre-registered in run 84). New `StuckDetector` setting `start_grace`: like `pause_grace`, but
+  only while the session has had no action other than start/wait/scroll. `fa_fix_score.py` variant `start_grace`.
+* Gates (`PYTHONPATH=.:agentsim python agentsim/fa_fix_score.py OUT --only=default,start_grace ...`):
+  * (a) `reports/agent-start-grace-dj`, Django 80: false alarms 2.06 -> 0.81 (limit 1.03), recall 93.28% -> 93.28%. PASS.
+  * (b) same report, patient Django 81: 92.44% -> 92.44%, save_hangs 100% -> 100%, false alarms 0.11 -> 0.11. PASS.
+  * (c) `reports/agent-start-grace-guard-real` (Datasette 56-58, TiddlyWiki 69-71, Django 73-75) and `-guard-sites`
+    (C, site2 hard, C varied 48, site2 harsh dynamic, site3 51): recall and false alarms identical on all 14. PASS.
+* Decision (pre-registered): **adopted, on by default**. Caveat: only Django 80 has start pauses, so the gain rests on
+  one scripted habit; mid-session pauses remain a limit. Unit test added (pause at start: no alarm; same pause after a
+  click: alarm).
+* REVIEWER: with the new default, re-ran Django 80 and 81 (`--only=default`) into the scratchpad: default rows equal the
+  `start_grace` rows of the report (0.81 / 0.11). pytest 31 passed.
+* Next (BACKLOG 5): patient agents on Datasette and TiddlyWiki (measurement only).
