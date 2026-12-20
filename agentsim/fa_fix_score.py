@@ -28,7 +28,8 @@ VARIANTS = {"default": {}, "dest_consistent": {"dest_consistent": True}, "repeat
             "look_layout": {"look_layout": True},    # run 79 row
             "pause_grace": {"pause_grace": True},    # run 84 row
             "start_grace": {"start_grace": True},    # run 85 row
-            "click_shift": {"click_shift": True}}    # run 88 row
+            "click_shift": {"click_shift": True},    # run 88 row
+            "dest_confirm": {"dest_confirm": True}}    # run 91 row
 
 
 def score(eps):

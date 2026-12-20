@@ -1147,3 +1147,35 @@ Earlier entries (setup to run 39): `docs/RESEARCH_LOG_ARCHIVE_1.md`.
 * Fix started: `record_wt.js --order interleave` (30 warm-up sessions first, then normal and fault sessions spread
   evenly; checked with a dry run of the ordering: 240 distinct jobs), `record_seeds.sh` passes `ORDER`.
 * REVIEWER: re-ran `off_label.py` for seed 90 into the scratchpad: section identical. pytest 31 passed. Seed 92 (interleaved) recording started at the end of this run; results go in the next entry.
+
+## 2026-12-20 — Run 91 (continuous): fair Wagtail seed 92; drift is time-based; dest_confirm — rejected
+
+* Run 90's seed-92 recording (started at the end of that run) died after ~6 minutes (42 sessions, no log lines):
+  processes do not survive the end of a run. New rule in RESEARCH_PLAN ("Nothing left running"). Deleted and
+  re-recorded inside this run: `ORDER=interleave bash agentsim/realapp4/record_seeds.sh 92`: 240 sessions, 0 unlabelled
+  trap sessions, server 0 errors of 744 saves (~38 min).
+* WORKER. New `agentsim/dest_drift.py` (run 90's inline check as a script; counts successful section clicks only).
+  `PYTHONPATH=.:agentsim python agentsim/dest_drift.py reports/agent-dest-drift "Wagtail seed 90=..wt90" "Wagtail seed 91=..wt91" "Wagtail seed 92 (interleaved)=..wt92"`:
+  * Seed 90 (normal first): normal sessions median distance 4, 7-8% beyond dest_T, 0 alarms at the click; fault
+    sessions 12-14, 71-92%, 34-57 alarms per 30 sessions. Seed 91: normal 3-4 (15-33%), fault 10-13 (84-89%).
+  * Seed 92 (interleaved): normal 6-7 (40-55%, 11-29 alarms per 30 sessions), fault 6-7 (42-54%, 28-37). Same in both.
+  * Inline checks (UNVERIFIED, not scripted): seed 90 fault sessions are far before the fault starts too (median 12
+    before the first label vs 14 after) and for every fault type (median 12-13), seed 91 the same.
+* Reading: the drift comes from the site changing over the recording; in seeds 90-91 only fault sessions were recorded
+  late. Seeds 90-91 are not a fair test; seed 92 is.
+* `real_summary.py reports/agent-real-summary-wt92 "Wagtail seed 92 (interleaved)=..wt92"`: **97% caught (93-99)**
+  (blocking_modal 96, bounce_back 96, dead_clicks 92, save_error 100, save_hangs 100), **precision 71%**, **1.53 false
+  alarms per 100 steps (1.11-1.97)**. `off_label.py reports/agent-off-label-wt92`: 173 events, 50 unmatched, all rule 4.
+  `fa_fix_score.py reports/agent-wt92-dest-online --only=default,dest_online`: 96%, precision 95%, 0.14.
+* Pre-registered (committed before testing) `dest_confirm`: an unknown destination is learned once a click from it
+  within 3 steps lands on a known destination. `fa_fix_score.py --only=default,dest_confirm`:
+  * (a) `reports/agent-dest-confirm-wt92`: false alarms 1.53 -> 0.03, recall 96.67 -> 95.83. PASS.
+  * (b) `reports/agent-dest-confirm-guard-real` / `-guard-sites`: Datasette 90.00 -> 88.33, 96.67 -> 95.00, 93.33;
+    TiddlyWiki 96.58, 96.58 -> 95.73, 94.78; Django 94.83, 94.96 -> 94.12, 94.83; C 97.50 -> 90.00; site2 hard 98.33 ->
+    85.00; C varied 48 83.33 -> 71.67; site2 harsh dynamic 86.67 -> 84.17; site3 51 96.67. False alarms equal or lower.
+    bounce_back: C 90 -> 60, site2 hard 95 -> 45, C varied 90 -> 65. FAIL.
+  * **Rejected**. After a bounce-back the next click works, which "confirms" the wrong page (the run-68 failure).
+    Documented as a limit in STUCK_DETECTOR (re-run the warm-up often, or switch rule 4 off, for such apps).
+* Housekeeping: deleted `runs/agent_*_bw`, `_bz` (archived early experiments, regenerable). `runs/` 3.2G.
+* REVIEWER: re-ran `real_summary.py` for seed 92 into the scratchpad: identical bytes. The dest_confirm and dest_drift
+  numbers above are copied from the committed reports' json. pytest 31 passed.

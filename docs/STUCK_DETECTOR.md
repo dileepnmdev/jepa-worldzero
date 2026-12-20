@@ -72,6 +72,10 @@ sessions). It catches agents that look busy but aren't getting anywhere, e.g. wo
   (92% -> 89%; run 84), so it stays off. Since run 85 a pause at the very start of a session (before the agent's
   first real action) gets 5 steps (`start_grace`, on): 2.06 -> 0.81 on that test, nothing else changed. Pauses later
   in a session can still raise false alarms.
+* **Apps whose lists keep changing** (runs 89-91, Wagtail): when pages are added all the time, the screens after a
+  click drift away from what warm-up learned, and "clicks did not lead anywhere expected" fires: 1.53 false alarms per
+  100 steps on a fair Wagtail test. Learning new destinations while running removes them but then misses pages that
+  bounce back (tested twice, runs 68 and 91). For such apps, re-run the warm-up often or switch rule 4 off.
 * **Dead links below the fold** (run 88): clicking a dead link far down the page makes the browser scroll to it, so
   the screen changes a lot and the click does not count as "did nothing". On Datasette about 2 in 3 dead-button
   sessions are caught (68%); most misses are short (one dead click). A scroll-aware check did not help enough.

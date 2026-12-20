@@ -22,18 +22,19 @@ Ordered: top item = next. Each run takes the top open item, then updates this li
 4. [~] **Repeat key results with a second recording seed.** Done for the per-button result (site B, seed 4, 2026-12-08). *Why: check
    that any future win holds on fresh data before trusting it.*
 
-5. [ ] **Confirmed destination learning for apps whose content changes (next; pre-registered in run 91).** Fair Wagtail
-   seed 92: 97% caught but 1.53 false alarms, all rule 4 (lists drift as pages are added). `dest_online` cuts that to
-   0.14 but was rejected in run 68 (learns wrong destinations during faults). Candidate `dest_confirm` (off): when a
-   click's destination is unknown (a rule-4 miss), remember that screen; if within the next 3 steps a click from there
-   lands on a known destination of its own button, add the remembered screen to the first button's destinations (newest
-   200 kept; learning carries over to later sessions, as `dest_online`). Adopt only if ALL of: (a) Wagtail 92 false
-   alarms at most 0.50 and all-fault recall down at most 2 points; (b) every guardrail set (9 real-app seeds + 5 practice
-   sets) loses at most 1 point of all-fault recall and gains at most 0.05 false alarms; (c) TiddlyWiki 70 (the run-68
-   drift set is gone; use 69-71) false alarms not up. Otherwise document drift as a limit for apps with changing lists.
+5. [ ] **Wagtail in the results summary (next).** Record one more interleaved seed (`ORDER=interleave bash
+   agentsim/realapp4/record_seeds.sh 93`, ~40 min, inside the run), pool seeds 92 and 93 with `real_summary.py`, and add
+   Wagtail to the app table in `AGENT_STUCK_RESULTS.md` with its limit (lists that keep changing cause rule-4 false
+   alarms). Seeds 90-91 (normal sessions first) are not used for headline numbers.
 
 ## Done
 
+* [x] Confirmed destination learning (2026-12-20, run 91, pre-registered): **rejected**, `dest_confirm` stays off.
+  (a) PASS Wagtail 92: false alarms 1.53 -> 0.03, recall 96.67 -> 95.83 (`reports/agent-dest-confirm-wt92`). (b) FAIL
+  (`reports/agent-dest-confirm-guard-real`, `-guard-sites`): C 97.5 -> 90.0, site2 hard 98.3 -> 85.0, C varied 48 83.3
+  -> 71.7, site2 harsh dynamic 86.7 -> 84.2, Datasette 56 / 57 -1.67, TiddlyWiki 70 -0.85, Django 74 -0.84; bounce_back
+  loses most (site2 hard 95 -> 45): after a bounce the next click works, which "confirms" the wrong page as a
+  destination (the run-68 failure again). False alarms equal or lower everywhere. Documented as a limit.
 * [x] Wagtail fair recording order (2026-12-20, run 91): new `dest_drift.py`, `reports/agent-dest-drift`. Seeds 90-91
   (normal sessions first): section-screen distance to warm-up median 3-4 in normal sessions, 10-14 in fault sessions,
   also before the fault starts and for every fault type (inline check). Seed 92 recorded with `ORDER=interleave` (0

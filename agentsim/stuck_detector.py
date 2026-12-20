@@ -59,6 +59,7 @@ SETTINGS = {"hash_bits": 2, "hash_run": 3, "ratio": 0.5, "bad_clicks": 2, "click
             "look_guard": False,        # run 76 candidate (rejected): rule 4 skips screens whose brightness make-up is unlike any warm-up screen
             "look_layout": True,        # run 79, adopted (pre-registered): the session look check also compares the first 3 screens' layout (ahash)
             "pause_grace": False,       # run 84 candidate: runs made only of waits/scrolls need 5 steps before rules 1 and 3 fire
+            "dest_confirm": False,      # run 91 candidate: learn an unknown destination once the next click from it lands somewhere known
             "click_shift": False,       # run 88 candidate: a click whose screen change is only a vertical scroll counts as no effect
             "start_grace": True,        # run 85 (adopted): waits/scrolls before the session's first other action need 5 steps before rules 1 and 3 fire
             "look_session": True}       # run 77, adopted (pre-registered): rule 4 off for a session whose first 3 screens all look unlike warm-up
@@ -398,6 +399,7 @@ class StuckDetector:
         self.look_far, self.look_off = [], False   # run 77 look_session
         self.idle_run = 0                          # run 84 pause_grace
         self.acted = False                         # run 85 start_grace: any action other than wait/scroll seen yet
+        self.pending = []                          # run 91 dest_confirm: [button, screen hash, steps left]
         self.layout_far = []                       # run 79 look_layout
 
     def update(self, screenshot, action: dict) -> dict:
@@ -444,7 +446,16 @@ class StuckDetector:
         if known is not None and self.s["look_guard"] and self.look_T is not None and \
                 np.abs(self.look_hists - grey_hist(cur)).sum(1).min() > self.look_T:
             known = None   # run 76: this screen looks unlike every warm-up screen (theme change?): rule 4 does not judge it
-        self.miss.append(tag if known is not None and (known != h).sum(1).min() > self.dest_T else None)
+        missed = known is not None and (known != h).sum(1).min() > self.dest_T
+        self.miss.append(tag if missed else None)
+        if s["dest_confirm"] and tag == sel and action.get("kind") == "click" and known is not None:
+            if not missed and self.pending:   # run 91: this click from the remembered screen landed on a known place
+                for b, hh, _ in self.pending:
+                    self.dest_known[b] = np.vstack([self.dest_known[b], hh[None]])[-200:]
+                self.pending = []
+            self.pending = [[b, hh, n - 1] for b, hh, n in self.pending if n > 1]
+            if missed:
+                self.pending.append([sel, h, 3])
         k = key(action)
         self.keys.append(k)
         ks = list(self.keys)
