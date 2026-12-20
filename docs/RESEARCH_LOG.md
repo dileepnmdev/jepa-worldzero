@@ -1121,3 +1121,29 @@ Earlier entries (setup to run 39): `docs/RESEARCH_LOG_ARCHIVE_1.md`.
   reorder them.
 * REVIEWER: re-scored seed 90 with `fa_fix_score.py --only=default` (a different script): 98%, precision 55%, 0.08,
   the same. Housekeeping: deleted `runs/agent_*_s2hdrzf` (superseded by s2hd2rzf); `runs/` 3.2 GB. pytest 31 passed.
+
+## 2026-12-20 — Run 90 (continuous): Wagtail low precision explained — drift plus recording order
+
+* WORKER. Backlog item 5, slice 2(a). Seed 91 recorded alongside (`bash agentsim/realapp4/record_seeds.sh 91`):
+  240 sessions, 3 unlabelled trap sessions, server 0 errors of 710 saves.
+* New `agentsim/off_label.py`: alarm events in fault sessions that match no label, by place, rules and action.
+  `PYTHONPATH=.:agentsim python agentsim/off_label.py reports/agent-off-label "Wagtail seed 90=..wt90" "Wagtail seed 91=..wt91" "Django seed 73=..dj73"`:
+  * Wagtail 90: 237 events, 106 unmatched (after last label 63 + 1, before first label 42); first-step rule: rule 4
+    "clicks did not lead anywhere expected" 103; action: click on a section link 102.
+  * Wagtail 91: 254 events, 134 unmatched; rule 4 133, section click 133. Django 73: 116 events, 2 unmatched.
+* Inline checks (scratchpad, not committed scripts; UNVERIFIED until a script reproduces them): seed 90 section clicks
+  with a rule-4 alarm: normal sessions 0/201, 0/216, 0/199 (sessions 30-119 by 30), fault sessions 45/174, 59/155,
+  77/187, 72/194. Hamming distance of the section screen to the nearest of 221 warm-up section destinations: median 4
+  (sessions 20-119; share > dest_T 6: 0-11%), 12-14 from session 120 on (share 63-93%). With warm-up on the last 30 normal
+  sessions instead: early normal sessions get 21 alarms of 422 clicks, fault sessions still 100/329 and 135/381.
+  Frames: section lists grow (19 -> 40-49 pages) and fill with new "Note" draft pages at the top.
+* Reading: Wagtail's lists change as sessions add pages (shared state, normal for a CMS); the recorder ran all fault
+  sessions (120-239) after all normal ones, so rule 4's drift alarms fall in fault sessions and raise recall by chance.
+  Seeds 90-91 recall (98%, 95%) is therefore inflated. Why the jump is sharp at session 120: UNVERIFIED.
+* `fa_fix_score.py reports/agent-wt90-dest-online --only=default,dest_online "Wagtail seed 90=..wt90"`: dest_online
+  (rejected in run 68) 94% caught (-8 to -1 points), precision 96%, 0.11 false alarms. Informative only.
+* `real_summary.py reports/agent-real-summary-wt` (seeds 90, 91): 98% / 95% caught, precision 55% / 47%, false alarms
+  0.08 / 0.83.
+* Fix started: `record_wt.js --order interleave` (30 warm-up sessions first, then normal and fault sessions spread
+  evenly; checked with a dry run of the ordering: 240 distinct jobs), `record_seeds.sh` passes `ORDER`.
+* REVIEWER: re-ran `off_label.py` for seed 90 into the scratchpad: section identical. pytest 31 passed. Seed 92 (interleaved) recording started at the end of this run; results go in the next entry.

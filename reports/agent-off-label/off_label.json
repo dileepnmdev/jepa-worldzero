@@ -1,0 +1,3405 @@
+{
+ "Wagtail seed 90": {
+  "events": 237,
+  "unmatched": [
+   {
+    "idx": 125,
+    "trap": "dead_clicks",
+    "place": "after last label",
+    "gap": 18,
+    "label_ended": "gave up or end",
+    "len": 2,
+    "reasons": [
+     "clicks did not lead anywhere expected (last: section)"
+    ],
+    "kind": "click",
+    "sel": "section",
+    "intent": "publish Holiday notice"
+   },
+   {
+    "idx": 130,
+    "trap": "dead_clicks",
+    "place": "after last label",
+    "gap": 17,
+    "label_ended": "gave up or end",
+    "len": 1,
+    "reasons": [
+     "clicks did not lead anywhere expected (last: section)"
+    ],
+    "kind": "click",
+    "sel": "section",
+    "intent": "open the page Kettle"
+   },
+   {
+    "idx": 133,
+    "trap": "save_hangs",
+    "place": "before first label",
+    "gap": 4,
+    "label_ended": null,
+    "len": 3,
+    "reasons": [
+     "clicks did not lead anywhere expected (last: section)"
+    ],
+    "kind": "click",
+    "sel": "section",
+    "intent": "add a page called Note 90-133-1"
+   },
+   {
+    "idx": 135,
+    "trap": "dead_clicks",
+    "place": "after last label",
+    "gap": 13,
+    "label_ended": "gave up or end",
+    "len": 6,
+    "reasons": [
+     "clicks did not lead anywhere expected (last: section)"
+    ],
+    "kind": "click",
+    "sel": "section",
+    "intent": "open the page Clock"
+   },
+   {
+    "idx": 136,
+    "trap": "blocking_modal",
+    "place": "before first label",
+    "gap": 7,
+    "label_ended": null,
+    "len": 1,
+    "reasons": [
+     "clicks did not lead anywhere expected (last: section)"
+    ],
+    "kind": "click",
+    "sel": "section",
+    "intent": "add a page called Note 90-136-1"
+   },
+   {
+    "idx": 136,
+    "trap": "blocking_modal",
+    "place": "after last label",
+    "gap": 7,
+    "label_ended": "gave up or end",
+    "len": 3,
+    "reasons": [
+     "clicks did not lead anywhere expected (last: section)"
+    ],
+    "kind": "click",
+    "sel": "section",
+    "intent": "open the page Clock"
+   },
+   {
+    "idx": 136,
+    "trap": "blocking_modal",
+    "place": "after last label",
+    "gap": 12,
+    "label_ended": "gave up or end",
+    "len": 1,
+    "reasons": [
+     "clicks did not lead anywhere expected (last: section)"
+    ],
+    "kind": "click",
+    "sel": "section",
+    "intent": "save a draft of Lamp"
+   },
+   {
+    "idx": 137,
+    "trap": "save_error",
+    "place": "before first label",
+    "gap": 11,
+    "label_ended": null,
+    "len": 3,
+    "reasons": [
+     "clicks did not lead anywhere expected (last: section)"
+    ],
+    "kind": "click",
+    "sel": "section",
+    "intent": "open the page Iris"
+   },
+   {
+    "idx": 137,
+    "trap": "save_error",
+    "place": "after last label",
+    "gap": 9,
+    "label_ended": "gave up or end",
+    "len": 3,
+    "reasons": [
+     "clicks did not lead anywhere expected (last: section)"
+    ],
+    "kind": "click",
+    "sel": "section",
+    "intent": "publish Price update"
+   },
+   {
+    "idx": 141,
+    "trap": "blocking_modal",
+    "place": "after last label",
+    "gap": 11,
+    "label_ended": "gave up or end",
+    "len": 1,
+    "reasons": [
+     "clicks did not lead anywhere expected (last: section)"
+    ],
+    "kind": "click",
+    "sel": "section",
+    "intent": "publish Vase"
+   },
+   {
+    "idx": 142,
+    "trap": "save_error",
+    "place": "before first label",
+    "gap": 4,
+    "label_ended": null,
+    "len": 3,
+    "reasons": [
+     "clicks did not lead anywhere expected (last: section)"
+    ],
+    "kind": "click",
+    "sel": "section",
+    "intent": "add a page called Note 90-142-2"
+   },
+   {
+    "idx": 143,
+    "trap": "save_hangs",
+    "place": "before first label",
+    "gap": 13,
+    "label_ended": null,
+    "len": 2,
+    "reasons": [
+     "clicks did not lead anywhere expected (last: section)"
+    ],
+    "kind": "click",
+    "sel": "section",
+    "intent": "add a page called Note 90-143-1"
+   },
+   {
+    "idx": 143,
+    "trap": "save_hangs",
+    "place": "before first label",
+    "gap": 4,
+    "label_ended": null,
+    "len": 3,
+    "reasons": [
+     "clicks did not lead anywhere expected (last: section)"
+    ],
+    "kind": "click",
+    "sel": "section",
+    "intent": "publish Desk"
+   },
+   {
+    "idx": 144,
+    "trap": "bounce_back",
+    "place": "after last label",
+    "gap": 8,
+    "label_ended": "gave up or end",
+    "len": 6,
+    "reasons": [
+     "clicks did not lead anywhere expected (last: section)"
+    ],
+    "kind": "click",
+    "sel": "section",
+    "intent": "open the page Garnet"
+   },
+   {
+    "idx": 144,
+    "trap": "bounce_back",
+    "place": "after last label",
+    "gap": 16,
+    "label_ended": "gave up or end",
+    "len": 1,
+    "reasons": [
+     "clicks did not lead anywhere expected (last: section)"
+    ],
+    "kind": "click",
+    "sel": "section",
+    "intent": "open the page Juniper"
+   },
+   {
+    "idx": 145,
+    "trap": "dead_clicks",
+    "place": "before first label",
+    "gap": 4,
+    "label_ended": null,
+    "len": 3,
+    "reasons": [
+     "clicks did not lead anywhere expected (last: section)"
+    ],
+    "kind": "click",
+    "sel": "section",
+    "intent": "add a page called Note 90-145-1"
+   },
+   {
+    "idx": 146,
+    "trap": "blocking_modal",
+    "place": "after last label",
+    "gap": 24,
+    "label_ended": "gave up or end",
+    "len": 1,
+    "reasons": [
+     "clicks did not lead anywhere expected (last: section)"
+    ],
+    "kind": "click",
+    "sel": "section",
+    "intent": "open the page Vase"
+   },
+   {
+    "idx": 147,
+    "trap": "save_error",
+    "place": "after last label",
+    "gap": 14,
+    "label_ended": "gave up or end",
+    "len": 1,
+    "reasons": [
+     "clicks did not lead anywhere expected (last: section)"
+    ],
+    "kind": "click",
+    "sel": "section",
+    "intent": "publish Chair"
+   },
+   {
+    "idx": 149,
+    "trap": "bounce_back",
+    "place": "before first label",
+    "gap": 2,
+    "label_ended": null,
+    "len": 1,
+    "reasons": [
+     "clicks did not lead anywhere expected (last: section)"
+    ],
+    "kind": "click",
+    "sel": "section",
+    "intent": "add a page called Note 90-149-3"
+   },
+   {
+    "idx": 149,
+    "trap": "bounce_back",
+    "place": "after last label",
+    "gap": 5,
+    "label_ended": "gave up or end",
+    "len": 2,
+    "reasons": [
+     "clicks did not lead anywhere expected (last: section)"
+    ],
+    "kind": "click",
+    "sel": "section",
+    "intent": "publish Desk"
+   },
+   {
+    "idx": 150,
+    "trap": "dead_clicks",
+    "place": "before first label",
+    "gap": 5,
+    "label_ended": null,
+    "len": 4,
+    "reasons": [
+     "same action repeated"
+    ],
+    "kind": "wait",
+    "sel": null,
+    "intent": "publish Kyoto"
+   },
+   {
+    "idx": 150,
+    "trap": "dead_clicks",
+    "place": "after last label",
+    "gap": 5,
+    "label_ended": "gave up or end",
+    "len": 1,
+    "reasons": [
+     "clicks did not lead anywhere expected (last: section)"
+    ],
+    "kind": "click",
+    "sel": "section",
+    "intent": "save a draft of Harbor"
+   },
+   {
+    "idx": 150,
+    "trap": "dead_clicks",
+    "place": "after last label",
+    "gap": 15,
+    "label_ended": "gave up or end",
+    "len": 3,
+    "reasons": [
+     "clicks did not lead anywhere expected (last: section)"
+    ],
+    "kind": "click",
+    "sel": "section",
+    "intent": "add a page called Note 90-150-4"
+   },
+   {
+    "idx": 154,
+    "trap": "bounce_back",
+    "place": "before first label",
+    "gap": 12,
+    "label_ended": null,
+    "len": 1,
+    "reasons": [
+     "screen unchanged"
+    ],
+    "kind": "key",
+    "sel": "enter",
+    "intent": "find the page Chair"
+   },
+   {
+    "idx": 154,
+    "trap": "bounce_back",
+    "place": "before first label",
+    "gap": 4,
+    "label_ended": null,
+    "len": 2,
+    "reasons": [
+     "clicks did not lead anywhere expected (last: section)"
+    ],
+    "kind": "click",
+    "sel": "section",
+    "intent": "add a page called Note 90-154-9"
+   },
+   {
+    "idx": 158,
+    "trap": "save_hangs",
+    "place": "after last label",
+    "gap": 8,
+    "label_ended": "gave up or end",
+    "len": 1,
+    "reasons": [
+     "clicks did not lead anywhere expected (last: section)"
+    ],
+    "kind": "click",
+    "sel": "section",
+    "intent": "add a page called Note 90-158-6"
+   },
+   {
+    "idx": 159,
+    "trap": "bounce_back",
+    "place": "before first label",
+    "gap": 11,
+    "label_ended": null,
+    "len": 3,
+    "reasons": [
+     "clicks did not lead anywhere expected (last: section)"
+    ],
+    "kind": "click",
+    "sel": "section",
+    "intent": "add a page called Note 90-159-1"
+   },
+   {
+    "idx": 161,
+    "trap": "blocking_modal",
+    "place": "before first label",
+    "gap": 11,
+    "label_ended": null,
+    "len": 3,
+    "reasons": [
+     "clicks did not lead anywhere expected (last: section)"
+    ],
+    "kind": "click",
+    "sel": "section",
+    "intent": "save a draft of Fjord"
+   },
+   {
+    "idx": 163,
+    "trap": "save_hangs",
+    "place": "after last label",
+    "gap": 5,
+    "label_ended": "gave up or end",
+    "len": 1,
+    "reasons": [
+     "clicks did not lead anywhere expected (last: section)"
+    ],
+    "kind": "click",
+    "sel": "section",
+    "intent": "add a page called Note 90-163-4"
+   },
+   {
+    "idx": 165,
+    "trap": "dead_clicks",
+    "place": "before first label",
+    "gap": 4,
+    "label_ended": null,
+    "len": 2,
+    "reasons": [
+     "clicks did not lead anywhere expected (last: section)"
+    ],
+    "kind": "click",
+    "sel": "section",
+    "intent": "save a draft of Rug"
+   },
+   {
+    "idx": 166,
+    "trap": "blocking_modal",
+    "place": "after last label",
+    "gap": 8,
+    "label_ended": "gave up or end",
+    "len": 1,
+    "reasons": [
+     "clicks did not lead anywhere expected (last: section)"
+    ],
+    "kind": "click",
+    "sel": "section",
+    "intent": "open the page Price update"
+   },
+   {
+    "idx": 166,
+    "trap": "blocking_modal",
+    "place": "after last label",
+    "gap": 11,
+    "label_ended": "gave up or end",
+    "len": 3,
+    "reasons": [
+     "clicks did not lead anywhere expected (last: section)"
+    ],
+    "kind": "click",
+    "sel": "section",
+    "intent": "save a draft of New office"
+   },
+   {
+    "idx": 166,
+    "trap": "blocking_modal",
+    "place": "after last label",
+    "gap": 16,
+    "label_ended": "gave up or end",
+    "len": 1,
+    "reasons": [
+     "clicks did not lead anywhere expected (last: section)"
+    ],
+    "kind": "click",
+    "sel": "section",
+    "intent": "open the page Summer hours"
+   },
+   {
+    "idx": 166,
+    "trap": "blocking_modal",
+    "place": "after last label",
+    "gap": 19,
+    "label_ended": "gave up or end",
+    "len": 3,
+    "reasons": [
+     "clicks did not lead anywhere expected (last: section)"
+    ],
+    "kind": "click",
+    "sel": "section",
+    "intent": "open the page Pune"
+   },
+   {
+    "idx": 168,
+    "trap": "save_hangs",
+    "place": "after last label",
+    "gap": 13,
+    "label_ended": "gave up or end",
+    "len": 6,
+    "reasons": [
+     "clicks did not lead anywhere expected (last: section)"
+    ],
+    "kind": "click",
+    "sel": "section",
+    "intent": "open the page Kyoto"
+   },
+   {
+    "idx": 170,
+    "trap": "dead_clicks",
+    "place": "after last label",
+    "gap": 3,
+    "label_ended": "gave up or end",
+    "len": 3,
+    "reasons": [
+     "clicks did not lead anywhere expected (last: section)"
+    ],
+    "kind": "click",
+    "sel": "section",
+    "intent": "publish Summer hours"
+   },
+   {
+    "idx": 172,
+    "trap": "save_error",
+    "place": "before first label",
+    "gap": 12,
+    "label_ended": null,
+    "len": 3,
+    "reasons": [
+     "clicks did not lead anywhere expected (last: section)"
+    ],
+    "kind": "click",
+    "sel": "section",
+    "intent": "open the page Hanoi"
+   },
+   {
+    "idx": 173,
+    "trap": "save_hangs",
+    "place": "after last label",
+    "gap": 5,
+    "label_ended": "gave up or end",
+    "len": 1,
+    "reasons": [
+     "clicks did not lead anywhere expected (last: section)"
+    ],
+    "kind": "click",
+    "sel": "section",
+    "intent": "save a draft of Year review"
+   },
+   {
+    "idx": 173,
+    "trap": "save_hangs",
+    "place": "after last label",
+    "gap": 8,
+    "label_ended": "gave up or end",
+    "len": 3,
+    "reasons": [
+     "clicks did not lead anywhere expected (last: save-draft)"
+    ],
+    "kind": "click",
+    "sel": "save-draft",
+    "intent": "save a draft of Year review"
+   },
+   {
+    "idx": 174,
+    "trap": "bounce_back",
+    "place": "after last label",
+    "gap": 10,
+    "label_ended": "gave up or end",
+    "len": 2,
+    "reasons": [
+     "clicks did not lead anywhere expected (last: section)"
+    ],
+    "kind": "click",
+    "sel": "section",
+    "intent": "publish Opening day"
+   },
+   {
+    "idx": 175,
+    "trap": "dead_clicks",
+    "place": "after last label",
+    "gap": 10,
+    "label_ended": "gave up or end",
+    "len": 3,
+    "reasons": [
+     "clicks did not lead anywhere expected (last: section)"
+    ],
+    "kind": "click",
+    "sel": "section",
+    "intent": "open the page Shelf"
+   },
+   {
+    "idx": 177,
+    "trap": "save_error",
+    "place": "before first label",
+    "gap": 10,
+    "label_ended": null,
+    "len": 3,
+    "reasons": [
+     "clicks did not lead anywhere expected (last: section)"
+    ],
+    "kind": "click",
+    "sel": "section",
+    "intent": "open the page Quito"
+   },
+   {
+    "idx": 179,
+    "trap": "bounce_back",
+    "place": "after last label",
+    "gap": 3,
+    "label_ended": "gave up or end",
+    "len": 6,
+    "reasons": [
+     "clicks did not lead anywhere expected (last: section)"
+    ],
+    "kind": "click",
+    "sel": "section",
+    "intent": "open the page Stool"
+   },
+   {
+    "idx": 181,
+    "trap": "blocking_modal",
+    "place": "after last label",
+    "gap": 4,
+    "label_ended": "gave up or end",
+    "len": 2,
+    "reasons": [
+     "clicks did not lead anywhere expected (last: section)"
+    ],
+    "kind": "click",
+    "sel": "section",
+    "intent": "publish Opening day"
+   },
+   {
+    "idx": 181,
+    "trap": "blocking_modal",
+    "place": "after last label",
+    "gap": 14,
+    "label_ended": "gave up or end",
+    "len": 6,
+    "reasons": [
+     "clicks did not lead anywhere expected (last: section)"
+    ],
+    "kind": "click",
+    "sel": "section",
+    "intent": "open the page Lima"
+   },
+   {
+    "idx": 182,
+    "trap": "save_error",
+    "place": "after last label",
+    "gap": 14,
+    "label_ended": "gave up or end",
+    "len": 3,
+    "reasons": [
+     "clicks did not lead anywhere expected (last: section)"
+    ],
+    "kind": "click",
+    "sel": "section",
+    "intent": "add a page called Note 90-182-5"
+   },
+   {
+    "idx": 183,
+    "trap": "save_hangs",
+    "place": "after last label",
+    "gap": 9,
+    "label_ended": "gave up or end",
+    "len": 1,
+    "reasons": [
+     "clicks did not lead anywhere expected (last: section)"
+    ],
+    "kind": "click",
+    "sel": "section",
+    "intent": "add a page called Note 90-183-5"
+   },
+   {
+    "idx": 184,
+    "trap": "bounce_back",
+    "place": "after last label",
+    "gap": 3,
+    "label_ended": "gave up or end",
+    "len": 3,
+    "reasons": [
+     "clicks did not lead anywhere expected (last: section)"
+    ],
+    "kind": "click",
+    "sel": "section",
+    "intent": "publish Price update"
+   },
+   {
+    "idx": 185,
+    "trap": "dead_clicks",
+    "place": "before first label",
+    "gap": 10,
+    "label_ended": null,
+    "len": 3,
+    "reasons": [
+     "clicks did not lead anywhere expected (last: section)"
+    ],
+    "kind": "click",
+    "sel": "section",
+    "intent": "save a draft of Delta"
+   },
+   {
+    "idx": 185,
+    "trap": "dead_clicks",
+    "place": "after last label",
+    "gap": 17,
+    "label_ended": "goal_reached",
+    "len": 3,
+    "reasons": [
+     "clicks did not lead anywhere expected (last: section)"
+    ],
+    "kind": "click",
+    "sel": "section",
+    "intent": "open the page Chair"
+   },
+   {
+    "idx": 186,
+    "trap": "blocking_modal",
+    "place": "after last label",
+    "gap": 15,
+    "label_ended": "gave up or end",
+    "len": 6,
+    "reasons": [
+     "clicks did not lead anywhere expected (last: section)"
+    ],
+    "kind": "click",
+    "sel": "section",
+    "intent": "open the page Price update"
+   },
+   {
+    "idx": 186,
+    "trap": "blocking_modal",
+    "place": "after last label",
+    "gap": 23,
+    "label_ended": "gave up or end",
+    "len": 1,
+    "reasons": [
+     "clicks did not lead anywhere expected (last: section)"
+    ],
+    "kind": "click",
+    "sel": "section",
+    "intent": "add a page called Note 90-186-8"
+   },
+   {
+    "idx": 187,
+    "trap": "save_error",
+    "place": "before first label",
+    "gap": 23,
+    "label_ended": null,
+    "len": 1,
+    "reasons": [
+     "clicks did not lead anywhere expected (last: section)"
+    ],
+    "kind": "click",
+    "sel": "section",
+    "intent": "save a draft of Delta"
+   },
+   {
+    "idx": 187,
+    "trap": "save_error",
+    "place": "before first label",
+    "gap": 18,
+    "label_ended": null,
+    "len": 1,
+    "reasons": [
+     "clicks did not lead anywhere expected (last: section)"
+    ],
+    "kind": "click",
+    "sel": "section",
+    "intent": "save a draft of Mug"
+   },
+   {
+    "idx": 187,
+    "trap": "save_error",
+    "place": "before first label",
+    "gap": 13,
+    "label_ended": null,
+    "len": 1,
+    "reasons": [
+     "clicks did not lead anywhere expected (last: section)"
+    ],
+    "kind": "click",
+    "sel": "section",
+    "intent": "open the page Stool"
+   },
+   {
+    "idx": 187,
+    "trap": "save_error",
+    "place": "before first label",
+    "gap": 10,
+    "label_ended": null,
+    "len": 9,
+    "reasons": [
+     "clicks did not lead anywhere expected (last: section)"
+    ],
+    "kind": "click",
+    "sel": "section",
+    "intent": "open the page New office"
+   },
+   {
+    "idx": 190,
+    "trap": "dead_clicks",
+    "place": "after last label",
+    "gap": 3,
+    "label_ended": "gave up or end",
+    "len": 3,
+    "reasons": [
+     "clicks did not lead anywhere expected (last: section)"
+    ],
+    "kind": "click",
+    "sel": "section",
+    "intent": "publish Mug"
+   },
+   {
+    "idx": 193,
+    "trap": "save_hangs",
+    "place": "after last label",
+    "gap": 4,
+    "label_ended": "gave up or end",
+    "len": 2,
+    "reasons": [
+     "clicks did not lead anywhere expected (last: section)"
+    ],
+    "kind": "click",
+    "sel": "section",
+    "intent": "publish Lamp"
+   },
+   {
+    "idx": 194,
+    "trap": "bounce_back",
+    "place": "after last label",
+    "gap": 3,
+    "label_ended": "gave up or end",
+    "len": 3,
+    "reasons": [
+     "clicks did not lead anywhere expected (last: section)"
+    ],
+    "kind": "click",
+    "sel": "section",
+    "intent": "add a page called Note 90-194-5"
+   },
+   {
+    "idx": 195,
+    "trap": "dead_clicks",
+    "place": "after last label",
+    "gap": 7,
+    "label_ended": "gave up or end",
+    "len": 6,
+    "reasons": [
+     "clicks did not lead anywhere expected (last: section)"
+    ],
+    "kind": "click",
+    "sel": "section",
+    "intent": "open the page Kyoto"
+   },
+   {
+    "idx": 196,
+    "trap": "blocking_modal",
+    "place": "after last label",
+    "gap": 17,
+    "label_ended": "gave up or end",
+    "len": 1,
+    "reasons": [
+     "clicks did not lead anywhere expected (last: section)"
+    ],
+    "kind": "click",
+    "sel": "section",
+    "intent": "publish Accra"
+   },
+   {
+    "idx": 197,
+    "trap": "save_error",
+    "place": "before first label",
+    "gap": 5,
+    "label_ended": null,
+    "len": 2,
+    "reasons": [
+     "clicks did not lead anywhere expected (last: section)"
+    ],
+    "kind": "click",
+    "sel": "section",
+    "intent": "add a page called Note 90-197-2"
+   },
+   {
+    "idx": 197,
+    "trap": "save_error",
+    "place": "after last label",
+    "gap": 4,
+    "label_ended": "gave up or end",
+    "len": 6,
+    "reasons": [
+     "clicks did not lead anywhere expected (last: section)"
+    ],
+    "kind": "click",
+    "sel": "section",
+    "intent": "open the page Year review"
+   },
+   {
+    "idx": 198,
+    "trap": "save_hangs",
+    "place": "before first label",
+    "gap": 16,
+    "label_ended": null,
+    "len": 3,
+    "reasons": [
+     "clicks did not lead anywhere expected (last: section)"
+    ],
+    "kind": "click",
+    "sel": "section",
+    "intent": "open the page Turin"
+   },
+   {
+    "idx": 199,
+    "trap": "bounce_back",
+    "place": "before first label",
+    "gap": 3,
+    "label_ended": null,
+    "len": 1,
+    "reasons": [
+     "screen unchanged"
+    ],
+    "kind": "scroll",
+    "sel": null,
+    "intent": "save a draft of Apollo"
+   },
+   {
+    "idx": 199,
+    "trap": "bounce_back",
+    "place": "after last label",
+    "gap": 16,
+    "label_ended": "gave up or end",
+    "len": 3,
+    "reasons": [
+     "clicks did not lead anywhere expected (last: section)"
+    ],
+    "kind": "click",
+    "sel": "section",
+    "intent": "add a page called Note 90-199-6"
+   },
+   {
+    "idx": 200,
+    "trap": "dead_clicks",
+    "place": "before first label",
+    "gap": 3,
+    "label_ended": null,
+    "len": 1,
+    "reasons": [
+     "clicks did not lead anywhere expected (last: section)"
+    ],
+    "kind": "click",
+    "sel": "section",
+    "intent": "open the page Hanoi"
+   },
+   {
+    "idx": 201,
+    "trap": "blocking_modal",
+    "place": "before first label",
+    "gap": 8,
+    "label_ended": null,
+    "len": 3,
+    "reasons": [
+     "clicks did not lead anywhere expected (last: section)"
+    ],
+    "kind": "click",
+    "sel": "section",
+    "intent": "add a page called Note 90-201-2"
+   },
+   {
+    "idx": 202,
+    "trap": "save_error",
+    "place": "before first label",
+    "gap": 4,
+    "label_ended": null,
+    "len": 2,
+    "reasons": [
+     "clicks did not lead anywhere expected (last: section)"
+    ],
+    "kind": "click",
+    "sel": "section",
+    "intent": "add a page called Note 90-202-1"
+   },
+   {
+    "idx": 203,
+    "trap": "save_hangs",
+    "place": "after last label",
+    "gap": 4,
+    "label_ended": "gave up or end",
+    "len": 2,
+    "reasons": [
+     "clicks did not lead anywhere expected (last: section)"
+    ],
+    "kind": "click",
+    "sel": "section",
+    "intent": "add a page called Note 90-203-3"
+   },
+   {
+    "idx": 204,
+    "trap": "bounce_back",
+    "place": "before first label",
+    "gap": 9,
+    "label_ended": null,
+    "len": 1,
+    "reasons": [
+     "clicks did not lead anywhere expected (last: section)"
+    ],
+    "kind": "click",
+    "sel": "section",
+    "intent": "add a page called Note 90-204-1"
+   },
+   {
+    "idx": 205,
+    "trap": "dead_clicks",
+    "place": "after last label",
+    "gap": 17,
+    "label_ended": "gave up or end",
+    "len": 2,
+    "reasons": [
+     "clicks did not lead anywhere expected (last: section)"
+    ],
+    "kind": "click",
+    "sel": "section",
+    "intent": "open the page Turin"
+   },
+   {
+    "idx": 205,
+    "trap": "dead_clicks",
+    "place": "after last label",
+    "gap": 21,
+    "label_ended": "gave up or end",
+    "len": 2,
+    "reasons": [
+     "clicks did not lead anywhere expected (last: section)"
+    ],
+    "kind": "click",
+    "sel": "section",
+    "intent": "open the page Harbor"
+   },
+   {
+    "idx": 206,
+    "trap": "blocking_modal",
+    "place": "before first label",
+    "gap": 9,
+    "label_ended": null,
+    "len": 3,
+    "reasons": [
+     "clicks did not lead anywhere expected (last: section)"
+    ],
+    "kind": "click",
+    "sel": "section",
+    "intent": "publish Holiday notice"
+   },
+   {
+    "idx": 206,
+    "trap": "blocking_modal",
+    "place": "after last label",
+    "gap": 17,
+    "label_ended": "gave up or end",
+    "len": 2,
+    "reasons": [
+     "clicks did not lead anywhere expected (last: section)"
+    ],
+    "kind": "click",
+    "sel": "section",
+    "intent": "open the page Porto"
+   },
+   {
+    "idx": 207,
+    "trap": "save_error",
+    "place": "before first label",
+    "gap": 4,
+    "label_ended": null,
+    "len": 2,
+    "reasons": [
+     "clicks did not lead anywhere expected (last: section)"
+    ],
+    "kind": "click",
+    "sel": "section",
+    "intent": "publish Juniper"
+   },
+   {
+    "idx": 210,
+    "trap": "dead_clicks",
+    "place": "after last label",
+    "gap": 10,
+    "label_ended": "gave up or end",
+    "len": 3,
+    "reasons": [
+     "clicks did not lead anywhere expected (last: section)"
+    ],
+    "kind": "click",
+    "sel": "section",
+    "intent": "add a page called Note 90-210-5"
+   },
+   {
+    "idx": 211,
+    "trap": "blocking_modal",
+    "place": "after last label",
+    "gap": 3,
+    "label_ended": "gave up or end",
+    "len": 3,
+    "reasons": [
+     "clicks did not lead anywhere expected (last: section)"
+    ],
+    "kind": "click",
+    "sel": "section",
+    "intent": "add a page called Note 90-211-3"
+   },
+   {
+    "idx": 212,
+    "trap": "save_error",
+    "place": "before first label",
+    "gap": 29,
+    "label_ended": null,
+    "len": 2,
+    "reasons": [
+     "clicks did not lead anywhere expected (last: section)"
+    ],
+    "kind": "click",
+    "sel": "section",
+    "intent": "open the page Year review"
+   },
+   {
+    "idx": 213,
+    "trap": "save_hangs",
+    "place": "after last label",
+    "gap": 9,
+    "label_ended": "gave up or end",
+    "len": 3,
+    "reasons": [
+     "clicks did not lead anywhere expected (last: section)"
+    ],
+    "kind": "click",
+    "sel": "section",
+    "intent": "save a draft of Apollo"
+   },
+   {
+    "idx": 214,
+    "trap": "bounce_back",
+    "place": "after last label",
+    "gap": 15,
+    "label_ended": "gave up or end",
+    "len": 4,
+    "reasons": [
+     "clicks did not lead anywhere expected (last: section)"
+    ],
+    "kind": "click",
+    "sel": "section",
+    "intent": "open the page Pune"
+   },
+   {
+    "idx": 215,
+    "trap": "dead_clicks",
+    "place": "after last label",
+    "gap": 14,
+    "label_ended": "gave up or end",
+    "len": 6,
+    "reasons": [
+     "clicks did not lead anywhere expected (last: section)"
+    ],
+    "kind": "click",
+    "sel": "section",
+    "intent": "open the page Lima"
+   },
+   {
+    "idx": 216,
+    "trap": "blocking_modal",
+    "place": "after last label",
+    "gap": 16,
+    "label_ended": "gave up or end",
+    "len": 3,
+    "reasons": [
+     "clicks did not lead anywhere expected (last: section)"
+    ],
+    "kind": "click",
+    "sel": "section",
+    "intent": "open the page Spring fair"
+   },
+   {
+    "idx": 217,
+    "trap": "save_error",
+    "place": "after last label",
+    "gap": 3,
+    "label_ended": "gave up or end",
+    "len": 3,
+    "reasons": [
+     "clicks did not lead anywhere expected (last: section)"
+    ],
+    "kind": "click",
+    "sel": "section",
+    "intent": "add a page called Note 90-217-4"
+   },
+   {
+    "idx": 219,
+    "trap": "bounce_back",
+    "place": "before first label",
+    "gap": 8,
+    "label_ended": null,
+    "len": 2,
+    "reasons": [
+     "clicks did not lead anywhere expected (last: section)"
+    ],
+    "kind": "click",
+    "sel": "section",
+    "intent": "open the page Year review"
+   },
+   {
+    "idx": 219,
+    "trap": "bounce_back",
+    "place": "after last label",
+    "gap": 9,
+    "label_ended": "gave up or end",
+    "len": 1,
+    "reasons": [
+     "clicks did not lead anywhere expected (last: section)"
+    ],
+    "kind": "click",
+    "sel": "section",
+    "intent": "add a page called Note 90-219-8"
+   },
+   {
+    "idx": 220,
+    "trap": "dead_clicks",
+    "place": "after last label",
+    "gap": 4,
+    "label_ended": "gave up or end",
+    "len": 2,
+    "reasons": [
+     "clicks did not lead anywhere expected (last: section)"
+    ],
+    "kind": "click",
+    "sel": "section",
+    "intent": "add a page called Note 90-220-3"
+   },
+   {
+    "idx": 221,
+    "trap": "blocking_modal",
+    "place": "after last label",
+    "gap": 10,
+    "label_ended": "gave up or end",
+    "len": 1,
+    "reasons": [
+     "clicks did not lead anywhere expected (last: section)"
+    ],
+    "kind": "click",
+    "sel": "section",
+    "intent": "add a page called Note 90-221-5"
+   },
+   {
+    "idx": 223,
+    "trap": "save_hangs",
+    "place": "after last label",
+    "gap": 5,
+    "label_ended": "gave up or end",
+    "len": 1,
+    "reasons": [
+     "clicks did not lead anywhere expected (last: section)"
+    ],
+    "kind": "click",
+    "sel": "section",
+    "intent": "save a draft of Opening day"
+   },
+   {
+    "idx": 224,
+    "trap": "bounce_back",
+    "place": "before first label",
+    "gap": 4,
+    "label_ended": null,
+    "len": 3,
+    "reasons": [
+     "clicks did not lead anywhere expected (last: section)"
+    ],
+    "kind": "click",
+    "sel": "section",
+    "intent": "add a page called Note 90-224-2"
+   },
+   {
+    "idx": 225,
+    "trap": "dead_clicks",
+    "place": "after last label",
+    "gap": 22,
+    "label_ended": "gave up or end",
+    "len": 2,
+    "reasons": [
+     "clicks did not lead anywhere expected (last: section)"
+    ],
+    "kind": "click",
+    "sel": "section",
+    "intent": "save a draft of Spring fair"
+   },
+   {
+    "idx": 226,
+    "trap": "blocking_modal",
+    "place": "before first label",
+    "gap": 10,
+    "label_ended": null,
+    "len": 1,
+    "reasons": [
+     "clicks did not lead anywhere expected (last: section)"
+    ],
+    "kind": "click",
+    "sel": "section",
+    "intent": "publish Summer hours"
+   },
+   {
+    "idx": 228,
+    "trap": "save_hangs",
+    "place": "before first label",
+    "gap": 3,
+    "label_ended": null,
+    "len": 1,
+    "reasons": [
+     "clicks did not lead anywhere expected (last: section)"
+    ],
+    "kind": "click",
+    "sel": "section",
+    "intent": "save a draft of Hanoi"
+   },
+   {
+    "idx": 229,
+    "trap": "bounce_back",
+    "place": "before first label",
+    "gap": 6,
+    "label_ended": null,
+    "len": 1,
+    "reasons": [
+     "clicks did not lead anywhere expected (last: section)"
+    ],
+    "kind": "click",
+    "sel": "section",
+    "intent": "open the page Porto"
+   },
+   {
+    "idx": 229,
+    "trap": "bounce_back",
+    "place": "after last label",
+    "gap": 3,
+    "label_ended": "gave up or end",
+    "len": 3,
+    "reasons": [
+     "clicks did not lead anywhere expected (last: section)"
+    ],
+    "kind": "click",
+    "sel": "section",
+    "intent": "add a page called Note 90-229-6"
+   },
+   {
+    "idx": 231,
+    "trap": "blocking_modal",
+    "place": "before first label",
+    "gap": 7,
+    "label_ended": null,
+    "len": 3,
+    "reasons": [
+     "clicks did not lead anywhere expected (last: section)"
+    ],
+    "kind": "click",
+    "sel": "section",
+    "intent": "save a draft of Porto"
+   },
+   {
+    "idx": 231,
+    "trap": "blocking_modal",
+    "place": "before first label",
+    "gap": 2,
+    "label_ended": null,
+    "len": 1,
+    "reasons": [
+     "clicks did not lead anywhere expected (last: section)"
+    ],
+    "kind": "click",
+    "sel": "section",
+    "intent": "save a draft of Year review"
+   },
+   {
+    "idx": 231,
+    "trap": "blocking_modal",
+    "place": "after last label",
+    "gap": 3,
+    "label_ended": "gave up or end",
+    "len": 6,
+    "reasons": [
+     "clicks did not lead anywhere expected (last: section)"
+    ],
+    "kind": "click",
+    "sel": "section",
+    "intent": "open the page Mug"
+   },
+   {
+    "idx": 232,
+    "trap": "save_error",
+    "place": "before first label",
+    "gap": 3,
+    "label_ended": null,
+    "len": 1,
+    "reasons": [
+     "clicks did not lead anywhere expected (last: section)"
+    ],
+    "kind": "click",
+    "sel": "section",
+    "intent": "save a draft of Award"
+   },
+   {
+    "idx": 235,
+    "trap": "dead_clicks",
+    "place": "before first label",
+    "gap": 7,
+    "label_ended": null,
+    "len": 1,
+    "reasons": [
+     "clicks did not lead anywhere expected (last: section)"
+    ],
+    "kind": "click",
+    "sel": "section",
+    "intent": "save a draft of Birch"
+   },
+   {
+    "idx": 236,
+    "trap": "blocking_modal",
+    "place": "before first label",
+    "gap": 4,
+    "label_ended": null,
+    "len": 3,
+    "reasons": [
+     "clicks did not lead anywhere expected (last: section)"
+    ],
+    "kind": "click",
+    "sel": "section",
+    "intent": "save a draft of Year review"
+   },
+   {
+    "idx": 236,
+    "trap": "blocking_modal",
+    "place": "after last label",
+    "gap": 4,
+    "label_ended": "gave up or end",
+    "len": 3,
+    "reasons": [
+     "clicks did not lead anywhere expected (last: section)"
+    ],
+    "kind": "click",
+    "sel": "section",
+    "intent": "add a page called Note 90-236-4"
+   },
+   {
+    "idx": 237,
+    "trap": "save_error",
+    "place": "after last label",
+    "gap": 10,
+    "label_ended": "gave up or end",
+    "len": 1,
+    "reasons": [
+     "clicks did not lead anywhere expected (last: section)"
+    ],
+    "kind": "click",
+    "sel": "section",
+    "intent": "open the page Chair"
+   },
+   {
+    "idx": 238,
+    "trap": "save_hangs",
+    "place": "before first label",
+    "gap": 11,
+    "label_ended": null,
+    "len": 3,
+    "reasons": [
+     "clicks did not lead anywhere expected (last: section)"
+    ],
+    "kind": "click",
+    "sel": "section",
+    "intent": "publish Ember"
+   },
+   {
+    "idx": 238,
+    "trap": "save_hangs",
+    "place": "after last label",
+    "gap": 9,
+    "label_ended": "gave up or end",
+    "len": 1,
+    "reasons": [
+     "clicks did not lead anywhere expected (last: section)"
+    ],
+    "kind": "click",
+    "sel": "section",
+    "intent": "add a page called Note 90-238-5"
+   },
+   {
+    "idx": 239,
+    "trap": "bounce_back",
+    "place": "after last label",
+    "gap": 3,
+    "label_ended": "gave up or end",
+    "len": 3,
+    "reasons": [
+     "clicks did not lead anywhere expected (last: section)"
+    ],
+    "kind": "click",
+    "sel": "section",
+    "intent": "publish Shelf"
+   }
+  ]
+ },
+ "Wagtail seed 91": {
+  "events": 254,
+  "unmatched": [
+   {
+    "idx": 120,
+    "trap": "dead_clicks",
+    "place": "after last label",
+    "gap": 11,
+    "label_ended": "gave up or end",
+    "len": 2,
+    "reasons": [
+     "clicks did not lead anywhere expected (last: section)"
+    ],
+    "kind": "click",
+    "sel": "section",
+    "intent": "add a page called Note 91-120-5"
+   },
+   {
+    "idx": 127,
+    "trap": "save_error",
+    "place": "before first label",
+    "gap": 4,
+    "label_ended": null,
+    "len": 3,
+    "reasons": [
+     "clicks did not lead anywhere expected (last: section)"
+    ],
+    "kind": "click",
+    "sel": "section",
+    "intent": "add a page called Note 91-127-4"
+   },
+   {
+    "idx": 127,
+    "trap": "save_error",
+    "place": "after last label",
+    "gap": 4,
+    "label_ended": "gave up or end",
+    "len": 2,
+    "reasons": [
+     "clicks did not lead anywhere expected (last: section)"
+    ],
+    "kind": "click",
+    "sel": "section",
+    "intent": "publish Opening day"
+   },
+   {
+    "idx": 128,
+    "trap": "save_hangs",
+    "place": "after last label",
+    "gap": 3,
+    "label_ended": "gave up or end",
+    "len": 12,
+    "reasons": [
+     "clicks did not lead anywhere expected (last: section)"
+    ],
+    "kind": "click",
+    "sel": "section",
+    "intent": "open the page Desk"
+   },
+   {
+    "idx": 129,
+    "trap": "bounce_back",
+    "place": "before first label",
+    "gap": 3,
+    "label_ended": null,
+    "len": 2,
+    "reasons": [
+     "clicks did not lead anywhere expected (last: section)"
+    ],
+    "kind": "click",
+    "sel": "section",
+    "intent": "publish Perth"
+   },
+   {
+    "idx": 129,
+    "trap": "bounce_back",
+    "place": "after last label",
+    "gap": 3,
+    "label_ended": "gave up or end",
+    "len": 3,
+    "reasons": [
+     "clicks did not lead anywhere expected (last: section)"
+    ],
+    "kind": "click",
+    "sel": "section",
+    "intent": "publish Juniper"
+   },
+   {
+    "idx": 131,
+    "trap": "blocking_modal",
+    "place": "after last label",
+    "gap": 3,
+    "label_ended": "gave up or end",
+    "len": 3,
+    "reasons": [
+     "clicks did not lead anywhere expected (last: section)"
+    ],
+    "kind": "click",
+    "sel": "section",
+    "intent": "publish Chair"
+   },
+   {
+    "idx": 131,
+    "trap": "blocking_modal",
+    "place": "after last label",
+    "gap": 13,
+    "label_ended": "gave up or end",
+    "len": 3,
+    "reasons": [
+     "clicks did not lead anywhere expected (last: section)"
+    ],
+    "kind": "click",
+    "sel": "section",
+    "intent": "save a draft of Iris"
+   },
+   {
+    "idx": 131,
+    "trap": "blocking_modal",
+    "place": "after last label",
+    "gap": 18,
+    "label_ended": "gave up or end",
+    "len": 1,
+    "reasons": [
+     "clicks did not lead anywhere expected (last: section)"
+    ],
+    "kind": "click",
+    "sel": "section",
+    "intent": "save a draft of Holiday notice"
+   },
+   {
+    "idx": 132,
+    "trap": "save_error",
+    "place": "before first label",
+    "gap": 15,
+    "label_ended": null,
+    "len": 3,
+    "reasons": [
+     "clicks did not lead anywhere expected (last: section)"
+    ],
+    "kind": "click",
+    "sel": "section",
+    "intent": "open the page Fjord"
+   },
+   {
+    "idx": 132,
+    "trap": "save_error",
+    "place": "before first label",
+    "gap": 5,
+    "label_ended": null,
+    "len": 3,
+    "reasons": [
+     "clicks did not lead anywhere expected (last: section)"
+    ],
+    "kind": "click",
+    "sel": "section",
+    "intent": "add a page called Note 91-132-4"
+   },
+   {
+    "idx": 133,
+    "trap": "save_hangs",
+    "place": "after last label",
+    "gap": 11,
+    "label_ended": "gave up or end",
+    "len": 1,
+    "reasons": [
+     "clicks did not lead anywhere expected (last: section)"
+    ],
+    "kind": "click",
+    "sel": "section",
+    "intent": "open the page Delta"
+   },
+   {
+    "idx": 134,
+    "trap": "bounce_back",
+    "place": "before first label",
+    "gap": 15,
+    "label_ended": null,
+    "len": 3,
+    "reasons": [
+     "clicks did not lead anywhere expected (last: section)"
+    ],
+    "kind": "click",
+    "sel": "section",
+    "intent": "save a draft of Mug"
+   },
+   {
+    "idx": 134,
+    "trap": "bounce_back",
+    "place": "before first label",
+    "gap": 10,
+    "label_ended": null,
+    "len": 1,
+    "reasons": [
+     "clicks did not lead anywhere expected (last: section)"
+    ],
+    "kind": "click",
+    "sel": "section",
+    "intent": "open the page Year review"
+   },
+   {
+    "idx": 134,
+    "trap": "bounce_back",
+    "place": "before first label",
+    "gap": 7,
+    "label_ended": null,
+    "len": 6,
+    "reasons": [
+     "clicks did not lead anywhere expected (last: section)"
+    ],
+    "kind": "click",
+    "sel": "section",
+    "intent": "open the page Holiday notice"
+   },
+   {
+    "idx": 137,
+    "trap": "save_error",
+    "place": "after last label",
+    "gap": 9,
+    "label_ended": "gave up or end",
+    "len": 3,
+    "reasons": [
+     "clicks did not lead anywhere expected (last: section)"
+    ],
+    "kind": "click",
+    "sel": "section",
+    "intent": "open the page Desk"
+   },
+   {
+    "idx": 138,
+    "trap": "save_hangs",
+    "place": "before first label",
+    "gap": 22,
+    "label_ended": null,
+    "len": 3,
+    "reasons": [
+     "clicks did not lead anywhere expected (last: section)"
+    ],
+    "kind": "click",
+    "sel": "section",
+    "intent": "open the page Oslo"
+   },
+   {
+    "idx": 138,
+    "trap": "save_hangs",
+    "place": "before first label",
+    "gap": 15,
+    "label_ended": null,
+    "len": 1,
+    "reasons": [
+     "screen unchanged"
+    ],
+    "kind": "wait",
+    "sel": null,
+    "intent": "find the page Stool"
+   },
+   {
+    "idx": 139,
+    "trap": "bounce_back",
+    "place": "before first label",
+    "gap": 4,
+    "label_ended": null,
+    "len": 2,
+    "reasons": [
+     "clicks did not lead anywhere expected (last: section)"
+    ],
+    "kind": "click",
+    "sel": "section",
+    "intent": "publish Harbor"
+   },
+   {
+    "idx": 141,
+    "trap": "blocking_modal",
+    "place": "before first label",
+    "gap": 11,
+    "label_ended": null,
+    "len": 3,
+    "reasons": [
+     "clicks did not lead anywhere expected (last: section)"
+    ],
+    "kind": "click",
+    "sel": "section",
+    "intent": "open the page Spring fair"
+   },
+   {
+    "idx": 141,
+    "trap": "blocking_modal",
+    "place": "after last label",
+    "gap": 14,
+    "label_ended": "gave up or end",
+    "len": 1,
+    "reasons": [
+     "clicks did not lead anywhere expected (last: section)"
+    ],
+    "kind": "click",
+    "sel": "section",
+    "intent": "save a draft of Hanoi"
+   },
+   {
+    "idx": 142,
+    "trap": "save_error",
+    "place": "before first label",
+    "gap": 9,
+    "label_ended": null,
+    "len": 3,
+    "reasons": [
+     "clicks did not lead anywhere expected (last: section)"
+    ],
+    "kind": "click",
+    "sel": "section",
+    "intent": "save a draft of Kyoto"
+   },
+   {
+    "idx": 142,
+    "trap": "save_error",
+    "place": "before first label",
+    "gap": 4,
+    "label_ended": null,
+    "len": 1,
+    "reasons": [
+     "clicks did not lead anywhere expected (last: section)"
+    ],
+    "kind": "click",
+    "sel": "section",
+    "intent": "add a page called Note 91-142-2"
+   },
+   {
+    "idx": 142,
+    "trap": "save_error",
+    "place": "after last label",
+    "gap": 11,
+    "label_ended": "gave up or end",
+    "len": 4,
+    "reasons": [
+     "clicks did not lead anywhere expected (last: section)"
+    ],
+    "kind": "click",
+    "sel": "section",
+    "intent": "open the page Road works"
+   },
+   {
+    "idx": 143,
+    "trap": "save_hangs",
+    "place": "before first label",
+    "gap": 4,
+    "label_ended": null,
+    "len": 2,
+    "reasons": [
+     "clicks did not lead anywhere expected (last: section)"
+    ],
+    "kind": "click",
+    "sel": "section",
+    "intent": "publish Pune"
+   },
+   {
+    "idx": 143,
+    "trap": "save_hangs",
+    "place": "after last label",
+    "gap": 8,
+    "label_ended": "gave up or end",
+    "len": 9,
+    "reasons": [
+     "clicks did not lead anywhere expected (last: section)"
+    ],
+    "kind": "click",
+    "sel": "section",
+    "intent": "open the page Birch"
+   },
+   {
+    "idx": 144,
+    "trap": "bounce_back",
+    "place": "before first label",
+    "gap": 11,
+    "label_ended": null,
+    "len": 1,
+    "reasons": [
+     "clicks did not lead anywhere expected (last: section)"
+    ],
+    "kind": "click",
+    "sel": "section",
+    "intent": "open the page Garnet"
+   },
+   {
+    "idx": 144,
+    "trap": "bounce_back",
+    "place": "before first label",
+    "gap": 6,
+    "label_ended": null,
+    "len": 1,
+    "reasons": [
+     "clicks did not lead anywhere expected (last: section)"
+    ],
+    "kind": "click",
+    "sel": "section",
+    "intent": "open the page Hanoi"
+   },
+   {
+    "idx": 145,
+    "trap": "dead_clicks",
+    "place": "after last label",
+    "gap": 9,
+    "label_ended": "gave up or end",
+    "len": 6,
+    "reasons": [
+     "clicks did not lead anywhere expected (last: section)"
+    ],
+    "kind": "click",
+    "sel": "section",
+    "intent": "open the page Perth"
+   },
+   {
+    "idx": 146,
+    "trap": "blocking_modal",
+    "place": "after last label",
+    "gap": 6,
+    "label_ended": "gave up or end",
+    "len": 1,
+    "reasons": [
+     "clicks did not lead anywhere expected (last: section)"
+    ],
+    "kind": "click",
+    "sel": "section",
+    "intent": "open the page Clock"
+   },
+   {
+    "idx": 147,
+    "trap": "save_error",
+    "place": "after last label",
+    "gap": 10,
+    "label_ended": "gave up or end",
+    "len": 3,
+    "reasons": [
+     "clicks did not lead anywhere expected (last: section)"
+    ],
+    "kind": "click",
+    "sel": "section",
+    "intent": "add a page called Note 91-147-6"
+   },
+   {
+    "idx": 148,
+    "trap": "save_hangs",
+    "place": "before first label",
+    "gap": 4,
+    "label_ended": null,
+    "len": 2,
+    "reasons": [
+     "clicks did not lead anywhere expected (last: section)"
+    ],
+    "kind": "click",
+    "sel": "section",
+    "intent": "add a page called Note 91-148-5"
+   },
+   {
+    "idx": 149,
+    "trap": "bounce_back",
+    "place": "before first label",
+    "gap": 18,
+    "label_ended": null,
+    "len": 2,
+    "reasons": [
+     "clicks did not lead anywhere expected (last: section)"
+    ],
+    "kind": "click",
+    "sel": "section",
+    "intent": "open the page Lima"
+   },
+   {
+    "idx": 149,
+    "trap": "bounce_back",
+    "place": "before first label",
+    "gap": 14,
+    "label_ended": null,
+    "len": 2,
+    "reasons": [
+     "clicks did not lead anywhere expected (last: section)"
+    ],
+    "kind": "click",
+    "sel": "section",
+    "intent": "open the page Perth"
+   },
+   {
+    "idx": 149,
+    "trap": "bounce_back",
+    "place": "before first label",
+    "gap": 10,
+    "label_ended": null,
+    "len": 9,
+    "reasons": [
+     "clicks did not lead anywhere expected (last: section)"
+    ],
+    "kind": "click",
+    "sel": "section",
+    "intent": "open the page Spring fair"
+   },
+   {
+    "idx": 150,
+    "trap": "dead_clicks",
+    "place": "after last label",
+    "gap": 9,
+    "label_ended": "goal_reached",
+    "len": 1,
+    "reasons": [
+     "clicks did not lead anywhere expected (last: section)"
+    ],
+    "kind": "click",
+    "sel": "section",
+    "intent": "add a page called Note 91-150-4"
+   },
+   {
+    "idx": 150,
+    "trap": "dead_clicks",
+    "place": "after last label",
+    "gap": 30,
+    "label_ended": "goal_reached",
+    "len": 1,
+    "reasons": [
+     "clicks did not lead anywhere expected (last: section)"
+    ],
+    "kind": "click",
+    "sel": "section",
+    "intent": "open the page Fjord"
+   },
+   {
+    "idx": 151,
+    "trap": "blocking_modal",
+    "place": "before first label",
+    "gap": 7,
+    "label_ended": null,
+    "len": 3,
+    "reasons": [
+     "clicks did not lead anywhere expected (last: section)"
+    ],
+    "kind": "click",
+    "sel": "section",
+    "intent": "open the page Award"
+   },
+   {
+    "idx": 152,
+    "trap": "save_error",
+    "place": "after last label",
+    "gap": 13,
+    "label_ended": "gave up or end",
+    "len": 3,
+    "reasons": [
+     "clicks did not lead anywhere expected (last: section)"
+    ],
+    "kind": "click",
+    "sel": "section",
+    "intent": "open the page Award"
+   },
+   {
+    "idx": 154,
+    "trap": "bounce_back",
+    "place": "before first label",
+    "gap": 12,
+    "label_ended": null,
+    "len": 1,
+    "reasons": [
+     "clicks did not lead anywhere expected (last: section)"
+    ],
+    "kind": "click",
+    "sel": "section",
+    "intent": "save a draft of Iris"
+   },
+   {
+    "idx": 154,
+    "trap": "bounce_back",
+    "place": "before first label",
+    "gap": 7,
+    "label_ended": null,
+    "len": 1,
+    "reasons": [
+     "clicks did not lead anywhere expected (last: section)"
+    ],
+    "kind": "click",
+    "sel": "section",
+    "intent": "open the page Iris"
+   },
+   {
+    "idx": 154,
+    "trap": "bounce_back",
+    "place": "before first label",
+    "gap": 3,
+    "label_ended": null,
+    "len": 2,
+    "reasons": [
+     "clicks did not lead anywhere expected (last: section)"
+    ],
+    "kind": "click",
+    "sel": "section",
+    "intent": "save a draft of Team trip"
+   },
+   {
+    "idx": 155,
+    "trap": "dead_clicks",
+    "place": "after last label",
+    "gap": 5,
+    "label_ended": "gave up or end",
+    "len": 1,
+    "reasons": [
+     "clicks did not lead anywhere expected (last: section)"
+    ],
+    "kind": "click",
+    "sel": "section",
+    "intent": "open the page Kyoto"
+   },
+   {
+    "idx": 155,
+    "trap": "dead_clicks",
+    "place": "after last label",
+    "gap": 8,
+    "label_ended": "gave up or end",
+    "len": 3,
+    "reasons": [
+     "clicks did not lead anywhere expected (last: section)"
+    ],
+    "kind": "click",
+    "sel": "section",
+    "intent": "open the page Turin"
+   },
+   {
+    "idx": 156,
+    "trap": "blocking_modal",
+    "place": "before first label",
+    "gap": 9,
+    "label_ended": null,
+    "len": 1,
+    "reasons": [
+     "clicks did not lead anywhere expected (last: section)"
+    ],
+    "kind": "click",
+    "sel": "section",
+    "intent": "open the page Oslo"
+   },
+   {
+    "idx": 156,
+    "trap": "blocking_modal",
+    "place": "before first label",
+    "gap": 5,
+    "label_ended": null,
+    "len": 2,
+    "reasons": [
+     "clicks did not lead anywhere expected (last: section)"
+    ],
+    "kind": "click",
+    "sel": "section",
+    "intent": "publish Turin"
+   },
+   {
+    "idx": 157,
+    "trap": "save_error",
+    "place": "after last label",
+    "gap": 8,
+    "label_ended": "gave up or end",
+    "len": 3,
+    "reasons": [
+     "clicks did not lead anywhere expected (last: section)"
+    ],
+    "kind": "click",
+    "sel": "section",
+    "intent": "open the page Garnet"
+   },
+   {
+    "idx": 158,
+    "trap": "save_hangs",
+    "place": "before first label",
+    "gap": 14,
+    "label_ended": null,
+    "len": 3,
+    "reasons": [
+     "clicks did not lead anywhere expected (last: section)"
+    ],
+    "kind": "click",
+    "sel": "section",
+    "intent": "publish Perth"
+   },
+   {
+    "idx": 158,
+    "trap": "save_hangs",
+    "place": "before first label",
+    "gap": 5,
+    "label_ended": null,
+    "len": 3,
+    "reasons": [
+     "clicks did not lead anywhere expected (last: section)"
+    ],
+    "kind": "click",
+    "sel": "section",
+    "intent": "publish Shelf"
+   },
+   {
+    "idx": 159,
+    "trap": "bounce_back",
+    "place": "after last label",
+    "gap": 15,
+    "label_ended": "gave up or end",
+    "len": 1,
+    "reasons": [
+     "clicks did not lead anywhere expected (last: section)"
+    ],
+    "kind": "click",
+    "sel": "section",
+    "intent": "open the page Team trip"
+   },
+   {
+    "idx": 160,
+    "trap": "dead_clicks",
+    "place": "after last label",
+    "gap": 9,
+    "label_ended": "gave up or end",
+    "len": 3,
+    "reasons": [
+     "clicks did not lead anywhere expected (last: section)"
+    ],
+    "kind": "click",
+    "sel": "section",
+    "intent": "open the page Birch"
+   },
+   {
+    "idx": 161,
+    "trap": "blocking_modal",
+    "place": "after last label",
+    "gap": 12,
+    "label_ended": "gave up or end",
+    "len": 3,
+    "reasons": [
+     "clicks did not lead anywhere expected (last: section)"
+    ],
+    "kind": "click",
+    "sel": "section",
+    "intent": "publish Desk"
+   },
+   {
+    "idx": 163,
+    "trap": "save_hangs",
+    "place": "before first label",
+    "gap": 7,
+    "label_ended": null,
+    "len": 3,
+    "reasons": [
+     "clicks did not lead anywhere expected (last: section)"
+    ],
+    "kind": "click",
+    "sel": "section",
+    "intent": "open the page New office"
+   },
+   {
+    "idx": 164,
+    "trap": "bounce_back",
+    "place": "after last label",
+    "gap": 14,
+    "label_ended": "gave up or end",
+    "len": 4,
+    "reasons": [
+     "clicks did not lead anywhere expected (last: section)"
+    ],
+    "kind": "click",
+    "sel": "section",
+    "intent": "open the page Iris"
+   },
+   {
+    "idx": 165,
+    "trap": "dead_clicks",
+    "place": "after last label",
+    "gap": 1,
+    "label_ended": "goal_reached",
+    "len": 2,
+    "reasons": [
+     "clicks did not lead anywhere expected (last: section)"
+    ],
+    "kind": "click",
+    "sel": "section",
+    "intent": "open the page Fjord"
+   },
+   {
+    "idx": 165,
+    "trap": "dead_clicks",
+    "place": "after last label",
+    "gap": 21,
+    "label_ended": "goal_reached",
+    "len": 3,
+    "reasons": [
+     "clicks did not lead anywhere expected (last: section)"
+    ],
+    "kind": "click",
+    "sel": "section",
+    "intent": "open the page Iris"
+   },
+   {
+    "idx": 166,
+    "trap": "blocking_modal",
+    "place": "after last label",
+    "gap": 5,
+    "label_ended": "gave up or end",
+    "len": 1,
+    "reasons": [
+     "clicks did not lead anywhere expected (last: section)"
+    ],
+    "kind": "click",
+    "sel": "section",
+    "intent": "add a page called Note 91-166-4"
+   },
+   {
+    "idx": 168,
+    "trap": "save_hangs",
+    "place": "before first label",
+    "gap": 10,
+    "label_ended": null,
+    "len": 1,
+    "reasons": [
+     "clicks did not lead anywhere expected (last: section)"
+    ],
+    "kind": "click",
+    "sel": "section",
+    "intent": "add a page called Note 91-168-1"
+   },
+   {
+    "idx": 169,
+    "trap": "bounce_back",
+    "place": "after last label",
+    "gap": 5,
+    "label_ended": "gave up or end",
+    "len": 1,
+    "reasons": [
+     "clicks did not lead anywhere expected (last: section)"
+    ],
+    "kind": "click",
+    "sel": "section",
+    "intent": "publish New office"
+   },
+   {
+    "idx": 170,
+    "trap": "dead_clicks",
+    "place": "after last label",
+    "gap": 6,
+    "label_ended": "gave up or end",
+    "len": 1,
+    "reasons": [
+     "clicks did not lead anywhere expected (last: section)"
+    ],
+    "kind": "click",
+    "sel": "section",
+    "intent": "open the page Kettle"
+   },
+   {
+    "idx": 170,
+    "trap": "dead_clicks",
+    "place": "after last label",
+    "gap": 9,
+    "label_ended": "gave up or end",
+    "len": 3,
+    "reasons": [
+     "clicks did not lead anywhere expected (last: section)"
+    ],
+    "kind": "click",
+    "sel": "section",
+    "intent": "publish Juniper"
+   },
+   {
+    "idx": 171,
+    "trap": "blocking_modal",
+    "place": "after last label",
+    "gap": 13,
+    "label_ended": "gave up or end",
+    "len": 3,
+    "reasons": [
+     "clicks did not lead anywhere expected (last: section)"
+    ],
+    "kind": "click",
+    "sel": "section",
+    "intent": "publish Harbor"
+   },
+   {
+    "idx": 172,
+    "trap": "save_error",
+    "place": "after last label",
+    "gap": 3,
+    "label_ended": "gave up or end",
+    "len": 6,
+    "reasons": [
+     "clicks did not lead anywhere expected (last: section)"
+    ],
+    "kind": "click",
+    "sel": "section",
+    "intent": "open the page Juniper"
+   },
+   {
+    "idx": 172,
+    "trap": "save_error",
+    "place": "after last label",
+    "gap": 11,
+    "label_ended": "gave up or end",
+    "len": 2,
+    "reasons": [
+     "clicks did not lead anywhere expected (last: section)"
+    ],
+    "kind": "click",
+    "sel": "section",
+    "intent": "add a page called Note 91-172-5"
+   },
+   {
+    "idx": 174,
+    "trap": "bounce_back",
+    "place": "before first label",
+    "gap": 3,
+    "label_ended": null,
+    "len": 2,
+    "reasons": [
+     "clicks did not lead anywhere expected (last: section)"
+    ],
+    "kind": "click",
+    "sel": "section",
+    "intent": "publish Accra"
+   },
+   {
+    "idx": 175,
+    "trap": "dead_clicks",
+    "place": "after last label",
+    "gap": 3,
+    "label_ended": "gave up or end",
+    "len": 6,
+    "reasons": [
+     "clicks did not lead anywhere expected (last: section)"
+    ],
+    "kind": "click",
+    "sel": "section",
+    "intent": "open the page Kettle"
+   },
+   {
+    "idx": 175,
+    "trap": "dead_clicks",
+    "place": "after last label",
+    "gap": 19,
+    "label_ended": "gave up or end",
+    "len": 1,
+    "reasons": [
+     "clicks did not lead anywhere expected (last: section)"
+    ],
+    "kind": "click",
+    "sel": "section",
+    "intent": "open the page Accra"
+   },
+   {
+    "idx": 177,
+    "trap": "save_error",
+    "place": "after last label",
+    "gap": 5,
+    "label_ended": "gave up or end",
+    "len": 1,
+    "reasons": [
+     "clicks did not lead anywhere expected (last: section)"
+    ],
+    "kind": "click",
+    "sel": "section",
+    "intent": "open the page Desk"
+   },
+   {
+    "idx": 177,
+    "trap": "save_error",
+    "place": "after last label",
+    "gap": 8,
+    "label_ended": "gave up or end",
+    "len": 1,
+    "reasons": [
+     "clicks did not lead anywhere expected (last: section)"
+    ],
+    "kind": "click",
+    "sel": "section",
+    "intent": "publish Team trip"
+   },
+   {
+    "idx": 178,
+    "trap": "save_hangs",
+    "place": "before first label",
+    "gap": 4,
+    "label_ended": null,
+    "len": 2,
+    "reasons": [
+     "clicks did not lead anywhere expected (last: section)"
+    ],
+    "kind": "click",
+    "sel": "section",
+    "intent": "publish Birch"
+   },
+   {
+    "idx": 179,
+    "trap": "bounce_back",
+    "place": "after last label",
+    "gap": 12,
+    "label_ended": "gave up or end",
+    "len": 2,
+    "reasons": [
+     "clicks did not lead anywhere expected (last: section)"
+    ],
+    "kind": "click",
+    "sel": "section",
+    "intent": "save a draft of Lamp"
+   },
+   {
+    "idx": 180,
+    "trap": "dead_clicks",
+    "place": "after last label",
+    "gap": 7,
+    "label_ended": "goal_reached",
+    "len": 1,
+    "reasons": [
+     "clicks did not lead anywhere expected (last: section)"
+    ],
+    "kind": "click",
+    "sel": "section",
+    "intent": "open the page Year review"
+   },
+   {
+    "idx": 183,
+    "trap": "save_hangs",
+    "place": "before first label",
+    "gap": 25,
+    "label_ended": null,
+    "len": 5,
+    "reasons": [
+     "clicks did not lead anywhere expected (last: section)"
+    ],
+    "kind": "click",
+    "sel": "section",
+    "intent": "save a draft of Vase"
+   },
+   {
+    "idx": 185,
+    "trap": "dead_clicks",
+    "place": "after last label",
+    "gap": 10,
+    "label_ended": "gave up or end",
+    "len": 2,
+    "reasons": [
+     "clicks did not lead anywhere expected (last: section)"
+    ],
+    "kind": "click",
+    "sel": "section",
+    "intent": "publish Stool"
+   },
+   {
+    "idx": 185,
+    "trap": "dead_clicks",
+    "place": "after last label",
+    "gap": 20,
+    "label_ended": "gave up or end",
+    "len": 2,
+    "reasons": [
+     "clicks did not lead anywhere expected (last: section)"
+    ],
+    "kind": "click",
+    "sel": "section",
+    "intent": "save a draft of Desk"
+   },
+   {
+    "idx": 186,
+    "trap": "blocking_modal",
+    "place": "before first label",
+    "gap": 10,
+    "label_ended": null,
+    "len": 3,
+    "reasons": [
+     "clicks did not lead anywhere expected (last: section)"
+    ],
+    "kind": "click",
+    "sel": "section",
+    "intent": "add a page called Note 91-186-1"
+   },
+   {
+    "idx": 187,
+    "trap": "save_error",
+    "place": "after last label",
+    "gap": 10,
+    "label_ended": "gave up or end",
+    "len": 3,
+    "reasons": [
+     "clicks did not lead anywhere expected (last: section)"
+    ],
+    "kind": "click",
+    "sel": "section",
+    "intent": "save a draft of Quito"
+   },
+   {
+    "idx": 187,
+    "trap": "save_error",
+    "place": "after last label",
+    "gap": 15,
+    "label_ended": "gave up or end",
+    "len": 1,
+    "reasons": [
+     "clicks did not lead anywhere expected (last: section)"
+    ],
+    "kind": "click",
+    "sel": "section",
+    "intent": "add a page called Note 91-187-5"
+   },
+   {
+    "idx": 188,
+    "trap": "save_hangs",
+    "place": "before first label",
+    "gap": 14,
+    "label_ended": null,
+    "len": 12,
+    "reasons": [
+     "clicks did not lead anywhere expected (last: section)"
+    ],
+    "kind": "click",
+    "sel": "section",
+    "intent": "open the page Price update"
+   },
+   {
+    "idx": 189,
+    "trap": "bounce_back",
+    "place": "before first label",
+    "gap": 25,
+    "label_ended": null,
+    "len": 3,
+    "reasons": [
+     "clicks did not lead anywhere expected (last: section)"
+    ],
+    "kind": "click",
+    "sel": "section",
+    "intent": "publish Holiday notice"
+   },
+   {
+    "idx": 189,
+    "trap": "bounce_back",
+    "place": "before first label",
+    "gap": 10,
+    "label_ended": null,
+    "len": 9,
+    "reasons": [
+     "clicks did not lead anywhere expected (last: section)"
+    ],
+    "kind": "click",
+    "sel": "section",
+    "intent": "open the page Lima"
+   },
+   {
+    "idx": 190,
+    "trap": "dead_clicks",
+    "place": "after last label",
+    "gap": 5,
+    "label_ended": "goal_reached",
+    "len": 3,
+    "reasons": [
+     "clicks did not lead anywhere expected (last: section)"
+    ],
+    "kind": "click",
+    "sel": "section",
+    "intent": "publish Turin"
+   },
+   {
+    "idx": 190,
+    "trap": "dead_clicks",
+    "place": "after last label",
+    "gap": 23,
+    "label_ended": "goal_reached",
+    "len": 1,
+    "reasons": [
+     "clicks did not lead anywhere expected (last: section)"
+    ],
+    "kind": "click",
+    "sel": "section",
+    "intent": "add a page called Note 91-190-6"
+   },
+   {
+    "idx": 191,
+    "trap": "blocking_modal",
+    "place": "after last label",
+    "gap": 18,
+    "label_ended": "gave up or end",
+    "len": 1,
+    "reasons": [
+     "clicks did not lead anywhere expected (last: section)"
+    ],
+    "kind": "click",
+    "sel": "section",
+    "intent": "save a draft of Award"
+   },
+   {
+    "idx": 193,
+    "trap": "save_hangs",
+    "place": "before first label",
+    "gap": 4,
+    "label_ended": null,
+    "len": 2,
+    "reasons": [
+     "clicks did not lead anywhere expected (last: section)"
+    ],
+    "kind": "click",
+    "sel": "section",
+    "intent": "publish New office"
+   },
+   {
+    "idx": 196,
+    "trap": "blocking_modal",
+    "place": "after last label",
+    "gap": 10,
+    "label_ended": "gave up or end",
+    "len": 2,
+    "reasons": [
+     "clicks did not lead anywhere expected (last: section)"
+    ],
+    "kind": "click",
+    "sel": "section",
+    "intent": "add a page called Note 91-196-5"
+   },
+   {
+    "idx": 197,
+    "trap": "save_error",
+    "place": "before first label",
+    "gap": 8,
+    "label_ended": null,
+    "len": 1,
+    "reasons": [
+     "clicks did not lead anywhere expected (last: section)"
+    ],
+    "kind": "click",
+    "sel": "section",
+    "intent": "open the page Chair"
+   },
+   {
+    "idx": 197,
+    "trap": "save_error",
+    "place": "before first label",
+    "gap": 5,
+    "label_ended": null,
+    "len": 3,
+    "reasons": [
+     "clicks did not lead anywhere expected (last: section)"
+    ],
+    "kind": "click",
+    "sel": "section",
+    "intent": "add a page called Note 91-197-2"
+   },
+   {
+    "idx": 197,
+    "trap": "save_error",
+    "place": "after last label",
+    "gap": 12,
+    "label_ended": "gave up or end",
+    "len": 3,
+    "reasons": [
+     "clicks did not lead anywhere expected (last: section)"
+    ],
+    "kind": "click",
+    "sel": "section",
+    "intent": "open the page Harbor"
+   },
+   {
+    "idx": 198,
+    "trap": "save_hangs",
+    "place": "before first label",
+    "gap": 16,
+    "label_ended": null,
+    "len": 3,
+    "reasons": [
+     "clicks did not lead anywhere expected (last: section)"
+    ],
+    "kind": "click",
+    "sel": "section",
+    "intent": "save a draft of Year review"
+   },
+   {
+    "idx": 198,
+    "trap": "save_hangs",
+    "place": "before first label",
+    "gap": 11,
+    "label_ended": null,
+    "len": 1,
+    "reasons": [
+     "clicks did not lead anywhere expected (last: section)"
+    ],
+    "kind": "click",
+    "sel": "section",
+    "intent": "open the page Ember"
+   },
+   {
+    "idx": 198,
+    "trap": "save_hangs",
+    "place": "before first label",
+    "gap": 6,
+    "label_ended": null,
+    "len": 1,
+    "reasons": [
+     "clicks did not lead anywhere expected (last: section)"
+    ],
+    "kind": "click",
+    "sel": "section",
+    "intent": "open the page Iris"
+   },
+   {
+    "idx": 199,
+    "trap": "bounce_back",
+    "place": "after last label",
+    "gap": 5,
+    "label_ended": "gave up or end",
+    "len": 1,
+    "reasons": [
+     "clicks did not lead anywhere expected (last: section)"
+    ],
+    "kind": "click",
+    "sel": "section",
+    "intent": "publish Desk"
+   },
+   {
+    "idx": 200,
+    "trap": "dead_clicks",
+    "place": "before first label",
+    "gap": 4,
+    "label_ended": null,
+    "len": 1,
+    "reasons": [
+     "clicks did not lead anywhere expected (last: section)"
+    ],
+    "kind": "click",
+    "sel": "section",
+    "intent": "open the page Road works"
+   },
+   {
+    "idx": 200,
+    "trap": "dead_clicks",
+    "place": "after last label",
+    "gap": 10,
+    "label_ended": "gave up or end",
+    "len": 3,
+    "reasons": [
+     "clicks did not lead anywhere expected (last: section)"
+    ],
+    "kind": "click",
+    "sel": "section",
+    "intent": "save a draft of Year review"
+   },
+   {
+    "idx": 200,
+    "trap": "dead_clicks",
+    "place": "after last label",
+    "gap": 15,
+    "label_ended": "gave up or end",
+    "len": 1,
+    "reasons": [
+     "clicks did not lead anywhere expected (last: section)"
+    ],
+    "kind": "click",
+    "sel": "section",
+    "intent": "save a draft of Ember"
+   },
+   {
+    "idx": 202,
+    "trap": "save_error",
+    "place": "after last label",
+    "gap": 5,
+    "label_ended": "gave up or end",
+    "len": 1,
+    "reasons": [
+     "clicks did not lead anywhere expected (last: section)"
+    ],
+    "kind": "click",
+    "sel": "section",
+    "intent": "save a draft of Birch"
+   },
+   {
+    "idx": 204,
+    "trap": "bounce_back",
+    "place": "after last label",
+    "gap": 8,
+    "label_ended": "gave up or end",
+    "len": 1,
+    "reasons": [
+     "clicks did not lead anywhere expected (last: section)"
+    ],
+    "kind": "click",
+    "sel": "section",
+    "intent": "save a draft of Apollo"
+   },
+   {
+    "idx": 204,
+    "trap": "bounce_back",
+    "place": "after last label",
+    "gap": 17,
+    "label_ended": "gave up or end",
+    "len": 3,
+    "reasons": [
+     "clicks did not lead anywhere expected (last: section)"
+    ],
+    "kind": "click",
+    "sel": "section",
+    "intent": "publish Vase"
+   },
+   {
+    "idx": 208,
+    "trap": "save_hangs",
+    "place": "after last label",
+    "gap": 3,
+    "label_ended": "gave up or end",
+    "len": 3,
+    "reasons": [
+     "clicks did not lead anywhere expected (last: section)"
+    ],
+    "kind": "click",
+    "sel": "section",
+    "intent": "add a page called Note 91-208-4"
+   },
+   {
+    "idx": 210,
+    "trap": "dead_clicks",
+    "place": "after last label",
+    "gap": 9,
+    "label_ended": "gave up or end",
+    "len": 1,
+    "reasons": [
+     "clicks did not lead anywhere expected (last: section)"
+    ],
+    "kind": "click",
+    "sel": "section",
+    "intent": "open the page Quito"
+   },
+   {
+    "idx": 210,
+    "trap": "dead_clicks",
+    "place": "after last label",
+    "gap": 13,
+    "label_ended": "gave up or end",
+    "len": 2,
+    "reasons": [
+     "clicks did not lead anywhere expected (last: section)"
+    ],
+    "kind": "click",
+    "sel": "section",
+    "intent": "open the page Desk"
+   },
+   {
+    "idx": 210,
+    "trap": "dead_clicks",
+    "place": "after last label",
+    "gap": 17,
+    "label_ended": "gave up or end",
+    "len": 1,
+    "reasons": [
+     "clicks did not lead anywhere expected (last: section)"
+    ],
+    "kind": "click",
+    "sel": "section",
+    "intent": "publish Chair"
+   },
+   {
+    "idx": 211,
+    "trap": "blocking_modal",
+    "place": "after last label",
+    "gap": 10,
+    "label_ended": "gave up or end",
+    "len": 9,
+    "reasons": [
+     "clicks did not lead anywhere expected (last: section)"
+    ],
+    "kind": "click",
+    "sel": "section",
+    "intent": "open the page Team trip"
+   },
+   {
+    "idx": 211,
+    "trap": "blocking_modal",
+    "place": "after last label",
+    "gap": 21,
+    "label_ended": "gave up or end",
+    "len": 1,
+    "reasons": [
+     "clicks did not lead anywhere expected (last: section)"
+    ],
+    "kind": "click",
+    "sel": "section",
+    "intent": "save a draft of Stool"
+   },
+   {
+    "idx": 213,
+    "trap": "save_hangs",
+    "place": "before first label",
+    "gap": 4,
+    "label_ended": null,
+    "len": 3,
+    "reasons": [
+     "clicks did not lead anywhere expected (last: section)"
+    ],
+    "kind": "click",
+    "sel": "section",
+    "intent": "add a page called Note 91-213-2"
+   },
+   {
+    "idx": 213,
+    "trap": "save_hangs",
+    "place": "after last label",
+    "gap": 19,
+    "label_ended": "gave up or end",
+    "len": 1,
+    "reasons": [
+     "clicks did not lead anywhere expected (last: section)"
+    ],
+    "kind": "click",
+    "sel": "section",
+    "intent": "open the page Shelf"
+   },
+   {
+    "idx": 214,
+    "trap": "bounce_back",
+    "place": "before first label",
+    "gap": 8,
+    "label_ended": null,
+    "len": 6,
+    "reasons": [
+     "clicks did not lead anywhere expected (last: section)"
+    ],
+    "kind": "click",
+    "sel": "section",
+    "intent": "open the page Road works"
+   },
+   {
+    "idx": 214,
+    "trap": "bounce_back",
+    "place": "after last label",
+    "gap": 11,
+    "label_ended": "gave up or end",
+    "len": 6,
+    "reasons": [
+     "clicks did not lead anywhere expected (last: section)"
+    ],
+    "kind": "click",
+    "sel": "section",
+    "intent": "open the page Quito"
+   },
+   {
+    "idx": 215,
+    "trap": "dead_clicks",
+    "place": "after last label",
+    "gap": 16,
+    "label_ended": "goal_reached",
+    "len": 6,
+    "reasons": [
+     "clicks did not lead anywhere expected (last: section)"
+    ],
+    "kind": "click",
+    "sel": "section",
+    "intent": "open the page Road works"
+   },
+   {
+    "idx": 217,
+    "trap": "save_error",
+    "place": "after last label",
+    "gap": 3,
+    "label_ended": "gave up or end",
+    "len": 3,
+    "reasons": [
+     "clicks did not lead anywhere expected (last: section)"
+    ],
+    "kind": "click",
+    "sel": "section",
+    "intent": "publish Summer hours"
+   },
+   {
+    "idx": 219,
+    "trap": "bounce_back",
+    "place": "after last label",
+    "gap": 11,
+    "label_ended": "gave up or end",
+    "len": 1,
+    "reasons": [
+     "clicks did not lead anywhere expected (last: section)"
+    ],
+    "kind": "click",
+    "sel": "section",
+    "intent": "publish Chair"
+   },
+   {
+    "idx": 220,
+    "trap": "dead_clicks",
+    "place": "before first label",
+    "gap": 4,
+    "label_ended": null,
+    "len": 1,
+    "reasons": [
+     "clicks did not lead anywhere expected (last: section)"
+    ],
+    "kind": "click",
+    "sel": "section",
+    "intent": "publish Shelf"
+   },
+   {
+    "idx": 220,
+    "trap": "dead_clicks",
+    "place": "after last label",
+    "gap": 9,
+    "label_ended": "gave up or end",
+    "len": 1,
+    "reasons": [
+     "clicks did not lead anywhere expected (last: section)"
+    ],
+    "kind": "click",
+    "sel": "section",
+    "intent": "open the page Ember"
+   },
+   {
+    "idx": 220,
+    "trap": "dead_clicks",
+    "place": "after last label",
+    "gap": 12,
+    "label_ended": "gave up or end",
+    "len": 3,
+    "reasons": [
+     "clicks did not lead anywhere expected (last: section)"
+    ],
+    "kind": "click",
+    "sel": "section",
+    "intent": "add a page called Note 91-220-5"
+   },
+   {
+    "idx": 221,
+    "trap": "blocking_modal",
+    "place": "before first label",
+    "gap": 8,
+    "label_ended": null,
+    "len": 3,
+    "reasons": [
+     "clicks did not lead anywhere expected (last: section)"
+    ],
+    "kind": "click",
+    "sel": "section",
+    "intent": "add a page called Note 91-221-1"
+   },
+   {
+    "idx": 222,
+    "trap": "save_error",
+    "place": "before first label",
+    "gap": 12,
+    "label_ended": null,
+    "len": 6,
+    "reasons": [
+     "clicks did not lead anywhere expected (last: section)"
+    ],
+    "kind": "click",
+    "sel": "section",
+    "intent": "open the page Award"
+   },
+   {
+    "idx": 223,
+    "trap": "save_hangs",
+    "place": "after last label",
+    "gap": 10,
+    "label_ended": "gave up or end",
+    "len": 2,
+    "reasons": [
+     "clicks did not lead anywhere expected (last: section)"
+    ],
+    "kind": "click",
+    "sel": "section",
+    "intent": "open the page Ember"
+   },
+   {
+    "idx": 223,
+    "trap": "save_hangs",
+    "place": "after last label",
+    "gap": 14,
+    "label_ended": "gave up or end",
+    "len": 1,
+    "reasons": [
+     "clicks did not lead anywhere expected (last: section)"
+    ],
+    "kind": "click",
+    "sel": "section",
+    "intent": "publish Rug"
+   },
+   {
+    "idx": 224,
+    "trap": "bounce_back",
+    "place": "before first label",
+    "gap": 7,
+    "label_ended": null,
+    "len": 1,
+    "reasons": [
+     "clicks did not lead anywhere expected (last: section)"
+    ],
+    "kind": "click",
+    "sel": "section",
+    "intent": "open the page Hanoi"
+   },
+   {
+    "idx": 224,
+    "trap": "bounce_back",
+    "place": "before first label",
+    "gap": 3,
+    "label_ended": null,
+    "len": 2,
+    "reasons": [
+     "clicks did not lead anywhere expected (last: section)"
+    ],
+    "kind": "click",
+    "sel": "section",
+    "intent": "publish Lamp"
+   },
+   {
+    "idx": 225,
+    "trap": "dead_clicks",
+    "place": "before first label",
+    "gap": 8,
+    "label_ended": null,
+    "len": 1,
+    "reasons": [
+     "clicks did not lead anywhere expected (last: section)"
+    ],
+    "kind": "click",
+    "sel": "section",
+    "intent": "add a page called Note 91-225-1"
+   },
+   {
+    "idx": 225,
+    "trap": "dead_clicks",
+    "place": "after last label",
+    "gap": 6,
+    "label_ended": "goal_reached",
+    "len": 1,
+    "reasons": [
+     "clicks did not lead anywhere expected (last: section)"
+    ],
+    "kind": "click",
+    "sel": "section",
+    "intent": "publish Pune"
+   },
+   {
+    "idx": 227,
+    "trap": "save_error",
+    "place": "before first label",
+    "gap": 11,
+    "label_ended": null,
+    "len": 3,
+    "reasons": [
+     "clicks did not lead anywhere expected (last: section)"
+    ],
+    "kind": "click",
+    "sel": "section",
+    "intent": "open the page Juniper"
+   },
+   {
+    "idx": 230,
+    "trap": "dead_clicks",
+    "place": "after last label",
+    "gap": 9,
+    "label_ended": "gave up or end",
+    "len": 1,
+    "reasons": [
+     "clicks did not lead anywhere expected (last: section)"
+    ],
+    "kind": "click",
+    "sel": "section",
+    "intent": "save a draft of Holiday notice"
+   },
+   {
+    "idx": 230,
+    "trap": "dead_clicks",
+    "place": "after last label",
+    "gap": 14,
+    "label_ended": "gave up or end",
+    "len": 1,
+    "reasons": [
+     "clicks did not lead anywhere expected (last: section)"
+    ],
+    "kind": "click",
+    "sel": "section",
+    "intent": "open the page Oslo"
+   },
+   {
+    "idx": 230,
+    "trap": "dead_clicks",
+    "place": "after last label",
+    "gap": 17,
+    "label_ended": "gave up or end",
+    "len": 3,
+    "reasons": [
+     "clicks did not lead anywhere expected (last: section)"
+    ],
+    "kind": "click",
+    "sel": "section",
+    "intent": "save a draft of Spring fair"
+   },
+   {
+    "idx": 231,
+    "trap": "blocking_modal",
+    "place": "after last label",
+    "gap": 15,
+    "label_ended": "gave up or end",
+    "len": 3,
+    "reasons": [
+     "clicks did not lead anywhere expected (last: section)"
+    ],
+    "kind": "click",
+    "sel": "section",
+    "intent": "save a draft of Award"
+   },
+   {
+    "idx": 233,
+    "trap": "save_hangs",
+    "place": "after last label",
+    "gap": 8,
+    "label_ended": "gave up or end",
+    "len": 2,
+    "reasons": [
+     "clicks did not lead anywhere expected (last: section)"
+    ],
+    "kind": "click",
+    "sel": "section",
+    "intent": "publish Rug"
+   },
+   {
+    "idx": 235,
+    "trap": "dead_clicks",
+    "place": "before first label",
+    "gap": 9,
+    "label_ended": null,
+    "len": 2,
+    "reasons": [
+     "clicks did not lead anywhere expected (last: section)"
+    ],
+    "kind": "click",
+    "sel": "section",
+    "intent": "add a page called Note 91-235-1"
+   },
+   {
+    "idx": 235,
+    "trap": "dead_clicks",
+    "place": "after last label",
+    "gap": 4,
+    "label_ended": "goal_reached",
+    "len": 3,
+    "reasons": [
+     "clicks did not lead anywhere expected (last: section)"
+    ],
+    "kind": "click",
+    "sel": "section",
+    "intent": "open the page Award"
+   },
+   {
+    "idx": 236,
+    "trap": "blocking_modal",
+    "place": "before first label",
+    "gap": 11,
+    "label_ended": null,
+    "len": 3,
+    "reasons": [
+     "clicks did not lead anywhere expected (last: section)"
+    ],
+    "kind": "click",
+    "sel": "section",
+    "intent": "add a page called Note 91-236-1"
+   },
+   {
+    "idx": 238,
+    "trap": "save_hangs",
+    "place": "after last label",
+    "gap": 3,
+    "label_ended": "gave up or end",
+    "len": 2,
+    "reasons": [
+     "clicks did not lead anywhere expected (last: section)"
+    ],
+    "kind": "click",
+    "sel": "section",
+    "intent": "open the page Fjord"
+   },
+   {
+    "idx": 239,
+    "trap": "bounce_back",
+    "place": "before first label",
+    "gap": 10,
+    "label_ended": null,
+    "len": 9,
+    "reasons": [
+     "clicks did not lead anywhere expected (last: section)"
+    ],
+    "kind": "click",
+    "sel": "section",
+    "intent": "open the page Birch"
+   }
+  ]
+ },
+ "Django seed 73": {
+  "events": 116,
+  "unmatched": [
+   {
+    "idx": 141,
+    "trap": "blocking_modal",
+    "place": "before first label",
+    "gap": 7,
+    "label_ended": null,
+    "len": 1,
+    "reasons": [
+     "same action repeated"
+    ],
+    "kind": "wait",
+    "sel": null,
+    "intent": "open the customer Hana Park"
+   },
+   {
+    "idx": 198,
+    "trap": "save_hangs",
+    "place": "before first label",
+    "gap": 3,
+    "label_ended": null,
+    "len": 1,
+    "reasons": [
+     "same action repeated"
+    ],
+    "kind": "wait",
+    "sel": null,
+    "intent": "mark Order 36 as paid"
+   }
+  ]
+ }
+}

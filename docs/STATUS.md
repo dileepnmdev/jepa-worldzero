@@ -1,15 +1,16 @@
 # Status (plain English)
 
-*Updated by every research run. Last update: 2026-12-20 ~12:00 UTC (continuous run 89).*
+*Updated by every research run. Last update: 2026-12-20 ~13:40 UTC (continuous run 90).*
 
 **Summary of everything so far:** `docs/AGENT_STUCK_RESULTS.md`. **How to use the detector:** `docs/STUCK_DETECTOR.md`.
 
-**This run:** added a fourth real app, Wagtail (a free website editor: page tree, text editor, publish button), and
-recorded one test set with it.
-- **First result:** 98% of stuck sessions caught, 0.08 false alarms per 100 normal steps.
-- **Warning sign:** only 55% of alarms fall inside the marked "stuck" stretches (the other apps: 81-98%). Either the
-  detector fires at the wrong moments in fault sessions or our stuck markings are too short. Next run checks which,
-  then records two more sets.
+**This run:** found why the new Wagtail test looked odd (many alarms outside the stuck stretches).
+- **Cause:** in Wagtail, lists of pages keep changing as test sessions add and edit pages. Our recorder ran all the
+  "something breaks" sessions after all the normal ones, so they saw much more changed lists, and the detector's
+  "click didn't lead anywhere expected" check fired there. That made the catch rate look better than it is.
+- **Second set (seed 91):** same problem: 95% caught, but 0.83 false alarms per 100 normal steps.
+- **Fix in progress:** the recorder can now mix normal and broken sessions in time, so both see the same changes.
+  A fair set (seed 92) is being recorded.
 
 **Three-app results (unchanged):** 93-96% of stuck sessions caught, 0.12-0.54 false alarms per 100 normal steps.
 

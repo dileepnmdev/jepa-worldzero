@@ -22,15 +22,23 @@ Ordered: top item = next. Each run takes the top open item, then updates this li
 4. [~] **Repeat key results with a second recording seed.** Done for the per-button result (site B, seed 4, 2026-12-08). *Why: check
    that any future win holds on fresh data before trusting it.*
 
-5. [~] **Fourth real app: Wagtail CMS admin.** Slice 1 done (run 89): `agentsim/realapp4/make_site.py`,
-   `record_wt.js`, `record_seeds.sh`; seed 90: 98% caught, 0.08 false alarms, but **precision 55%** (next). Slice 2: (a)
-   find where the extra alarms in fault sessions fall (before the fault, after the label ends, or in the stuck window
-   but outside the honest label) with a short script over seed 90, and decide whether labels or detector are at fault;
-   (b) record seeds 91 and 92 (`bash agentsim/realapp4/record_seeds.sh 91 92`, ~60 min alone) and pool. Caveat to
-   check: page lists sort by "Updated", so other sessions' edits reorder them (shared state, as in a real CMS).
+5. [~] **Fourth real app: Wagtail CMS admin; fair recording order (next).** Run 90 found that seeds 90-91 are not a
+   fair test: Wagtail's section lists change as sessions add and edit pages (sorted by "Updated"), and the recorder
+   ran all fault sessions after all normal ones, so rule 4's alarms from that drift land mostly in fault sessions
+   (inflating recall, lowering precision). Slice 2 (in progress): `record_wt.js --order interleave` (warm-up sessions
+   first, then normal and fault sessions spread evenly); seed 92 with `ORDER=interleave`, scored with `real_summary.py`
+   and `off_label.py`. Slice 3: a second interleaved seed; then decide whether drift in a shared CMS is a limit to
+   document or worth a pre-registered fix (`dest_online` gave precision 55 -> 96% but recall 98 -> 94% on seed 90).
 
 ## Done
 
+* [x] Wagtail low precision, diagnosis (2026-12-20, run 90): new `off_label.py`, `reports/agent-off-label`. Seed 90:
+  106 of 237 alarm events in fault sessions match no label (63 after the last label, 42 before the first); 103 of the
+  106 are rule 4 at a section click. Seed 91: 134 of 254, 133 rule 4 at a section click. Django 73: 2 of 116. Section
+  clicks with a rule-4 alarm (seed 90): 0 of 616 in normal sessions vs 104-149 per 60 fault sessions; distance of the
+  section screen to the nearest warm-up destination: median 4 bits in sessions 20-119, 12-14 from session 120 on
+  (dest_T 6). Cause: shared-state drift of section lists plus recording order. Why the jump is so sharp at session 120:
+  UNVERIFIED. Seed 91 (same order): 95% caught, precision 47%, 0.83 false alarms (`reports/agent-real-summary-wt`).
 * [x] Wagtail slice 1 (2026-12-20, run 89): wagtail 7.4.5 from PyPI in `runs/realapp4/venv`; page tree of 1 home,
   4 sections x 10 pages, 300 logins; recorder with five goals (open via explorer, search, save draft, publish via
   "More actions", add page) and the usual five faults. Smoke tests found and fixed: CDP screenshot detach (reconnect;

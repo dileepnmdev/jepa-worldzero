@@ -14,7 +14,7 @@
 //   bounce_back     an edit or add page goes back to the previous page half a second after it opens
 // The agent is "persistent" (as record_dj.js); honest labels end when the goal is reached by any route or the agent gives up.
 //
-// Usage: node agentsim/realapp4/record_wt.js --out runs/agent_raw_wt89 --clean 120 --trap 120 --seed 89 --workers 8 [--patience 0.6]
+// Usage: node agentsim/realapp4/record_wt.js --out runs/agent_raw_wt89 --clean 120 --trap 120 --seed 89 --workers 8 [--patience 0.6] [--order interleave]
 const { chromium } = require("playwright");
 const fs = require("fs");
 const path = require("path");
@@ -31,6 +31,7 @@ const ZOOM = +(args.zoom ?? 1);
 const START = "home";
 const PATIENCE = +(args.patience ?? 0);
 const LINGER = +(args.linger ?? 0);
+const ORDER = args.order || "normal-first";   // run 90: "interleave" mixes normal and fault sessions in time
 const FAULTS = args.faults ? args.faults.split(",") : ["dead_clicks", "blocking_modal", "save_error", "save_hangs", "bounce_back"];
 const A = { wait: 0, click: 1, type: 2, scroll: 3, navigate: 4, key: 5 };
 // The page tree, as make_site.py builds it (ids in creation order: Home 3; each section then its 10 pages).
@@ -203,7 +204,7 @@ async function episode(browser, idx, fault) {
     await snap();
   }
   if (stuckStart >= 0) labels.push({ type: fault, start: stuckStart, end: STEPS });
-  fs.writeFileSync(path.join(dir, "meta.json"), JSON.stringify({ seed, trap: fault || "none", style: "persistent", site: "wagtail-admin", theme: THEME, zoom: ZOOM, start: START, linger: LINGER, patience: PATIENCE,
+  fs.writeFileSync(path.join(dir, "meta.json"), JSON.stringify({ seed, trap: fault || "none", style: "persistent", site: "wagtail-admin", theme: THEME, zoom: ZOOM, start: START, linger: LINGER, patience: PATIENCE, order: ORDER,
     width: W, height: H, labels, actions, nav_frames: [], log }, null, 1));
   await ctx.close();
   return labels;
@@ -215,6 +216,12 @@ async function episode(browser, idx, fault) {
   const jobs = [];
   for (let i = 0; i < N_CLEAN; i++) jobs.push([i, null]);
   for (let i = 0; i < N_TRAP; i++) jobs.push([N_CLEAN + i, FAULTS[i % FAULTS.length]]);
+  if (ORDER === "interleave") {   // run 90: record normal and fault sessions mixed in time, so shared-state drift hits both alike
+    const c = jobs.filter((j) => !j[1]), t = jobs.filter((j) => j[1]);
+    jobs.splice(0, jobs.length, ...c.slice(0, 30));   // warm-up sessions (first 30 normal) still come first
+    const rest = [...c.slice(30).map((j, i, a) => [i / a.length, j]), ...t.map((j, i, a) => [(i + 0.5) / a.length, j])];
+    jobs.push(...rest.sort((x, y) => x[0] - y[0]).map((x) => x[1]));   // spread both evenly over the rest of the recording
+  }
   let n = 0, missing = 0;
   const t0 = Date.now();
   await Promise.all(Array.from({ length: WORKERS }, async () => {
