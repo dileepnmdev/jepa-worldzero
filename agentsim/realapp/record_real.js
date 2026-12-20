@@ -31,6 +31,7 @@ const PORT = 8900 + (SEED % 90);
 // address, reloads, goes through the database page, re-types the filter, looks at another table) and rarely repeats the
 // failed action; normal sessions sometimes take the same detours. Default "real" = run 47 behaviour.
 const STYLE = args.style || "real";
+const PATIENCE = +(args.patience ?? 0);   // run 86: when stuck (persistent style), wait/scroll with this probability
 // --human-typing 1 (run 51): typing first clicks the field (a normal click, so a popup covering it blocks the typing),
 // as a person would have to. Default 0 = Playwright fill, which types into a field even under a popup.
 const HUMAN_TYPING = args["human-typing"] === "1";
@@ -219,7 +220,8 @@ async function episode(browser, idx, fault) {
       if (NOISE_HIGH) ep.cur = rI() < 0.5 ? pick(rI, RETRY_WORDS)(ep.held) : ep.held;
       if (PARA_ON && rI() < P_PARA) ep.cur = paraphrase(ep.held, rI);
       const u = r();
-      if (u < 0.1 && last) [kind, sel, css, val, expectNav] = last;
+      if (PATIENCE && r() < PATIENCE) { kind = r() < 0.5 ? "wait" : "scroll"; val = kind === "scroll" ? 200 : null; }
+      else if (u < 0.1 && last) [kind, sel, css, val, expectNav] = last;
       else if (u < 0.2) { kind = r() < 0.5 ? "wait" : "scroll"; val = kind === "scroll" ? 200 : null; }
       else {
         const hasFilter = await within(page.isVisible('input[name="_filter_value"]'), false);
@@ -287,7 +289,7 @@ async function episode(browser, idx, fault) {
   }
   if (stuckStart >= 0) labels.push({ type: fault, start: stuckStart, end: STEPS });
   fs.writeFileSync(path.join(dir, "meta.json"), JSON.stringify({ seed, trap: fault || "none", style: STYLE, intent_noise: PARA_ON ? "paraphrase" : NOISE_HIGH ? "high" : (INTENT ? "normal" : null), site: "datasette",
-    width: 512, height: 512, human_typing: HUMAN_TYPING, goal_done: GOAL_DONE, labels, actions, nav_frames: navFrames, log }, null, 1));
+    width: 512, height: 512, human_typing: HUMAN_TYPING, goal_done: GOAL_DONE, patience: PATIENCE, labels, actions, nav_frames: navFrames, log }, null, 1));
   await ctx.close();
   return labels;
 }

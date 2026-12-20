@@ -26,6 +26,7 @@ const OUT = args.out || "runs/agent_raw_tw";
 const N_CLEAN = +(args.clean ?? 4), N_TRAP = +(args.trap ?? 6);
 const STEPS = +(args.steps ?? 40), WORKERS = +(args.workers ?? 4), SEED = +(args.seed ?? 0);
 const BASE = args.base || "http://127.0.0.1:8960";
+const PATIENCE = +(args.patience ?? 0);   // run 86: when stuck, wait/scroll with this probability (a patient agent)
 const FAULTS = args.faults ? args.faults.split(",") : ["dead_clicks", "blocking_modal", "save_error", "save_hangs", "bounce_close"];
 const A = { wait: 0, click: 1, type: 2, scroll: 3, navigate: 4, key: 5 };
 const CITIES = ["Oslo", "Pune", "Lima", "Porto", "Kyoto", "Accra", "Quito", "Perth"];
@@ -177,7 +178,8 @@ async function episode(browser, idx, fault) {
     } else if (stuckStart >= 0) {                                         // stuck: other ways to the same goal
       stuckSteps++;
       const u = r();
-      if (u < 0.15 && last) [kind, sel, css, val, check] = last;
+      if (PATIENCE && r() < PATIENCE) { kind = r() < 0.5 ? "wait" : "scroll"; val = kind === "scroll" ? 200 : null; }
+      else if (u < 0.15 && last) [kind, sel, css, val, check] = last;
       else if (u < 0.3) { kind = r() < 0.5 ? "wait" : "scroll"; val = kind === "scroll" ? 200 : null; }
       else if (u < 0.45) { kind = "key"; val = "Escape"; }
       else if (u < 0.6) { kind = "key"; sel = "reload"; val = "Reload"; }
@@ -203,7 +205,7 @@ async function episode(browser, idx, fault) {
     await snap();
   }
   if (stuckStart >= 0) labels.push({ type: fault, start: stuckStart, end: STEPS });
-  fs.writeFileSync(path.join(dir, "meta.json"), JSON.stringify({ seed, trap: fault || "none", style: "persistent", site: "tiddlywiki",
+  fs.writeFileSync(path.join(dir, "meta.json"), JSON.stringify({ seed, trap: fault || "none", style: "persistent", site: "tiddlywiki", patience: PATIENCE,
     width: 512, height: 512, labels, actions, nav_frames: [], log }, null, 1));
   await ctx.close();
   return labels;
