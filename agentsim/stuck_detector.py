@@ -58,6 +58,7 @@ SETTINGS = {"hash_bits": 2, "hash_run": 3, "ratio": 0.5, "bad_clicks": 2, "click
             "dest_online": False,       # run 68 candidate: rule 4 keeps learning destinations from clean, changing clicks
             "look_guard": False,        # run 76 candidate (rejected): rule 4 skips screens whose brightness make-up is unlike any warm-up screen
             "look_layout": True,        # run 79, adopted (pre-registered): the session look check also compares the first 3 screens' layout (ahash)
+            "pause_grace": False,       # run 84 candidate: runs made only of waits/scrolls need 5 steps before rules 1 and 3 fire
             "look_session": True}       # run 77, adopted (pre-registered): rule 4 off for a session whose first 3 screens all look unlike warm-up
 NO_REPEAT = ("type", "select", "start")
 
@@ -378,6 +379,7 @@ class StuckDetector:
         self.keys = deque(maxlen=max(self.s["rep_w"], 4))
         self.miss = deque(maxlen=self.s["dest_window"])
         self.look_far, self.look_off = [], False   # run 77 look_session
+        self.idle_run = 0                          # run 84 pause_grace
         self.layout_far = []                       # run 79 look_layout
 
     def update(self, screenshot, action: dict) -> dict:
@@ -399,6 +401,7 @@ class StuckDetector:
         if s["still_patches"] and self.prev is not None and g.any():   # run 45 candidate (a): any changed patch = not unchanged
             same = False
         self.run = self.run + 1 if same else 0
+        self.idle_run = self.idle_run + 1 if action.get("kind") in ("wait", "scroll") else 0
         e = mode_effect(g, self.prev_grid if self.t >= 2 else None, self.mode, self.keep)
         sel, typ = action.get("sel"), self.button_typical.get(action.get("sel"))
         self.bad.append(bool(action.get("kind") == "click" and typ and e < s["ratio"] * typ))
@@ -436,13 +439,17 @@ class StuckDetector:
             self.last_intent = i
             if self.intent_K and self.intent_run >= self.intent_K:
                 reasons.append("same goal for many steps")
-        if self.run >= s["hash_run"]:
+        idle_only = s["pause_grace"] and self.idle_run >= self.run   # run 84: the unchanged run is all waits/scrolls
+        if self.run >= (5 if idle_only else s["hash_run"]):
             reasons.append("screen unchanged")
         if s["clicks_only"] and action.get("kind") == "click":
             self.click_bad.append(self.bad[-1])
         clicks_rule = bool(s["clicks_only"] and self.click_N and sum(list(self.click_bad)[-self.click_N:]) >= s["bad_clicks"])
         if sum(self.bad) >= s["bad_clicks"] or clicks_rule:
             reasons.append(f"clicks did nothing (last: {sel})" if sel else "clicks did nothing")
+        if s["pause_grace"] and (repeat or osc) and k[0] in ("wait", "scroll") and \
+                (not osc or ks[-2][0] in ("wait", "scroll")) and self.idle_run < 5:
+            repeat = osc = False   # run 84: repeated waits/scrolls only count from 5 idle steps in a row
         if repeat or osc:
             reasons.append("same action repeated" if repeat else "going back and forth")
         misses = [m for m in self.miss if m is not None]

@@ -25,7 +25,8 @@ VARIANTS = {"default": {}, "dest_consistent": {"dest_consistent": True}, "repeat
             "dest_online": {"dest_online": True},   # run 68 row
             "look_guard": {"look_guard": True},     # run 76 row
             "look_session": {"look_session": True},  # run 77 row
-            "look_layout": {"look_layout": True}}    # run 79 row
+            "look_layout": {"look_layout": True},    # run 79 row
+            "pause_grace": {"pause_grace": True}}    # run 84 row
 
 
 def score(eps):

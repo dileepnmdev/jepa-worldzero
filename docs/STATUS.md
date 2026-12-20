@@ -1,19 +1,15 @@
 # Status (plain English)
 
-*Updated by every research run. Last update: 2026-12-19 ~23:15 UTC (continuous run 83).*
+*Updated by every research run. Last update: 2026-12-20 ~01:40 UTC (continuous run 84).*
 
 **Summary of everything so far:** `docs/AGENT_STUCK_RESULTS.md`. **How to use the detector:** `docs/STUCK_DETECTOR.md`.
 
-**This run:** looked at how real hangs differ from harmless pauses (last run's new false alarms), without changing
-anything yet.
-- **Harmless pauses** in our tests are pure idling: the false alarms came right after 3 waits/scrolls in a row in 45 of
-  46 cases.
-- **During hangs** our test agent mostly keeps trying (clicking again, reloading, pressing Escape); only 5-16% of its
-  steps are waits.
-- **The catch:** that difference comes from how our test agent was written. A real AI agent might just wait while a page
-  hangs, so a fix that goes easy on waiting could make it miss real hangs.
-- **Next:** try "give pure waiting a bit more time before alarming", and test it against a new, more patient test agent
-  that mostly waits when stuck. The pass/fail rules are written down already.
+**This run:** tried "give pure waiting more time before alarming" to stop false alarms when an agent pauses.
+- **Good:** false alarms on the pausing test fell from 2.06 to 0.81 per 100 steps.
+- **Bad:** with a new test agent that mostly waits when it is stuck, fewer real problems were caught (92% -> 89%), and
+  one practice set lost 1.7 points. Both broke the pass rules written down beforehand.
+- **Decision:** not used. Pauses causing false alarms stays a known limit.
+- **Next:** try the extra time only for a pause right at the start of a session.
 
 **Three-app results (unchanged):** 93-96% of stuck sessions caught, 0.12-0.54 false alarms per 100 normal steps.
 

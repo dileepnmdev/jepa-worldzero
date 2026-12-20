@@ -1002,3 +1002,24 @@ Earlier entries (setup to run 39): `docs/RESEARCH_LOG_ARCHIVE_1.md`.
   grace" fix must be tested against a patient agent: pre-registered next item (BACKLOG 5) with three gates.
 * REVIEWER: re-ran `pause_hang.py` for Datasette 56 and Django 80 into the scratchpad: both sections identical.
   pytest 30 passed.
+
+## 2026-12-20 — Run 84 (continuous): pause grace for rules 1 and 3 — rejected
+
+* WORKER. Backlog item 5 (pre-registered in run 83). New `StuckDetector` setting `pause_grace` (off): a run of steps
+  that are all waits/scrolls needs 5 steps (not 3) before "screen unchanged" or "same action repeated" fires. New
+  `record_dj.js --patience P` (when stuck, wait/scroll with probability P). `fa_fix_score.py` variant `pause_grace`.
+* Recording: `PATIENCE=0.6 bash agentsim/realapp3/record_seeds.sh 81`. The first attempt crashed after 60 sessions
+  (Playwright "Not attached to an active page" during a screenshot, while scoring jobs ran in parallel); deleted and
+  re-recorded alone: 240 sessions, 1 unlabelled trap session, server 0 errors of 452 saves.
+* Gates (`PYTHONPATH=.:agentsim python agentsim/fa_fix_score.py OUT --only=default,pause_grace ...`):
+  * (a) `reports/agent-pause-grace-dj80`: false alarms 2.06 -> 0.81 (limit 1.03), recall 93% -> 93%. PASS.
+  * (b) `reports/agent-pause-grace-dj81`: save_hangs 100% -> 100%; all faults 92.4% -> 89.1% (-3.4 points, 95%
+    -7 to -1; limit 2): blocking_modal 92 -> 83, bounce_back 96 -> 92, dead_clicks 75 -> 71. FAIL.
+  * (c) `reports/agent-pause-grace-guard-real` and `-guard-sites`: all-fault recall change 0 on 12 sets, TiddlyWiki 70
+    -0.85, C varied 48 -1.67 (83.3% -> 81.7%; limit 1). False alarms equal or lower everywhere. FAIL.
+* Decision: **rejected**, stays off; documented as a limit (STUCK_DETECTOR, AGENT_STUCK_RESULTS). A patient agent that
+  waits through a popup or a dead page is caught later or not at all once waiting gets more time.
+* Also: default detector on the patient seed 81: 92% caught, 0.11 false alarms (vs 95% on seeds 73-75).
+* Next (pre-registered, BACKLOG 5): `start_grace`, grace only for a pause at the very start of a session.
+* Housekeeping: deleted `runs/agent_*_dj79` (random-start set, finished). `runs/` 3.1 GB. Server stopped.
+* REVIEWER: re-ran `fa_fix_score.py` for Django 80 and 81 into the scratchpad: identical tables. pytest 30 passed.

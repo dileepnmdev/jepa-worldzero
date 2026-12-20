@@ -67,7 +67,9 @@ sessions). It catches agents that look busy but aren't getting anywhere, e.g. wo
   sessions that start where real sessions will start: a session starting on an unfamiliar page has rule 4 switched off.
 * **Deliberate pauses look like hangs** (run 82): an agent that waits or scrolls 3 times in a row on a page that does
   not change gets flagged ("screen unchanged", "same action repeated"): 1.3-2.1 false alarms per 100 steps in a test
-  where every session started with such a pause. Being studied.
+  where every session started with such a pause. A setting that gives pure waiting 5 steps instead of 3
+  (`pause_grace`, off) cuts those to 0.81 but, with an agent that mostly waits when stuck, catches fewer real problems
+  (92% -> 89%; run 84), so it stays off.
 * **The agent's notes ("intent", optional):** harmless (no extra false alarms on any test set) but no proven benefit on
   honest labels (dead buttons 75% -> 80% on one fresh set, 60% -> 60% on another; runs 59-60).
 * **Speed:** about 5 seconds for 20 normal sessions plus 1,600 steps on one CPU core (run 45; 1 second before the

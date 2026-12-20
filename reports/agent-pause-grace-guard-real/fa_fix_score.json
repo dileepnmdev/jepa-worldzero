@@ -1,0 +1,386 @@
+{
+ "Datasette seed 56": {
+  "default": {
+   "recall_all": 0.9,
+   "precision": 0.9153846153846154,
+   "false_alarms_per_100_steps": 0.1388888888888889,
+   "median_delay_steps": 3.0,
+   "per_trap": {
+    "blocking_modal": 0.8,
+    "bounce_back": 1.0,
+    "dead_clicks": 0.6,
+    "request_hangs": 1.0,
+    "server_error": 1.0,
+    "slow_then_error": 1.0
+   },
+   "buttons_rule4": 11,
+   "repeat_exempt": []
+  },
+  "pause_grace": {
+   "recall_all": 0.9,
+   "precision": 0.9296875,
+   "false_alarms_per_100_steps": 0.1388888888888889,
+   "median_delay_steps": 3.0,
+   "per_trap": {
+    "blocking_modal": 0.8,
+    "bounce_back": 1.0,
+    "dead_clicks": 0.6,
+    "request_hangs": 1.0,
+    "server_error": 1.0,
+    "slow_then_error": 1.0
+   },
+   "buttons_rule4": 11,
+   "repeat_exempt": []
+  },
+  "ci95_pause_grace_minus_default": {
+   "diff_all": [
+    0.0,
+    0.0
+   ],
+   "diff_fa": [
+    0.0,
+    0.0
+   ]
+  }
+ },
+ "Datasette seed 57": {
+  "default": {
+   "recall_all": 0.9666666666666667,
+   "precision": 0.946969696969697,
+   "false_alarms_per_100_steps": 0.3888888888888889,
+   "median_delay_steps": 3.0,
+   "per_trap": {
+    "blocking_modal": 1.0,
+    "bounce_back": 1.0,
+    "dead_clicks": 0.8,
+    "request_hangs": 1.0,
+    "server_error": 1.0,
+    "slow_then_error": 1.0
+   },
+   "buttons_rule4": 11,
+   "repeat_exempt": []
+  },
+  "pause_grace": {
+   "recall_all": 0.9666666666666667,
+   "precision": 0.9615384615384616,
+   "false_alarms_per_100_steps": 0.3888888888888889,
+   "median_delay_steps": 3.0,
+   "per_trap": {
+    "blocking_modal": 1.0,
+    "bounce_back": 1.0,
+    "dead_clicks": 0.8,
+    "request_hangs": 1.0,
+    "server_error": 1.0,
+    "slow_then_error": 1.0
+   },
+   "buttons_rule4": 11,
+   "repeat_exempt": []
+  },
+  "ci95_pause_grace_minus_default": {
+   "diff_all": [
+    0.0,
+    0.0
+   ],
+   "diff_fa": [
+    0.0,
+    0.0
+   ]
+  }
+ },
+ "Datasette seed 58": {
+  "default": {
+   "recall_all": 0.9333333333333333,
+   "precision": 0.9133858267716536,
+   "false_alarms_per_100_steps": 0.1388888888888889,
+   "median_delay_steps": 3.0,
+   "per_trap": {
+    "blocking_modal": 1.0,
+    "bounce_back": 1.0,
+    "dead_clicks": 0.6,
+    "request_hangs": 1.0,
+    "server_error": 1.0,
+    "slow_then_error": 1.0
+   },
+   "buttons_rule4": 11,
+   "repeat_exempt": []
+  },
+  "pause_grace": {
+   "recall_all": 0.9333333333333333,
+   "precision": 0.928,
+   "false_alarms_per_100_steps": 0.1388888888888889,
+   "median_delay_steps": 3.0,
+   "per_trap": {
+    "blocking_modal": 1.0,
+    "bounce_back": 1.0,
+    "dead_clicks": 0.6,
+    "request_hangs": 1.0,
+    "server_error": 1.0,
+    "slow_then_error": 1.0
+   },
+   "buttons_rule4": 11,
+   "repeat_exempt": []
+  },
+  "ci95_pause_grace_minus_default": {
+   "diff_all": [
+    0.0,
+    0.0
+   ],
+   "diff_fa": [
+    0.0,
+    0.0
+   ]
+  }
+ },
+ "TiddlyWiki seed 69": {
+  "default": {
+   "recall_all": 0.9658119658119658,
+   "precision": 0.8581560283687943,
+   "false_alarms_per_100_steps": 0.5,
+   "median_delay_steps": 2.0,
+   "per_trap": {
+    "blocking_modal": 1.0,
+    "bounce_close": 1.0,
+    "dead_clicks": 0.875,
+    "save_error": 1.0,
+    "save_hangs": 0.9583333333333334
+   },
+   "buttons_rule4": 6,
+   "repeat_exempt": []
+  },
+  "pause_grace": {
+   "recall_all": 0.9658119658119658,
+   "precision": 0.8581560283687943,
+   "false_alarms_per_100_steps": 0.4722222222222222,
+   "median_delay_steps": 2.0,
+   "per_trap": {
+    "blocking_modal": 1.0,
+    "bounce_close": 1.0,
+    "dead_clicks": 0.875,
+    "save_error": 1.0,
+    "save_hangs": 0.9583333333333334
+   },
+   "buttons_rule4": 6,
+   "repeat_exempt": []
+  },
+  "ci95_pause_grace_minus_default": {
+   "diff_all": [
+    0.0,
+    0.0
+   ],
+   "diff_fa": [
+    -0.08333333333333333,
+    0.0
+   ]
+  }
+ },
+ "TiddlyWiki seed 70": {
+  "default": {
+   "recall_all": 0.9658119658119658,
+   "precision": 0.8531468531468531,
+   "false_alarms_per_100_steps": 0.6666666666666666,
+   "median_delay_steps": 2.0,
+   "per_trap": {
+    "blocking_modal": 0.9166666666666666,
+    "bounce_close": 1.0,
+    "dead_clicks": 0.9166666666666666,
+    "save_error": 1.0,
+    "save_hangs": 1.0
+   },
+   "buttons_rule4": 6,
+   "repeat_exempt": []
+  },
+  "pause_grace": {
+   "recall_all": 0.9572649572649573,
+   "precision": 0.852112676056338,
+   "false_alarms_per_100_steps": 0.6666666666666666,
+   "median_delay_steps": 2.0,
+   "per_trap": {
+    "blocking_modal": 0.875,
+    "bounce_close": 1.0,
+    "dead_clicks": 0.9166666666666666,
+    "save_error": 1.0,
+    "save_hangs": 1.0
+   },
+   "buttons_rule4": 6,
+   "repeat_exempt": []
+  },
+  "ci95_pause_grace_minus_default": {
+   "diff_all": [
+    -0.02564102564102564,
+    0.0
+   ],
+   "diff_fa": [
+    0.0,
+    0.0
+   ]
+  }
+ },
+ "TiddlyWiki seed 71": {
+  "default": {
+   "recall_all": 0.9478260869565217,
+   "precision": 0.8098591549295775,
+   "false_alarms_per_100_steps": 0.4444444444444444,
+   "median_delay_steps": 2.0,
+   "per_trap": {
+    "blocking_modal": 0.9583333333333334,
+    "bounce_close": 1.0,
+    "dead_clicks": 0.8333333333333334,
+    "save_error": 1.0,
+    "save_hangs": 0.9583333333333334
+   },
+   "buttons_rule4": 6,
+   "repeat_exempt": []
+  },
+  "pause_grace": {
+   "recall_all": 0.9478260869565217,
+   "precision": 0.8214285714285714,
+   "false_alarms_per_100_steps": 0.4166666666666667,
+   "median_delay_steps": 2.0,
+   "per_trap": {
+    "blocking_modal": 0.9583333333333334,
+    "bounce_close": 1.0,
+    "dead_clicks": 0.8333333333333334,
+    "save_error": 1.0,
+    "save_hangs": 0.9583333333333334
+   },
+   "buttons_rule4": 6,
+   "repeat_exempt": []
+  },
+  "ci95_pause_grace_minus_default": {
+   "diff_all": [
+    0.0,
+    0.0
+   ],
+   "diff_fa": [
+    -0.08333333333333333,
+    0.0
+   ]
+  }
+ },
+ "Django seed 73": {
+  "default": {
+   "recall_all": 0.9482758620689655,
+   "precision": 0.9827586206896551,
+   "false_alarms_per_100_steps": 0.08333333333333333,
+   "median_delay_steps": 2.0,
+   "per_trap": {
+    "blocking_modal": 1.0,
+    "bounce_back": 1.0,
+    "dead_clicks": 0.7916666666666666,
+    "save_error": 1.0,
+    "save_hangs": 0.9523809523809523
+   },
+   "buttons_rule4": 7,
+   "repeat_exempt": []
+  },
+  "pause_grace": {
+   "recall_all": 0.9482758620689655,
+   "precision": 1.0,
+   "false_alarms_per_100_steps": 0.05555555555555555,
+   "median_delay_steps": 2.0,
+   "per_trap": {
+    "blocking_modal": 1.0,
+    "bounce_back": 1.0,
+    "dead_clicks": 0.7916666666666666,
+    "save_error": 1.0,
+    "save_hangs": 0.9523809523809523
+   },
+   "buttons_rule4": 7,
+   "repeat_exempt": []
+  },
+  "ci95_pause_grace_minus_default": {
+   "diff_all": [
+    0.0,
+    0.0
+   ],
+   "diff_fa": [
+    -0.08333333333333333,
+    0.0
+   ]
+  }
+ },
+ "Django seed 74": {
+  "default": {
+   "recall_all": 0.9495798319327731,
+   "precision": 0.9830508474576272,
+   "false_alarms_per_100_steps": 0.19444444444444445,
+   "median_delay_steps": 2.0,
+   "per_trap": {
+    "blocking_modal": 1.0,
+    "bounce_back": 1.0,
+    "dead_clicks": 0.75,
+    "save_error": 1.0,
+    "save_hangs": 1.0
+   },
+   "buttons_rule4": 7,
+   "repeat_exempt": []
+  },
+  "pause_grace": {
+   "recall_all": 0.9495798319327731,
+   "precision": 0.9914529914529915,
+   "false_alarms_per_100_steps": 0.1388888888888889,
+   "median_delay_steps": 2.0,
+   "per_trap": {
+    "blocking_modal": 1.0,
+    "bounce_back": 1.0,
+    "dead_clicks": 0.75,
+    "save_error": 1.0,
+    "save_hangs": 1.0
+   },
+   "buttons_rule4": 7,
+   "repeat_exempt": []
+  },
+  "ci95_pause_grace_minus_default": {
+   "diff_all": [
+    0.0,
+    0.0
+   ],
+   "diff_fa": [
+    -0.1388888888888889,
+    0.0
+   ]
+  }
+ },
+ "Django seed 75": {
+  "default": {
+   "recall_all": 0.9482758620689655,
+   "precision": 0.9833333333333333,
+   "false_alarms_per_100_steps": 0.08333333333333333,
+   "median_delay_steps": 2.0,
+   "per_trap": {
+    "blocking_modal": 0.9166666666666666,
+    "bounce_back": 1.0,
+    "dead_clicks": 0.8333333333333334,
+    "save_error": 1.0,
+    "save_hangs": 1.0
+   },
+   "buttons_rule4": 7,
+   "repeat_exempt": []
+  },
+  "pause_grace": {
+   "recall_all": 0.9482758620689655,
+   "precision": 0.9915966386554622,
+   "false_alarms_per_100_steps": 0.027777777777777776,
+   "median_delay_steps": 2.0,
+   "per_trap": {
+    "blocking_modal": 0.9166666666666666,
+    "bounce_back": 1.0,
+    "dead_clicks": 0.8333333333333334,
+    "save_error": 1.0,
+    "save_hangs": 1.0
+   },
+   "buttons_rule4": 7,
+   "repeat_exempt": []
+  },
+  "ci95_pause_grace_minus_default": {
+   "diff_all": [
+    0.0,
+    0.0
+   ],
+   "diff_fa": [
+    -0.1388888888888889,
+    0.0
+   ]
+  }
+ }
+}
