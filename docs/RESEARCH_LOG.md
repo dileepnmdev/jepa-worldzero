@@ -1179,3 +1179,20 @@ Earlier entries (setup to run 39): `docs/RESEARCH_LOG_ARCHIVE_1.md`.
 * Housekeeping: deleted `runs/agent_*_bw`, `_bz` (archived early experiments, regenerable). `runs/` 3.2G.
 * REVIEWER: re-ran `real_summary.py` for seed 92 into the scratchpad: identical bytes. The dest_confirm and dest_drift
   numbers above are copied from the committed reports' json. pytest 31 passed.
+
+## 2026-12-20 — Run 92 (continuous): Wagtail pooled (seeds 92-93) into the results summary
+
+* WORKER. Backlog item 5. `ORDER=interleave bash agentsim/realapp4/record_seeds.sh 93` inside the run (~33 min): 240
+  sessions, 0 unlabelled trap sessions; server 1 error of 734 saves: `ValidationError: slug 'note-93-105-0' is already
+  in use` raised as a 500 on POST /admin/pages/add/pages/infopage/26/ (normal session 105 submitted the same new page
+  twice; a real Wagtail race, not a test-setup bug).
+* `PYTHONPATH=.:agentsim python agentsim/real_summary.py reports/agent-real-summary-wt "Wagtail seed 92=..wt92" "Wagtail seed 93=..wt93"`:
+  seed 92 97% / precision 71% / 1.53; seed 93 96% / 63% / 2.78. Pooled: **96% caught (93-98)**; blocking_modal 98,
+  bounce_back 94, dead_clicks 90, save_error 100, save_hangs 100; **2.15 false alarms per 100 steps (1.82-2.51)**.
+* `window_recall.py reports/agent-window-recall-wt "Wagtail=..wt92" "Wagtail=..wt93"`: stuck 5+ steps 98% of 235.
+* `look_shift.py reports/agent-wt-rule4-off --set=destination=0` (each seed warm-up = test recording): rule 4 off 95%
+  (91-98) / 95% (91-98) caught, precision 100 / 99%, false alarms 0.03 / 0.06. Seed 93 with rule 4 on (scratchpad
+  `look_shift.py` run): alarm steps in normal sessions all rule 4 except 2 (section 112, page-link 61, intro 23, ...).
+* Results table in AGENT_STUCK_RESULTS gets a Wagtail row and a "rule 4 off" row, with the drift explanation.
+* REVIEWER: re-scored seed 93 with `fa_fix_score.py --only=default` into the scratchpad: 96%, precision 63%, 2.78 (same).
+* Housekeeping: deleted `runs/agent_*_wt90` (unfair order; regenerable with `record_seeds.sh 90`). `runs/` 3.2G. pytest 31 passed.

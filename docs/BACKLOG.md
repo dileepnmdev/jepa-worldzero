@@ -22,13 +22,21 @@ Ordered: top item = next. Each run takes the top open item, then updates this li
 4. [~] **Repeat key results with a second recording seed.** Done for the per-button result (site B, seed 4, 2026-12-08). *Why: check
    that any future win holds on fresh data before trusting it.*
 
-5. [ ] **Wagtail in the results summary (next).** Record one more interleaved seed (`ORDER=interleave bash
-   agentsim/realapp4/record_seeds.sh 93`, ~40 min, inside the run), pool seeds 92 and 93 with `real_summary.py`, and add
-   Wagtail to the app table in `AGENT_STUCK_RESULTS.md` with its limit (lists that keep changing cause rule-4 false
-   alarms). Seeds 90-91 (normal sessions first) are not used for headline numbers.
+5. [ ] **Let the detector notice drifting destinations by itself (next; design, then pre-register).** On Wagtail rule 4
+   costs ~2 false alarms per 100 steps for ~1 point of catches; on the other apps it is needed (practice sites, popups).
+   Idea to write down precisely and pre-register before testing: track, over the last N normal-looking sessions, the
+   share of clicks whose destination is unknown while no other rule fires; if it rises well above the warm-up share,
+   switch rule 4 off (or flag "re-run warm-up"). Slice 1: measure that share per session on Wagtail 92-93 and on the 9
+   real-app guardrail seeds (no detector change), and pick N and the threshold on the warm-up halves only.
 
 ## Done
 
+* [x] Wagtail in the results summary (2026-12-20, run 92): seed 93 recorded interleaved (0 unlabelled trap sessions;
+  server 1 error of 734 saves: a real Wagtail race, the same new page submitted twice -> "slug already in use" raised
+  as a 500, normal session 105). Pooled 92-93 (`reports/agent-real-summary-wt`): **96% caught (93-98), 2.15 false
+  alarms (1.82-2.51)**, dead clicks 90%; stuck 5+ steps 98% of 235 (`reports/agent-window-recall-wt`). Seed 93 alone:
+  96%, precision 63%, 2.78 false alarms, all rule 4. Rule 4 off (`reports/agent-wt-rule4-off`): 95% / 95% caught,
+  0.03 / 0.06 false alarms. Row added to `AGENT_STUCK_RESULTS.md`.
 * [x] Confirmed destination learning (2026-12-20, run 91, pre-registered): **rejected**, `dest_confirm` stays off.
   (a) PASS Wagtail 92: false alarms 1.53 -> 0.03, recall 96.67 -> 95.83 (`reports/agent-dest-confirm-wt92`). (b) FAIL
   (`reports/agent-dest-confirm-guard-real`, `-guard-sites`): C 97.5 -> 90.0, site2 hard 98.3 -> 85.0, C varied 48 83.3

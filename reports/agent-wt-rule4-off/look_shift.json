@@ -1,0 +1,55 @@
+{
+ "Wagtail 92, rule 4 off": {
+  "caught": {
+   "dead_clicks": 0.8333333333333334,
+   "all": 0.95,
+   "blocking_modal": 0.9583333333333334,
+   "save_error": 1.0,
+   "save_hangs": 1.0,
+   "bounce_back": 0.9583333333333334
+  },
+  "caught_ci95": [
+   0.9083333333333333,
+   0.9833333333333333
+  ],
+  "precision": 1.0,
+  "false_alarms_per_100_steps": 0.027777777777777776,
+  "fa_ci95": [
+   0.0,
+   0.08333333333333333
+  ],
+  "normal_alarm_step_reasons": {
+   "same action repeated": 1
+  },
+  "n_trap": 120,
+  "n_normal": 90,
+  "look_off_sessions": 0
+ },
+ "Wagtail 93, rule 4 off": {
+  "caught": {
+   "dead_clicks": 0.875,
+   "all": 0.95,
+   "blocking_modal": 0.9583333333333334,
+   "save_error": 1.0,
+   "save_hangs": 1.0,
+   "bounce_back": 0.9166666666666666
+  },
+  "caught_ci95": [
+   0.9083333333333333,
+   0.9833333333333333
+  ],
+  "precision": 0.991869918699187,
+  "false_alarms_per_100_steps": 0.05555555555555555,
+  "fa_ci95": [
+   0.0,
+   0.1388888888888889
+  ],
+  "normal_alarm_step_reasons": {
+   "same action repeated": 1,
+   "screen unchanged": 1
+  },
+  "n_trap": 120,
+  "n_normal": 90,
+  "look_off_sessions": 0
+ }
+}

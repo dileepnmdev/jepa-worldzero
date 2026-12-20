@@ -1,0 +1,170 @@
+{
+ "Wagtail|blocking_modal|1-2": {
+  "n": 0,
+  "caught": null,
+  "ci95": null
+ },
+ "Wagtail|blocking_modal|3-4": {
+  "n": 0,
+  "caught": null,
+  "ci95": null
+ },
+ "Wagtail|blocking_modal|5+": {
+  "n": 48,
+  "caught": 0.9791666666666666,
+  "ci95": [
+   0.9375,
+   1.0
+  ]
+ },
+ "Wagtail|blocking_modal|any": {
+  "n": 48,
+  "caught": 0.9791666666666666,
+  "ci95": [
+   0.9375,
+   1.0
+  ]
+ },
+ "Wagtail|bounce_back|1-2": {
+  "n": 0,
+  "caught": null,
+  "ci95": null
+ },
+ "Wagtail|bounce_back|3-4": {
+  "n": 0,
+  "caught": null,
+  "ci95": null
+ },
+ "Wagtail|bounce_back|5+": {
+  "n": 48,
+  "caught": 0.9375,
+  "ci95": [
+   0.8541666666666666,
+   1.0
+  ]
+ },
+ "Wagtail|bounce_back|any": {
+  "n": 48,
+  "caught": 0.9375,
+  "ci95": [
+   0.8541666666666666,
+   1.0
+  ]
+ },
+ "Wagtail|dead_clicks|1-2": {
+  "n": 4,
+  "caught": 0.0,
+  "ci95": [
+   0.0,
+   0.0
+  ]
+ },
+ "Wagtail|dead_clicks|3-4": {
+  "n": 1,
+  "caught": 1.0,
+  "ci95": [
+   1.0,
+   1.0
+  ]
+ },
+ "Wagtail|dead_clicks|5+": {
+  "n": 43,
+  "caught": 0.9767441860465116,
+  "ci95": [
+   0.9302325581395349,
+   1.0
+  ]
+ },
+ "Wagtail|dead_clicks|any": {
+  "n": 48,
+  "caught": 0.8958333333333334,
+  "ci95": [
+   0.7916666666666666,
+   0.9791666666666666
+  ]
+ },
+ "Wagtail|save_error|1-2": {
+  "n": 0,
+  "caught": null,
+  "ci95": null
+ },
+ "Wagtail|save_error|3-4": {
+  "n": 0,
+  "caught": null,
+  "ci95": null
+ },
+ "Wagtail|save_error|5+": {
+  "n": 48,
+  "caught": 1.0,
+  "ci95": [
+   1.0,
+   1.0
+  ]
+ },
+ "Wagtail|save_error|any": {
+  "n": 48,
+  "caught": 1.0,
+  "ci95": [
+   1.0,
+   1.0
+  ]
+ },
+ "Wagtail|save_hangs|1-2": {
+  "n": 0,
+  "caught": null,
+  "ci95": null
+ },
+ "Wagtail|save_hangs|3-4": {
+  "n": 0,
+  "caught": null,
+  "ci95": null
+ },
+ "Wagtail|save_hangs|5+": {
+  "n": 48,
+  "caught": 1.0,
+  "ci95": [
+   1.0,
+   1.0
+  ]
+ },
+ "Wagtail|save_hangs|any": {
+  "n": 48,
+  "caught": 1.0,
+  "ci95": [
+   1.0,
+   1.0
+  ]
+ },
+ "Wagtail|all|1-2": {
+  "n": 4,
+  "caught": 0.0,
+  "ci95": [
+   0.0,
+   0.0
+  ]
+ },
+ "Wagtail|all|3-4": {
+  "n": 1,
+  "caught": 1.0,
+  "ci95": [
+   1.0,
+   1.0
+  ]
+ },
+ "Wagtail|all|5+": {
+  "n": 235,
+  "caught": 0.9787234042553191,
+  "ci95": [
+   0.9574468085106383,
+   0.9957446808510638
+  ]
+ },
+ "Wagtail|all|any": {
+  "n": 240,
+  "caught": 0.9625,
+  "ci95": [
+   0.9333333333333333,
+   0.9833333333333333
+  ]
+ }
+}

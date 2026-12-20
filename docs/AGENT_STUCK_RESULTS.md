@@ -210,10 +210,15 @@ sessions of each recording. Ranges are 95% bootstrap intervals.
 | Datasette (data browser, page loads) | 93% (91-96%) | 97% | 0.22 (0.14-0.31) | dead buttons 67% |
 | TiddlyWiki (notes, single page) | 96% (94-98%) | 98% | 0.54 (0.40-0.69) | dead buttons 88% |
 | Django admin (forms, saves) | 95% (93-97%) | 98% | 0.12 (0.06-0.19) | dead buttons 79% |
+| Wagtail CMS admin (page tree, editor; run 92, two recordings) | 96% (93-98%) | 98% | **2.15 (1.82-2.51)** | dead buttons 90% |
+| Wagtail, destination check (rule 4) switched off | 95% (91-98%) per recording | - | 0.03 / 0.06 | dead buttons 83-88% |
 
 Reports: `reports/agent-real-summary` (Datasette seeds 56-58), `agent-real-summary-tw` (69-71), `agent-real-summary-dj`
-(73-75); stuck-length split in `reports/agent-window-recall` and `agent-window-recall-dj`. What still gets through is
+(73-75), `agent-real-summary-wt` (Wagtail 92-93, normal and fault sessions mixed in time), `agent-wt-rule4-off`; stuck-length split in `reports/agent-window-recall` and `agent-window-recall-dj`. What still gets through is
 mostly a dead button the agent gives up on after 1-2 tries; on Datasette also dead buttons the agent hardly presses.
+**Wagtail's false alarms** all come from rule 4: its page lists keep changing as pages are added, so the screens after
+a click drift from what warm-up learned (runs 89-92). Two fixes that learn while running were rejected (runs 68, 91);
+switching rule 4 off for such an app costs about 1 point of catches and removes nearly all false alarms.
 These are simple rules, not the world model; see "Recommended decision".
 
 **Limit found in run 75: the warm-up must match the app's look.** Warmed up on Django admin in light mode and tested in
@@ -243,7 +248,7 @@ purpose looks like an agent waiting for a page that never loads.
 * Scripted agents, not real AI agents. Since run 47 one test uses a real open-source app (Datasette), but still with our
   scripted agent and faults we injected.
 * Small numbers: 10 stuck sessions per trap type.
-* The practice websites share the same pages and buttons; real websites differ far more. Three real apps so far
+* The practice websites share the same pages and buttons; real websites differ far more. Four real apps so far
   (runs 63-74), each with its own warm-up. A theme change after warm-up (dark mode) is handled since run 77; window
   size is handled (run 80, small effect the other way round); zoom since run 79.
 * An agent that pauses (waits or scrolls 3+ times in a row) on a still page gets false alarms (1.3-2.1 per 100 steps,
