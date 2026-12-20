@@ -1039,3 +1039,24 @@ Earlier entries (setup to run 39): `docs/RESEARCH_LOG_ARCHIVE_1.md`.
 * REVIEWER: with the new default, re-ran Django 80 and 81 (`--only=default`) into the scratchpad: default rows equal the
   `start_grace` rows of the report (0.81 / 0.11). pytest 31 passed.
 * Next (BACKLOG 5): patient agents on Datasette and TiddlyWiki (measurement only).
+
+## 2026-12-20 — Run 86 (continuous): patient agents on Datasette and TiddlyWiki — not a limit
+
+* WORKER. Backlog item 5 (measurement only; limit if all-fault recall > 3 points below the app's normal seeds).
+  `--patience P` added to `record_real.js` (persistent style) and `record_tw.js`, same rule as `record_dj.js`; with P = 0
+  no extra random draws, so old recordings are reproducible.
+* Recordings (alone, one after the other; script in the scratchpad):
+  `node agentsim/realapp/record_real.js --db runs/realapp/data.db --out runs/agent_raw_realpg86 --clean 120 --trap 120 --seed 86 --workers 8 --style persistent --human-typing 1 --intent 1 --goal-done 1 --patience 0.6`
+  (0 unlabelled trap sessions); wiki rebuilt, fresh server,
+  `node agentsim/realapp2/record_tw.js --out runs/agent_raw_tw87 --clean 120 --trap 120 --seed 87 --workers 8 --patience 0.6`
+  (4 unlabelled trap sessions); `to_npz.py`, PNGs deleted.
+* `PYTHONPATH=.:agentsim python agentsim/real_summary.py reports/agent-patient-ds "Datasette seed 56=..realpg56" "... 57" "... 58" "Datasette seed 86 (patient agent)=..realpg86"`
+  and `reports/agent-patient-tw` (TiddlyWiki 69, 70, 71, 87):
+  * Datasette 86: 93.33% caught, precision 92%, 0.19 false alarms (seeds 56-58: 90.00 / 96.67 / 93.33%; mean 93.33).
+  * TiddlyWiki 87: 100% caught, precision 88%, 0.50 (seeds 69-71: 96.58 / 96.58 / 94.78%).
+  * With Django 81 (run 84, 92.44% vs 94.83-94.96%): no app more than 3 points below. **Not a limit.**
+* Housekeeping: deleted `runs/agent_*_dj76`, `_dj77`, `_dj78` (look tests finished). `runs/` 3.1 GB. Servers stopped.
+* REVIEWER: re-scored seeds 86 and 87 with `fa_fix_score.py --only=default` (a different script): 93% / 100%, 0.19 /
+  0.50, the same; per fault in `reports/agent-patient-ds/fa_fix_score_seed86.md` (dead clicks 70%) and
+  `reports/agent-patient-tw/fa_fix_score_seed87.md`.
+* Next (BACKLOG 5): diagnosis of missed Datasette dead clicks.

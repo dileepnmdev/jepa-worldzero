@@ -1,15 +1,14 @@
 # Status (plain English)
 
-*Updated by every research run. Last update: 2026-12-20 ~03:30 UTC (continuous run 85).*
+*Updated by every research run. Last update: 2026-12-20 ~05:50 UTC (continuous run 86).*
 
 **Summary of everything so far:** `docs/AGENT_STUCK_RESULTS.md`. **How to use the detector:** `docs/STUCK_DETECTOR.md`.
 
-**This run:** gave extra time only to a pause right at the start of a session (before the agent does anything).
-- **Result:** false alarms on the "agent pauses at the start" test fell from 2.06 to 0.81 per 100 steps; every other
-  test (16 sets, including the patient agent) gave exactly the same numbers. So it is now switched on.
-- **Honest caveat:** only one test set has such start pauses, so this is narrow evidence. Pauses in the middle of a
-  session can still cause false alarms.
-- **Next:** check how a patient agent (one that waits when stuck) does on the other two real apps.
+**This run:** tested a "patient" test agent (one that mostly waits when stuck) on the other two real apps.
+- **Datasette:** 93% of stuck sessions caught, about the same as with the normal agent (90-97%).
+- **Notes app (TiddlyWiki):** 100% caught (normal agent: 95-97%).
+- **Together with Django last time (92% vs 95%):** a patient agent does not fool the detector on any of the three apps.
+- **Next:** look closely at the weakest number, dead buttons on Datasette (only about 2 in 3 caught), to see why.
 
 **Three-app results (unchanged):** 93-96% of stuck sessions caught, 0.12-0.54 false alarms per 100 normal steps.
 

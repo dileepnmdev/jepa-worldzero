@@ -22,14 +22,19 @@ Ordered: top item = next. Each run takes the top open item, then updates this li
 4. [~] **Repeat key results with a second recording seed.** Done for the per-button result (site B, seed 4, 2026-12-08). *Why: check
    that any future win holds on fresh data before trusting it.*
 
-5. [ ] **Patient agents on the other two apps (next; measurement only).** Run 84 showed a patient agent (waits when
-   stuck) is caught less often on Django (92% vs 95%; dead clicks 75%). Slice 1: add `--patience P` to the Datasette and
-   TiddlyWiki recorders (same rule as `record_dj.js`), record one seed each with P = 0.6 (seeds 86, 87), and score the
-   default detector (`real_summary.py`-style: caught per fault, false alarms, own warm-up). Report as a limit if all-fault
-   recall is more than 3 points below that app's normal seeds; no detector change in this item.
+5. [ ] **Datasette dead clicks, the weakest number (next; diagnosis only).** Pooled over seeds 56-58 and 86 only 68%
+   (56-78%) of dead-click sessions are caught (26 of 80 missed; 7 of those have no failed click in the stuck window;
+   missed windows average 4.6 steps vs 7.7 caught). Slice 1: new script listing, for every missed dead-click session,
+   the actions in its stuck window, each click's screen change vs that button's typical change, and how far each rule
+   was from firing. No detector change; end with one pre-registered candidate (or "none found").
 
 ## Done
 
+* [x] Patient agents on Datasette and TiddlyWiki (2026-12-20, run 86): `--patience` added to `record_real.js` and
+  `record_tw.js`; seeds 86 (Datasette) and 87 (TiddlyWiki) recorded with P = 0.6. Default detector
+  (`reports/agent-patient-ds`, `reports/agent-patient-tw`): Datasette 86 93.3% caught, 0.19 false alarms (seeds 56-58:
+  90.0 / 96.7 / 93.3%); TiddlyWiki 87 100% caught, 0.50 (seeds 69-71: 96.6 / 96.6 / 94.8%). Django 81 (run 84): 92.4% vs
+  94.8-95.0%. None is more than 3 points below its app: **not a limit**.
 * [x] Start grace (2026-12-20, run 85): **adopted, on by default** (`start_grace`). Waits/scrolls before a session's
   first other action need 5 steps before rules 1 and 3 fire. (a) Django 80 false alarms 2.06 -> 0.81, recall 93.3% ->
   93.3%; (b) patient Django 81 unchanged (92.4%, 0.11); (c) all 14 guardrail sets identical

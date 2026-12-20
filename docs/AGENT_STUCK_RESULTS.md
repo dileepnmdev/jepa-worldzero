@@ -250,6 +250,8 @@ purpose looks like an agent waiting for a page that never loads.
   run 82). Giving pure waiting more time (run 84) halves them but misses more real problems when the agent waits
   patiently while stuck (all faults 92% -> 89%), so it is not used. Since run 85 only a pause at the very start
   of a session gets more time (0.81 instead of 2.06; nothing else changed).
+* A test agent that mostly waits when stuck is caught about as often as the normal one on all three apps (run 86:
+  Datasette 93%, TiddlyWiki 100%, Django 92%).
 
 ## Recommended decision
 
