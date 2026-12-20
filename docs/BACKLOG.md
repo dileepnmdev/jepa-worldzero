@@ -22,14 +22,21 @@ Ordered: top item = next. Each run takes the top open item, then updates this li
 4. [~] **Repeat key results with a second recording seed.** Done for the per-button result (site B, seed 4, 2026-12-08). *Why: check
    that any future win holds on fresh data before trusting it.*
 
-5. [ ] **Datasette dead clicks, the weakest number (next; diagnosis only).** Pooled over seeds 56-58 and 86 only 68%
-   (56-78%) of dead-click sessions are caught (26 of 80 missed; 7 of those have no failed click in the stuck window;
-   missed windows average 4.6 steps vs 7.7 caught). Slice 1: new script listing, for every missed dead-click session,
-   the actions in its stuck window, each click's screen change vs that button's typical change, and how far each rule
-   was from firing. No detector change; end with one pre-registered candidate (or "none found").
+5. [ ] **Datasette "next-page" clicks that work under the dead-button fault (next; recorder check).** Run 87: in
+   missed dead-click windows, 4 of 4 next-page clicks changed the screen 5-6x more than a normal next-page click, as if the
+   click was not blocked. Suspected cause (UNVERIFIED): the fault script is re-added on the page's load event, so a click
+   right after a page load can slip through. Slice 1: smoke test in the scratchpad (dead_clicks on, navigate, click
+   next-page at once vs after 1 s; record whether the URL changed). If confirmed, fix the recorder (add the script with
+   `addInitScript` while the fault is on), re-record one seed and re-score; report the dead-click change either way.
 
 ## Done
 
+* [x] Datasette dead clicks diagnosis (2026-12-20, run 87): new `dead_effect.py`, `reports/agent-dead-effect`
+  (seeds 56-58, 86). Missed sessions (26): stuck 4.6 steps, 1.7 clicks, 13 have only 1 click (rule 2 needs 2). Of 45
+  clicks in missed windows 19 were measured "did nothing"; the rest hit top-bar links that the fault does not block (home
+  7, crumb:data 11, never clicked in warm-up so no typical change), filter-apply at 0.67 of typical (3), and next-page at
+  5-6x typical (4, see item 5). A looser threshold (0.75) would mark 122 normal clicks bad to win at most 3 clicks:
+  **no detector candidate found**. Most misses are short windows where the agent barely clicks a dead button.
 * [x] Patient agents on Datasette and TiddlyWiki (2026-12-20, run 86): `--patience` added to `record_real.js` and
   `record_tw.js`; seeds 86 (Datasette) and 87 (TiddlyWiki) recorded with P = 0.6. Default detector
   (`reports/agent-patient-ds`, `reports/agent-patient-tw`): Datasette 86 93.3% caught, 0.19 false alarms (seeds 56-58:

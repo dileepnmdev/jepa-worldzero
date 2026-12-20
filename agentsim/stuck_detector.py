@@ -409,6 +409,7 @@ class StuckDetector:
         grace = s["pause_grace"] or (s["start_grace"] and not self.acted)
         e = mode_effect(g, self.prev_grid if self.t >= 2 else None, self.mode, self.keep)
         sel, typ = action.get("sel"), self.button_typical.get(action.get("sel"))
+        self.last_effect, self.last_typ = e, typ   # run 87 diagnosis (dead_effect.py)
         self.bad.append(bool(action.get("kind") == "click" and typ and e < s["ratio"] * typ))
         known = self.dest_known.get(sel) if self.destination and action.get("kind") == "click" else None
         tag = sel

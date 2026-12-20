@@ -1060,3 +1060,23 @@ Earlier entries (setup to run 39): `docs/RESEARCH_LOG_ARCHIVE_1.md`.
   0.50, the same; per fault in `reports/agent-patient-ds/fa_fix_score_seed86.md` (dead clicks 70%) and
   `reports/agent-patient-tw/fa_fix_score_seed87.md`.
 * Next (BACKLOG 5): diagnosis of missed Datasette dead clicks.
+
+## 2026-12-20 — Run 87 (continuous): why Datasette dead clicks are missed — no detector candidate
+
+* WORKER. Backlog item 5 (diagnosis only). New `agentsim/dead_effect.py` (and two diagnostic attributes
+  `last_effect`, `last_typ` in `StuckDetector.update`, no behaviour change): every click in dead-click stuck windows and in
+  normal test sessions, its measured change vs the button's typical change.
+  `PYTHONPATH=.:agentsim python agentsim/dead_effect.py reports/agent-dead-effect "Datasette 56=..realpg56" "Datasette 57=..realpg57" "Datasette 58=..realpg58" "Datasette 86 (patient)=..realpg86"`:
+  * Clicks in missed windows 45: unknown button 11, ratio <0.25 19, 0.5-1 3, 1-2 8, >2 4; counted bad 42%. Caught
+    windows 175 clicks, 61% bad. Normal 9,022 clicks, 2% bad.
+  * Missed sessions 26: 4.6 stuck steps, 1.7 clicks, 0.7 bad; 13 with 1 click, 13 with 2+ clicks but <2 bad. Caught 54:
+    7.7 steps, 3.2 clicks, 2.0 bad.
+  * Missed-window buttons (clicks / not counted bad): crumb:data 11/11 (never clicked in warm-up: unknown), filter-apply
+    7/3 (ratio 0.67), home 7/7 (ratio 1.0-1.65), link:data 5/1, row-link 5/0, next-page 4/4 (ratio 5.0-6.4).
+  * By the recorder's code, the fault does not block links inside `<nav>` (home, crumb:data), so those clicks work.
+  * Looser threshold check: clicks with ratio 0.5-0.75 on normal sessions: 122 (filter-apply 67, facet-value 34,
+    row-link 13, facet:status 8) vs at most 3 in missed windows. Not worth a candidate.
+* Reading: the misses are short windows with one dead click; no detector candidate found. Open question: next-page
+  clicks under the fault changed the screen 5-6x typical; suspected recorder race (fault script re-added on load),
+  UNVERIFIED. Next item (BACKLOG 5) checks it.
+* REVIEWER: re-ran `dead_effect.py` (same four seeds) into the scratchpad: identical bytes. pytest 31 passed.

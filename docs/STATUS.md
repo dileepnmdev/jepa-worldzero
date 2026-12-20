@@ -1,14 +1,15 @@
 # Status (plain English)
 
-*Updated by every research run. Last update: 2026-12-20 ~05:50 UTC (continuous run 86).*
+*Updated by every research run. Last update: 2026-12-20 ~07:40 UTC (continuous run 87).*
 
 **Summary of everything so far:** `docs/AGENT_STUCK_RESULTS.md`. **How to use the detector:** `docs/STUCK_DETECTOR.md`.
 
-**This run:** tested a "patient" test agent (one that mostly waits when stuck) on the other two real apps.
-- **Datasette:** 93% of stuck sessions caught, about the same as with the normal agent (90-97%).
-- **Notes app (TiddlyWiki):** 100% caught (normal agent: 95-97%).
-- **Together with Django last time (92% vs 95%):** a patient agent does not fool the detector on any of the three apps.
-- **Next:** look closely at the weakest number, dead buttons on Datasette (only about 2 in 3 caught), to see why.
+**This run:** looked at why about 1 in 3 dead-button cases on Datasette are missed.
+- **Main reason:** in the missed cases the test agent is stuck only briefly (about 5 steps) and clicks a dead button
+  once; the detector needs two "did nothing" clicks. The other clicks go to top-bar links, which still work.
+- **No easy fix:** making the "did nothing" check looser would wrongly flag about 120 normal clicks to win back 3.
+- **Odd detail:** some "next page" clicks seemed to work although they should be dead. That may be a bug in our test
+  recorder; the next run checks it.
 
 **Three-app results (unchanged):** 93-96% of stuck sessions caught, 0.12-0.54 false alarms per 100 normal steps.
 
