@@ -1096,3 +1096,28 @@ Earlier entries (setup to run 39): `docs/RESEARCH_LOG_ARCHIVE_1.md`.
   Which clicks made seed 58's gain: UNVERIFIED.
 * Next (BACKLOG 5): fourth real app, Wagtail CMS admin.
 * REVIEWER: re-ran `fa_fix_score.py --only=default,click_shift` for seed 58 into the scratchpad: rows identical to the report. pytest 31 passed.
+
+## 2026-12-20 — Run 89 (continuous): fourth real app, Wagtail CMS admin — slice 1
+
+* WORKER. Backlog item 5, slice 1. `python3 -m venv runs/realapp4/venv && runs/realapp4/venv/bin/pip install "wagtail==7.*"`
+  (wagtail 7.4.5, Django 6.1.4; no blocked host). New `agentsim/realapp4/make_site.py` (Home, 4 sections x 10 info pages
+  with title, intro, rich-text body; 300 admin logins), `record_wt.js` (from `record_dj.js`; 512x512, Wagtail's narrow
+  layout; goals: open a page via explorer, find it with the search box, save a draft of a changed intro, publish via
+  "More actions" -> Publish, add a page under a section; faults dead_clicks, blocking_modal, save_error, save_hangs,
+  bounce_back), `record_seeds.sh`.
+* Smoke tests (16 sessions each, scratchpad): (1) crash "Page.captureScreenshot: Not attached to an active page" with
+  8 workers: the same error as run 84's first Django 81 attempt, so a recorder bug, not CPU load (that run's guess was
+  wrong). Fix: reconnect the CDP session, else `page.screenshot`. (2) normal saves failing: page names already existed
+  in a reused database (smoke artefact; real seeds rebuild the site). (3) clicks "worked" but checks ran before Wagtail's
+  slower page loads: checks re-tried for up to 2.5 s (clicks, keys), success messages awaited up to 3 s. Last smoke
+  test: 0 failed normal steps of 292, all 8 trap sessions labelled, 0 server errors.
+* `bash agentsim/realapp4/record_seeds.sh 90`: 240 sessions (~37 min), 1 unlabelled trap session, server 0 errors of
+  742 saves; normal failed steps 5 of 4,313.
+* `PYTHONPATH=.:agentsim python agentsim/real_summary.py reports/agent-real-summary-wt90 "Wagtail seed 90=runs/agent_npz_wt90:runs/agent_raw_wt90"`:
+  **98% caught (96-100)**: blocking_modal 100, bounce_back 96, dead_clicks 96, save_error 100 (23 labelled), save_hangs
+  100; **precision 55%**; **0.08 false alarms per 100 steps (0.00-0.17)**; median delay 1.
+* Reading: one seed only. The low precision (other apps 81-98%) means many alarms in fault sessions fall outside the
+  labels; cause UNVERIFIED (next slice). Seen in frames: explorer lists sort by "Updated", so other sessions' edits
+  reorder them.
+* REVIEWER: re-scored seed 90 with `fa_fix_score.py --only=default` (a different script): 98%, precision 55%, 0.08,
+  the same. Housekeeping: deleted `runs/agent_*_s2hdrzf` (superseded by s2hd2rzf); `runs/` 3.2 GB. pytest 31 passed.

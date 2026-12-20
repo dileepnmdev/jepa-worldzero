@@ -22,14 +22,21 @@ Ordered: top item = next. Each run takes the top open item, then updates this li
 4. [~] **Repeat key results with a second recording seed.** Done for the per-button result (site B, seed 4, 2026-12-08). *Why: check
    that any future win holds on fresh data before trusting it.*
 
-5. [ ] **Fourth real app with a different structure: Wagtail CMS admin (next).** All real-app numbers come from three
-   apps; a page-tree CMS editor adds deep menus, rich-text editing and publish flows. Slice 1: install `wagtail` from PyPI
-   into its own venv under `runs/realapp4/venv` (free, no sign-up), a site builder script with seeded pages and users,
-   and a smoke test with a recorder copied from `record_dj.js` (12 sessions, scratchpad). Slice 2: three seeds, default
-   detector, `real_summary.py`. Stop and log as blocked if the install needs a host the network refuses.
+5. [~] **Fourth real app: Wagtail CMS admin.** Slice 1 done (run 89): `agentsim/realapp4/make_site.py`,
+   `record_wt.js`, `record_seeds.sh`; seed 90: 98% caught, 0.08 false alarms, but **precision 55%** (next). Slice 2: (a)
+   find where the extra alarms in fault sessions fall (before the fault, after the label ends, or in the stuck window
+   but outside the honest label) with a short script over seed 90, and decide whether labels or detector are at fault;
+   (b) record seeds 91 and 92 (`bash agentsim/realapp4/record_seeds.sh 91 92`, ~60 min alone) and pool. Caveat to
+   check: page lists sort by "Updated", so other sessions' edits reorder them (shared state, as in a real CMS).
 
 ## Done
 
+* [x] Wagtail slice 1 (2026-12-20, run 89): wagtail 7.4.5 from PyPI in `runs/realapp4/venv`; page tree of 1 home,
+  4 sections x 10 pages, 300 logins; recorder with five goals (open via explorer, search, save draft, publish via
+  "More actions", add page) and the usual five faults. Smoke tests found and fixed: CDP screenshot detach (reconnect;
+  the same error crashed run 84's first Django 81 attempt), slow saves and page loads (checks re-tried up to 2.5-3 s).
+  Seed 90: 240 sessions, 1 unlabelled trap session, server 0 errors of 742 saves, normal failed steps 5 of 4,313.
+  Default detector (`reports/agent-real-summary-wt90`): 98% caught (96-100), precision 55%, 0.08 false alarms (0.00-0.17).
 * [x] Scroll-aware click check (2026-12-20, run 88): **rejected**, `click_shift` stays off. Gate (a) Datasette
   dead-click recall pooled over 56, 57, 58, 86: 67.5% -> 70.0% (+2.5, needed +3; only seed 58 changed, 60 -> 70%),
   false alarms unchanged (`reports/agent-click-shift-ds`); (b) and (c) not run since (a) failed. Reason (frames of seed
