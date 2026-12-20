@@ -22,17 +22,20 @@ Ordered: top item = next. Each run takes the top open item, then updates this li
 4. [~] **Repeat key results with a second recording seed.** Done for the per-button result (site B, seed 4, 2026-12-08). *Why: check
    that any future win holds on fresh data before trusting it.*
 
-5. [ ] **Warm-up self-check for rule 4 (next; pre-registered in run 93).** Candidate setting `dest_selfcheck` (off):
-   in `warm_up`, learn destinations from the first half of the warm-up sessions, score the second half; if more than
-   10% of known-button clicks (steps where no other rule fires) land on an unknown destination, switch rule 4 off for
-   this app. The 10% comes from warm-up data only (run 93, `reports/agent-miss-share`: Wagtail 13.9-17.0%, all 14
-   guardrail recordings 0-7.1%). Adopt only if ALL of: (a) Wagtail 92 and 93 false alarms each at most 0.50 and
-   all-fault recall each down at most 2 points; (b) every guardrail set (9 real-app seeds + 5 practice sets) gives
-   identical recall and false alarms; (c) report Wagtail 91 either way (normal-first; its warm-up share 5.7%, so the
-   check is expected not to fire: a known blind spot when drift starts after warm-up).
+5. [ ] **Headline numbers with all adopted settings (next).** Since run 74 the default gained start_grace (run 85) and
+   dest_selfcheck (run 93). Re-run `real_summary.py` and `window_recall.py` for the fair seeds of all four apps
+   (Datasette 56-58, TiddlyWiki 69-71, Django 73-75, Wagtail 92-93) into new report folders, update the app table and
+   the summary in `AGENT_STUCK_RESULTS.md`, and check that the three older rows are unchanged (they should be: both
+   settings left those sets identical).
 
 ## Done
 
+* [x] Warm-up self-check for rule 4 (2026-12-20, run 93, pre-registered): **adopted, on by default**
+  (`dest_selfcheck`). `fa_fix_score.py --only=default,dest_selfcheck`: (a) Wagtail 92 96.67 -> 95.00%, 1.53 -> 0.03;
+  Wagtail 93 95.83 -> 95.00%, 2.78 -> 0.06 (`reports/agent-dest-selfcheck-wt`). (b) all 14 guardrail sets identical
+  (`-guard-real`, `-guard-sites`). (c) Wagtail 91 (normal first) unchanged 94.87%, 0.83: the check does not fire
+  (share 5.7%), the known blind spot. Caveat: the 10% line was chosen after seeing all recordings' warm-up shares
+  (warm-up data only); TiddlyWiki 69 is at 7.1%, close to it.
 * [x] Destination-miss share, measurement (2026-12-20, run 93): new `miss_share.py`, `reports/agent-miss-share`
   (17 recordings). Share of known-button clicks landing on an unknown destination (no other rule firing): second half
   of warm-up scored by the first half: Wagtail 92 / 93 13.9 / 17.0%, Wagtail 91 5.7%, Datasette 0.3-1.8, TiddlyWiki

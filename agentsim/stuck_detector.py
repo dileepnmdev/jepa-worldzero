@@ -59,6 +59,7 @@ SETTINGS = {"hash_bits": 2, "hash_run": 3, "ratio": 0.5, "bad_clicks": 2, "click
             "look_guard": False,        # run 76 candidate (rejected): rule 4 skips screens whose brightness make-up is unlike any warm-up screen
             "look_layout": True,        # run 79, adopted (pre-registered): the session look check also compares the first 3 screens' layout (ahash)
             "pause_grace": False,       # run 84 candidate: runs made only of waits/scrolls need 5 steps before rules 1 and 3 fire
+            "dest_selfcheck": True,     # run 93 (adopted): switch rule 4 off if, inside warm-up, >10% of clicks land on unknown destinations
             "dest_confirm": False,      # run 91 candidate: learn an unknown destination once the next click from it lands somewhere known
             "click_shift": False,       # run 88 candidate: a click whose screen change is only a vertical scroll counts as no effect
             "start_grace": True,        # run 85 (adopted): waits/scrolls before the session's first other action need 5 steps before rules 1 and 3 fire
@@ -279,6 +280,25 @@ class StuckDetector:
         """sessions: iterable of (screenshots, actions) from normal use. Learns each button's typical click effect and, unless
         a mode was given, picks the effect mode with the fewest alarms on these normal sessions (leave-one-out; ties in the
         order all, masked, new). Returns the typical effects."""
+        self.selfcheck_share = None
+        if self.destination and self.s["dest_selfcheck"]:   # run 93: does rule 4 hold up inside the warm-up itself?
+            sessions = [(list(f), list(a)) for f, a in sessions]   # frames may be one-pass iterators (stuck_cli)
+            half = len(sessions) // 2
+        if self.destination and self.s["dest_selfcheck"] and half >= 2:   # needs at least 2 sessions per half
+            sub = StuckDetector(destination=True, **{**self.s, "dest_selfcheck": False})
+            sub.warm_up(sessions[:half])
+            n = m = 0
+            for frames, actions in sessions[half:]:
+                sub.reset()
+                for f, a in zip(frames, actions):
+                    out = sub.update(f, a)
+                    if a.get("kind") == "click" and sub.dest_known.get(a.get("sel")) is not None and \
+                            not [r for r in out["reasons"] if "lead anywhere" not in r]:
+                        n += 1
+                        m += sub.miss[-1] is not None
+            self.selfcheck_share = m / n if n else 0.0
+            if self.selfcheck_share > 0.10:
+                self.destination = False
         grids, acts, hashes, fine, looks = [], [], [], [], []
         for frames, actions in sessions:
             prev, g, hs, p256 = None, [], [], None

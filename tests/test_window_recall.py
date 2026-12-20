@@ -73,3 +73,26 @@ def test_start_grace_only_covers_waiting_before_the_first_real_action():
     assert not any(at_start)                     # 4 idle steps at the start: no "screen unchanged"
     later = alarms(["start", "click", "wait", "wait", "wait", "wait"])
     assert any(later)                            # the same pause after a real action still alarms
+
+
+def test_dest_selfcheck_switches_rule4_off_when_destinations_drift():
+    import numpy as np
+    from stuck_detector import StuckDetector
+
+    def session(shift):   # the button leads to one of two pages; with shift, the pages' layout has moved
+        frames, acts = [np.full((64, 64, 3), 200, np.uint8)], [{"kind": "start"}]
+        for k in range(8):
+            img = np.full((64, 64, 3), 200, np.uint8)
+            y = (k % 2) * 32
+            img[y:y + 8] = 40
+            if shift:
+                img[:, :32] = 255 - img[:, :32]
+            frames.append(img)
+            acts.append({"kind": "click", "sel": "a"})
+        return frames, acts
+    det = StuckDetector()
+    det.warm_up([session(False) for _ in range(30)])
+    assert det.destination and det.selfcheck_share <= 0.10
+    det = StuckDetector()
+    det.warm_up([session(i >= 15) for i in range(30)])   # pages changed half-way through warm-up
+    assert not det.destination and det.selfcheck_share > 0.10

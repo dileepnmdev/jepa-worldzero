@@ -29,7 +29,8 @@ VARIANTS = {"default": {}, "dest_consistent": {"dest_consistent": True}, "repeat
             "pause_grace": {"pause_grace": True},    # run 84 row
             "start_grace": {"start_grace": True},    # run 85 row
             "click_shift": {"click_shift": True},    # run 88 row
-            "dest_confirm": {"dest_confirm": True}}    # run 91 row
+            "dest_confirm": {"dest_confirm": True},    # run 91 row
+            "dest_selfcheck": {"dest_selfcheck": True}}    # run 93 row
 
 
 def score(eps):

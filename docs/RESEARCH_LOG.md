@@ -1196,3 +1196,26 @@ Earlier entries (setup to run 39): `docs/RESEARCH_LOG_ARCHIVE_1.md`.
 * Results table in AGENT_STUCK_RESULTS gets a Wagtail row and a "rule 4 off" row, with the drift explanation.
 * REVIEWER: re-scored seed 93 with `fa_fix_score.py --only=default` into the scratchpad: 96%, precision 63%, 2.78 (same).
 * Housekeeping: deleted `runs/agent_*_wt90` (unfair order; regenerable with `record_seeds.sh 90`). `runs/` 3.2G. pytest 31 passed.
+
+## 2026-12-20 — Run 93 (continuous): rule 4 checks itself during warm-up — adopted
+
+* WORKER. Backlog item 5, slice 1 (measurement). New `agentsim/miss_share.py`:
+  `PYTHONPATH=.:agentsim python agentsim/miss_share.py reports/agent-miss-share "Wagtail 92=..wt92" "Wagtail 93=..wt93" "Wagtail 91 (normal first)=..wt91" "Datasette 56=..realpg56" ... "site3 51=..s3r51"` (17 recordings):
+  share of known-button clicks landing on an unknown destination (steps where no other rule fires). Warm-up sessions
+  16-30 scored by a detector warmed up on 1-15: Wagtail 92 13.9%, 93 17.0%, 91 5.7%; Datasette 1.1 / 1.8 / 0.3;
+  TiddlyWiki 7.1 / 4.9 / 3.1; Django 0.0 x3; C 1.8, site2 hard 3.1, C varied 48 3.5, site2 harsh dynamic 5.0, site3 51
+  0.9. Normal test sessions: Wagtail 18.7 / 24.0 / 12.1; others 0.0-7.3. Fault sessions 6.2-42.5; worst 10 sessions in
+  a row 7.7-51.4% (faults raise it everywhere: a running window cannot separate drift from faults).
+* Pre-registered (committed before testing) `dest_selfcheck`: in `warm_up`, learn from the first half, score the
+  second half; share > 10% -> rule 4 off. `fa_fix_score.py --only=default,dest_selfcheck`:
+  * (a) `reports/agent-dest-selfcheck-wt`: Wagtail 92 96.67 -> 95.00%, false alarms 1.528 -> 0.028; Wagtail 93 95.83 ->
+    95.00%, 2.778 -> 0.056. PASS (limits -2 points, 0.50).
+  * (b) `reports/agent-dest-selfcheck-guard-real` / `-guard-sites`: all 14 sets identical recall and false alarms. PASS.
+  * (c) Wagtail 91: 94.87%, 0.833 both: the check does not fire (5.7%), as expected. Reported.
+* Decision (pre-registered): **adopted, on by default**. Unit test: stable destinations keep rule 4; destinations that
+  change half-way through warm-up switch it off. Caveat: the 10% line was set after looking at all 17 warm-up shares
+  (warm-up data only, never test sessions); TiddlyWiki 69 sits at 7.1%.
+* REVIEWER: with the new default, `fa_fix_score.py --only=default` on Wagtail 92 and Datasette 56 (scratchpad): rows
+  equal the `dest_selfcheck` rows of the reports. Self-check shares printed from the detector match `miss_share.py`'s
+  warm-up column (0.139, 0.170, 0.057, 0.011, 0.071, 0.000, 0.018). pytest (below).
+* pytest first failed in `tests/test_stuck_cli.py` (CLI warm-up passes one-pass frame iterators and may have few sessions); fixed: frames are materialised and the check needs >= 2 sessions per half. Wagtail 92 re-scored after the fix: 95%, 0.03 (same). pytest 32 passed.

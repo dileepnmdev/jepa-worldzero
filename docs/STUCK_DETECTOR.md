@@ -75,7 +75,11 @@ sessions). It catches agents that look busy but aren't getting anywhere, e.g. wo
 * **Apps whose lists keep changing** (runs 89-91, Wagtail): when pages are added all the time, the screens after a
   click drift away from what warm-up learned, and "clicks did not lead anywhere expected" fires: 1.53 false alarms per
   100 steps on a fair Wagtail test. Learning new destinations while running removes them but then misses pages that
-  bounce back (tested twice, runs 68 and 91). For such apps, re-run the warm-up often or switch rule 4 off.
+  bounce back (tested twice, runs 68 and 91). Since run 93 the warm-up checks itself (`dest_selfcheck`, on): it learns
+  from the first half of the warm-up sessions and tests on the second half; if more than 10% of clicks land somewhere
+  unknown, rule 4 is switched off (`det.destination` becomes False; `det.selfcheck_share` says why). Wagtail: 0.03-0.06
+  false alarms instead of 1.53-2.78. If the content starts changing only after warm-up, the check cannot see it: re-run
+  the warm-up from time to time.
 * **Dead links below the fold** (run 88): clicking a dead link far down the page makes the browser scroll to it, so
   the screen changes a lot and the click does not count as "did nothing". On Datasette about 2 in 3 dead-button
   sessions are caught (68%); most misses are short (one dead click). A scroll-aware check did not help enough.
