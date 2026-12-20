@@ -1,0 +1,173 @@
+{
+ "TiddlyWiki|blocking_modal|1-2": {
+  "n": 0,
+  "caught": null,
+  "ci95": null
+ },
+ "TiddlyWiki|blocking_modal|3-4": {
+  "n": 0,
+  "caught": null,
+  "ci95": null
+ },
+ "TiddlyWiki|blocking_modal|5+": {
+  "n": 72,
+  "caught": 0.9583333333333334,
+  "ci95": [
+   0.9027777777777778,
+   1.0
+  ]
+ },
+ "TiddlyWiki|blocking_modal|any": {
+  "n": 72,
+  "caught": 0.9583333333333334,
+  "ci95": [
+   0.9027777777777778,
+   1.0
+  ]
+ },
+ "TiddlyWiki|bounce_close|1-2": {
+  "n": 0,
+  "caught": null,
+  "ci95": null
+ },
+ "TiddlyWiki|bounce_close|3-4": {
+  "n": 1,
+  "caught": 1.0,
+  "ci95": [
+   1.0,
+   1.0
+  ]
+ },
+ "TiddlyWiki|bounce_close|5+": {
+  "n": 60,
+  "caught": 1.0,
+  "ci95": [
+   1.0,
+   1.0
+  ]
+ },
+ "TiddlyWiki|bounce_close|any": {
+  "n": 61,
+  "caught": 1.0,
+  "ci95": [
+   1.0,
+   1.0
+  ]
+ },
+ "TiddlyWiki|dead_clicks|1-2": {
+  "n": 8,
+  "caught": 0.125,
+  "ci95": [
+   0.0,
+   0.375
+  ]
+ },
+ "TiddlyWiki|dead_clicks|3-4": {
+  "n": 3,
+  "caught": 0.6666666666666666,
+  "ci95": [
+   0.0,
+   1.0
+  ]
+ },
+ "TiddlyWiki|dead_clicks|5+": {
+  "n": 61,
+  "caught": 0.9836065573770492,
+  "ci95": [
+   0.9508196721311475,
+   1.0
+  ]
+ },
+ "TiddlyWiki|dead_clicks|any": {
+  "n": 72,
+  "caught": 0.875,
+  "ci95": [
+   0.7916666666666666,
+   0.9444444444444444
+  ]
+ },
+ "TiddlyWiki|save_error|1-2": {
+  "n": 0,
+  "caught": null,
+  "ci95": null
+ },
+ "TiddlyWiki|save_error|3-4": {
+  "n": 0,
+  "caught": null,
+  "ci95": null
+ },
+ "TiddlyWiki|save_error|5+": {
+  "n": 72,
+  "caught": 1.0,
+  "ci95": [
+   1.0,
+   1.0
+  ]
+ },
+ "TiddlyWiki|save_error|any": {
+  "n": 72,
+  "caught": 1.0,
+  "ci95": [
+   1.0,
+   1.0
+  ]
+ },
+ "TiddlyWiki|save_hangs|1-2": {
+  "n": 0,
+  "caught": null,
+  "ci95": null
+ },
+ "TiddlyWiki|save_hangs|3-4": {
+  "n": 0,
+  "caught": null,
+  "ci95": null
+ },
+ "TiddlyWiki|save_hangs|5+": {
+  "n": 72,
+  "caught": 0.9722222222222222,
+  "ci95": [
+   0.9305555555555556,
+   1.0
+  ]
+ },
+ "TiddlyWiki|save_hangs|any": {
+  "n": 72,
+  "caught": 0.9722222222222222,
+  "ci95": [
+   0.9305555555555556,
+   1.0
+  ]
+ },
+ "TiddlyWiki|all|1-2": {
+  "n": 8,
+  "caught": 0.125,
+  "ci95": [
+   0.0,
+   0.375
+  ]
+ },
+ "TiddlyWiki|all|3-4": {
+  "n": 4,
+  "caught": 0.75,
+  "ci95": [
+   0.25,
+   1.0
+  ]
+ },
+ "TiddlyWiki|all|5+": {
+  "n": 337,
+  "caught": 0.9821958456973294,
+  "ci95": [
+   0.9673590504451038,
+   0.9940652818991098
+  ]
+ },
+ "TiddlyWiki|all|any": {
+  "n": 349,
+  "caught": 0.9598853868194842,
+  "ci95": [
+   0.9398280802292264,
+   0.9770773638968482
+  ]
+ }
+}

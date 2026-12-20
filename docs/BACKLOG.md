@@ -22,14 +22,23 @@ Ordered: top item = next. Each run takes the top open item, then updates this li
 4. [~] **Repeat key results with a second recording seed.** Done for the per-button result (site B, seed 4, 2026-12-08). *Why: check
    that any future win holds on fresh data before trusting it.*
 
-5. [ ] **Headline numbers with all adopted settings (next).** Since run 74 the default gained start_grace (run 85) and
-   dest_selfcheck (run 93). Re-run `real_summary.py` and `window_recall.py` for the fair seeds of all four apps
-   (Datasette 56-58, TiddlyWiki 69-71, Django 73-75, Wagtail 92-93) into new report folders, update the app table and
-   the summary in `AGENT_STUCK_RESULTS.md`, and check that the three older rows are unchanged (they should be: both
-   settings left those sets identical).
+5. [ ] **A steadier self-check (next; measurement first).** Run 94: the warm-up self-check separates Wagtail from the
+   other apps only with 30 warm-up sessions (gap 7.1 vs 13.9%); with 20 it fails (Wagtail 92 6.0% < C varied 48 9.2%),
+   with 40 the gap is narrow (7.8 vs 11.2%). Idea: average the share over several splits of the warm-up (first/second
+   half, odd/even sessions, both directions) to cut noise. Slice 1: compute that averaged share at N = 20, 30, 40 for the
+   17 recordings (extend `selfcheck_size.py`); if the gap is wider at every N, pre-register it as a replacement.
 
 ## Done
 
+* [x] Self-check line, firmness (2026-12-20, run 94): new `selfcheck_size.py`, `reports/agent-selfcheck-size`.
+  Self-check share at warm-up N = 20 / 30 / 40: Wagtail 92 6.0 / 13.9 / 11.2%, Wagtail 93 11.2 / 17.0 / 15.8, Wagtail 91
+  9.0 / 5.7 / 3.6; highest non-Wagtail 9.2 (C varied 48) / 7.1 (TiddlyWiki 69) / 7.8 (TiddlyWiki 70). With 20 sessions
+  the 10% line would miss Wagtail 92; with 40 the gap is 3.4 points. Written into STUCK_DETECTOR as a limit (use 30+).
+* [x] Headline numbers with all adopted settings (2026-12-20, run 94): `real_summary.py` into
+  `reports/agent-headline-ds/-tw/-dj/-wt`, `window_recall.py` into `agent-headline-window-*` (one app per call: all 11
+  recordings at once ran out of memory). Datasette, TiddlyWiki, Django pooled sections identical to the run 70-74
+  reports. Wagtail 92-93: 95% caught (92-98), 0.04 false alarms (0.00-0.10), dead clicks 85%, stuck 5+ steps 97% of 235.
+  Table in `AGENT_STUCK_RESULTS.md` now has four rows.
 * [x] Warm-up self-check for rule 4 (2026-12-20, run 93, pre-registered): **adopted, on by default**
   (`dest_selfcheck`). `fa_fix_score.py --only=default,dest_selfcheck`: (a) Wagtail 92 96.67 -> 95.00%, 1.53 -> 0.03;
   Wagtail 93 95.83 -> 95.00%, 2.78 -> 0.06 (`reports/agent-dest-selfcheck-wt`). (b) all 14 guardrail sets identical

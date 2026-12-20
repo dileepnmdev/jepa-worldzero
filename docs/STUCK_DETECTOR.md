@@ -79,7 +79,8 @@ sessions). It catches agents that look busy but aren't getting anywhere, e.g. wo
   from the first half of the warm-up sessions and tests on the second half; if more than 10% of clicks land somewhere
   unknown, rule 4 is switched off (`det.destination` becomes False; `det.selfcheck_share` says why). Wagtail: 0.03-0.06
   false alarms instead of 1.53-2.78. If the content starts changing only after warm-up, the check cannot see it: re-run
-  the warm-up from time to time.
+  the warm-up from time to time. The check is noisy: it separated Wagtail from the other apps with 30 warm-up sessions,
+  failed with 20 and had a small margin with 40 (run 94). Use at least 30 warm-up sessions.
 * **Dead links below the fold** (run 88): clicking a dead link far down the page makes the browser scroll to it, so
   the screen changes a lot and the click does not count as "did nothing". On Datasette about 2 in 3 dead-button
   sessions are caught (68%); most misses are short (one dead click). A scroll-aware check did not help enough.

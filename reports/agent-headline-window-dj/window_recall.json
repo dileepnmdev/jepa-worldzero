@@ -1,0 +1,179 @@
+{
+ "Django|blocking_modal|1-2": {
+  "n": 0,
+  "caught": null,
+  "ci95": null
+ },
+ "Django|blocking_modal|3-4": {
+  "n": 0,
+  "caught": null,
+  "ci95": null
+ },
+ "Django|blocking_modal|5+": {
+  "n": 72,
+  "caught": 0.9722222222222222,
+  "ci95": [
+   0.9305555555555556,
+   1.0
+  ]
+ },
+ "Django|blocking_modal|any": {
+  "n": 72,
+  "caught": 0.9722222222222222,
+  "ci95": [
+   0.9305555555555556,
+   1.0
+  ]
+ },
+ "Django|bounce_back|1-2": {
+  "n": 0,
+  "caught": null,
+  "ci95": null
+ },
+ "Django|bounce_back|3-4": {
+  "n": 0,
+  "caught": null,
+  "ci95": null
+ },
+ "Django|bounce_back|5+": {
+  "n": 72,
+  "caught": 1.0,
+  "ci95": [
+   1.0,
+   1.0
+  ]
+ },
+ "Django|bounce_back|any": {
+  "n": 72,
+  "caught": 1.0,
+  "ci95": [
+   1.0,
+   1.0
+  ]
+ },
+ "Django|dead_clicks|1-2": {
+  "n": 10,
+  "caught": 0.0,
+  "ci95": [
+   0.0,
+   0.0
+  ]
+ },
+ "Django|dead_clicks|3-4": {
+  "n": 8,
+  "caught": 0.75,
+  "ci95": [
+   0.375,
+   1.0
+  ]
+ },
+ "Django|dead_clicks|5+": {
+  "n": 54,
+  "caught": 0.9444444444444444,
+  "ci95": [
+   0.8703703703703703,
+   1.0
+  ]
+ },
+ "Django|dead_clicks|any": {
+  "n": 72,
+  "caught": 0.7916666666666666,
+  "ci95": [
+   0.6944444444444444,
+   0.8888888888888888
+  ]
+ },
+ "Django|save_error|1-2": {
+  "n": 0,
+  "caught": null,
+  "ci95": null
+ },
+ "Django|save_error|3-4": {
+  "n": 1,
+  "caught": 1.0,
+  "ci95": [
+   1.0,
+   1.0
+  ]
+ },
+ "Django|save_error|5+": {
+  "n": 67,
+  "caught": 1.0,
+  "ci95": [
+   1.0,
+   1.0
+  ]
+ },
+ "Django|save_error|any": {
+  "n": 68,
+  "caught": 1.0,
+  "ci95": [
+   1.0,
+   1.0
+  ]
+ },
+ "Django|save_hangs|1-2": {
+  "n": 1,
+  "caught": 0.0,
+  "ci95": [
+   0.0,
+   0.0
+  ]
+ },
+ "Django|save_hangs|3-4": {
+  "n": 1,
+  "caught": 1.0,
+  "ci95": [
+   1.0,
+   1.0
+  ]
+ },
+ "Django|save_hangs|5+": {
+  "n": 65,
+  "caught": 1.0,
+  "ci95": [
+   1.0,
+   1.0
+  ]
+ },
+ "Django|save_hangs|any": {
+  "n": 67,
+  "caught": 0.9850746268656716,
+  "ci95": [
+   0.9552238805970149,
+   1.0
+  ]
+ },
+ "Django|all|1-2": {
+  "n": 11,
+  "caught": 0.0,
+  "ci95": [
+   0.0,
+   0.0
+  ]
+ },
+ "Django|all|3-4": {
+  "n": 10,
+  "caught": 0.8,
+  "ci95": [
+   0.5,
+   1.0
+  ]
+ },
+ "Django|all|5+": {
+  "n": 330,
+  "caught": 0.9848484848484849,
+  "ci95": [
+   0.9727272727272728,
+   0.996969696969697
+  ]
+ },
+ "Django|all|any": {
+  "n": 351,
+  "caught": 0.9487179487179487,
+  "ci95": [
+   0.9259259259259259,
+   0.9715099715099715
+  ]
+ }
+}

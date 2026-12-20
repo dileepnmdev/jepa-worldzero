@@ -1219,3 +1219,19 @@ Earlier entries (setup to run 39): `docs/RESEARCH_LOG_ARCHIVE_1.md`.
   equal the `dest_selfcheck` rows of the reports. Self-check shares printed from the detector match `miss_share.py`'s
   warm-up column (0.139, 0.170, 0.057, 0.011, 0.071, 0.000, 0.018). pytest (below).
 * pytest first failed in `tests/test_stuck_cli.py` (CLI warm-up passes one-pass frame iterators and may have few sessions); fixed: frames are materialised and the check needs >= 2 sessions per half. Wagtail 92 re-scored after the fix: 95%, 0.03 (same). pytest 32 passed.
+
+## 2026-12-20 — Run 94 (continuous): headline numbers re-scored; the self-check's line is noisy
+
+* WORKER. Backlog item 5. `PYTHONPATH=.:agentsim python agentsim/real_summary.py reports/agent-headline-ds "Datasette seed 56=..realpg56" "... 57" "... 58"`,
+  `-tw` (69-71), `-dj` (73-75), `-wt` ("Wagtail seed 92=..wt92" "Wagtail seed 93=..wt93"), all with the current default.
+  Datasette, TiddlyWiki and Django pooled sections identical (diff) to `reports/agent-real-summary`, `-tw`, `-dj`.
+  Wagtail 92-93: **95% caught (92-98)**, dead clicks 85% (75-94), **0.04 false alarms (0.00-0.10)**.
+* `window_recall.py reports/agent-headline-window-{ds,tw,dj,wt}` (one app per call; the 11-recording call was killed for
+  memory): stuck 5+ steps 97% / 98% / 98% / 97%. Results table now "Four real apps".
+* Second item (backlog 5 after the first): new `agentsim/selfcheck_size.py`,
+  `python agentsim/selfcheck_size.py reports/agent-selfcheck-size "Wagtail 92=..wt92" ... "site3 51=..s3r51"` (17
+  recordings, warm-up N = 20 / 30 / 40): Wagtail 92 6.0 / 13.9 / 11.2%; Wagtail 93 11.2 / 17.0 / 15.8; Wagtail 91 9.0 /
+  5.7 / 3.6; Datasette 0.0-7.3; TiddlyWiki 2.6-7.8; Django 0.0; practice 0.5-9.2 (C varied 48 9.2 at N = 20).
+  Reading: the 10% line separates the apps only at N = 30 (the size it was set on); N = 20 fails, N = 40 has a 3.4-point
+  gap. Limit written into STUCK_DETECTOR (use 30+ warm-up sessions). Next: average over several splits.
+* REVIEWER: re-ran `real_summary.py` for Wagtail 92-93 (identical bytes) and `selfcheck_size.py` for TiddlyWiki 69 (7.1 / 7.1 / 5.6%, same) into the scratchpad. pytest 32 passed. `runs/` 3.2G.

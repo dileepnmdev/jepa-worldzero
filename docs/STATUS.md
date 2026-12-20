@@ -1,19 +1,18 @@
 # Status (plain English)
 
-*Updated by every research run. Last update: 2026-12-20 ~19:30 UTC (continuous run 93).*
+*Updated by every research run. Last update: 2026-12-20 ~21:05 UTC (continuous run 94).*
 
 **Summary of everything so far:** `docs/AGENT_STUCK_RESULTS.md`. **How to use the detector:** `docs/STUCK_DETECTOR.md`.
 
-**This run:** taught the detector to notice by itself when its "where clicks lead" check won't work for an app.
-- **How:** during warm-up it learns from the first half and tests itself on the second half. If more than 1 in 10
-  clicks lands somewhere it has never seen, it switches that check off.
-- **Result:** Wagtail false alarms fell from 1.5-2.8 to 0.03-0.06 per 100 steps (about 1 point fewer stuck sessions
-  caught). On the other three apps and all practice sites nothing changed at all.
-- **Blind spot:** if a site only starts changing after warm-up, the check can't see it.
-- **Next:** refresh the headline numbers for all four apps with every setting adopted so far.
+**This run:** re-scored all four real apps with every improvement adopted so far.
+- Datasette, TiddlyWiki and Django: exactly the same numbers as before (the recent changes did not touch them).
+- Wagtail: 95% of stuck sessions caught, 0.04 false alarms per 100 normal steps.
+- **Also checked the new self-check's cut-off:** it works with 30 warm-up sessions, fails with 20 (misses one Wagtail
+  set) and is tight with 40. So it is noisy; the guide now says to warm up on at least 30 sessions.
+- **Next:** try to make that self-check steadier by averaging several ways of splitting the warm-up.
 
 **Four-app results:** Datasette 93%, TiddlyWiki 96%, Django 95%, Wagtail 95% caught; false alarms 0.12-0.54 per 100
-normal steps on the first three, 0.03-0.06 on Wagtail (since run 93).
+normal steps on the first three, 0.04 on Wagtail (since run 93).
 
 **Needs you (one of these, it unblocks the learned model for busy websites):**
 1. **Allow downloads from huggingface.co for this cloud environment.** It's a single approval:
