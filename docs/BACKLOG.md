@@ -22,15 +22,22 @@ Ordered: top item = next. Each run takes the top open item, then updates this li
 4. [~] **Repeat key results with a second recording seed.** Done for the per-button result (site B, seed 4, 2026-12-08). *Why: check
    that any future win holds on fresh data before trusting it.*
 
-5. [ ] **Let the detector notice drifting destinations by itself (next; design, then pre-register).** On Wagtail rule 4
-   costs ~2 false alarms per 100 steps for ~1 point of catches; on the other apps it is needed (practice sites, popups).
-   Idea to write down precisely and pre-register before testing: track, over the last N normal-looking sessions, the
-   share of clicks whose destination is unknown while no other rule fires; if it rises well above the warm-up share,
-   switch rule 4 off (or flag "re-run warm-up"). Slice 1: measure that share per session on Wagtail 92-93 and on the 9
-   real-app guardrail seeds (no detector change), and pick N and the threshold on the warm-up halves only.
+5. [ ] **Warm-up self-check for rule 4 (next; pre-registered in run 93).** Candidate setting `dest_selfcheck` (off):
+   in `warm_up`, learn destinations from the first half of the warm-up sessions, score the second half; if more than
+   10% of known-button clicks (steps where no other rule fires) land on an unknown destination, switch rule 4 off for
+   this app. The 10% comes from warm-up data only (run 93, `reports/agent-miss-share`: Wagtail 13.9-17.0%, all 14
+   guardrail recordings 0-7.1%). Adopt only if ALL of: (a) Wagtail 92 and 93 false alarms each at most 0.50 and
+   all-fault recall each down at most 2 points; (b) every guardrail set (9 real-app seeds + 5 practice sets) gives
+   identical recall and false alarms; (c) report Wagtail 91 either way (normal-first; its warm-up share 5.7%, so the
+   check is expected not to fire: a known blind spot when drift starts after warm-up).
 
 ## Done
 
+* [x] Destination-miss share, measurement (2026-12-20, run 93): new `miss_share.py`, `reports/agent-miss-share`
+  (17 recordings). Share of known-button clicks landing on an unknown destination (no other rule firing): second half
+  of warm-up scored by the first half: Wagtail 92 / 93 13.9 / 17.0%, Wagtail 91 5.7%, Datasette 0.3-1.8, TiddlyWiki
+  3.1-7.1, Django 0.0, practice 0.9-5.0. Normal test sessions: Wagtail 18.7 / 24.0 / 12.1, others 0.0-7.3. Fault
+  sessions 6.2-42.5 everywhere, so a running window (worst 10 sessions in a row: 7.7-51.4%) cannot tell drift from faults.
 * [x] Wagtail in the results summary (2026-12-20, run 92): seed 93 recorded interleaved (0 unlabelled trap sessions;
   server 1 error of 734 saves: a real Wagtail race, the same new page submitted twice -> "slug already in use" raised
   as a 500, normal session 105). Pooled 92-93 (`reports/agent-real-summary-wt`): **96% caught (93-98), 2.15 false
