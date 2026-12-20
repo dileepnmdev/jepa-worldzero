@@ -1235,3 +1235,17 @@ Earlier entries (setup to run 39): `docs/RESEARCH_LOG_ARCHIVE_1.md`.
   Reading: the 10% line separates the apps only at N = 30 (the size it was set on); N = 20 fails, N = 40 has a 3.4-point
   gap. Limit written into STUCK_DETECTOR (use 30+ warm-up sessions). Next: average over several splits.
 * REVIEWER: re-ran `real_summary.py` for Wagtail 92-93 (identical bytes) and `selfcheck_size.py` for TiddlyWiki 69 (7.1 / 7.1 / 5.6%, same) into the scratchpad. pytest 32 passed. `runs/` 3.2G.
+
+## 2026-12-20 — Run 95 (continuous): averaged self-check — worse, not pursued
+
+* WORKER. Backlog item 5 (measurement). `selfcheck_size.py` gains "avg" columns: clicks pooled over four splits of the
+  first N warm-up sessions (learn first half / score second, reverse, learn even / score odd, reverse).
+  `PYTHONPATH=.:agentsim python agentsim/selfcheck_size.py reports/agent-selfcheck-size "Wagtail 92=..wt92" ... "site3 51=..s3r51"`
+  (17 recordings; ~25 min, run in the background inside this run; the plain columns equal run 94's):
+  * avg N = 20 / 30 / 40: Wagtail 92 8.4 / 9.9 / 7.6%; Wagtail 93 10.3 / 11.6 / 9.5; Wagtail 91 9.1 / 7.7 / 7.4;
+    Datasette 0.3-4.3; TiddlyWiki 3.1-7.9; Django 0.0; practice 1.0-6.0.
+  * Gap between the lower fair Wagtail and the highest other recording: avg 1.3 / 2.0 / -0.2 points vs plain -3.2 / 6.8
+    / 3.4.
+* Reading: averaging is worse. The check sees drift because it learns on early sessions and judges late ones; odd/even
+  splits mix early and late sessions and hide it. Not pursued. Next: first third vs last third (a wider time gap).
+* REVIEWER: re-ran `selfcheck_size.py` for TiddlyWiki 70 into the scratchpad: row identical. pytest 32 passed.

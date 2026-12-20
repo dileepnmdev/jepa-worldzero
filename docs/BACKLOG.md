@@ -22,14 +22,19 @@ Ordered: top item = next. Each run takes the top open item, then updates this li
 4. [~] **Repeat key results with a second recording seed.** Done for the per-button result (site B, seed 4, 2026-12-08). *Why: check
    that any future win holds on fresh data before trusting it.*
 
-5. [ ] **A steadier self-check (next; measurement first).** Run 94: the warm-up self-check separates Wagtail from the
-   other apps only with 30 warm-up sessions (gap 7.1 vs 13.9%); with 20 it fails (Wagtail 92 6.0% < C varied 48 9.2%),
-   with 40 the gap is narrow (7.8 vs 11.2%). Idea: average the share over several splits of the warm-up (first/second
-   half, odd/even sessions, both directions) to cut noise. Slice 1: compute that averaged share at N = 20, 30, 40 for the
-   17 recordings (extend `selfcheck_size.py`); if the gap is wider at every N, pre-register it as a replacement.
+5. [ ] **Self-check with a wider time gap (next; measurement only).** Run 95 showed the self-check works because it
+   compares earlier with later warm-up sessions (drift is a time effect). Measure, at N = 30 and 40, learning on the
+   first third and scoring the last third (skipping the middle) for the 17 recordings (extend `selfcheck_size.py`).
+   If the gap between Wagtail 92-93 and the highest other recording is wider than the current 6.8 points at N = 30 and
+   3.4 at N = 40, pre-register it as a replacement; otherwise close this line of work and keep the limit.
 
 ## Done
 
+* [x] Averaged self-check (2026-12-20, run 95): `selfcheck_size.py` "avg" columns (`reports/agent-selfcheck-size`):
+  clicks pooled over four splits (first/second half both ways, odd/even both ways). Wagtail 92 / 93: 8.4 / 10.3% (N =
+  20), 9.9 / 11.6 (30), 7.6 / 9.5 (40); highest other: 7.1 (TiddlyWiki 69), 7.9 (TiddlyWiki 70), 7.8 (TiddlyWiki 70).
+  Gaps 1.3 / 2.0 / -0.2 points: **worse than the plain split** (-3.2 / 6.8 / 3.4). Odd/even splits mix early and late
+  sessions, hiding the drift the check is meant to see. Not pursued.
 * [x] Self-check line, firmness (2026-12-20, run 94): new `selfcheck_size.py`, `reports/agent-selfcheck-size`.
   Self-check share at warm-up N = 20 / 30 / 40: Wagtail 92 6.0 / 13.9 / 11.2%, Wagtail 93 11.2 / 17.0 / 15.8, Wagtail 91
   9.0 / 5.7 / 3.6; highest non-Wagtail 9.2 (C varied 48) / 7.1 (TiddlyWiki 69) / 7.8 (TiddlyWiki 70). With 20 sessions
