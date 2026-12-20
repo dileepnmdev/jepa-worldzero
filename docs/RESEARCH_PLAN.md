@@ -79,6 +79,9 @@ than simple heuristics, especially on the hard cases simple heuristics miss.
   If it is missing, regenerate it with the commands in the log (step 2) before anything else.
 * **Disk:** delete scratch outputs you no longer need; keep `runs/` under ~3 GB.
 * **Tests:** run `pytest` before every push; never push code that breaks it.
+* **Nothing left running:** a process started in one run is stopped soon after that run ends (run 90's recording
+  died after 6 minutes). Finish every recording and scoring job inside the run that starts it; never hand one to the
+  next run.
 * **Size:** if `docs/RESEARCH_LOG.md` passes ~1,500 lines, move older entries to
   `docs/log_archive/` and leave a one-paragraph summary at the top.
 

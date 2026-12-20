@@ -22,16 +22,26 @@ Ordered: top item = next. Each run takes the top open item, then updates this li
 4. [~] **Repeat key results with a second recording seed.** Done for the per-button result (site B, seed 4, 2026-12-08). *Why: check
    that any future win holds on fresh data before trusting it.*
 
-5. [~] **Fourth real app: Wagtail CMS admin; fair recording order (next).** Run 90 found that seeds 90-91 are not a
-   fair test: Wagtail's section lists change as sessions add and edit pages (sorted by "Updated"), and the recorder
-   ran all fault sessions after all normal ones, so rule 4's alarms from that drift land mostly in fault sessions
-   (inflating recall, lowering precision). Slice 2 (in progress): `record_wt.js --order interleave` (warm-up sessions
-   first, then normal and fault sessions spread evenly); seed 92 with `ORDER=interleave`, scored with `real_summary.py`
-   and `off_label.py`. Slice 3: a second interleaved seed; then decide whether drift in a shared CMS is a limit to
-   document or worth a pre-registered fix (`dest_online` gave precision 55 -> 96% but recall 98 -> 94% on seed 90).
+5. [ ] **Confirmed destination learning for apps whose content changes (next; pre-registered in run 91).** Fair Wagtail
+   seed 92: 97% caught but 1.53 false alarms, all rule 4 (lists drift as pages are added). `dest_online` cuts that to
+   0.14 but was rejected in run 68 (learns wrong destinations during faults). Candidate `dest_confirm` (off): when a
+   click's destination is unknown (a rule-4 miss), remember that screen; if within the next 3 steps a click from there
+   lands on a known destination of its own button, add the remembered screen to the first button's destinations (newest
+   200 kept; learning carries over to later sessions, as `dest_online`). Adopt only if ALL of: (a) Wagtail 92 false
+   alarms at most 0.50 and all-fault recall down at most 2 points; (b) every guardrail set (9 real-app seeds + 5 practice
+   sets) loses at most 1 point of all-fault recall and gains at most 0.05 false alarms; (c) TiddlyWiki 70 (the run-68
+   drift set is gone; use 69-71) false alarms not up. Otherwise document drift as a limit for apps with changing lists.
 
 ## Done
 
+* [x] Wagtail fair recording order (2026-12-20, run 91): new `dest_drift.py`, `reports/agent-dest-drift`. Seeds 90-91
+  (normal sessions first): section-screen distance to warm-up median 3-4 in normal sessions, 10-14 in fault sessions,
+  also before the fault starts and for every fault type (inline check). Seed 92 recorded with `ORDER=interleave` (0
+  unlabelled trap sessions, server 0 errors of 744 saves): normal and fault sessions alike, median 6-7, 40-55% beyond
+  dest_T. So the cause is the site changing over time, not the fault sessions. Fair result
+  (`reports/agent-real-summary-wt92`): **97% caught (93-99), precision 71%, 1.53 false alarms (1.11-1.97)**; all 50
+  unmatched alarm events in fault sessions are rule 4 (`reports/agent-off-label-wt92`). `dest_online` (informative,
+  `reports/agent-wt92-dest-online`): 96%, 0.14.
 * [x] Wagtail low precision, diagnosis (2026-12-20, run 90): new `off_label.py`, `reports/agent-off-label`. Seed 90:
   106 of 237 alarm events in fault sessions match no label (63 after the last label, 42 before the first); 103 of the
   106 are rule 4 at a section click. Seed 91: 134 of 254, 133 rule 4 at a section click. Django 73: 2 of 116. Section

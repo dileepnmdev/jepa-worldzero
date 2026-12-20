@@ -1,0 +1,44 @@
+{
+ "Wagtail seed 92 (interleaved)": {
+  "default": {
+   "recall_all": 0.9666666666666667,
+   "precision": 0.7109826589595376,
+   "false_alarms_per_100_steps": 1.5277777777777777,
+   "median_delay_steps": 1.0,
+   "per_trap": {
+    "blocking_modal": 0.9583333333333334,
+    "bounce_back": 0.9583333333333334,
+    "dead_clicks": 0.9166666666666666,
+    "save_error": 1.0,
+    "save_hangs": 1.0
+   },
+   "buttons_rule4": 6,
+   "repeat_exempt": []
+  },
+  "dest_online": {
+   "recall_all": 0.9583333333333334,
+   "precision": 0.9461538461538461,
+   "false_alarms_per_100_steps": 0.1388888888888889,
+   "median_delay_steps": 3.0,
+   "per_trap": {
+    "blocking_modal": 0.9583333333333334,
+    "bounce_back": 0.9583333333333334,
+    "dead_clicks": 0.875,
+    "save_error": 1.0,
+    "save_hangs": 1.0
+   },
+   "buttons_rule4": 6,
+   "repeat_exempt": []
+  },
+  "ci95_dest_online_minus_default": {
+   "diff_all": [
+    -0.025,
+    0.0
+   ],
+   "diff_fa": [
+    -1.8333333333333333,
+    -1.0
+   ]
+  }
+ }
+}
