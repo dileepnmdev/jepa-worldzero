@@ -22,15 +22,20 @@ Ordered: top item = next. Each run takes the top open item, then updates this li
 4. [~] **Repeat key results with a second recording seed.** Done for the per-button result (site B, seed 4, 2026-12-08). *Why: check
    that any future win holds on fresh data before trusting it.*
 
-5. [ ] **Datasette "next-page" clicks that work under the dead-button fault (next; recorder check).** Run 87: in
-   missed dead-click windows, 4 of 4 next-page clicks changed the screen 5-6x more than a normal next-page click, as if the
-   click was not blocked. Suspected cause (UNVERIFIED): the fault script is re-added on the page's load event, so a click
-   right after a page load can slip through. Slice 1: smoke test in the scratchpad (dead_clicks on, navigate, click
-   next-page at once vs after 1 s; record whether the URL changed). If confirmed, fix the recorder (add the script with
-   `addInitScript` while the fault is on), re-record one seed and re-score; report the dead-click change either way.
+5. [ ] **Scroll-aware click check (next; pre-registered in run 88).** Run 88 found that a dead click on a link below the
+   fold makes the browser scroll to it, so the screen changes a lot although the click did nothing (next-page, seeds
+   57-58). Candidate setting `click_shift` (off): for a click, if the new screen is the old one moved up or down (best
+   vertical shift on the 64x64 grey screen; mean pixel difference on the overlap < 4/255, overlap at least 32 rows,
+   shift not 0), the click's effect counts as 0 for rule 2. Adopt only if ALL of: (a) Datasette dead-click recall pooled
+   over seeds 56, 57, 58, 86 rises by at least 3 points; (b) every guardrail set (9 real-app seeds + 5 practice sets +
+   Django 80, 81 + Datasette 86 + TiddlyWiki 87) loses at most 1 point of all-fault recall; (c) false alarms rise by at
+   most 0.05 per 100 steps on every set. Otherwise document as a limit.
 
 ## Done
 
+* [x] Datasette next-page check (2026-12-20, run 88): not a recorder slip. All 7 next-page clicks in dead-click
+  windows logged `progressed: false` and an unchanged URL; frames (seed 57, session 177, steps 5-7) show the browser
+  scrolled down to the "Next page" link and back. The big screen change is the scroll. Real limit of rule 2.
 * [x] Datasette dead clicks diagnosis (2026-12-20, run 87): new `dead_effect.py`, `reports/agent-dead-effect`
   (seeds 56-58, 86). Missed sessions (26): stuck 4.6 steps, 1.7 clicks, 13 have only 1 click (rule 2 needs 2). Of 45
   clicks in missed windows 19 were measured "did nothing"; the rest hit top-bar links that the fault does not block (home
