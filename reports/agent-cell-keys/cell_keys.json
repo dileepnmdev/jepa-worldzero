@@ -1,0 +1,36 @@
+{
+ "Wagtail 94": {
+  "by name": {
+   "recall_all": 0.975,
+   "precision": 0.6473684210526316,
+   "false_alarms_per_100_steps": 2.5833333333333335,
+   "median_delay_steps": 2.0,
+   "per_trap": {
+    "blocking_modal": 0.9583333333333334,
+    "bounce_back": 0.9166666666666666,
+    "dead_clicks": 1.0,
+    "save_error": 1.0,
+    "save_hangs": 1.0
+   },
+   "buttons_rule4": 6,
+   "repeat_exempt": []
+  },
+  "by position": {
+   "recall_all": 0.9416666666666667,
+   "precision": 0.8506493506493507,
+   "false_alarms_per_100_steps": 0.9722222222222222,
+   "median_delay_steps": 3.0,
+   "per_trap": {
+    "blocking_modal": 0.9166666666666666,
+    "bounce_back": 0.8333333333333334,
+    "dead_clicks": 1.0,
+    "save_error": 1.0,
+    "save_hangs": 0.9583333333333334
+   },
+   "buttons_rule4": 16,
+   "repeat_exempt": []
+  },
+  "clicks": 4740,
+  "clicks_with_xy": 4445
+ }
+}

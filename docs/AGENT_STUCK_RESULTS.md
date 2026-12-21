@@ -215,7 +215,9 @@ sessions of each recording. Ranges are 95% bootstrap intervals.
 Run 94 re-scored every row with all settings adopted so far (`reports/agent-headline-ds`, `-tw`, `-dj`, `-wt`;
 stuck length in `agent-headline-window-*`): the first three rows are unchanged to the last digit. Wagtail's row uses
 the warm-up self-check of run 93, which switches rule 4 off for that app; before it, Wagtail had 96% at 2.15 false
-alarms. Older reports: `reports/agent-real-summary` (Datasette seeds 56-58), `agent-real-summary-tw` (69-71),
+alarms. **Caution (run 101):** a third fair Wagtail recording (seed 94) did not trip the self-check (1.7% of
+clicks on unknown places in warm-up), so rule 4 stayed on and false alarms were 2.58 per 100 normal steps (97.5%
+caught); with rule 4 off, 0.08 (`reports/agent-fa-reasons`). The 0.04 above holds for seeds 92-93 only. Older reports: `reports/agent-real-summary` (Datasette seeds 56-58), `agent-real-summary-tw` (69-71),
 `agent-real-summary-dj` (73-75), `agent-real-summary-wt` (Wagtail 92-93, normal and fault sessions mixed in time); stuck-length split in `reports/agent-window-recall` and `agent-window-recall-dj`. What still gets through is
 mostly a dead button the agent gives up on after 1-2 tries; on Datasette also dead buttons the agent hardly presses.
 **Wagtail's false alarms** all come from rule 4: its page lists keep changing as pages are added, so the screens after

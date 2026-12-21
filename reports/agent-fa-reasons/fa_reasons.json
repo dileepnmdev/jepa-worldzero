@@ -1,0 +1,41 @@
+{
+ "Wagtail 94": {
+  "default": {
+   "fa": 2.5833333333333335,
+   "reasons": {
+    "clicks did not lead anywhere expected": 243,
+    "screen unchanged": 3,
+    "same action repeated": 1
+   },
+   "share": 0.016666666666666666,
+   "rule4": true
+  },
+  "rule4_off": {
+   "fa": 0.08333333333333333,
+   "reasons": {
+    "screen unchanged": 3,
+    "same action repeated": 1
+   },
+   "share": null,
+   "rule4": false
+  }
+ },
+ "Wagtail 92": {
+  "default": {
+   "fa": 0.027777777777777776,
+   "reasons": {
+    "same action repeated": 1
+   },
+   "share": 0.1388888888888889,
+   "rule4": false
+  },
+  "rule4_off": {
+   "fa": 0.027777777777777776,
+   "reasons": {
+    "same action repeated": 1
+   },
+   "share": null,
+   "rule4": false
+  }
+ }
+}

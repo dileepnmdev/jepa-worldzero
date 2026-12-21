@@ -1334,3 +1334,22 @@ Earlier entries (setup to run 39): `docs/RESEARCH_LOG_ARCHIVE_1.md`.
   sites, with per-site standardisation) never beat the tiny encoder or the screen hash across sites. Item 1 waits for
   V-JEPA 2. Next: item 2's "buttons without ids" slice (written in BACKLOG).
 * REVIEWER: re-ran the command into the scratchpad: identical table and errors. pytest below.
+
+## 2026-12-21 — Run 101 (continuous): click positions recorded; position-keyed rules miss the bar; seed 94 escapes the self-check
+
+* WORKER. Backlog item 2, "buttons without ids". `record_wt.js` logs `xy` (element centre after scrolling it into
+  view; stored on the page object so the 8 parallel sessions cannot mix) for clicks and typing. Smoke test (N=16):
+  0 server errors, 307 of 328 clicks with a position. `ORDER=interleave bash agentsim/realapp4/record_seeds.sh 94`
+  inside the run (~45 min): 240 sessions, 0 unlabelled trap sessions, 0 server 500s of 752 POSTs.
+* Step 2, pre-registered in commit 8969444: new `agentsim/cell_keys.py` (click/type `sel` -> 64-px cell).
+  `PYTHONPATH=.:agentsim python agentsim/cell_keys.py reports/agent-cell-keys "Wagtail 94=runs/agent_npz_wt94:runs/agent_raw_wt94"`:
+  4,445 of 4,740 clicks have a position. By name 97.50% caught, precision 64.7%, 2.58 false alarms; by position
+  94.17%, 85.1%, 0.97 (bounce_back 91.7 -> 83.3, blocking_modal 95.8 -> 91.7, save_hangs 100 -> 95.8). Caught -3.3
+  points, bar -2: **misses the bar**. Not re-tuned.
+* Finding: new `agentsim/fa_reasons.py`, `PYTHONPATH=.:agentsim python agentsim/fa_reasons.py reports/agent-fa-reasons "Wagtail 94=runs/agent_npz_wt94:runs/agent_raw_wt94" "Wagtail 92=runs/agent_npz_wt92:runs/agent_raw_wt92"`:
+  Wagtail 94 self-check share 1.7% (rule 4 stays on), false alarms 2.58, rule 4 off 0.08; alarm reasons on normal
+  sessions: rule 4 243, screen unchanged 3, repeat 1. Wagtail 92: 13.9%, rule 4 off, 0.03. The Wagtail headline
+  (0.04) holds only for 92-93; caution added to AGENT_STUCK_RESULTS and STATUS. New BACKLOG item 0 (why).
+  Possible confound: seed 94 is the first recording with the run-101 recorder change (UNVERIFIED whether it matters).
+* REVIEWER: re-ran `cell_keys.py` into the scratchpad: rows identical. `fa_reasons.py` not re-run (UNVERIFIED by a
+  second run; its default-row 2.58 matches `cell_keys.py`'s by-name row, computed separately).

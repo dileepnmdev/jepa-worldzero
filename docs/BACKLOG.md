@@ -5,6 +5,12 @@ Ordered: top item = next. Each run takes the top open item, then updates this li
 
 ## Open
 
+0. [ ] **Wagtail seed 94 escapes the self-check (found run 101).** Fair seed 94: self-check share 1.7% (seeds 92/93:
+   13.9 / 17.0%), so rule 4 stays on: 2.58 false alarms per 100 normal steps, 243 of 247 alarm reasons from rule 4; rule 4
+   off: 0.08 (`agentsim/fa_reasons.py`, `reports/agent-fa-reasons/`). Next run: find why (when does seed 94's drift
+   start? `dest_drift.py` by session bin vs seed 92; did the run-101 recorder change matter?), measurement only; any
+   fix pre-registered and checked on 91-94 and the 14 guardrails.
+
 1. [~] **Pretrained encoder on CPU (unblocked in run 96, partly).** huggingface.co and download.pytorch.org are still
    refused, but timm's ImageNet weights are on GitHub releases, which the network allows: MobileNetV3-large
    (`mobilenetv3_large_100_ra-f55367f5.pth`, 22 MB, Apache-2.0) and ResNet50 (`resnet50_a1_0-14fe96d1.pth`, 102 MB)
@@ -66,6 +72,9 @@ Ordered: top item = next. Each run takes the top open item, then updates this li
    None), in warm-up and test alike; nothing else changes (default detector). Scored on Wagtail 94 like
    `fa_fix_score.py` (warm-up first 30 normal sessions). **Works without ids** if caught is within 2 points of the
    `sel`-keyed default and false alarms are at most +0.2 per 100 steps; otherwise report which rule lost what.
+   **Result (run 101): misses the bar** (`reports/agent-cell-keys/`; 4,445 of 4,740 clicks have a position). Wagtail 94
+   by name 97.50% caught, 2.58 false alarms; by position 94.17%, 0.97 (bounce_back 91.7 -> 83.3%, blocking_modal 95.8
+   -> 91.7, save_hangs 100 -> 95.8). Caught -3.3 points (limit -2). Not re-tuned. Note the by-name false alarms (next).
 3. [~] **Many websites for training.** First slice done (2026-12-08): sites C, D, E (different layouts, same pages); training on
    4 sites barely helps on unseen site B (23% vs 7% of hard cases; screen-hash 67%). Remaining: sites with different page
    *structure and tasks* (not only CSS), and more of them. Worth doing mainly together with a pretrained encoder.
