@@ -108,6 +108,8 @@ python3 -m venv runs/realapp3/venv && runs/realapp3/venv/bin/pip install -q "dja
 # serve: runs/realapp3/venv/bin/python runs/realapp3/site/manage.py runserver 127.0.0.1:8970 --noreload
 # fourth real app (run 89+), Wagtail CMS admin; agentsim/realapp4/record_seeds.sh rebuilds the site and serves it on 8980:
 python3 -m venv runs/realapp4/venv && runs/realapp4/venv/bin/pip install -q "wagtail==7.*"
+# pretrained image encoders (run 96+), timm ImageNet weights from GitHub releases (Apache-2.0; not committed):
+.venv/bin/pip install -q "timm==1.0.*" && mkdir -p runs/pretrained && (cd runs/pretrained && curl -sSLO https://github.com/rwightman/pytorch-image-models/releases/download/v0.1-weights/mobilenetv3_large_100_ra-f55367f5.pth && curl -sSLO https://github.com/rwightman/pytorch-image-models/releases/download/v0.1-rsb-weights/resnet50_a1_0-14fe96d1.pth)
 ```
 
 Large generated data (`*.npz`, `*.mp4`, `runs/`) is git-ignored: regenerate it with the

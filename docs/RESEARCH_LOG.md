@@ -1249,3 +1249,25 @@ Earlier entries (setup to run 39): `docs/RESEARCH_LOG_ARCHIVE_1.md`.
 * Reading: averaging is worse. The check sees drift because it learns on early sessions and judges late ones; odd/even
   splits mix early and late sessions and hide it. Not pursued. Next: first third vs last third (a wider time gap).
 * REVIEWER: re-ran `selfcheck_size.py` for TiddlyWiki 70 into the scratchpad: row identical. pytest 32 passed.
+
+## 2026-12-21 — Run 96 (continuous): thirds split closed; pretrained encoders unblocked via GitHub releases
+
+* WORKER, part 1 (backlog item 5, last slice). `selfcheck_size.py --thirds` (learn on the first third of the first N
+  warm-up sessions, score the last third), `PYTHONPATH=.:agentsim python agentsim/selfcheck_size.py --thirds
+  reports/agent-selfcheck-size "Wagtail 92=..wt92" ... "site3 51=..s3r51"` → `selfcheck_thirds.md/json`:
+  Wagtail 92/93 17.6/22.4% at N = 30, 15.5/26.8% at N = 40; but TiddlyWiki 69 14.7/10.7% and TiddlyWiki 70 8.0/10.0%.
+  Gap at N = 30: 2.9 points (plain split: 6.8). **Line closed**; the run-93 check and its limit stay. Item 5 removed.
+* WORKER, part 2 (backlog item 1). huggingface.co and download.pytorch.org still refused. timm's ImageNet weights are on
+  GitHub releases (allowed): `mobilenetv3_large_100_ra-f55367f5.pth` (22 MB) and `resnet50_a1_0-14fe96d1.pth` (102 MB),
+  Apache-2.0; sha256 prefixes match the file names. Ultralytics YOLO11n-cls also downloads but is AGPL: not used.
+  `timm` 1.0.32 installed; new `agentsim/pretrained.py` (frozen encoder, `torch.load(weights_only=True)`, sha check);
+  setup line added to RESEARCH_PLAN.
+* First no-training check: new `agentsim/same_page.py`. 400 after-click screens (successful clicks, normal test
+  sessions), every pair labelled same/different by the logged page address; AUC of similarity.
+  `PYTHONPATH=.:agentsim python agentsim/same_page.py reports/agent-pretrained "wagtail92=runs/agent_npz_wt92:runs/agent_raw_wt92" "datasette56=runs/agent_npz_realpg56:runs/agent_raw_realpg56"`:
+  * Wagtail 92: hash 0.745, MobileNetV3 0.831, ResNet50 0.835; pairs from sessions 60+ apart 0.788 / 0.884 / 0.888.
+  * Datasette 56: 0.999 / 1.000 / 1.000 (too easy to tell apart).
+  Reading: the photo-trained features separate Wagtail pages better than the 16x16 hash, including across the drift that
+  made rule 4 false-alarm. Next (pre-registered in BACKLOG item 1): `dest_features` in rule 4.
+* REVIEWER: re-ran `same_page.py` for Wagtail 92 into the scratchpad: row identical. Thirds numbers are from this run's
+  committed script (not re-run separately: UNVERIFIED by a second run).

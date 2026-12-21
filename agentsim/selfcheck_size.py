@@ -4,7 +4,9 @@ N of each recording). One recording loaded at a time (memory).
 Run 95: also the averaged share: clicks pooled over four splits (learn first half / score second, the reverse, learn
 even sessions / score odd, the reverse), columns "avg".
 
-    PYTHONPATH=.:agentsim python agentsim/selfcheck_size.py OUT_DIR "name=NPZ_DIR:RAW_DIR" ...
+    PYTHONPATH=.:agentsim python agentsim/selfcheck_size.py OUT_DIR [--thirds] "name=NPZ_DIR:RAW_DIR" ...
+--thirds (run 96): only the share when destinations are learned on the first third of the first N sessions and judged
+on the last third (middle skipped), N = 30 and 40; written to selfcheck_thirds.md/json.
 """
 from __future__ import annotations
 
@@ -42,7 +44,30 @@ def avg_share(sessions):
     return sum(m for m, _ in mn) / max(1, sum(n for _, n in mn))
 
 
+def thirds(out_dir, specs):
+    res, sizes = {}, (30, 40)
+    lines = ["# Warm-up self-check share, first third vs last third (run 96)", "",
+             "| recording | " + " | ".join(f"thirds N = {n}" for n in sizes) + " |", "|---|" + "---|" * len(sizes)]
+    for spec in specs:
+        name, paths = spec.split("=", 1)
+        clean = [(e[FRAMES], e["log"]) for e in load(*paths.split(":")) if e["trap"] == "none"]
+        res[name] = {}
+        for n in sizes:
+            k = n // 3
+            m, c = split_share(clean[:k], clean[n - k:n])
+            res[name][n] = m / c if c else 0.0
+        lines.append(f"| {name} | " + " | ".join(f"{100 * res[name][n]:.1f}%" for n in sizes) + " |")
+        del clean
+    out = Path(out_dir)
+    out.mkdir(parents=True, exist_ok=True)
+    (out / "selfcheck_thirds.md").write_text("\n".join(lines) + "\n")
+    (out / "selfcheck_thirds.json").write_text(json.dumps(res, indent=1))
+    print("\n".join(lines))
+
+
 def main(out_dir, *specs):
+    if specs and specs[0] == "--thirds":
+        return thirds(out_dir, specs[1:])
     res = {}
     lines = ["# Warm-up self-check share by warm-up size (run 94)", "",
              "| recording | " + " | ".join(f"N = {n}" for n in SIZES) + " | " + " | ".join(f"avg N = {n}" for n in SIZES) +

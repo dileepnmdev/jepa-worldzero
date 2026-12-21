@@ -5,14 +5,19 @@ Ordered: top item = next. Each run takes the top open item, then updates this li
 
 ## Open
 
-1. [ ] **BLOCKED (needs owner): pretrained encoder on CPU.** Network blocks huggingface.co and download.pytorch.org
-   (2026-12-08). Unblock: owner allows huggingface.co for this environment, or runs the Colab V-JEPA 2 notebook. Until then
-   skip this item. Replace the tiny from-scratch encoder with a
-   pretrained image model that already "knows" screens in general (try, in order: a small model installable from PyPI with
-   weights downloadable without sign-up; check the network allows the download first). Freeze it, train only the predictor on
-   site A (and, from runs 37-38, on `runs/agent_npz_s2hd2train` with `dest_learned2.py`'s held-out retrieval check), run `cross_site.py`-style tests on site B. *Why: the tiny model does not carry over to an unseen website at all
-   (2026-12-08: prediction worse than "nothing changes" on site B; 7–10% of hard cases after warm-up). If no pretrained
-   weights can be downloaded here, log it as blocked and say that the owner's Colab V-JEPA 2 run is the way forward.*
+1. [~] **Pretrained encoder on CPU (unblocked in run 96, partly).** huggingface.co and download.pytorch.org are still
+   refused, but timm's ImageNet weights are on GitHub releases, which the network allows: MobileNetV3-large
+   (`mobilenetv3_large_100_ra-f55367f5.pth`, 22 MB, Apache-2.0) and ResNet50 (`resnet50_a1_0-14fe96d1.pth`, 102 MB)
+   downloaded fine (Ultralytics' YOLO11n-cls also works but is AGPL: not used). These know photos, not screens; V-JEPA 2
+   (owner's Colab or huggingface.co) is still the stronger test. Slice 1 (run 96): `timm` from PyPI, weights into
+   `runs/pretrained/`, a loader script (`agentsim/pretrained.py`), and a first no-training check — **done**:
+   `agentsim/same_page.py` (same page vs different page after a click, pair AUC; `reports/agent-pretrained/`):
+   Wagtail 92 hash 0.745, MobileNetV3 0.831, ResNet50 0.835 (sessions 60+ apart: 0.788 / 0.884 / 0.888); Datasette 56
+   all ~1.0 (too easy). **Next slice (2):** use the frozen features in rule 4 in place of the 16x16 hash for "which
+   page did the click land on" (pre-registered here as `dest_features`, off by default), scored with `fa_fix_score.py`
+   on Wagtail 91-93 and the 14 guardrails. Adopt only if Wagtail caught is not lower, Wagtail false alarms not higher,
+   and all 14 guardrails within 1 point caught / 0.2 false alarms. **Slice 3:** frozen encoder + trained predictor on
+   site A, tested on unseen site B as in `cross_site.py`; compare with the screen-hash and the tiny encoder.
 2. [~] **"After an action" signal.** No-training rules done (`effect_rule.py`, `effect_rule2.py`, 2026-12-08). Best so far:
    per-button click effect + screen-hash, 80% vs 67% of hard cases on unseen site B (warm-up on B), at ~1.4x the false alarms.
    Remaining: the same idea inside a world model once a pretrained encoder is available; identifying buttons without ids.
@@ -22,14 +27,13 @@ Ordered: top item = next. Each run takes the top open item, then updates this li
 4. [~] **Repeat key results with a second recording seed.** Done for the per-button result (site B, seed 4, 2026-12-08). *Why: check
    that any future win holds on fresh data before trusting it.*
 
-5. [ ] **Self-check with a wider time gap (next; measurement only).** Run 95 showed the self-check works because it
-   compares earlier with later warm-up sessions (drift is a time effect). Measure, at N = 30 and 40, learning on the
-   first third and scoring the last third (skipping the middle) for the 17 recordings (extend `selfcheck_size.py`).
-   If the gap between Wagtail 92-93 and the highest other recording is wider than the current 6.8 points at N = 30 and
-   3.4 at N = 40, pre-register it as a replacement; otherwise close this line of work and keep the limit.
-
 ## Done
 
+* [x] Self-check with a wider time gap (2026-12-21, run 96): `selfcheck_size.py --thirds`,
+  `reports/agent-selfcheck-size/selfcheck_thirds.md`. Learn on the first third, judge the last third: Wagtail 92 / 93
+  17.6 / 22.4% (N = 30), 15.5 / 26.8 (N = 40); but TiddlyWiki 69 14.7 / 10.7 and TiddlyWiki 70 8.0 / 10.0 rise too (its
+  notes also change over time). Gap 2.9 points at N = 30 (current check 6.8): not wider at both sizes. **Line closed**;
+  the current check and its limit stay.
 * [x] Averaged self-check (2026-12-20, run 95): `selfcheck_size.py` "avg" columns (`reports/agent-selfcheck-size`):
   clicks pooled over four splits (first/second half both ways, odd/even both ways). Wagtail 92 / 93: 8.4 / 10.3% (N =
   20), 9.9 / 11.6 (30), 7.6 / 9.5 (40); highest other: 7.1 (TiddlyWiki 69), 7.9 (TiddlyWiki 70), 7.8 (TiddlyWiki 70).

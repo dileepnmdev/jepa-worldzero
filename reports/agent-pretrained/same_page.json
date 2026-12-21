@@ -1,0 +1,26 @@
+{
+ "wagtail92": {
+  "screens": 400,
+  "pairs": 79800,
+  "same_pairs": 4105,
+  "auc_hash": 0.7448164845794782,
+  "auc_mobilenetv3": 0.8308404256166507,
+  "auc_resnet50": 0.8352622933290766,
+  "far_pairs": 9788,
+  "auc_far_hash": 0.7875754442084383,
+  "auc_far_mobilenetv3": 0.8843436487286456,
+  "auc_far_resnet50": 0.8876946606314037
+ },
+ "datasette56": {
+  "screens": 400,
+  "pairs": 79800,
+  "same_pairs": 7734,
+  "auc_hash": 0.9988205256292843,
+  "auc_mobilenetv3": 1.0,
+  "auc_resnet50": 1.0,
+  "far_pairs": 9515,
+  "auc_far_hash": 0.9983663812528166,
+  "auc_far_mobilenetv3": 1.0,
+  "auc_far_resnet50": 1.0
+ }
+}
