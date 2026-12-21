@@ -1,15 +1,16 @@
 # Status (plain English)
 
-*Updated by every research run. Last update: 2026-12-21 ~03:35 UTC (continuous run 97).*
+*Updated by every research run. Last update: 2026-12-21 ~05:30 UTC (continuous run 98).*
 
 **Summary of everything so far:** `docs/AGENT_STUCK_RESULTS.md`. **How to use the detector:** `docs/STUCK_DETECTOR.md`.
 
-**This run:** tried the free pretrained image model inside the detector's "where did this click lead" check.
-- **Not adopted.** It halved false alarms on one Wagtail recording (0.83 -> 0.33 per 100 steps) and caught problems a
-  bit sooner, but on the two fairly recorded Wagtail sets false alarms went up slightly (0.03 -> 0.06, 0.06 -> 0.08) and
-  the catch rate rose by only 0.8 points, short of the bar set before the test. The detector stays as it was.
-- **Next:** use the image model as the "eyes" of a small learned world model, train it on one practice site and test it
-  on a site it has never seen.
+**This run:** gave the small learned world model the pretrained image model as its "eyes", trained it on one
+practice site and tested it on a site it had never seen.
+- **No improvement.** On the new site it caught at most 10% of the hard cases (the old tiny model: also 10%; the simple
+  screen-fingerprint rule: 67%). Its predictions on the new site were worse than just guessing "nothing changes".
+- **What this tells us:** better eyes alone don't help; the part that learns what happens next does not carry over to
+  a new site. The rule-based detector remains the one to use.
+- **Next:** train that part on many sites at once, using the same pretrained eyes.
 
 **Four-app results:** Datasette 93%, TiddlyWiki 96%, Django 95%, Wagtail 95% caught; false alarms 0.12-0.54 per 100
 normal steps on the first three, 0.04 on Wagtail (since run 93).

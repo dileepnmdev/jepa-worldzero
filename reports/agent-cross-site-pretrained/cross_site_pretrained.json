@@ -1,0 +1,73 @@
+{
+ "main": {
+  "Pretrained world model, screen only (zero-shot)": {
+   "recall": {
+    "dead_button": 0.9,
+    "blocking_modal": 0.9,
+    "infinite_spinner": 0.8,
+    "silent_fail_toast": 0.8,
+    "bounce_back": 0.8,
+    "busy_but_stuck": 1.0
+   },
+   "recall_all": 0.8666666666666667,
+   "recall_hard": 0.8666666666666667,
+   "precision": 0.42857142857142855,
+   "false_alarms_per_100_steps": 7.083333333333333,
+   "median_delay_steps": 0.0
+  },
+  "Pretrained world model, screen only (warm-up on B)": {
+   "recall": {
+    "dead_button": 0.0,
+    "blocking_modal": 0.0,
+    "infinite_spinner": 0.2,
+    "silent_fail_toast": 0.1,
+    "bounce_back": 0.0,
+    "busy_but_stuck": 0.0
+   },
+   "recall_all": 0.05,
+   "recall_hard": 0.03333333333333333,
+   "precision": 0.375,
+   "false_alarms_per_100_steps": 0.08333333333333333,
+   "median_delay_steps": 4.0
+  },
+  "Pretrained world model, + actions (zero-shot)": {
+   "recall": {
+    "dead_button": 0.9,
+    "blocking_modal": 0.9,
+    "infinite_spinner": 0.8,
+    "silent_fail_toast": 0.8,
+    "bounce_back": 0.8,
+    "busy_but_stuck": 1.0
+   },
+   "recall_all": 0.8666666666666667,
+   "recall_hard": 0.8666666666666667,
+   "precision": 0.42483660130718953,
+   "false_alarms_per_100_steps": 7.083333333333333,
+   "median_delay_steps": 0.0
+  },
+  "Pretrained world model, + actions (warm-up on B)": {
+   "recall": {
+    "dead_button": 0.0,
+    "blocking_modal": 0.0,
+    "infinite_spinner": 0.2,
+    "silent_fail_toast": 0.3,
+    "bounce_back": 0.0,
+    "busy_but_stuck": 0.0
+   },
+   "recall_all": 0.08333333333333333,
+   "recall_hard": 0.09999999999999999,
+   "precision": 0.29411764705882354,
+   "false_alarms_per_100_steps": 0.5,
+   "median_delay_steps": 1.0
+  }
+ },
+ "prediction_site_a": {
+  "pred_err": 0.3541548550128937,
+  "copy_last_err": 0.6343874335289001
+ },
+ "prediction_site_b": {
+  "pred_err": 0.7067238092422485,
+  "copy_last_err": 0.46473613381385803
+ },
+ "runtime_min": 8.997306978702545
+}

@@ -1289,3 +1289,20 @@ Earlier entries (setup to run 39): `docs/RESEARCH_LOG_ARCHIVE_1.md`.
   fair recordings the hash-based self-check already removed rule 4's false alarms, so little is left to gain.
 * REVIEWER: re-ran wt92 into the scratchpad: both rows identical. pytest below.
 * Next: slice 3 (frozen encoder + trained predictor, site A -> unseen site B).
+
+## 2026-12-21 — Run 98 (continuous): frozen pretrained encoder + trained predictor across sites — no gain
+
+* WORKER. Backlog item 1, slice 3, bars pre-registered in commit 4de1c35. New `agentsim/cross_site_pretrained.py`:
+  frozen MobileNetV3 spatial map of the 256x256 screen (960x8x8), PCA to 64 channels fitted on site A training screens
+  only; conv predictor (context 2) trained from scratch, 3,000 steps; everything else as `cross_site.py`.
+  `PYTHONPATH=.:agentsim python agentsim/cross_site_pretrained.py runs/agent_npz_v3 runs/agent_raw_v3 runs/agent_npz_b runs/agent_raw_b reports/agent-cross-site-pretrained`
+  (9 min; encoding 3.7 min):
+  * warm-up on B: screen only 5% all / 3% hard / 0.08 false alarms; + actions 8% / 10% / 0.50.
+  * zero-shot: 87% / 87% / 7.08 (both).
+  * prediction error site A 0.354 vs copy-last 0.634; site B 0.707 vs copy-last 0.465.
+  Committed comparison rows (`reports/agent-cross-site`): screen-hash 70% / 67% / 0.75; tiny world model warm-up 25% /
+  10% / 0.08. Bars: "step forward" needs Hard 3 > 10% with warm-up — **not met** (10%); "beats the heuristic" — **not
+  met**. Reading: the predictor learned site A but is worse than "nothing changes" on site B; better features do not
+  fix that. Next CPU-side test: the same with training on several sites (BACKLOG item 3 next slice).
+* REVIEWER: re-ran the full script into the scratchpad: table and prediction errors identical. The comparison rows are
+  the committed run-from-December numbers, not re-run this run (UNVERIFIED today).

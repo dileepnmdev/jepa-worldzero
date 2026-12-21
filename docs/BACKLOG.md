@@ -34,7 +34,14 @@ Ordered: top item = next. Each run takes the top open item, then updates this li
    `reports/agent-cross-site` rows (screen-hash 70% all / 67% hard / 0.75 false alarms; tiny world model warm-up on B
    25% / 10% / 0.08, zero-shot 92% / 93% / 6.33). **Counts as a step forward** only if, with warm-up on B, Hard 3 is
    higher than the tiny model's 10% with false alarms <= 0.75; **counts as beating the heuristic** only if, with
-   warm-up on B, both All and Hard 3 are >= the screen-hash's 70% / 67% with false alarms <= 0.75. **Slice 3:** frozen encoder + trained predictor on
+   warm-up on B, both All and Hard 3 are >= the screen-hash's 70% / 67% with false alarms <= 0.75.
+   **Result (run 98): neither** (`reports/agent-cross-site-pretrained/`). Warm-up on B: screen only 5% all / 3% hard /
+   0.08 false alarms; + actions 8% / 10% / 0.50 (Hard 3 equal to the tiny model's 10%, not higher). Zero-shot 87% /
+   87% / 7.08 (alarms everywhere, like the tiny model). Prediction error on site B 0.707 vs copy-last 0.465: the
+   predictor trained on site A does worse than "nothing changes" on site B (tiny: 0.536 vs 0.407). Reading: swapping
+   in a photo-trained encoder does not fix what fails across sites; the predictor itself does not transfer. Not
+   re-tuned. Remaining for item 1: V-JEPA 2 (needs huggingface.co or the owner's Colab); a predictor trained on many
+   sites (item 3) with these features is the next CPU-side test. **Slice 3:** frozen encoder + trained predictor on
    site A, tested on unseen site B as in `cross_site.py`; compare with the screen-hash and the tiny encoder.
 2. [~] **"After an action" signal.** No-training rules done (`effect_rule.py`, `effect_rule2.py`, 2026-12-08). Best so far:
    per-button click effect + screen-hash, 80% vs 67% of hard cases on unseen site B (warm-up on B), at ~1.4x the false alarms.
@@ -42,6 +49,8 @@ Ordered: top item = next. Each run takes the top open item, then updates this li
 3. [~] **Many websites for training.** First slice done (2026-12-08): sites C, D, E (different layouts, same pages); training on
    4 sites barely helps on unseen site B (23% vs 7% of hard cases; screen-hash 67%). Remaining: sites with different page
    *structure and tasks* (not only CSS), and more of them. Worth doing mainly together with a pretrained encoder.
+   **Next slice (from run 98):** `cross_site_pretrained.py` with training on site A + C, D, E (as `cross_site.py
+   --extra`), same bars as run 98; PCA still fitted on training screens only.
 4. [~] **Repeat key results with a second recording seed.** Done for the per-button result (site B, seed 4, 2026-12-08). *Why: check
    that any future win holds on fresh data before trusting it.*
 
