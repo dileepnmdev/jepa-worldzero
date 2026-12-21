@@ -47,11 +47,19 @@ Ordered: top item = next. Each run takes the top open item, then updates this li
    B's 30 warm-up sessions (normal use only; site A's own stats for training), rest unchanged, single-site training.
    Same bars as run 98 (warm-up on B: hard > 10% with false alarms <= 0.75 is a step forward; >= 70% all / 67% hard
    with <= 0.75 beats the heuristic). If it fails too, item 1 waits for V-JEPA 2 (huggingface.co or the owner's Colab)
-   and the loop moves to item 2. **Slice 3:** frozen encoder + trained predictor on
+   and the loop moves to item 2.
+   **Result (run 100): fails** (`reports/agent-cross-site-pretrained-norm/`). Warm-up on B: screen only 7% all / 3%
+   hard / 0.08; + actions 7% / 3% / 0.25. Prediction error site B 1.040 vs copy-last 0.619. **Item 1 now waits for
+   V-JEPA 2** (huggingface.co or the owner's Colab); CPU-side pretrained-encoder slices are exhausted. **Slice 3:** frozen encoder + trained predictor on
    site A, tested on unseen site B as in `cross_site.py`; compare with the screen-hash and the tiny encoder.
 2. [~] **"After an action" signal.** No-training rules done (`effect_rule.py`, `effect_rule2.py`, 2026-12-08). Best so far:
    per-button click effect + screen-hash, 80% vs 67% of hard cases on unseen site B (warm-up on B), at ~1.4x the false alarms.
    Remaining: the same idea inside a world model once a pretrained encoder is available; identifying buttons without ids.
+   **Next slice (from run 100, top item while item 1 waits):** buttons without ids. Real computer-use agents give
+   click coordinates, not element names, but the detector keys rules 2 and 4 by `sel`. Step 1: add the clicked
+   element's centre (x, y) to the Wagtail recorder's log (`record_wt.js`) and re-record one interleaved seed (94),
+   finishing inside the run. Step 2 (pre-register before scoring): key rules 2 and 4 by a position cell instead of
+   `sel`, compared with the `sel`-keyed default on that seed.
 3. [~] **Many websites for training.** First slice done (2026-12-08): sites C, D, E (different layouts, same pages); training on
    4 sites barely helps on unseen site B (23% vs 7% of hard cases; screen-hash 67%). Remaining: sites with different page
    *structure and tasks* (not only CSS), and more of them. Worth doing mainly together with a pretrained encoder.

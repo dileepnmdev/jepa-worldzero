@@ -1,0 +1,76 @@
+{
+ "main": {
+  "Pretrained world model, screen only (zero-shot)": {
+   "recall": {
+    "dead_button": 0.9,
+    "blocking_modal": 1.0,
+    "infinite_spinner": 0.8,
+    "silent_fail_toast": 0.8,
+    "bounce_back": 0.9,
+    "busy_but_stuck": 1.0
+   },
+   "recall_all": 0.9,
+   "recall_hard": 0.9,
+   "precision": 0.39779005524861877,
+   "false_alarms_per_100_steps": 7.333333333333333,
+   "median_delay_steps": 0.0
+  },
+  "Pretrained world model, screen only (warm-up on B)": {
+   "recall": {
+    "dead_button": 0.0,
+    "blocking_modal": 0.1,
+    "infinite_spinner": 0.2,
+    "silent_fail_toast": 0.1,
+    "bounce_back": 0.0,
+    "busy_but_stuck": 0.0
+   },
+   "recall_all": 0.06666666666666667,
+   "recall_hard": 0.03333333333333333,
+   "precision": 0.6666666666666666,
+   "false_alarms_per_100_steps": 0.08333333333333333,
+   "median_delay_steps": 4.5
+  },
+  "Pretrained world model, + actions (zero-shot)": {
+   "recall": {
+    "dead_button": 0.9,
+    "blocking_modal": 1.0,
+    "infinite_spinner": 0.8,
+    "silent_fail_toast": 0.8,
+    "bounce_back": 0.9,
+    "busy_but_stuck": 1.0
+   },
+   "recall_all": 0.9,
+   "recall_hard": 0.9,
+   "precision": 0.3541666666666667,
+   "false_alarms_per_100_steps": 7.833333333333333,
+   "median_delay_steps": 1.0
+  },
+  "Pretrained world model, + actions (warm-up on B)": {
+   "recall": {
+    "dead_button": 0.0,
+    "blocking_modal": 0.1,
+    "infinite_spinner": 0.2,
+    "silent_fail_toast": 0.1,
+    "bounce_back": 0.0,
+    "busy_but_stuck": 0.0
+   },
+   "recall_all": 0.06666666666666667,
+   "recall_hard": 0.03333333333333333,
+   "precision": 0.45454545454545453,
+   "false_alarms_per_100_steps": 0.25,
+   "median_delay_steps": 2.5
+  }
+ },
+ "prediction_site_a": {
+  "pred_err": 0.47530731558799744,
+  "copy_last_err": 0.9212692379951477
+ },
+ "prediction_site_b": {
+  "pred_err": 1.040001630783081,
+  "copy_last_err": 0.6191859841346741
+ },
+ "runtime_min": 8.22081226905187,
+ "train_sessions": 90,
+ "extra_sites": [],
+ "site_norm": true
+}

@@ -7,6 +7,8 @@ scratch on site A (3,000 steps). Scoring, quantile 0.995, zero-shot / warm-up-on
 
     PYTHONPATH=.:agentsim python agentsim/cross_site_pretrained.py runs/agent_npz_v3 runs/agent_raw_v3 \
         runs/agent_npz_b runs/agent_raw_b reports/agent-cross-site-pretrained [3000] [--extra NPZ:RAW ...]
+Run 100: --site-norm (BACKLOG item 1 slice 4): each PCA channel is standardised per site, site A (and --extra sites)
+with the stats of the training screens, site B with the stats of its 30 warm-up sessions (normal use only).
 Run 99: --extra adds every clean session of other sites to training (predictor and PCA), as cross_site.py --extra.
 """
 from __future__ import annotations
@@ -72,7 +74,15 @@ def with256(npz, raw, idxs):
     return eps
 
 
-def main(a_npz, a_raw, b_npz, b_raw, out_dir, steps=3000, extra=()):
+def standardise(enc, src, dst):
+    z = np.concatenate([enc.encode_episode(e["frames"])[0] for e in src])
+    mu, sd = z.mean((0, 2, 3), keepdims=True)[0], z.std((0, 2, 3), keepdims=True)[0] + 1e-6
+    for e in dst:
+        k = enc.key(e["frames"])
+        enc.maps[k] = ((enc.maps[k] - mu) / sd).astype(np.float32)
+
+
+def main(a_npz, a_raw, b_npz, b_raw, out_dir, steps=3000, extra=(), site_norm=False):
     t0 = time.time()
     log = lambda m: print(m, flush=True)  # noqa: E731
     train, calib_a, test_a = (with256(a_npz, a_raw, r) for r in (range(0, 90), range(90, 120), range(120, 150)))
@@ -92,6 +102,9 @@ def main(a_npz, a_raw, b_npz, b_raw, out_dir, steps=3000, extra=()):
     for e in train:
         del e["f256"]
     log(f"encoded all screens in {(time.time() - t0) / 60:.1f} min")
+    if site_norm:
+        standardise(enc, calib_b, calib_b + clean_b + trap_b)   # B first: its stats come from B's warm-up only
+        standardise(enc, train, train + calib_a + test_a)
     cfg = Config(encoder="tiny", predictor="conv", steps=steps, predictor_steps=steps, fps=1, tolerance=1,
                  merge_gap=1, stagnation_min_len=3, unresp_window=3, seed=0, cut_threshold=0.5, calib_cut_threshold=0.5)
     lat = [(z, e["actions"][f]) for e in train for z, f in [enc.encode_episode(e["frames"])]]
@@ -113,22 +126,24 @@ def main(a_npz, a_raw, b_npz, b_raw, out_dir, steps=3000, extra=()):
            f"Calibration quantile {Q} (fixed in advance). Hard cases: {', '.join(HARD)}. Same splits as reports/agent-cross-site.",
            f"Prediction error: site A clean test {json.dumps(pred_a)}; site B clean test {json.dumps(pred_b)}.",
            f"Training sessions: {len(train)} (site A + {len(extra)} other sites: {', '.join(extra) or 'none'}).",
-           f"Predictor steps {steps}. Runtime {runtime:.0f} min.", "", table(rows)]
+           f"Per-site feature standardisation: {site_norm}. Predictor steps {steps}. Runtime {runtime:.0f} min.", "", table(rows)]
     (out / "cross_site_pretrained.md").write_text("\n".join(txt) + "\n")
     (out / "cross_site_pretrained.json").write_text(json.dumps({"main": rows, "prediction_site_a": pred_a,
                                                                 "prediction_site_b": pred_b, "runtime_min": runtime,
-                                                                "train_sessions": len(train), "extra_sites": list(extra)},
+                                                                "train_sessions": len(train), "extra_sites": list(extra), "site_norm": site_norm},
                                                                indent=1, default=float))
     print(table(rows))
     print(f"prediction A {pred_a}  B {pred_b}  runtime {runtime:.1f} min")
 
 
 if __name__ == "__main__":
-    a, extra = [], []
+    a, extra, site_norm = [], [], False
     it = iter(sys.argv[1:])
     for x in it:
-        if x == "--extra":
+        if x == "--site-norm":
+            site_norm = True
+        elif x == "--extra":
             extra.append(next(it))
         else:
             a.append(x)
-    main(*a[:5], *(int(x) for x in a[5:6]), extra=extra)
+    main(*a[:5], *(int(x) for x in a[5:6]), extra=extra, site_norm=site_norm)

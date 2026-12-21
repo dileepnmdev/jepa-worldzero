@@ -1322,3 +1322,15 @@ Earlier entries (setup to run 39): `docs/RESEARCH_LOG_ARCHIVE_1.md`.
   if it fails, item 1 waits for V-JEPA 2 and the loop moves to item 2.
 * REVIEWER: re-ran the full command into the scratchpad: table and prediction errors identical. Tiny-model comparison
   rows not re-run (UNVERIFIED today).
+
+## 2026-12-21 — Run 100 (continuous): per-site feature standardisation — fails; item 1 waits for V-JEPA 2
+
+* WORKER. Backlog item 1, slice 4 (pre-registered in commit b9cc551). `cross_site_pretrained.py --site-norm`: each
+  PCA channel standardised per site (site A with its training screens' stats, site B with its 30 warm-up sessions').
+  `PYTHONPATH=.:agentsim python agentsim/cross_site_pretrained.py runs/agent_npz_v3 runs/agent_raw_v3 runs/agent_npz_b runs/agent_raw_b reports/agent-cross-site-pretrained-norm --site-norm`
+  (8 min): warm-up on B screen only 7% all / 3% hard / 0.08; + actions 7% / 3% / 0.25; zero-shot 90% / 90% /
+  7.33-7.83. Prediction error site B 1.040 vs copy-last 0.619. Bar (hard > 10%): **not met**.
+* Conclusion runs 96-100: frozen ImageNet encoders (as rule-4 features, as world-model encoder, trained on 1 or 4
+  sites, with per-site standardisation) never beat the tiny encoder or the screen hash across sites. Item 1 waits for
+  V-JEPA 2. Next: item 2's "buttons without ids" slice (written in BACKLOG).
+* REVIEWER: re-ran the command into the scratchpad: identical table and errors. pytest below.
