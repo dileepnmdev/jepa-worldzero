@@ -1,0 +1,168 @@
+[
+ {
+  "session": 143,
+  "fault": "save_hangs",
+  "rules_by_name": [
+   "clicks did not lead anywhere expected",
+   "clicks did nothing"
+  ],
+  "stuck_actions(kind,name,cell,[cell has destination, cell has typical effect])": [
+   [
+    "click",
+    "publish",
+    "cell4,6",
+    [
+     true,
+     true
+    ]
+   ],
+   [
+    "click",
+    "publish",
+    null,
+    [
+     false,
+     false
+    ]
+   ],
+   [
+    "click",
+    "publish",
+    null,
+    [
+     false,
+     false
+    ]
+   ],
+   [
+    "click",
+    "publish",
+    null,
+    [
+     false,
+     false
+    ]
+   ],
+   [
+    "click",
+    "publish",
+    null,
+    [
+     false,
+     false
+    ]
+   ]
+  ]
+ },
+ {
+  "session": 144,
+  "fault": "bounce_back",
+  "rules_by_name": [
+   "clicks did not lead anywhere expected",
+   "clicks did nothing"
+  ],
+  "stuck_actions(kind,name,cell,[cell has destination, cell has typical effect])": [
+   [
+    "click",
+    "publish",
+    null,
+    [
+     false,
+     false
+    ]
+   ],
+   [
+    "click",
+    "publish",
+    null,
+    [
+     false,
+     false
+    ]
+   ],
+   [
+    "click",
+    "publish",
+    null,
+    [
+     false,
+     false
+    ]
+   ]
+  ]
+ },
+ {
+  "session": 211,
+  "fault": "blocking_modal",
+  "rules_by_name": [
+   "clicks did not lead anywhere expected",
+   "clicks did nothing",
+   "same action repeated"
+  ],
+  "stuck_actions(kind,name,cell,[cell has destination, cell has typical effect])": [
+   [
+    "click",
+    "page-link",
+    "cell0,4",
+    [
+     true,
+     true
+    ]
+   ],
+   [
+    "click",
+    "page-link",
+    null,
+    [
+     false,
+     false
+    ]
+   ],
+   [
+    "click",
+    "page-link",
+    null,
+    [
+     false,
+     false
+    ]
+   ],
+   [
+    "click",
+    "page-link",
+    null,
+    [
+     false,
+     false
+    ]
+   ]
+  ]
+ },
+ {
+  "session": 214,
+  "fault": "bounce_back",
+  "rules_by_name": [
+   "clicks did not lead anywhere expected"
+  ],
+  "stuck_actions(kind,name,cell,[cell has destination, cell has typical effect])": [
+   [
+    "click",
+    "section",
+    null,
+    [
+     false,
+     false
+    ]
+   ],
+   [
+    "click",
+    "section",
+    null,
+    [
+     false,
+     false
+    ]
+   ]
+  ]
+ }
+]

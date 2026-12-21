@@ -95,6 +95,12 @@ Ordered: top item = next. Each run takes the top open item, then updates this li
    **Result (run 101): misses the bar** (`reports/agent-cell-keys/`; 4,445 of 4,740 clicks have a position). Wagtail 94
    by name 97.50% caught, 2.58 false alarms; by position 94.17%, 0.97 (bounce_back 91.7 -> 83.3%, blocking_modal 95.8
    -> 91.7, save_hangs 100 -> 95.8). Caught -3.3 points (limit -2). Not re-tuned. Note the by-name false alarms (next).
+   **Run 103 diagnosis** (`agentsim/cell_lost.py`, `reports/agent-cell-lost/`): the 4 labels caught by name and missed by
+   position (save_hangs 1, bounce_back 2, blocking_modal 1) all have stuck clicks with **no position** (the recorder
+   could not locate the element within 500 ms: hidden menu item, popup, page still loading), so their cell is None and
+   rules 2/4 ignore them. A real agent always has coordinates. **Candidate `carry` (pre-registered run 103):** a click
+   without `xy` gets the cell where the same session last saw that element (a retry at the same spot); no earlier
+   sighting -> None. Same bar as step 2 (caught within 2 points of by-name, false alarms at most +0.2), on Wagtail 94.
 3. [~] **Many websites for training.** First slice done (2026-12-08): sites C, D, E (different layouts, same pages); training on
    4 sites barely helps on unseen site B (23% vs 7% of hard cases; screen-hash 67%). Remaining: sites with different page
    *structure and tasks* (not only CSS), and more of them. Worth doing mainly together with a pretrained encoder.
