@@ -1353,3 +1353,24 @@ Earlier entries (setup to run 39): `docs/RESEARCH_LOG_ARCHIVE_1.md`.
   Possible confound: seed 94 is the first recording with the run-101 recorder change (UNVERIFIED whether it matters).
 * REVIEWER: re-ran `cell_keys.py` into the scratchpad: rows identical. `fa_reasons.py` not re-run (UNVERIFIED by a
   second run; its default-row 2.58 matches `cell_keys.py`'s by-name row, computed separately).
+
+## 2026-12-21 — Run 102 (continuous): why Wagtail 94 passes the self-check; two fixes rejected; written limit
+
+* WORKER. BACKLOG item 0. New `agentsim/selfcheck_why.py`, `PYTHONPATH=.:agentsim python agentsim/selfcheck_why.py
+  reports/agent-selfcheck-why "Wagtail 92=..wt92" "Wagtail 93=..wt93" "Wagtail 94=..wt94"`: self-check view (learn
+  0-14, judge 15-29 with the half's own threshold) vs after warm-up (learn 0-29, judge 30-59): Wagtail 94 threshold 8
+  vs 5 bits, unknown share 1.7% vs 18.9% (section 2/102 vs 105/207); Wagtail 92 7 vs 6 bits, 13.9 vs 16.8%; 93 6 vs
+  5, 17.0 vs 22.7%. Also `dest_drift.py reports/agent-dest-drift-94` (Wagtail 94 section clicks beyond threshold
+  51-75% in every bin after warm-up; its rows for 92 are empty because the default has rule 4 off there).
+* Candidate 1 `selfcheck_full_T` (pre-registered 4ccb659), `fa_fix_score.py --only=default,selfcheck_full_T` into
+  `reports/agent-selfcheck-fullT-{wt,ds,tw,dj,sites}`: Wagtail 94 97.50 -> 96.67% / 2.58 -> 0.08; 91 94.87 -> 94.02 /
+  0.83 -> 0.22; 92/93 identical; Datasette, Django, C, C varied 48, site3 51, TiddlyWiki 71 identical; TiddlyWiki
+  69/70 -0.85 caught; **site2 hard 98.33 -> 80.83, site2 harsh dynamic 86.67 -> 78.33**. Rejected.
+* Candidate 2 `selfcheck_buttons` (pre-registered 35081f8; per-button drop, 10+ clicks, >10%):
+  `reports/agent-selfcheck-buttons-*`: Wagtail 94 96.67% / 0.08; 91 94.02 / 0.22; 92 same; 93 95.00 -> 95.83;
+  **site2 hard 98.33 -> 86.67**, site2 harsh dynamic 86.67 -> 82.50, Datasette 57 -0.83, TiddlyWiki 70 -0.85
+  (TiddlyWiki 69/71 false alarms 0.50 -> 0.33, 0.44 -> 0.31). Rejected.
+* Item 0 closed as a written limit (STUCK_DETECTOR rule-4 limits): turn rule 4 off for an app whose normal use shows
+  many rule-4 alarms.
+* REVIEWER: re-ran Wagtail 94 + site2 hard (candidate 1) and site2 hard (candidate 2) into the scratchpad: rows
+  identical. `selfcheck_why.py` not re-run (UNVERIFIED by a second run).

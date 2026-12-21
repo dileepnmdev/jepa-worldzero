@@ -5,7 +5,7 @@ Ordered: top item = next. Each run takes the top open item, then updates this li
 
 ## Open
 
-0. [ ] **Wagtail seed 94 escapes the self-check (found run 101).** Fair seed 94: self-check share 1.7% (seeds 92/93:
+0. [x] **Wagtail seed 94 escapes the self-check (found run 101; closed run 102).** Fair seed 94: self-check share 1.7% (seeds 92/93:
    13.9 / 17.0%), so rule 4 stays on: 2.58 false alarms per 100 normal steps, 243 of 247 alarm reasons from rule 4; rule 4
    off: 0.08 (`agentsim/fa_reasons.py`, `reports/agent-fa-reasons/`). Next run: find why (when does seed 94's drift
    start? `dest_drift.py` by session bin vs seed 92; did the run-101 recorder change matter?), measurement only; any
@@ -25,6 +25,11 @@ Ordered: top item = next. Each run takes the top open item, then updates this li
    **Candidate 2 `selfcheck_buttons` (pre-registered run 102, before testing):** same whole-warm-up threshold, but judged
    per button: only buttons with 10+ self-check clicks and >10% unknown destinations are dropped from rule 4; rule 4
    stays on for the rest. Same scoring and bars as candidate 1.
+   **Result: rejected** (`reports/agent-selfcheck-buttons-*`): Wagtail 94 2.58 -> 0.08 (97.50 -> 96.67%), 91 0.83 ->
+   0.22, 92/93 same false alarms (93 +0.83 caught); but site2 hard 98.33 -> 86.67%, site2 harsh dynamic 86.67 ->
+   82.50, Datasette 57 -0.83, TiddlyWiki 70 -0.85. **Item 0 closed as a written limit** (STUCK_DETECTOR, rule 4):
+   a warm-up drift check cannot tell Wagtail's changing lists from site2's pages where rule 4 is needed; advice: turn
+   rule 4 off for an app whose normal use shows many rule-4 alarms. Not re-tried with other thresholds.
 
 1. [~] **Pretrained encoder on CPU (unblocked in run 96, partly).** huggingface.co and download.pytorch.org are still
    refused, but timm's ImageNet weights are on GitHub releases, which the network allows: MobileNetV3-large

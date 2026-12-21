@@ -1,0 +1,128 @@
+{
+ "TiddlyWiki 69": {
+  "default": {
+   "recall_all": 0.9658119658119658,
+   "precision": 0.8581560283687943,
+   "false_alarms_per_100_steps": 0.5,
+   "median_delay_steps": 2.0,
+   "per_trap": {
+    "blocking_modal": 1.0,
+    "bounce_close": 1.0,
+    "dead_clicks": 0.875,
+    "save_error": 1.0,
+    "save_hangs": 0.9583333333333334
+   },
+   "buttons_rule4": 6,
+   "repeat_exempt": []
+  },
+  "selfcheck_buttons": {
+   "recall_all": 0.9658119658119658,
+   "precision": 0.9302325581395349,
+   "false_alarms_per_100_steps": 0.3333333333333333,
+   "median_delay_steps": 2.0,
+   "per_trap": {
+    "blocking_modal": 1.0,
+    "bounce_close": 1.0,
+    "dead_clicks": 0.875,
+    "save_error": 1.0,
+    "save_hangs": 0.9583333333333334
+   },
+   "buttons_rule4": 3,
+   "repeat_exempt": []
+  },
+  "ci95_selfcheck_buttons_minus_default": {
+   "diff_all": [
+    0.0,
+    0.0
+   ],
+   "diff_fa": [
+    -0.3055555555555556,
+    -0.05555555555555555
+   ]
+  }
+ },
+ "TiddlyWiki 70": {
+  "default": {
+   "recall_all": 0.9658119658119658,
+   "precision": 0.8531468531468531,
+   "false_alarms_per_100_steps": 0.6666666666666666,
+   "median_delay_steps": 2.0,
+   "per_trap": {
+    "blocking_modal": 0.9166666666666666,
+    "bounce_close": 1.0,
+    "dead_clicks": 0.9166666666666666,
+    "save_error": 1.0,
+    "save_hangs": 1.0
+   },
+   "buttons_rule4": 6,
+   "repeat_exempt": []
+  },
+  "selfcheck_buttons": {
+   "recall_all": 0.9572649572649573,
+   "precision": 0.8962962962962963,
+   "false_alarms_per_100_steps": 0.5555555555555556,
+   "median_delay_steps": 2.0,
+   "per_trap": {
+    "blocking_modal": 0.9166666666666666,
+    "bounce_close": 1.0,
+    "dead_clicks": 0.875,
+    "save_error": 1.0,
+    "save_hangs": 1.0
+   },
+   "buttons_rule4": 3,
+   "repeat_exempt": []
+  },
+  "ci95_selfcheck_buttons_minus_default": {
+   "diff_all": [
+    -0.02564102564102564,
+    0.0
+   ],
+   "diff_fa": [
+    -0.2222222222222222,
+    -0.027777777777777776
+   ]
+  }
+ },
+ "TiddlyWiki 71": {
+  "default": {
+   "recall_all": 0.9478260869565217,
+   "precision": 0.8098591549295775,
+   "false_alarms_per_100_steps": 0.4444444444444444,
+   "median_delay_steps": 2.0,
+   "per_trap": {
+    "blocking_modal": 0.9583333333333334,
+    "bounce_close": 1.0,
+    "dead_clicks": 0.8333333333333334,
+    "save_error": 1.0,
+    "save_hangs": 0.9583333333333334
+   },
+   "buttons_rule4": 6,
+   "repeat_exempt": []
+  },
+  "selfcheck_buttons": {
+   "recall_all": 0.9478260869565217,
+   "precision": 0.8394160583941606,
+   "false_alarms_per_100_steps": 0.3055555555555556,
+   "median_delay_steps": 2.0,
+   "per_trap": {
+    "blocking_modal": 0.9583333333333334,
+    "bounce_close": 1.0,
+    "dead_clicks": 0.8333333333333334,
+    "save_error": 1.0,
+    "save_hangs": 0.9583333333333334
+   },
+   "buttons_rule4": 5,
+   "repeat_exempt": []
+  },
+  "ci95_selfcheck_buttons_minus_default": {
+   "diff_all": [
+    0.0,
+    0.0
+   ],
+   "diff_fa": [
+    -0.3055555555555556,
+    -0.027777777777777776
+   ]
+  }
+ }
+}
