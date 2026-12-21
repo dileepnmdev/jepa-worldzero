@@ -12,7 +12,7 @@
 - **Open question:** both new recordings were made after a small recorder change; the next run records one without that
   change to rule it in or out.
 
-**Four-app results:** Datasette 93% (fresh seeds 95-96%, false alarms 0.56-0.69), Django 95%, Wagtail 95% caught; false alarms 0.12-0.54 per 100
+**Four-app results:** Datasette 93% (fresh seeds 95-96%, false alarms 0.56-0.69), TiddlyWiki 96%, Django 95%, Wagtail 95% caught; false alarms 0.12-0.54 per 100
 normal steps on the first three, 0.04 on Wagtail seeds 92-93 but 2.58 on the new seed 94 (run 101).
 
 **Still useful from you (optional):** allowing huggingface.co downloads, or running
