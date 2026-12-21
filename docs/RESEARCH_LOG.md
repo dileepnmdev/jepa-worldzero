@@ -1306,3 +1306,19 @@ Earlier entries (setup to run 39): `docs/RESEARCH_LOG_ARCHIVE_1.md`.
   fix that. Next CPU-side test: the same with training on several sites (BACKLOG item 3 next slice).
 * REVIEWER: re-ran the full script into the scratchpad: table and prediction errors identical. The comparison rows are
   the committed run-from-December numbers, not re-run this run (UNVERIFIED today).
+
+## 2026-12-21 — Run 99 (continuous): pretrained world model trained on four sites — no gain
+
+* WORKER. Backlog item 3 next slice (bars from run 98, commit 4de1c35). `cross_site_pretrained.py` gains `--extra`
+  (every clean session of other sites joins training, predictor and PCA). `PYTHONPATH=.:agentsim python
+  agentsim/cross_site_pretrained.py runs/agent_npz_v3 runs/agent_raw_v3 runs/agent_npz_b runs/agent_raw_b
+  reports/agent-cross-site-pretrained-multi --extra runs/agent_npz_c:runs/agent_raw_c --extra runs/agent_npz_d:runs/agent_raw_d --extra runs/agent_npz_e:runs/agent_raw_e`
+  (270 training sessions, 12 min):
+  * warm-up on B: screen only 8% all / 7% hard / 0.25 false alarms; + actions 10% / 10% / 0.33.
+  * zero-shot: 92% / 93% / 6.33. Prediction error site B 0.722 vs copy-last 0.487.
+  Bar (hard > 10% with warm-up): **not met**. Committed tiny-encoder rows with the same four sites
+  (`reports/agent-cross-site-multi`): 23% / 13% and 33% / 23% — the pretrained features do worse.
+* Next (pre-registered in BACKLOG item 1, slice 4): per-site feature normalisation from site B's warm-up sessions;
+  if it fails, item 1 waits for V-JEPA 2 and the loop moves to item 2.
+* REVIEWER: re-ran the full command into the scratchpad: table and prediction errors identical. Tiny-model comparison
+  rows not re-run (UNVERIFIED today).

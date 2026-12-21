@@ -1,0 +1,79 @@
+{
+ "main": {
+  "Pretrained world model, screen only (zero-shot)": {
+   "recall": {
+    "dead_button": 0.9,
+    "blocking_modal": 1.0,
+    "infinite_spinner": 0.8,
+    "silent_fail_toast": 0.9,
+    "bounce_back": 0.9,
+    "busy_but_stuck": 1.0
+   },
+   "recall_all": 0.9166666666666666,
+   "recall_hard": 0.9333333333333332,
+   "precision": 0.423841059602649,
+   "false_alarms_per_100_steps": 6.333333333333333,
+   "median_delay_steps": 0.0
+  },
+  "Pretrained world model, screen only (warm-up on B)": {
+   "recall": {
+    "dead_button": 0.1,
+    "blocking_modal": 0.0,
+    "infinite_spinner": 0.2,
+    "silent_fail_toast": 0.0,
+    "bounce_back": 0.2,
+    "busy_but_stuck": 0.0
+   },
+   "recall_all": 0.08333333333333333,
+   "recall_hard": 0.06666666666666667,
+   "precision": 0.625,
+   "false_alarms_per_100_steps": 0.25,
+   "median_delay_steps": 4.0
+  },
+  "Pretrained world model, + actions (zero-shot)": {
+   "recall": {
+    "dead_button": 0.9,
+    "blocking_modal": 1.0,
+    "infinite_spinner": 0.8,
+    "silent_fail_toast": 0.9,
+    "bounce_back": 0.9,
+    "busy_but_stuck": 1.0
+   },
+   "recall_all": 0.9166666666666666,
+   "recall_hard": 0.9333333333333332,
+   "precision": 0.423841059602649,
+   "false_alarms_per_100_steps": 6.333333333333333,
+   "median_delay_steps": 0.0
+  },
+  "Pretrained world model, + actions (warm-up on B)": {
+   "recall": {
+    "dead_button": 0.1,
+    "blocking_modal": 0.0,
+    "infinite_spinner": 0.2,
+    "silent_fail_toast": 0.1,
+    "bounce_back": 0.2,
+    "busy_but_stuck": 0.0
+   },
+   "recall_all": 0.1,
+   "recall_hard": 0.10000000000000002,
+   "precision": 0.3888888888888889,
+   "false_alarms_per_100_steps": 0.3333333333333333,
+   "median_delay_steps": 3.0
+  }
+ },
+ "prediction_site_a": {
+  "pred_err": 0.3253706991672516,
+  "copy_last_err": 0.5962327122688293
+ },
+ "prediction_site_b": {
+  "pred_err": 0.7218098044395447,
+  "copy_last_err": 0.48703640699386597
+ },
+ "runtime_min": 11.798681358496347,
+ "train_sessions": 270,
+ "extra_sites": [
+  "runs/agent_npz_c:runs/agent_raw_c",
+  "runs/agent_npz_d:runs/agent_raw_d",
+  "runs/agent_npz_e:runs/agent_raw_e"
+ ]
+}

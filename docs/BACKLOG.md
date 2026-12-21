@@ -41,7 +41,13 @@ Ordered: top item = next. Each run takes the top open item, then updates this li
    predictor trained on site A does worse than "nothing changes" on site B (tiny: 0.536 vs 0.407). Reading: swapping
    in a photo-trained encoder does not fix what fails across sites; the predictor itself does not transfer. Not
    re-tuned. Remaining for item 1: V-JEPA 2 (needs huggingface.co or the owner's Colab); a predictor trained on many
-   sites (item 3) with these features is the next CPU-side test. **Slice 3:** frozen encoder + trained predictor on
+   sites (item 3) with these features is the next CPU-side test.
+   Run 99: the many-sites test also failed (item 3). **Next slice (4), pre-registered here:** per-site feature
+   normalisation — before scoring site B, subtract the mean and divide by the std of each PCA channel computed on site
+   B's 30 warm-up sessions (normal use only; site A's own stats for training), rest unchanged, single-site training.
+   Same bars as run 98 (warm-up on B: hard > 10% with false alarms <= 0.75 is a step forward; >= 70% all / 67% hard
+   with <= 0.75 beats the heuristic). If it fails too, item 1 waits for V-JEPA 2 (huggingface.co or the owner's Colab)
+   and the loop moves to item 2. **Slice 3:** frozen encoder + trained predictor on
    site A, tested on unseen site B as in `cross_site.py`; compare with the screen-hash and the tiny encoder.
 2. [~] **"After an action" signal.** No-training rules done (`effect_rule.py`, `effect_rule2.py`, 2026-12-08). Best so far:
    per-button click effect + screen-hash, 80% vs 67% of hard cases on unseen site B (warm-up on B), at ~1.4x the false alarms.
@@ -51,6 +57,11 @@ Ordered: top item = next. Each run takes the top open item, then updates this li
    *structure and tasks* (not only CSS), and more of them. Worth doing mainly together with a pretrained encoder.
    **Next slice (from run 98):** `cross_site_pretrained.py` with training on site A + C, D, E (as `cross_site.py
    --extra`), same bars as run 98; PCA still fitted on training screens only.
+   **Result (run 99): no gain** (`reports/agent-cross-site-pretrained-multi/`, 270 training sessions). Warm-up on B:
+   screen only 8% all / 7% hard / 0.25; + actions 10% / 10% / 0.33 (bar: hard > 10%, not met). Zero-shot 92% / 93% /
+   6.33. Prediction error site B 0.722 vs copy-last 0.487. The tiny model with the same four sites
+   (`reports/agent-cross-site-multi`) got 23% / 13% (screen only) and 33% / 23% (+ actions) with warm-up: the frozen
+   pretrained features do worse than the tiny encoder here.
 4. [~] **Repeat key results with a second recording seed.** Done for the per-button result (site B, seed 4, 2026-12-08). *Why: check
    that any future win holds on fresh data before trusting it.*
 

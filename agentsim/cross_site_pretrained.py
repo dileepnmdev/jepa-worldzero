@@ -6,7 +6,8 @@ channels reduced to 64 by PCA fitted on site A's training screens only. The conv
 scratch on site A (3,000 steps). Scoring, quantile 0.995, zero-shot / warm-up-on-B thresholds exactly as cross_site.py.
 
     PYTHONPATH=.:agentsim python agentsim/cross_site_pretrained.py runs/agent_npz_v3 runs/agent_raw_v3 \
-        runs/agent_npz_b runs/agent_raw_b reports/agent-cross-site-pretrained [3000]
+        runs/agent_npz_b runs/agent_raw_b reports/agent-cross-site-pretrained [3000] [--extra NPZ:RAW ...]
+Run 99: --extra adds every clean session of other sites to training (predictor and PCA), as cross_site.py --extra.
 """
 from __future__ import annotations
 
@@ -71,10 +72,14 @@ def with256(npz, raw, idxs):
     return eps
 
 
-def main(a_npz, a_raw, b_npz, b_raw, out_dir, steps=3000):
+def main(a_npz, a_raw, b_npz, b_raw, out_dir, steps=3000, extra=()):
     t0 = time.time()
     log = lambda m: print(m, flush=True)  # noqa: E731
     train, calib_a, test_a = (with256(a_npz, a_raw, r) for r in (range(0, 90), range(90, 120), range(120, 150)))
+    for spec in extra:
+        npz, raw = spec.split(":")
+        train += [e for e in with256(npz, raw, range(len(list(Path(npz).glob("ep_*.npz"))))) if not e["labels"]]
+    log(f"training sessions: {len(train)}")
     calib_b, clean_b, trap_b = (with256(b_npz, b_raw, r) for r in (range(0, 30), range(30, 60), range(60, 120)))
     enc = FrozenSpatial()
     raws = {id(e): enc.raw(e["f256"]) for e in train}
@@ -107,14 +112,23 @@ def main(a_npz, a_raw, b_npz, b_raw, out_dir, steps=3000):
     txt = ["# Held-out website with a frozen pretrained encoder (MobileNetV3, ImageNet) + trained predictor (run 98)", "",
            f"Calibration quantile {Q} (fixed in advance). Hard cases: {', '.join(HARD)}. Same splits as reports/agent-cross-site.",
            f"Prediction error: site A clean test {json.dumps(pred_a)}; site B clean test {json.dumps(pred_b)}.",
+           f"Training sessions: {len(train)} (site A + {len(extra)} other sites: {', '.join(extra) or 'none'}).",
            f"Predictor steps {steps}. Runtime {runtime:.0f} min.", "", table(rows)]
     (out / "cross_site_pretrained.md").write_text("\n".join(txt) + "\n")
     (out / "cross_site_pretrained.json").write_text(json.dumps({"main": rows, "prediction_site_a": pred_a,
-                                                                "prediction_site_b": pred_b, "runtime_min": runtime},
+                                                                "prediction_site_b": pred_b, "runtime_min": runtime,
+                                                                "train_sessions": len(train), "extra_sites": list(extra)},
                                                                indent=1, default=float))
     print(table(rows))
     print(f"prediction A {pred_a}  B {pred_b}  runtime {runtime:.1f} min")
 
 
 if __name__ == "__main__":
-    main(*sys.argv[1:6], *(int(x) for x in sys.argv[6:7]))
+    a, extra = [], []
+    it = iter(sys.argv[1:])
+    for x in it:
+        if x == "--extra":
+            extra.append(next(it))
+        else:
+            a.append(x)
+    main(*a[:5], *(int(x) for x in a[5:6]), extra=extra)
