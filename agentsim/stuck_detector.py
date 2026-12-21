@@ -64,6 +64,7 @@ SETTINGS = {"hash_bits": 2, "hash_run": 3, "ratio": 0.5, "bad_clicks": 2, "click
             "click_shift": False,       # run 88 candidate: a click whose screen change is only a vertical scroll counts as no effect
             "start_grace": True,        # run 85 (adopted): waits/scrolls before the session's first other action need 5 steps before rules 1 and 3 fire
             "look_session": True,       # run 77, adopted (pre-registered): rule 4 off for a session whose first 3 screens all look unlike warm-up
+            "selfcheck_full_T": False,  # run 102 candidate: the self-check judges with the threshold learned on the whole warm-up
             "dest_features": None}      # run 97 candidate: callable img -> L2-normed vector (pretrained.Encoder); rule 4 compares
                                         # destinations by cosine distance of these features instead of the 16x16 hash
 NO_REPEAT = ("type", "select", "start")
@@ -289,6 +290,10 @@ class StuckDetector:
         if self.destination and self.s["dest_selfcheck"] and half >= 2:   # needs at least 2 sessions per half
             sub = StuckDetector(destination=True, **{**self.s, "dest_selfcheck": False})
             sub.warm_up(sessions[:half])
+            if self.s["selfcheck_full_T"]:   # run 102: judge with the threshold the detector will use (whole warm-up), not the half's
+                full = StuckDetector(destination=True, **{**self.s, "dest_selfcheck": False})
+                full._learn_destinations([[ahash(to64(f)) for f in fr] for fr, _ in sessions], [list(a) for _, a in sessions])
+                sub.dest_T = full.dest_T
             n = m = 0
             for frames, actions in sessions[half:]:
                 sub.reset()

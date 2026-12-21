@@ -10,6 +10,14 @@ Ordered: top item = next. Each run takes the top open item, then updates this li
    off: 0.08 (`agentsim/fa_reasons.py`, `reports/agent-fa-reasons/`). Next run: find why (when does seed 94's drift
    start? `dest_drift.py` by session bin vs seed 92; did the run-101 recorder change matter?), measurement only; any
    fix pre-registered and checked on 91-94 and the 14 guardrails.
+   **Measured (run 102, `agentsim/selfcheck_why.py`, `reports/agent-selfcheck-why/`):** the self-check learns on
+   warm-up sessions 0-14 and judges 15-29 with *that half's own* threshold. On seed 94 the half's threshold is 8 bits
+   (whole warm-up: 5), so only 1.7% of clicks look unknown; judged at 5 bits after warm-up, 18.9% do (seeds 92/93:
+   13.9/17.0% in the check, 16.8/22.7% after). Mostly `section` clicks (94: 2/102 in the check, 105/207 after).
+   **Candidate `selfcheck_full_T` (pre-registered run 102):** the self-check judges with the threshold learned on the
+   whole warm-up. Scored with `fa_fix_score.py --only=default,selfcheck_full_T` on Wagtail 91-94 and the 14
+   guardrails. Adopt if: Wagtail 94 false alarms <= 0.5; no recording's false alarms higher; each recording's caught
+   within 1.5 points (Wagtail) / 1 point (guardrails) of the default.
 
 1. [~] **Pretrained encoder on CPU (unblocked in run 96, partly).** huggingface.co and download.pytorch.org are still
    refused, but timm's ImageNet weights are on GitHub releases, which the network allows: MobileNetV3-large

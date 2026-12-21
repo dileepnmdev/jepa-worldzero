@@ -1,0 +1,126 @@
+{
+ "Wagtail 92": {
+  "order": "interleave",
+  "dest_T": 0.0,
+  "rows": [
+   {
+    "kind": "normal",
+    "from": 30,
+    "clicks": 204,
+    "alarms": 0,
+    "median_dist": NaN,
+    "share_far": null
+   },
+   {
+    "kind": "normal",
+    "from": 60,
+    "clicks": 211,
+    "alarms": 0,
+    "median_dist": NaN,
+    "share_far": null
+   },
+   {
+    "kind": "normal",
+    "from": 90,
+    "clicks": 203,
+    "alarms": 0,
+    "median_dist": NaN,
+    "share_far": null
+   },
+   {
+    "kind": "fault",
+    "from": 120,
+    "clicks": 165,
+    "alarms": 0,
+    "median_dist": NaN,
+    "share_far": null
+   },
+   {
+    "kind": "fault",
+    "from": 150,
+    "clicks": 167,
+    "alarms": 0,
+    "median_dist": NaN,
+    "share_far": null
+   },
+   {
+    "kind": "fault",
+    "from": 180,
+    "clicks": 168,
+    "alarms": 0,
+    "median_dist": NaN,
+    "share_far": null
+   },
+   {
+    "kind": "fault",
+    "from": 210,
+    "clicks": 155,
+    "alarms": 0,
+    "median_dist": NaN,
+    "share_far": null
+   }
+  ]
+ },
+ "Wagtail 94": {
+  "order": "interleave",
+  "dest_T": 5.0,
+  "rows": [
+   {
+    "kind": "normal",
+    "from": 30,
+    "clicks": 207,
+    "alarms": 28,
+    "median_dist": 6.0,
+    "share_far": 0.5072463768115942
+   },
+   {
+    "kind": "normal",
+    "from": 60,
+    "clicks": 214,
+    "alarms": 40,
+    "median_dist": 6.0,
+    "share_far": 0.5934579439252337
+   },
+   {
+    "kind": "normal",
+    "from": 90,
+    "clicks": 207,
+    "alarms": 37,
+    "median_dist": 7.0,
+    "share_far": 0.642512077294686
+   },
+   {
+    "kind": "fault",
+    "from": 120,
+    "clicks": 165,
+    "alarms": 35,
+    "median_dist": 6.0,
+    "share_far": 0.5696969696969697
+   },
+   {
+    "kind": "fault",
+    "from": 150,
+    "clicks": 165,
+    "alarms": 34,
+    "median_dist": 6.0,
+    "share_far": 0.5575757575757576
+   },
+   {
+    "kind": "fault",
+    "from": 180,
+    "clicks": 152,
+    "alarms": 37,
+    "median_dist": 6.0,
+    "share_far": 0.6513157894736842
+   },
+   {
+    "kind": "fault",
+    "from": 210,
+    "clicks": 158,
+    "alarms": 41,
+    "median_dist": 8.5,
+    "share_far": 0.7531645569620253
+   }
+  ]
+ }
+}
