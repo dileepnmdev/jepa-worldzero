@@ -1432,3 +1432,20 @@ Earlier entries (setup to run 39): `docs/RESEARCH_LOG_ARCHIVE_1.md`.
 * REVIEWER: re-ran `real_summary.py` for Datasette 96 (same: 96%, 0.56) and `cell_keys.py` for TiddlyWiki 98 (carry
   row same) into the scratchpad. Other fresh rows not re-run (UNVERIFIED by a second run).
 * Next: where Datasette 96's extra false alarms come from.
+
+## 2026-12-22 — Run 107 (continuous): Datasette's fresh-seed false alarms — rule 1 on do-nothing steps; seed 99 confirms higher
+
+* WORKER. BACKLOG item 4, next slice (measurement). `PYTHONPATH=.:agentsim python agentsim/fa_reasons.py
+  reports/agent-fa-reasons-ds "Datasette 56=..realpg56" "... 57" "... 58" "Datasette 96=..realpg96"`: false alarms
+  0.14 / 0.39 / 0.14 / 0.56; rule 4 changes nothing (self-check share 0.3-1.8%); rule-1 alarm steps 4 / 15 / 5 / 23.
+  New `agentsim/unchanged_fa.py reports/agent-unchanged-fa "Datasette 57=..." "Datasette 96=..."`: every rule-1
+  false alarm follows normal do-nothing steps (Sort-by select before Apply, reload, same address, waits).
+* Pre-registered (185e451): one more fresh seed. Deleted `agent_*_s3r50` (old site-3 seed, not a guardrail) first.
+  `node agentsim/realapp/record_real.js --db runs/realapp/data.db --out runs/agent_raw_realpg99 --clean 120 --trap 120
+  --seed 99 --workers 8 --style persistent --human-typing 1 --intent 1 --goal-done 1` (0 unlabelled trap sessions),
+  `real_summary.py reports/agent-fresh-ds99`: 95% caught (91-98), **0.69 false alarms** (0.44-0.95). Above 0.39:
+  reported as higher than the headline (AGENT_STUCK_RESULTS, STATUS).
+* Confound noted: seeds 96 and 99 were recorded after run 104's recorder change. Next (pre-registered in BACKLOG):
+  `--no-xy` seed 100.
+* REVIEWER: `fa_reasons.py reports/agent-fa-reasons-ds99` computes Datasette 99's false alarms separately: 0.69, same;
+  `fa_reasons.py` re-run for Datasette 96 into the scratchpad: same row.

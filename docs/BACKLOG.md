@@ -157,6 +157,13 @@ Ordered: top item = next. Each run takes the top open item, then updates this li
    **Pre-registered (run 107, before recording):** one more fresh Datasette seed (99, same command as 96). If its false
    alarms are <= 0.39 (the highest headline seed), 96 is read as seed-to-seed spread and the results page says
    "0.14-0.56 per recording"; if > 0.39, Datasette's false alarms are reported as higher than the headline.
+   **Result: 0.69** (`reports/agent-fresh-ds99/`, 95% caught; `fa_reasons.py`: rule 1 21 alarm steps, intent 4,
+   repeat 3). Above 0.39: Datasette false alarms reported as higher than the headline (AGENT_STUCK_RESULTS). Confound:
+   both high seeds (96, 99) were recorded after run 104's recorder change (position lookup before each click/type,
+   server-ready wait); seeds 56-58 before it. **Next slice (pre-registered run 107):** add `--no-xy` to
+   `record_real.js` (skips the position lookup only) and record seed 100 with it; if its false alarms are <= 0.39 the
+   lookup is the likely cause (then re-check Wagtail 94 / Django 95 / TiddlyWiki 98 the same way); if > 0.39 the
+   recorder change is not the cause.
 
 ## Done
 

@@ -221,7 +221,10 @@ caught); with rule 4 off, 0.08 (`reports/agent-fa-reasons`). The 0.04 above hold
 `reports/agent-fresh-check`):** one new seed per app, same settings: caught Datasette 95.8%, TiddlyWiki 96.6%, Django
 95.8%, Wagtail 97.5% (all at or above the table); false alarms Datasette 0.56 (table 0.22), TiddlyWiki 0.53 (0.54),
 Django 0.06 (0.12), Wagtail 2.58 (0.04). Catch rates hold; false alarms vary more between recordings than the table's
-intervals suggest (Datasette and Wagtail higher on the fresh seed). Older reports: `reports/agent-real-summary` (Datasette seeds 56-58), `agent-real-summary-tw` (69-71),
+intervals suggest (Datasette and Wagtail higher on the fresh seed). A second fresh Datasette seed (99, run 107):
+95% caught, 0.69 false alarms — Datasette's false alarms on new recordings are higher than the table's 0.22, all from
+rule 1 on normal steps that change nothing (Sort-by box before Apply, reloads, same address). Whether run 104's
+recorder change contributes is being tested. Older reports: `reports/agent-real-summary` (Datasette seeds 56-58), `agent-real-summary-tw` (69-71),
 `agent-real-summary-dj` (73-75), `agent-real-summary-wt` (Wagtail 92-93, normal and fault sessions mixed in time); stuck-length split in `reports/agent-window-recall` and `agent-window-recall-dj`. What still gets through is
 mostly a dead button the agent gives up on after 1-2 tries; on Datasette also dead buttons the agent hardly presses.
 **Wagtail's false alarms** all come from rule 4: its page lists keep changing as pages are added, so the screens after

@@ -1,0 +1,24 @@
+{
+ "Datasette 99": {
+  "default": {
+   "fa": 0.6944444444444444,
+   "reasons": {
+    "same goal for many steps": 4,
+    "same action repeated": 3,
+    "screen unchanged": 21
+   },
+   "share": 0.010610079575596816,
+   "rule4": true
+  },
+  "rule4_off": {
+   "fa": 0.6944444444444444,
+   "reasons": {
+    "same goal for many steps": 4,
+    "same action repeated": 3,
+    "screen unchanged": 21
+   },
+   "share": null,
+   "rule4": false
+  }
+ }
+}
