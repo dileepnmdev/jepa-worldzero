@@ -134,6 +134,15 @@ let lastErr = null;
 async function doAction(page, kind, css, val) {
   const t = { timeout: 1500 };
   try {
+    page.__xy = null;
+    if ((kind === "click" || kind === "type") && css !== "body-frame") {   // run 106 (as record_wt.js): element centre on screen
+      try { const loc = page.locator(css).first(); await loc.scrollIntoViewIfNeeded({ timeout: 500 });
+        const b = await loc.boundingBox({ timeout: 500 });
+        if (b) page.__xy = [Math.round(b.x + b.width / 2), Math.round(b.y + b.height / 2)]; } catch (e) { page.__xy = null; }
+    } else if (kind === "type") {   // the note text box inside the editor iframe
+      try { const b = await page.locator(EDIT).frameLocator("iframe").locator("textarea").boundingBox({ timeout: 500 });
+        if (b) page.__xy = [Math.round(b.x + b.width / 2), Math.round(b.y + b.height / 2)]; } catch (e) { page.__xy = null; }
+    }
     if (kind === "click") await page.click(css, { ...t, noWaitAfter: true });
     else if (kind === "type" && css === "body-frame") {   // the note text box is inside an iframe (run 66 probe)
       const ta = page.locator(EDIT).frameLocator("iframe").locator("textarea"); await ta.click(t); await ta.fill(val, t); }
@@ -201,7 +210,7 @@ async function episode(browser, idx, fault) {
     if (stuckStart < 0 && !progressed && !restart) steps = [];          // clean hiccup: new task
     actions.push(A[kind]);
     log.push({ kind, sel, val: typeof val === "string" || typeof val === "number" ? val : null, ok, progressed, intent,
-      ...(ok ? {} : { err: lastErr }), ...(ok && !progressed && sel === "confirm" ? { dbg: JSON.stringify({ saved: st.saved, goal: goal.save, edit: await editing(page) }).slice(0, 300) } : {}) });
+      ...(page.__xy ? { xy: page.__xy } : {}), ...(ok ? {} : { err: lastErr }), ...(ok && !progressed && sel === "confirm" ? { dbg: JSON.stringify({ saved: st.saved, goal: goal.save, edit: await editing(page) }).slice(0, 300) } : {}) });
     await snap();
   }
   if (stuckStart >= 0) labels.push({ type: fault, start: stuckStart, end: STEPS });

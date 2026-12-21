@@ -137,6 +137,12 @@ Ordered: top item = next. Each run takes the top open item, then updates this li
    pretrained features do worse than the tiny encoder here.
 4. [~] **Repeat key results with a second recording seed.** Done for the per-button result (site B, seed 4, 2026-12-08). *Why: check
    that any future win holds on fresh data before trusting it.*
+   **Slice pre-registered (run 106, before recording TiddlyWiki 98):** do the four-app headline numbers hold on fresh
+   recordings? Fresh seeds, same settings as the headline seeds: Datasette 96, TiddlyWiki 98 (new, `record_tw.js` now
+   logs `xy`; `bash agentsim/realapp2/record_seeds.sh 98`), Django 95, Wagtail 94 (all default 512x512).
+   `real_summary.py` per app. **Holds** for an app if fresh caught is within 3 points of the headline and fresh false
+   alarms are at most 2x headline + 0.1 per 100 steps. (Wagtail 94 is already known to fail on false alarms, run 101.)
+   Also `cell_keys.py` on TiddlyWiki 98 with the item-2 bar (carry within 2 points / +0.2).
 
 ## Done
 
