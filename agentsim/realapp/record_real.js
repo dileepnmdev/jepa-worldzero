@@ -305,6 +305,10 @@ async function episode(browser, idx, fault) {
   const server = spawn(DATASETTE, ["serve", DB, "--port", String(PORT), "--setting", "default_page_size", "12",
     "--setting", "default_facet_size", "5"], { stdio: "ignore" });
   await new Promise((res) => setTimeout(res, 2500));
+  for (let w = 0; w < 40; w++) {   // run 104: a cold start can take longer than 2.5 s; wait (up to 20 s more) until it answers
+    try { const r = await fetch(`http://127.0.0.1:${PORT}/`); if (r.ok) break; } catch (e) { /* not up yet */ }
+    await new Promise((res) => setTimeout(res, 500));
+  }
   const browser = await chromium.launch();
   const jobs = [];
   for (let i = 0; i < N_CLEAN; i++) jobs.push([i, null]);

@@ -1390,3 +1390,17 @@ Earlier entries (setup to run 39): `docs/RESEARCH_LOG_ARCHIVE_1.md`.
   position; by name 95.76% / 97.5% / 0.06; by position 94.07% / 97.7% / 0.06; carry 95.76% / 97.5% / 0.06. **Passes.**
   STUCK_DETECTOR input format now explains position cells.
 * REVIEWER: re-ran `cell_keys.py` on both recordings and `cell_lost.py` into the scratchpad: identical.
+
+## 2026-12-21 — Run 104 (continuous): housekeeping; click positions also work on Datasette
+
+* Housekeeping: `runs/` 3.6 GB -> 3.1 GB: deleted `agent_*_tw87`, `dj80`, `dj81`, `realpg86` (one-off sets of runs
+  82-86, no open item uses them; record commands in this log, runs 82-86).
+* WORKER. BACKLOG item 2 (pre-registered in 5ea527f): `record_real.js` logs `xy` as `record_wt.js` does. First attempt
+  failed at once: datasette took longer than the fixed 2.5 s to start (ERR_CONNECTION_REFUSED); the recorder now also
+  polls the server for up to 20 s. `node agentsim/realapp/record_real.js --db runs/realapp/data.db --out
+  runs/agent_raw_realpg96 --clean 120 --trap 120 --seed 96 --workers 8 --style persistent --human-typing 1 --intent 1
+  --goal-done 1` (25 min, 0 unlabelled trap sessions), `to_npz.py`, PNGs deleted.
+* `PYTHONPATH=.:agentsim python agentsim/cell_keys.py reports/agent-cell-keys-ds "Datasette 96=runs/agent_npz_realpg96:runs/agent_raw_realpg96"`:
+  5,449 of 5,696 clicks with a position; by name 95.83% / precision 85.5% / 0.56 false alarms; by position 95.83% /
+  85.8% / 0.56; carry 95.83% / 85.7% / 0.56. **Passes.** Three apps now (Wagtail 94, Django 95, Datasette 96).
+* REVIEWER: re-ran `cell_keys.py` into the scratchpad: identical. `runs/` 3.2 GB.
