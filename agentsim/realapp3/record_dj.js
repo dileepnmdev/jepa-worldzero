@@ -124,6 +124,12 @@ let lastErr = null;
 async function doAction(page, kind, css, val) {
   const t = { timeout: 1500 };
   try {
+    page.__xy = null;
+    if (kind === "click" || kind === "type") {   // run 103 (as record_wt.js, run 101): element centre on screen, viewport px
+      try { const loc = page.locator(css).first(); await loc.scrollIntoViewIfNeeded({ timeout: 500 });
+        const b = await loc.boundingBox({ timeout: 500 });
+        if (b) page.__xy = [Math.round(b.x + b.width / 2), Math.round(b.y + b.height / 2)]; } catch (e) { page.__xy = null; }
+    }
     if (kind === "click") await page.click(css, { ...t, noWaitAfter: true });
     else if (kind === "select") await page.selectOption(css, val, t);
     else if (kind === "type") { await page.click(css, t); await page.fill(css, val, t); }
@@ -202,7 +208,7 @@ async function episode(browser, idx, fault) {
     if (stuckStart < 0 && !progressed && !restart) steps = [];          // clean hiccup: new task
     actions.push(A[kind === "select" ? "type" : kind]);
     log.push({ kind, sel, val: typeof val === "string" || typeof val === "number" ? val : (val && val.label) || null, ok, progressed, intent,
-      ...(ok ? {} : { err: lastErr }) });
+      ...(page.__xy ? { xy: page.__xy } : {}), ...(ok ? {} : { err: lastErr }) });
     await snap();
   }
   if (stuckStart >= 0) labels.push({ type: fault, start: stuckStart, end: STEPS });

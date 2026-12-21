@@ -101,6 +101,10 @@ Ordered: top item = next. Each run takes the top open item, then updates this li
    rules 2/4 ignore them. A real agent always has coordinates. **Candidate `carry` (pre-registered run 103):** a click
    without `xy` gets the cell where the same session last saw that element (a retry at the same spot); no earlier
    sighting -> None. Same bar as step 2 (caught within 2 points of by-name, false alarms at most +0.2), on Wagtail 94.
+   **Result: passes on Wagtail 94** (`reports/agent-cell-keys/`): by position with carry 97.50% caught (by name 97.50%),
+   precision 85.5% (64.7%), false alarms 0.97 (2.58). **Second app, pre-registered run 103 before recording:**
+   `record_dj.js` logs `xy` the same way; Django seed 95 (default settings) scored with `cell_keys.py`; same bar for the
+   carry row. Passing on both apps -> write "works with click positions" into STUCK_DETECTOR.
 3. [~] **Many websites for training.** First slice done (2026-12-08): sites C, D, E (different layouts, same pages); training on
    4 sites barely helps on unseen site B (23% vs 7% of hard cases; screen-hash 67%). Remaining: sites with different page
    *structure and tasks* (not only CSS), and more of them. Worth doing mainly together with a pretrained encoder.

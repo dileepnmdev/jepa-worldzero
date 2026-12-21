@@ -30,6 +30,21 @@
    "buttons_rule4": 16,
    "repeat_exempt": []
   },
+  "by position, retry at last seen spot": {
+   "recall_all": 0.975,
+   "precision": 0.8551724137931035,
+   "false_alarms_per_100_steps": 0.9722222222222222,
+   "median_delay_steps": 2.0,
+   "per_trap": {
+    "blocking_modal": 0.9583333333333334,
+    "bounce_back": 0.9166666666666666,
+    "dead_clicks": 1.0,
+    "save_error": 1.0,
+    "save_hangs": 1.0
+   },
+   "buttons_rule4": 16,
+   "repeat_exempt": []
+  },
   "clicks": 4740,
   "clicks_with_xy": 4445
  }
