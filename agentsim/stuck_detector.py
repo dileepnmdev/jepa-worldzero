@@ -63,7 +63,9 @@ SETTINGS = {"hash_bits": 2, "hash_run": 3, "ratio": 0.5, "bad_clicks": 2, "click
             "dest_confirm": False,      # run 91 candidate: learn an unknown destination once the next click from it lands somewhere known
             "click_shift": False,       # run 88 candidate: a click whose screen change is only a vertical scroll counts as no effect
             "start_grace": True,        # run 85 (adopted): waits/scrolls before the session's first other action need 5 steps before rules 1 and 3 fire
-            "look_session": True}       # run 77, adopted (pre-registered): rule 4 off for a session whose first 3 screens all look unlike warm-up
+            "look_session": True,       # run 77, adopted (pre-registered): rule 4 off for a session whose first 3 screens all look unlike warm-up
+            "dest_features": None}      # run 97 candidate: callable img -> L2-normed vector (pretrained.Encoder); rule 4 compares
+                                        # destinations by cosine distance of these features instead of the 16x16 hash
 NO_REPEAT = ("type", "select", "start")
 
 
@@ -299,10 +301,16 @@ class StuckDetector:
             self.selfcheck_share = m / n if n else 0.0
             if self.selfcheck_share > 0.10:
                 self.destination = False
-        grids, acts, hashes, fine, looks = [], [], [], [], []
+        grids, acts, hashes, fine, looks, feats = [], [], [], [], [], []
+        ff = self.s["dest_features"]
         for frames, actions in sessions:
             prev, g, hs, p256 = None, [], [], None
             looks.append([])
+            actions = list(actions)
+            if ff is not None:   # run 97: features only where rule 4 needs them (screens right after clicks)
+                frames = list(frames)
+                feats.append([ff(img) if t < len(actions) and actions[t].get("kind") == "click" else None
+                              for t, img in enumerate(frames)])
             for img in frames:
                 cur = to64(img)
                 if self.s["look_guard"] or self.s["look_session"]:
@@ -319,7 +327,7 @@ class StuckDetector:
             hashes.append(hs)
             acts.append(list(actions))
         if self.destination or self.s["circles"]:
-            self._learn_destinations(hashes, acts)
+            self._learn_destinations(feats if ff is not None else hashes, acts)
         if self.s["look_guard"] or self.s["look_session"]:   # run 76: look_T = largest distance of a warm-up screen to the nearest one of other sessions
             allh = np.vstack([np.array(x) for x in looks if x])
             sid = np.concatenate([np.full(len(x), i) for i, x in enumerate(looks) if x])
@@ -374,12 +382,18 @@ class StuckDetector:
             self.click_N = next((N for N in self.s["click_ns"] if loo_alarms(N) == 0), None)
         return self.button_typical
 
+    def _dist(self, known, h):
+        """Destination distances: differing hash bits, or (run 97, dest_features) cosine distance of L2-normed features."""
+        if self.s["dest_features"] is not None:
+            return 1.0 - known @ h
+        return (known != h).sum(1)
+
     def _learn_destinations(self, hashes, acts):
         per = defaultdict(list)
         for i, (hs, a_s) in enumerate(zip(hashes, acts)):
             for t, a in enumerate(a_s):
                 if a.get("kind") == "click" and a.get("sel") and t < len(hs):
-                    per[a["sel"]].append((i, hs[t]))
+                    per[a["sel"]].append((i, hs[t]))   # hs[t] is a hash, or a feature vector with dest_features
         self.dest_known = {b: np.array([h for _, h in v]) for b, v in per.items() if len(v) >= 3}
         if self.s["nav_dest"]:   # run 62: screens right after address-bar visits, per URL path (query dropped)
             nav = defaultdict(list)
@@ -395,7 +409,7 @@ class StuckDetector:
             for i, h in v:
                 others = [g for j, g in v if j != i]
                 if others:
-                    loo.append(int((np.array(others) != h).sum(1).min()))
+                    loo.append(float(self._dist(np.array(others), h).min()))
         self.dest_T = float(np.percentile(loo, self.s["dest_pct"])) if loo else 0.0
         if self.s["dest_consistent"]:   # run 67: drop buttons whose median leave-one-out destination distance exceeds dest_T
             keep = {}
@@ -466,7 +480,8 @@ class StuckDetector:
         if known is not None and self.s["look_guard"] and self.look_T is not None and \
                 np.abs(self.look_hists - grey_hist(cur)).sum(1).min() > self.look_T:
             known = None   # run 76: this screen looks unlike every warm-up screen (theme change?): rule 4 does not judge it
-        missed = known is not None and (known != h).sum(1).min() > self.dest_T
+        hd = h if known is None or s["dest_features"] is None or tag != sel else s["dest_features"](screenshot)
+        missed = known is not None and self._dist(known, hd).min() > self.dest_T
         self.miss.append(tag if missed else None)
         if s["dest_confirm"] and tag == sel and action.get("kind") == "click" and known is not None:
             if not missed and self.pending:   # run 91: this click from the remembered screen landed on a known place

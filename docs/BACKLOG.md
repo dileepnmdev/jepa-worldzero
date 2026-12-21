@@ -16,7 +16,12 @@ Ordered: top item = next. Each run takes the top open item, then updates this li
    all ~1.0 (too easy). **Next slice (2):** use the frozen features in rule 4 in place of the 16x16 hash for "which
    page did the click land on" (pre-registered here as `dest_features`, off by default), scored with `fa_fix_score.py`
    on Wagtail 91-93 and the 14 guardrails. Adopt only if Wagtail caught is not lower, Wagtail false alarms not higher,
-   and all 14 guardrails within 1 point caught / 0.2 false alarms. **Slice 3:** frozen encoder + trained predictor on
+   and all 14 guardrails within 1 point caught / 0.2 false alarms. Run 97 fixes the details before testing: encoder
+   MobileNetV3 (86 vs 19 screens/s for ResNet50 on this CPU, same-page AUC 0.831 vs 0.835); features only for screens
+   right after clicks; distance = 1 - cosine; threshold = same 95th percentile of leave-one-out warm-up distances; the
+   warm-up self-check (run 93) runs unchanged on the features. Bars apply to each of Wagtail 91, 92, 93, and to be
+   adopted it must also gain: caught up by 1+ point on at least one Wagtail recording with its false alarms not higher.
+   Script: `agentsim/dest_features_score.py` (cached features in `runs/feat/`). **Slice 3:** frozen encoder + trained predictor on
    site A, tested on unseen site B as in `cross_site.py`; compare with the screen-hash and the tiny encoder.
 2. [~] **"After an action" signal.** No-training rules done (`effect_rule.py`, `effect_rule2.py`, 2026-12-08). Best so far:
    per-button click effect + screen-hash, 80% vs 67% of hard cases on unseen site B (warm-up on B), at ~1.4x the false alarms.

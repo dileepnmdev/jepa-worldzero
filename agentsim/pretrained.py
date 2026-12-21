@@ -49,3 +49,42 @@ class Encoder:
             z = self.model(x).numpy()
             out.append(z / np.maximum(np.linalg.norm(z, axis=1, keepdims=True), 1e-8))
         return np.concatenate(out).astype(np.float32)
+
+
+class CachedFeatures:
+    """Run 97: img -> feature with a cache keyed by the screen's bytes, so a scorer can encode many screens in batches
+    first (precompute) and the detector then looks them up one at a time. Cache can be saved/loaded as an npz."""
+
+    def __init__(self, enc: Encoder):
+        self.enc, self.cache = enc, {}
+
+    @staticmethod
+    def key(img) -> bytes:
+        return hashlib.sha1(np.ascontiguousarray(img).tobytes()).digest()
+
+    def precompute(self, images, batch: int = 64):
+        todo, seen = [], set()
+        for im in images:
+            k = self.key(im)
+            if k not in self.cache and k not in seen:
+                seen.add(k)
+                todo.append((k, im))
+        for i in range(0, len(todo), batch):
+            z = self.enc([im for _, im in todo[i:i + batch]], batch=batch)
+            for (k, _), v in zip(todo[i:i + batch], z):
+                self.cache[k] = v
+
+    def save(self, path):
+        keys = list(self.cache)
+        np.savez(path, keys=np.array([np.frombuffer(k, np.uint8) for k in keys]).reshape(len(keys), 20),
+                 feats=np.array([self.cache[k] for k in keys], np.float32).reshape(len(keys), -1))
+
+    def load(self, path):
+        d = np.load(path)
+        self.cache.update({k.tobytes(): v for k, v in zip(d["keys"], d["feats"])})
+
+    def __call__(self, img):
+        k = self.key(img)
+        if k not in self.cache:
+            self.cache[k] = self.enc([img])[0]
+        return self.cache[k]
