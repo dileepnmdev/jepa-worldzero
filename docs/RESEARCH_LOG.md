@@ -1374,3 +1374,19 @@ Earlier entries (setup to run 39): `docs/RESEARCH_LOG_ARCHIVE_1.md`.
   many rule-4 alarms.
 * REVIEWER: re-ran Wagtail 94 + site2 hard (candidate 1) and site2 hard (candidate 2) into the scratchpad: rows
   identical. `selfcheck_why.py` not re-run (UNVERIFIED by a second run).
+
+## 2026-12-21 — Run 103 (continuous): click positions work as well as button names (Wagtail 94, Django 95)
+
+* WORKER. BACKLOG item 2. New `agentsim/cell_lost.py`, `PYTHONPATH=.:agentsim python agentsim/cell_lost.py
+  reports/agent-cell-lost "Wagtail 94=runs/agent_npz_wt94:runs/agent_raw_wt94"`: the 4 labels caught by name but missed
+  by position (save_hangs 1, bounce_back 2, blocking_modal 1) all have stuck clicks without a position (cell None).
+* Candidate `carry` (pre-registered 52d9288): such a click gets the cell where the same session last saw that element.
+  `cell_keys.py reports/agent-cell-keys "Wagtail 94=..."`: by name 97.50% / precision 64.7% / 2.58 false alarms; by
+  position 94.17% / 85.1% / 0.97; carry 97.50% / 85.5% / 0.97. **Passes** the bar (within 2 points, false alarms not
+  +0.2).
+* Second app (pre-registered 013e3bd): `record_dj.js` logs `xy`; `bash agentsim/realapp3/record_seeds.sh 95` inside
+  the run (240 sessions, 0 server 500s of 454 POSTs, 2 trap sessions without a stuck label). `cell_keys.py
+  reports/agent-cell-keys-dj "Django 95=runs/agent_npz_dj95:runs/agent_raw_dj95"`: 4,712 of 4,932 clicks with a
+  position; by name 95.76% / 97.5% / 0.06; by position 94.07% / 97.7% / 0.06; carry 95.76% / 97.5% / 0.06. **Passes.**
+  STUCK_DETECTOR input format now explains position cells.
+* REVIEWER: re-ran `cell_keys.py` on both recordings and `cell_lost.py` into the scratchpad: identical.

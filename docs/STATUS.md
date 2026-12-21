@@ -1,18 +1,16 @@
 # Status (plain English)
 
-*Updated by every research run. Last update: 2026-12-21 ~13:30 UTC (continuous run 102).*
+*Updated by every research run. Last update: 2026-12-21 ~16:00 UTC (continuous run 103).*
 
 **Summary of everything so far:** `docs/AGENT_STUCK_RESULTS.md`. **How to use the detector:** `docs/STUCK_DETECTOR.md`.
 
-**This run:** found why the detector raised many false alarms on the newest Wagtail recording, and tried two fixes.
-- **Why:** the detector's warm-up check judged with a looser yardstick than the detector itself uses, so it didn't notice
-  that Wagtail's pages keep changing, and it left the "where did the click lead" rule switched on.
-- **Both fixes worked on Wagtail** (false alarms 2.58 -> 0.08 per 100 normal steps) **but were rejected:** they also
-  switched that rule off on practice sites where it's what catches "page bounces back" problems (up to 17 points fewer
-  caught).
-- **Outcome:** written down as a known limit, with simple advice: if normal use of an app shows many "clicks did not
-  lead anywhere expected" alarms, switch that rule off for the app.
-- **Next:** back to the main list (item 2: buttons without names).
+**This run:** made the detector work when an AI agent reports only *where* it clicked on the screen, not which
+button, which is how most computer-use agents work.
+- **Why it failed last time:** in the few missed cases the recording had no click position at all (the button was
+  hidden behind a popup or menu). A real agent always clicks somewhere; retrying, it clicks where it saw the button.
+- **With that fixed, positions work as well as button names** on two apps: Wagtail 97.5% caught either way; Django
+  (freshly recorded) 95.8% either way. Instructions added to the user guide.
+- **Next:** other screen sizes and a third app.
 
 **Four-app results:** Datasette 93%, TiddlyWiki 96%, Django 95%, Wagtail 95% caught; false alarms 0.12-0.54 per 100
 normal steps on the first three, 0.04 on Wagtail seeds 92-93 but 2.58 on the new seed 94 (run 101).

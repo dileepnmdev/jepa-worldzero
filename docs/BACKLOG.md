@@ -105,6 +105,10 @@ Ordered: top item = next. Each run takes the top open item, then updates this li
    precision 85.5% (64.7%), false alarms 0.97 (2.58). **Second app, pre-registered run 103 before recording:**
    `record_dj.js` logs `xy` the same way; Django seed 95 (default settings) scored with `cell_keys.py`; same bar for the
    carry row. Passing on both apps -> write "works with click positions" into STUCK_DETECTOR.
+   **Result: passes on Django 95** (`reports/agent-cell-keys-dj/`; 4,712 of 4,932 clicks with a position, 0 server
+   errors, 2 unlabelled trap sessions as usual): by name 95.76% / 0.06; by position 94.07% / 0.06; carry 95.76% / 0.06.
+   Written into STUCK_DETECTOR (input format). **Next slice:** other screen sizes (cell size relative to the screen) and
+   a third app (Datasette or TiddlyWiki recorder) — pre-register before scoring.
 3. [~] **Many websites for training.** First slice done (2026-12-08): sites C, D, E (different layouts, same pages); training on
    4 sites barely helps on unseen site B (23% vs 7% of hard cases; screen-hash 67%). Remaining: sites with different page
    *structure and tasks* (not only CSS), and more of them. Worth doing mainly together with a pretrained encoder.

@@ -21,6 +21,11 @@ A session is a folder:
 * `actions.json`: a list with one entry per screenshot, the action that led to it. The first is `{"kind": "start"}`. Each is
   `{"kind": "click"|"type"|"select"|"scroll"|"key"|"navigate"|"wait", "sel": "<button or field id>", "val": <text, amount or url>}`.
   `sel` should name the same button the same way every time (a CSS selector, an accessibility label, ...).
+  **No button names, only click positions?** (most computer-use agents report x, y): set `sel` to the 64x64-pixel cell of
+  the click on a 512x512 screen, e.g. `"cell3,5"` for x 200-255, y 320-383. Tested in runs 101-103 on Wagtail and
+  Django: as good as button names (Wagtail 97.5% caught either way; Django 95.8% either way), as long as every click has
+  a position. Clicks with no position lose catches (Wagtail 94.2%, Django 94.1%). `agentsim/cell_keys.py` shows the
+  conversion. Other screen sizes are untested.
   Optional: `"intent": "<what the agent says it is trying to do>"` on each action (most AI agents write such a note before
   acting). If the normal sessions carry intents too, the detector also flags the same goal held for many steps (run 53).
 
