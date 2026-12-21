@@ -60,6 +60,12 @@ Ordered: top item = next. Each run takes the top open item, then updates this li
    element's centre (x, y) to the Wagtail recorder's log (`record_wt.js`) and re-record one interleaved seed (94),
    finishing inside the run. Step 2 (pre-register before scoring): key rules 2 and 4 by a position cell instead of
    `sel`, compared with the `sel`-keyed default on that seed.
+   Step 1 done in run 101 (`xy` = element centre after scrolling it into view, on clicks and typing; stored per page,
+   so parallel sessions cannot mix). **Step 2 pre-registered (run 101):** new `agentsim/cell_keys.py` rewrites every
+   click/type action's `sel` to its 64x64-px cell (`cell{x//64},{y//64}` on the 512x512 screen; no `xy` -> `sel`
+   None), in warm-up and test alike; nothing else changes (default detector). Scored on Wagtail 94 like
+   `fa_fix_score.py` (warm-up first 30 normal sessions). **Works without ids** if caught is within 2 points of the
+   `sel`-keyed default and false alarms are at most +0.2 per 100 steps; otherwise report which rule lost what.
 3. [~] **Many websites for training.** First slice done (2026-12-08): sites C, D, E (different layouts, same pages); training on
    4 sites barely helps on unseen site B (23% vs 7% of hard cases; screen-hash 67%). Remaining: sites with different page
    *structure and tasks* (not only CSS), and more of them. Worth doing mainly together with a pretrained encoder.

@@ -119,6 +119,12 @@ let lastErr = null;
 async function doAction(page, kind, css, val) {
   const t = { timeout: 1500 };
   try {
+    page.__xy = null;
+    if (kind === "click" || kind === "type") {   // run 101: where on the screen the click lands (element centre, viewport px)
+      try { const loc = page.locator(css).first(); await loc.scrollIntoViewIfNeeded({ timeout: 500 });
+        const b = await loc.boundingBox({ timeout: 500 });
+        if (b) page.__xy = [Math.round(b.x + b.width / 2), Math.round(b.y + b.height / 2)]; } catch (e) { page.__xy = null; }
+    }
     if (kind === "click") await page.click(css, { ...t, noWaitAfter: true });
     else if (kind === "select") await page.selectOption(css, val, t);
     else if (kind === "type") { await page.click(css, t); await page.fill(css, val, t); }
@@ -199,7 +205,7 @@ async function episode(browser, idx, fault) {
     actions.push(A[kind === "select" ? "type" : kind]);
     const msgs = progressed ? null : await within(page.evaluate(() => [...document.querySelectorAll(".messages li, .help-critical, .error-message")].map((x) => x.innerText.trim().slice(0, 80))), null);
     log.push({ kind, sel, val: typeof val === "string" || typeof val === "number" ? val : (val && val.label) || null, ok, progressed, intent, url: page.url().replace(BASE, ""),
-      ...(msgs && msgs.length ? { msgs } : {}),
+      ...(msgs && msgs.length ? { msgs } : {}), ...(page.__xy ? { xy: page.__xy } : {}),
       ...(ok ? {} : { err: lastErr }) });
     await snap();
   }
