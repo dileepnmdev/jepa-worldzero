@@ -1,0 +1,86 @@
+{
+ "Datasette 56": {
+  "default": {
+   "fa": 0.1388888888888889,
+   "reasons": {
+    "screen unchanged": 4,
+    "same action repeated": 1
+   },
+   "share": 0.010638297872340425,
+   "rule4": true
+  },
+  "rule4_off": {
+   "fa": 0.1388888888888889,
+   "reasons": {
+    "screen unchanged": 4,
+    "same action repeated": 1
+   },
+   "share": null,
+   "rule4": false
+  }
+ },
+ "Datasette 57": {
+  "default": {
+   "fa": 0.3888888888888889,
+   "reasons": {
+    "screen unchanged": 15,
+    "going back and forth": 2,
+    "same action repeated": 1
+   },
+   "share": 0.01818181818181818,
+   "rule4": true
+  },
+  "rule4_off": {
+   "fa": 0.3888888888888889,
+   "reasons": {
+    "screen unchanged": 15,
+    "going back and forth": 2,
+    "same action repeated": 1
+   },
+   "share": null,
+   "rule4": false
+  }
+ },
+ "Datasette 58": {
+  "default": {
+   "fa": 0.1388888888888889,
+   "reasons": {
+    "screen unchanged": 5,
+    "going back and forth": 2,
+    "same action repeated": 1
+   },
+   "share": 0.0028169014084507044,
+   "rule4": true
+  },
+  "rule4_off": {
+   "fa": 0.1388888888888889,
+   "reasons": {
+    "screen unchanged": 5,
+    "going back and forth": 2,
+    "same action repeated": 1
+   },
+   "share": null,
+   "rule4": false
+  }
+ },
+ "Datasette 96": {
+  "default": {
+   "fa": 0.5555555555555556,
+   "reasons": {
+    "screen unchanged": 23,
+    "same action repeated": 2
+   },
+   "share": 0.010362694300518135,
+   "rule4": true
+  },
+  "rule4_off": {
+   "fa": 0.5555555555555556,
+   "reasons": {
+    "screen unchanged": 23,
+    "same action repeated": 2
+   },
+   "share": null,
+   "rule4": false
+  }
+ }
+}

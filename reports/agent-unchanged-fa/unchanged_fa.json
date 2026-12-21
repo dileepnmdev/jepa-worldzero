@@ -1,0 +1,46 @@
+{
+ "Datasette 57": {
+  "alarm_steps": 15,
+  "patterns": {
+   "scroll:None > navigate:address-bar > navigate:address-bar": 1,
+   "navigate:address-bar > navigate:address-bar > select:sort-by": 1,
+   "wait:None > key:reload > wait:None": 1,
+   "select:sort-by > key:reload > navigate:address-bar": 1,
+   "key:reload > navigate:address-bar > key:reload": 1,
+   "key:reload > select:sort-by > navigate:address-bar": 1,
+   "wait:None > select:sort-by > key:reload": 1,
+   "select:sort-by > key:reload > wait:None": 1,
+   "scroll:None > wait:None > key:reload": 1,
+   "key:reload > select:sort-by > scroll:None": 1,
+   "scroll:None > scroll:None > key:reload": 1,
+   "navigate:address-bar > select:sort-by > scroll:None": 1,
+   "select:sort-by > scroll:None > wait:None": 1,
+   "scroll:None > select:sort-by > wait:None": 1,
+   "select:sort-by > wait:None > wait:None": 1
+  }
+ },
+ "Datasette 96": {
+  "alarm_steps": 23,
+  "patterns": {
+   "navigate:address-bar > navigate:address-bar > select:sort-by": 3,
+   "wait:None > wait:None > select:sort-by": 2,
+   "wait:None > select:sort-by > wait:None": 2,
+   "wait:None > select:sort-by > scroll:None": 1,
+   "select:sort-by > navigate:address-bar > scroll:None": 1,
+   "wait:None > select:sort-by > key:reload": 1,
+   "wait:None > navigate:address-bar > navigate:address-bar": 1,
+   "navigate:address-bar > navigate:address-bar > wait:None": 1,
+   "key:reload > wait:None > navigate:address-bar": 1,
+   "key:reload > navigate:address-bar > wait:None": 1,
+   "select:sort-by > navigate:address-bar > navigate:address-bar": 1,
+   "navigate:address-bar > navigate:address-bar > key:reload": 1,
+   "navigate:address-bar > key:reload > wait:None": 1,
+   "wait:None > key:reload > scroll:None": 1,
+   "select:sort-by > key:reload > key:reload": 1,
+   "navigate:address-bar > navigate:address-bar > navigate:address-bar": 1,
+   "key:reload > wait:None > key:reload": 1,
+   "select:sort-by > wait:None > wait:None": 1,
+   "navigate:address-bar > navigate:address-bar > scroll:None": 1
+  }
+ }
+}

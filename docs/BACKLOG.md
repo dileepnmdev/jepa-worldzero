@@ -150,6 +150,13 @@ Ordered: top item = next. Each run takes the top open item, then updates this li
    3,465 of 3,802 clicks): by name 96.55% / 0.53; carry 95.69% / 0.56 (-0.86 / +0.03): **passes** — positions now
    tested on all four apps. **Next slice:** where Datasette 96's extra false alarms come from (`fa_reasons.py` on
    Datasette 56-58 vs 96), measurement only.
+   **Run 107:** `fa_reasons.py reports/agent-fa-reasons-ds` (Datasette 56/57/58/96: 0.14 / 0.39 / 0.14 / 0.56, rule 4
+   irrelevant, rule 1 "screen unchanged" 4 / 15 / 5 / 23 alarm steps) and new `agentsim/unchanged_fa.py
+   reports/agent-unchanged-fa` (57 vs 96): every rule-1 false alarm follows normal steps that change nothing — picking
+   in the "Sort by" box before Apply, reloads, typing the same address, waits. Same mechanism as seed 57, more often.
+   **Pre-registered (run 107, before recording):** one more fresh Datasette seed (99, same command as 96). If its false
+   alarms are <= 0.39 (the highest headline seed), 96 is read as seed-to-seed spread and the results page says
+   "0.14-0.56 per recording"; if > 0.39, Datasette's false alarms are reported as higher than the headline.
 
 ## Done
 
