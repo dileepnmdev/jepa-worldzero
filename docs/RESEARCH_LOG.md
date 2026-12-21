@@ -1414,3 +1414,21 @@ Earlier entries (setup to run 39): `docs/RESEARCH_LOG_ARCHIVE_1.md`.
   4,576 of 4,802 clicks with a position; by name, by position, carry 64 px, carry 1/8 cells: all 98.31% caught,
   0.03 false alarms (precision 100%). **Both pass.** STUCK_DETECTOR updated. The "buttons without ids" slice is done.
 * REVIEWER: re-ran `cell_keys.py` into the scratchpad: identical.
+
+## 2026-12-21 — Run 106 (continuous): fresh recordings — catch rates hold, false alarms vary; positions work on TiddlyWiki
+
+* WORKER. BACKLOG item 4 (pre-registered in c495a1e). `record_tw.js` logs `xy` (clicks and typing, the editor iframe
+  textarea included); new `agentsim/realapp2/record_seeds.sh`. `bash agentsim/realapp2/record_seeds.sh 98` (240
+  sessions, 4 trap sessions without a stuck label; the script's final `pkill` also ended the script after all steps
+  had finished — checked: 240 npz files, 0 PNGs left, server stopped; the pattern now matches only the server).
+  Deleted `agent_*_dj97` first (its slice was done).
+* `real_summary.py` into `reports/agent-fresh-{ds,tw,dj,wt}` on Datasette 96, TiddlyWiki 98, Django 95, Wagtail 94;
+  new `agentsim/fresh_check.py reports/agent-fresh-check ds tw dj wt` applies the bar: caught headline -> fresh
+  Datasette 93.3 -> 95.8%, TiddlyWiki 96.0 -> 96.6, Django 94.9 -> 95.8, Wagtail 95.0 -> 97.5 (all hold); false
+  alarms 0.22 -> 0.56 (fails, bar 0.54), 0.54 -> 0.53, 0.12 -> 0.06, 0.04 -> 2.58 (fails, known). Written into
+  AGENT_STUCK_RESULTS.
+* `cell_keys.py reports/agent-cell-keys-tw "TiddlyWiki 98=..."`: 3,465 of 3,802 clicks with a position; by name
+  96.55% / 0.53; by position 93.97% / 0.56; carry 95.69% / 0.56; 1/8 cells 95.69% / 0.56. Passes (-0.86 / +0.03).
+* REVIEWER: re-ran `real_summary.py` for Datasette 96 (same: 96%, 0.56) and `cell_keys.py` for TiddlyWiki 98 (carry
+  row same) into the scratchpad. Other fresh rows not re-run (UNVERIFIED by a second run).
+* Next: where Datasette 96's extra false alarms come from.

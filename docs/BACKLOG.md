@@ -143,6 +143,13 @@ Ordered: top item = next. Each run takes the top open item, then updates this li
    `real_summary.py` per app. **Holds** for an app if fresh caught is within 3 points of the headline and fresh false
    alarms are at most 2x headline + 0.1 per 100 steps. (Wagtail 94 is already known to fail on false alarms, run 101.)
    Also `cell_keys.py` on TiddlyWiki 98 with the item-2 bar (carry within 2 points / +0.2).
+   **Result (run 106, `agentsim/fresh_check.py`, `reports/agent-fresh-check/`):** caught holds on all four (Datasette
+   93.3 -> 95.8%, TiddlyWiki 96.0 -> 96.6, Django 94.9 -> 95.8, Wagtail 95.0 -> 97.5). False alarms hold for
+   TiddlyWiki (0.54 -> 0.53) and Django (0.12 -> 0.06), **not** for Datasette (0.22 -> 0.56, bar 0.54) or Wagtail
+   (0.04 -> 2.58, known). Written into AGENT_STUCK_RESULTS. TiddlyWiki 98 positions (`reports/agent-cell-keys-tw/`;
+   3,465 of 3,802 clicks): by name 96.55% / 0.53; carry 95.69% / 0.56 (-0.86 / +0.03): **passes** — positions now
+   tested on all four apps. **Next slice:** where Datasette 96's extra false alarms come from (`fa_reasons.py` on
+   Datasette 56-58 vs 96), measurement only.
 
 ## Done
 
@@ -629,7 +636,7 @@ Ordered: top item = next. Each run takes the top open item, then updates this li
 
 ## Housekeeping
 
-* `runs/` is 3.2 GB after recording Django 97 (limit ~3 GB; run 105 also deleted the `runs/feat` cache). Run 104 deleted `agent_*_tw87`, `dj80`, `dj81`, `realpg86` (one-off patient /
+* `runs/` is 3.3 GB after recording TiddlyWiki 98 (limit ~3 GB; run 106 deleted `agent_*_dj97` after its slice; run 105 deleted the `runs/feat` cache). Delete a set before the next recording. Run 104 deleted `agent_*_tw87`, `dj80`, `dj81`, `realpg86` (one-off patient /
   lingering-start sets of runs 82-86; commands in the log) and `agent_*_s2hd2train` if present; earlier runs deleted
   `agent_*_br`, `brz`, `brf`, `brzf`, `dj72`, `brz10/25/40f`, `realpi51`, `realp48/49/50`, `tw67`, `tw68`. Before the
   next big recording delete a dataset no open item uses (run 105 deleted `agent_*_wt91`, normal-first Wagtail order; re-record with `bash agentsim/realapp4/record_seeds.sh 91`).

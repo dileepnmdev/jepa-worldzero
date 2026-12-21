@@ -1,0 +1,34 @@
+{
+ "ds": {
+  "headline_caught": 93.33333333333333,
+  "fresh_caught": 95.83333333333334,
+  "headline_fa": 0.2222222222222222,
+  "fresh_fa": 0.5555555555555556,
+  "caught_ok": true,
+  "fa_ok": false
+ },
+ "tw": {
+  "headline_caught": 95.98853868194843,
+  "fresh_caught": 96.55172413793103,
+  "headline_fa": 0.5370370370370371,
+  "fresh_fa": 0.5277777777777778,
+  "caught_ok": true,
+  "fa_ok": true
+ },
+ "dj": {
+  "headline_caught": 94.87179487179486,
+  "fresh_caught": 95.76271186440678,
+  "headline_fa": 0.12037037037037036,
+  "fresh_fa": 0.05555555555555555,
+  "caught_ok": true,
+  "fa_ok": true
+ },
+ "wt": {
+  "headline_caught": 95.0,
+  "fresh_caught": 97.5,
+  "headline_fa": 0.041666666666666664,
+  "fresh_fa": 2.5833333333333335,
+  "caught_ok": true,
+  "fa_ok": false
+ }
+}

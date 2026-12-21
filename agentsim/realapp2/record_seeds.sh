@@ -4,7 +4,7 @@
 cd "$(dirname "$0")/../.."
 [ -f /home/user/.venv/bin/activate ] && source /home/user/.venv/bin/activate
 for s in "$@"; do
-  pkill -f "tiddlywiki wiki --listen port=8960"; sleep 1
+  pkill -f "^node .*tiddlywiki wiki --listen port=8960"; sleep 1
   python agentsim/realapp2/make_wiki.py runs/realapp2/wiki | tail -1
   (cd runs/realapp2 && nohup npx tiddlywiki wiki --listen port=8960 > server_$s.log 2>&1 &)
   for w in $(seq 1 40); do curl -s -o /dev/null http://127.0.0.1:8960/ && break; sleep 0.5; done
@@ -12,5 +12,5 @@ for s in "$@"; do
   python agentsim/to_npz.py runs/agent_raw_tw$s runs/agent_npz_tw$s | tail -1
   find runs/agent_raw_tw$s -name "*.png" -delete
 done
-pkill -f "tiddlywiki wiki --listen port=8960"
+pkill -f "^node .*tiddlywiki wiki --listen port=8960"; pkill -f "^npm exec tiddlywiki"  # run 106: match only the server, never this script
 exit 0
