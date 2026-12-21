@@ -1271,3 +1271,21 @@ Earlier entries (setup to run 39): `docs/RESEARCH_LOG_ARCHIVE_1.md`.
   made rule 4 false-alarm. Next (pre-registered in BACKLOG item 1): `dest_features` in rule 4.
 * REVIEWER: re-ran `same_page.py` for Wagtail 92 into the scratchpad: row identical. Thirds numbers are from this run's
   committed script (not re-run separately: UNVERIFIED by a second run).
+
+## 2026-12-21 — Run 97 (continuous): rule 4 on pretrained features — rejected by the pre-registered bar
+
+* WORKER. Backlog item 1, slice 2. Pre-registered first (commit 367b646): setting `dest_features` (callable, default
+  None) in `stuck_detector.py`: rule 4 learns and checks click destinations with frozen MobileNetV3 features (screens
+  right after clicks only; 1 - cosine; same 95th-percentile threshold; run-93 self-check unchanged). `CachedFeatures`
+  in `pretrained.py`; new `agentsim/dest_features_score.py` (cache in `runs/feat/`). MobileNetV3 chosen for speed (86
+  vs 19 screens/s for ResNet50 here).
+* `PYTHONPATH=.:agentsim python agentsim/dest_features_score.py reports/agent-dest-features "wt91=runs/agent_npz_wt91:runs/agent_raw_wt91"`
+  (then wt92, wt93; ~5 min each):
+  * Wagtail 91: caught 94.87 -> 94.87%, precision 47.2 -> 92.7%, false alarms 0.83 -> 0.33 (CI of difference -0.78..-0.22).
+  * Wagtail 92: 95.00 -> 95.83%, 0.03 -> 0.06; median delay 3 -> 1; rule-4 buttons 0 -> 6 (self-check no longer trips).
+  * Wagtail 93: 95.00 -> 95.83%, 0.06 -> 0.08; median delay 3 -> 2.
+  Bar: false alarms must not rise on any of 91-93 and +1 point caught somewhere. Both fail: **not adopted**, not re-tuned.
+  Guardrails not scored. Reading: the features drift less than the hash (rule 4 stays usable on Wagtail), but on the
+  fair recordings the hash-based self-check already removed rule 4's false alarms, so little is left to gain.
+* REVIEWER: re-ran wt92 into the scratchpad: both rows identical. pytest below.
+* Next: slice 3 (frozen encoder + trained predictor, site A -> unseen site B).

@@ -1,19 +1,15 @@
 # Status (plain English)
 
-*Updated by every research run. Last update: 2026-12-21 ~02:20 UTC (continuous run 96).*
+*Updated by every research run. Last update: 2026-12-21 ~03:35 UTC (continuous run 97).*
 
 **Summary of everything so far:** `docs/AGENT_STUCK_RESULTS.md`. **How to use the detector:** `docs/STUCK_DETECTOR.md`.
 
-**This run:**
-- **Closed the self-check line:** comparing the earliest third of warm-up with the latest third did not separate
-  Wagtail from the other apps any better (gap 2.9 points vs 6.8 before). The current check and its written-down limit stay.
-- **A free pretrained image model now works here.** The usual download sites are still blocked, but the same
-  well-known models are published on GitHub, which is allowed. Two of them (MobileNetV3, ResNet50; free licence,
-  checksums verified) now run on the CPU.
-- **First check:** on Wagtail, they tell "same page" from "different page" clearly better than the screen
-  fingerprint the detector uses today (score 0.83 vs 0.75, where 0.5 is a coin flip and 1.0 is perfect). On Datasette
-  all three are already near perfect.
-- **Next:** try them inside the detector's "where did this click lead" rule, with the pass/fail bar written down first.
+**This run:** tried the free pretrained image model inside the detector's "where did this click lead" check.
+- **Not adopted.** It halved false alarms on one Wagtail recording (0.83 -> 0.33 per 100 steps) and caught problems a
+  bit sooner, but on the two fairly recorded Wagtail sets false alarms went up slightly (0.03 -> 0.06, 0.06 -> 0.08) and
+  the catch rate rose by only 0.8 points, short of the bar set before the test. The detector stays as it was.
+- **Next:** use the image model as the "eyes" of a small learned world model, train it on one practice site and test it
+  on a site it has never seen.
 
 **Four-app results:** Datasette 93%, TiddlyWiki 96%, Django 95%, Wagtail 95% caught; false alarms 0.12-0.54 per 100
 normal steps on the first three, 0.04 on Wagtail (since run 93).

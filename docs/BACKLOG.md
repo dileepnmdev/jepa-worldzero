@@ -21,7 +21,12 @@ Ordered: top item = next. Each run takes the top open item, then updates this li
    right after clicks; distance = 1 - cosine; threshold = same 95th percentile of leave-one-out warm-up distances; the
    warm-up self-check (run 93) runs unchanged on the features. Bars apply to each of Wagtail 91, 92, 93, and to be
    adopted it must also gain: caught up by 1+ point on at least one Wagtail recording with its false alarms not higher.
-   Script: `agentsim/dest_features_score.py` (cached features in `runs/feat/`). **Slice 3:** frozen encoder + trained predictor on
+   Script: `agentsim/dest_features_score.py` (cached features in `runs/feat/`).
+   **Result (run 97): rejected** (`reports/agent-dest-features/`): Wagtail 91 caught 94.87 = 94.87%, false alarms
+   0.83 -> 0.33; Wagtail 92 95.00 -> 95.83%, 0.03 -> 0.06; Wagtail 93 95.00 -> 95.83%, 0.06 -> 0.08. False alarms rose
+   on 92/93 and no +1 point gain. Side facts: with features the self-check keeps rule 4 on for 92/93 (the features drift
+   less than the hash) and alarms come sooner (median delay 3 -> 1 and 3 -> 2). Not re-tuned. **Next slice (3):**
+   frozen encoder + trained predictor on site A, tested on unseen site B (`cross_site.py`). **Slice 3:** frozen encoder + trained predictor on
    site A, tested on unseen site B as in `cross_site.py`; compare with the screen-hash and the tiny encoder.
 2. [~] **"After an action" signal.** No-training rules done (`effect_rule.py`, `effect_rule2.py`, 2026-12-08). Best so far:
    per-button click effect + screen-hash, 80% vs 67% of hard cases on unseen site B (warm-up on B), at ~1.4x the false alarms.

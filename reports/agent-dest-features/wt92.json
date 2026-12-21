@@ -1,0 +1,42 @@
+{
+ "default": {
+  "recall_all": 0.95,
+  "precision": 1.0,
+  "false_alarms_per_100_steps": 0.027777777777777776,
+  "median_delay_steps": 3.0,
+  "per_trap": {
+   "blocking_modal": 0.9583333333333334,
+   "bounce_back": 0.9583333333333334,
+   "dead_clicks": 0.8333333333333334,
+   "save_error": 1.0,
+   "save_hangs": 1.0
+  },
+  "buttons_rule4": 0,
+  "repeat_exempt": []
+ },
+ "dest_features": {
+  "recall_all": 0.9583333333333334,
+  "precision": 0.9918032786885246,
+  "false_alarms_per_100_steps": 0.05555555555555555,
+  "median_delay_steps": 1.0,
+  "per_trap": {
+   "blocking_modal": 0.9583333333333334,
+   "bounce_back": 0.9583333333333334,
+   "dead_clicks": 0.875,
+   "save_error": 1.0,
+   "save_hangs": 1.0
+  },
+  "buttons_rule4": 6,
+  "repeat_exempt": []
+ },
+ "ci95_dest_features_minus_default": {
+  "diff_all": [
+   0.0,
+   0.025
+  ],
+  "diff_fa": [
+   0.0,
+   0.08333333333333333
+  ]
+ }
+}
