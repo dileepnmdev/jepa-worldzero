@@ -109,6 +109,9 @@ Ordered: top item = next. Each run takes the top open item, then updates this li
    errors, 2 unlabelled trap sessions as usual): by name 95.76% / 0.06; by position 94.07% / 0.06; carry 95.76% / 0.06.
    Written into STUCK_DETECTOR (input format). **Next slice:** other screen sizes (cell size relative to the screen) and
    a third app (Datasette or TiddlyWiki recorder) — pre-register before scoring.
+   **Third app pre-registered (run 104, before recording):** `record_real.js` logs `xy` the same way; Datasette seed 96
+   (`--style persistent --human-typing 1 --intent 1 --goal-done 1`, as seeds 57-58), `cell_keys.py`; same bar for the
+   carry row (caught within 2 points of by-name, false alarms at most +0.2).
 3. [~] **Many websites for training.** First slice done (2026-12-08): sites C, D, E (different layouts, same pages); training on
    4 sites barely helps on unseen site B (23% vs 7% of hard cases; screen-hash 67%). Remaining: sites with different page
    *structure and tasks* (not only CSS), and more of them. Worth doing mainly together with a pretrained encoder.
@@ -607,8 +610,10 @@ Ordered: top item = next. Each run takes the top open item, then updates this li
 
 ## Housekeeping
 
-* `runs/` is 3.1 GB (limit ~3 GB; run 82 deleted `agent_*_br`; run 81 deleted `agent_*_brz`; run 80 deleted `agent_*_brf`, `brzf` (old reader sets; commands in the log archive); delete a superseded set before the next recording; run 73 deleted `agent_*_dj72`, `brz10/25/40f`; run 72 deleted `agent_*_realpi51`; runs 69-70 deleted `agent_*_realp48/49/50`, `agent_*_tw67`, `agent_*_tw68`). Before the next big recording delete a dataset no open item uses, e.g.
-  `runs/agent_npz_s2hd2train` (118 MB; only the parked learned model of runs 37-38 used it; regenerate with run 38's command).
+* `runs/` is 3.1GB (limit ~3 GB). Run 104 deleted `agent_*_tw87`, `dj80`, `dj81`, `realpg86` (one-off patient /
+  lingering-start sets of runs 82-86; commands in the log) and `agent_*_s2hd2train` if present; earlier runs deleted
+  `agent_*_br`, `brz`, `brf`, `brzf`, `dj72`, `brz10/25/40f`, `realpi51`, `realp48/49/50`, `tw67`, `tw68`. Before the
+  next big recording delete a dataset no open item uses (e.g. `agent_npz_wt91`, normal-first Wagtail order, 85 MB).
 
 ## Ideas when the backlog is empty
 
