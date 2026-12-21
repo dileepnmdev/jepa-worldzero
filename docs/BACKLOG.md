@@ -116,6 +116,10 @@ Ordered: top item = next. Each run takes the top open item, then updates this li
    95.83% / 85.5% / 0.56; by position 95.83% / 85.8% / 0.56; carry 95.83% / 85.7% / 0.56. Three apps pass. **Next
    slice:** another screen size — Django at `SIZE=768x512` with `xy`, cells of 64 px vs cells scaled to 1/8 of each
    side (pre-register before scoring).
+   **Pre-registered (run 105, before recording):** Django seed 97, `SIZE=768x512 bash agentsim/realapp3/record_seeds.sh
+   97` (xy logged). `cell_keys.py` rows: by name; carry with 64x64-px cells; carry with cells of 1/8 of each side
+   (96x64). Bar per carry row: caught within 2 points of by-name, false alarms at most +0.2. If 64 px passes, the
+   STUCK_DETECTOR advice stays "64-px cells"; if only 1/8 passes, it becomes "1/8 of the screen"; if neither, say so.
 3. [~] **Many websites for training.** First slice done (2026-12-08): sites C, D, E (different layouts, same pages); training on
    4 sites barely helps on unseen site B (23% vs 7% of hard cases; screen-hash 67%). Remaining: sites with different page
    *structure and tasks* (not only CSS), and more of them. Worth doing mainly together with a pretrained encoder.
@@ -617,7 +621,7 @@ Ordered: top item = next. Each run takes the top open item, then updates this li
 * `runs/` is 3.2 GB after recording Datasette 96 (limit ~3 GB). Run 104 deleted `agent_*_tw87`, `dj80`, `dj81`, `realpg86` (one-off patient /
   lingering-start sets of runs 82-86; commands in the log) and `agent_*_s2hd2train` if present; earlier runs deleted
   `agent_*_br`, `brz`, `brf`, `brzf`, `dj72`, `brz10/25/40f`, `realpi51`, `realp48/49/50`, `tw67`, `tw68`. Before the
-  next big recording delete a dataset no open item uses (e.g. `agent_npz_wt91`, normal-first Wagtail order, 85 MB).
+  next big recording delete a dataset no open item uses (run 105 deleted `agent_*_wt91`, normal-first Wagtail order; re-record with `bash agentsim/realapp4/record_seeds.sh 91`).
 
 ## Ideas when the backlog is empty
 
