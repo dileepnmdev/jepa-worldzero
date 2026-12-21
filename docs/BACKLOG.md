@@ -26,7 +26,15 @@ Ordered: top item = next. Each run takes the top open item, then updates this li
    0.83 -> 0.33; Wagtail 92 95.00 -> 95.83%, 0.03 -> 0.06; Wagtail 93 95.00 -> 95.83%, 0.06 -> 0.08. False alarms rose
    on 92/93 and no +1 point gain. Side facts: with features the self-check keeps rule 4 on for 92/93 (the features drift
    less than the hash) and alarms come sooner (median delay 3 -> 1 and 3 -> 2). Not re-tuned. **Next slice (3):**
-   frozen encoder + trained predictor on site A, tested on unseen site B (`cross_site.py`). **Slice 3:** frozen encoder + trained predictor on
+   frozen encoder + trained predictor on site A, tested on unseen site B (`cross_site.py`).
+   Run 98 fixes slice 3 before testing: new `agentsim/cross_site_pretrained.py`, same data, splits, scorer, quantile
+   0.995 and predictor settings as `cross_site.py` (conv predictor, context 2, 3,000 steps from scratch as the
+   pipeline does for a frozen encoder). Encoder: frozen MobileNetV3 spatial map of the 256x256 screen (960 x 8 x 8),
+   channels cut to 64 by PCA fitted on site A training screens only. Compared with the committed
+   `reports/agent-cross-site` rows (screen-hash 70% all / 67% hard / 0.75 false alarms; tiny world model warm-up on B
+   25% / 10% / 0.08, zero-shot 92% / 93% / 6.33). **Counts as a step forward** only if, with warm-up on B, Hard 3 is
+   higher than the tiny model's 10% with false alarms <= 0.75; **counts as beating the heuristic** only if, with
+   warm-up on B, both All and Hard 3 are >= the screen-hash's 70% / 67% with false alarms <= 0.75. **Slice 3:** frozen encoder + trained predictor on
    site A, tested on unseen site B as in `cross_site.py`; compare with the screen-hash and the tiny encoder.
 2. [~] **"After an action" signal.** No-training rules done (`effect_rule.py`, `effect_rule2.py`, 2026-12-08). Best so far:
    per-button click effect + screen-hash, 80% vs 67% of hard cases on unseen site B (warm-up on B), at ~1.4x the false alarms.
