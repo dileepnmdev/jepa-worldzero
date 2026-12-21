@@ -1,0 +1,70 @@
+{
+ "Django 97 (768x512)": {
+  "by name": {
+   "recall_all": 0.9830508474576272,
+   "precision": 1.0,
+   "false_alarms_per_100_steps": 0.027777777777777776,
+   "median_delay_steps": 2.0,
+   "per_trap": {
+    "blocking_modal": 1.0,
+    "bounce_back": 1.0,
+    "dead_clicks": 0.9166666666666666,
+    "save_error": 1.0,
+    "save_hangs": 1.0
+   },
+   "buttons_rule4": 7,
+   "repeat_exempt": []
+  },
+  "by position": {
+   "recall_all": 0.9830508474576272,
+   "precision": 1.0,
+   "false_alarms_per_100_steps": 0.027777777777777776,
+   "median_delay_steps": 3.0,
+   "per_trap": {
+    "blocking_modal": 1.0,
+    "bounce_back": 1.0,
+    "dead_clicks": 0.9166666666666666,
+    "save_error": 1.0,
+    "save_hangs": 1.0
+   },
+   "buttons_rule4": 8,
+   "repeat_exempt": []
+  },
+  "by position, retry at last seen spot": {
+   "recall_all": 0.9830508474576272,
+   "precision": 1.0,
+   "false_alarms_per_100_steps": 0.027777777777777776,
+   "median_delay_steps": 2.0,
+   "per_trap": {
+    "blocking_modal": 1.0,
+    "bounce_back": 1.0,
+    "dead_clicks": 0.9166666666666666,
+    "save_error": 1.0,
+    "save_hangs": 1.0
+   },
+   "buttons_rule4": 8,
+   "repeat_exempt": []
+  },
+  "by position, retry, cells 1/8 of screen": {
+   "recall_all": 0.9830508474576272,
+   "precision": 1.0,
+   "false_alarms_per_100_steps": 0.027777777777777776,
+   "median_delay_steps": 2.0,
+   "per_trap": {
+    "blocking_modal": 1.0,
+    "bounce_back": 1.0,
+    "dead_clicks": 0.9166666666666666,
+    "save_error": 1.0,
+    "save_hangs": 1.0
+   },
+   "buttons_rule4": 7,
+   "repeat_exempt": []
+  },
+  "clicks": 4802,
+  "clicks_with_xy": 4576,
+  "screen": [
+   768,
+   512
+  ]
+ }
+}

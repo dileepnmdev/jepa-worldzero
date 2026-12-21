@@ -1,15 +1,15 @@
 # Status (plain English)
 
-*Updated by every research run. Last update: 2026-12-21 ~18:00 UTC (continuous run 104).*
+*Updated by every research run. Last update: 2026-12-21 ~20:00 UTC (continuous run 105).*
 
 **Summary of everything so far:** `docs/AGENT_STUCK_RESULTS.md`. **How to use the detector:** `docs/STUCK_DETECTOR.md`.
 
-**This run:** checked on a third app that the detector works from click positions alone (no button names).
-- **It does:** on a freshly recorded Datasette set, 95.8% of problems caught and the same false-alarm rate whether it
-  knows the button names or only where the clicks landed. That makes three apps (Wagtail, Django, Datasette).
-- Also tidied stored recordings (3.6 GB down to 3.1 GB before this recording) and made the Datasette recorder wait
-  for its server to start.
-- **Next:** a different screen size.
+**This run:** checked that the "click positions only" mode also works on a wider screen (768x512 instead of 512x512).
+- **It does:** on a freshly recorded Django set, 98.3% of problems caught with 0.03 false alarms per 100 normal steps,
+  exactly the same with button names or with positions (either grid size).
+- **So, done:** the detector now works with what real computer-use agents report (screen positions), tested on three
+  apps and two screen sizes.
+- **Next:** the remaining backlog items (the learned world model still waits for the bigger V-JEPA 2 video model).
 
 **Four-app results:** Datasette 93%, TiddlyWiki 96%, Django 95%, Wagtail 95% caught; false alarms 0.12-0.54 per 100
 normal steps on the first three, 0.04 on Wagtail seeds 92-93 but 2.58 on the new seed 94 (run 101).

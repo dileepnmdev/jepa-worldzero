@@ -25,7 +25,7 @@ A session is a folder:
   the click on a 512x512 screen, e.g. `"cell3,5"` for x 200-255, y 320-383. Tested in runs 101-103 on Wagtail and
   Django, Datasette (run 104): as good as button names (Wagtail 97.5% caught either way; Django 95.8%; Datasette 95.8%), as long as every click has
   a position. Clicks with no position lose catches (Wagtail 94.2%, Django 94.1%). `agentsim/cell_keys.py` shows the
-  conversion. Other screen sizes are untested.
+  conversion. At 768x512 (Django, run 105) 64-px cells and cells of 1/8 of each side both matched button names (98.3%).
   Optional: `"intent": "<what the agent says it is trying to do>"` on each action (most AI agents write such a note before
   acting). If the normal sessions carry intents too, the detector also flags the same goal held for many steps (run 53).
 

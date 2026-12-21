@@ -120,6 +120,11 @@ Ordered: top item = next. Each run takes the top open item, then updates this li
    97` (xy logged). `cell_keys.py` rows: by name; carry with 64x64-px cells; carry with cells of 1/8 of each side
    (96x64). Bar per carry row: caught within 2 points of by-name, false alarms at most +0.2. If 64 px passes, the
    STUCK_DETECTOR advice stays "64-px cells"; if only 1/8 passes, it becomes "1/8 of the screen"; if neither, say so.
+   **Result: both pass** (`reports/agent-cell-keys-dj768/`; 4,576 of 4,802 clicks with a position, 0 server errors, 2
+   unlabelled trap sessions): by name 98.31% / precision 100% / 0.03; by position 98.31% / 0.03; carry 64 px 98.31% /
+   0.03; carry 1/8 cells 98.31% / 0.03. Advice stays "64-px cells" (other sizes fine at 768x512). **Item 2 slice
+   "buttons without ids" done** (4 recordings, 3 apps, 2 screen sizes). Remaining idea for item 2: the same check on
+   TiddlyWiki (its recorder has no `xy` yet) — low priority.
 3. [~] **Many websites for training.** First slice done (2026-12-08): sites C, D, E (different layouts, same pages); training on
    4 sites barely helps on unseen site B (23% vs 7% of hard cases; screen-hash 67%). Remaining: sites with different page
    *structure and tasks* (not only CSS), and more of them. Worth doing mainly together with a pretrained encoder.
@@ -618,7 +623,7 @@ Ordered: top item = next. Each run takes the top open item, then updates this li
 
 ## Housekeeping
 
-* `runs/` is 3.2 GB after recording Datasette 96 (limit ~3 GB). Run 104 deleted `agent_*_tw87`, `dj80`, `dj81`, `realpg86` (one-off patient /
+* `runs/` is 3.2 GB after recording Django 97 (limit ~3 GB; run 105 also deleted the `runs/feat` cache). Run 104 deleted `agent_*_tw87`, `dj80`, `dj81`, `realpg86` (one-off patient /
   lingering-start sets of runs 82-86; commands in the log) and `agent_*_s2hd2train` if present; earlier runs deleted
   `agent_*_br`, `brz`, `brf`, `brzf`, `dj72`, `brz10/25/40f`, `realpi51`, `realp48/49/50`, `tw67`, `tw68`. Before the
   next big recording delete a dataset no open item uses (run 105 deleted `agent_*_wt91`, normal-first Wagtail order; re-record with `bash agentsim/realapp4/record_seeds.sh 91`).

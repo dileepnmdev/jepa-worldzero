@@ -1404,3 +1404,13 @@ Earlier entries (setup to run 39): `docs/RESEARCH_LOG_ARCHIVE_1.md`.
   5,449 of 5,696 clicks with a position; by name 95.83% / precision 85.5% / 0.56 false alarms; by position 95.83% /
   85.8% / 0.56; carry 95.83% / 85.7% / 0.56. **Passes.** Three apps now (Wagtail 94, Django 95, Datasette 96).
 * REVIEWER: re-ran `cell_keys.py` into the scratchpad: identical. `runs/` 3.2 GB.
+
+## 2026-12-21 — Run 105 (continuous): click positions work at 768x512 too
+
+* Housekeeping: deleted `agent_*_wt91` (normal-first Wagtail order) before recording, and the `runs/feat` cache after.
+* WORKER. BACKLOG item 2 (pre-registered in 474b118). `cell_keys.py` gains a row with cells of 1/8 of each screen side.
+  `SIZE=768x512 bash agentsim/realapp3/record_seeds.sh 97` inside the run (240 sessions, 0 server 500s of 453 POSTs,
+  2 trap sessions without a stuck label). `PYTHONPATH=.:agentsim python agentsim/cell_keys.py reports/agent-cell-keys-dj768 "Django 97 (768x512)=runs/agent_npz_dj97:runs/agent_raw_dj97"`:
+  4,576 of 4,802 clicks with a position; by name, by position, carry 64 px, carry 1/8 cells: all 98.31% caught,
+  0.03 false alarms (precision 100%). **Both pass.** STUCK_DETECTOR updated. The "buttons without ids" slice is done.
+* REVIEWER: re-ran `cell_keys.py` into the scratchpad: identical.
