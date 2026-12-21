@@ -18,6 +18,13 @@ Ordered: top item = next. Each run takes the top open item, then updates this li
    whole warm-up. Scored with `fa_fix_score.py --only=default,selfcheck_full_T` on Wagtail 91-94 and the 14
    guardrails. Adopt if: Wagtail 94 false alarms <= 0.5; no recording's false alarms higher; each recording's caught
    within 1.5 points (Wagtail) / 1 point (guardrails) of the default.
+   **Result: rejected** (`reports/agent-selfcheck-fullT-*`). Wagtail 94 2.58 -> 0.08 false alarms (97.50 -> 96.67%
+   caught), Wagtail 91 0.83 -> 0.22 (94.87 -> 94.02), 92/93 identical; but it also switches rule 4 off on site2 hard
+   (98.33 -> 80.83% caught) and site2 harsh dynamic (86.67 -> 78.33), TiddlyWiki 69/70 (-0.85 each). Rule 4 is what
+   catches bounce_back there.
+   **Candidate 2 `selfcheck_buttons` (pre-registered run 102, before testing):** same whole-warm-up threshold, but judged
+   per button: only buttons with 10+ self-check clicks and >10% unknown destinations are dropped from rule 4; rule 4
+   stays on for the rest. Same scoring and bars as candidate 1.
 
 1. [~] **Pretrained encoder on CPU (unblocked in run 96, partly).** huggingface.co and download.pytorch.org are still
    refused, but timm's ImageNet weights are on GitHub releases, which the network allows: MobileNetV3-large

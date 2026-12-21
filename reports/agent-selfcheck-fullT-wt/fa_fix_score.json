@@ -1,0 +1,170 @@
+{
+ "Wagtail 91": {
+  "default": {
+   "recall_all": 0.9487179487179487,
+   "precision": 0.47244094488188976,
+   "false_alarms_per_100_steps": 0.8333333333333334,
+   "median_delay_steps": 1.0,
+   "per_trap": {
+    "blocking_modal": 0.9166666666666666,
+    "bounce_back": 1.0,
+    "dead_clicks": 0.8333333333333334,
+    "save_error": 1.0,
+    "save_hangs": 1.0
+   },
+   "buttons_rule4": 6,
+   "repeat_exempt": []
+  },
+  "selfcheck_full_T": {
+   "recall_all": 0.9401709401709402,
+   "precision": 0.991869918699187,
+   "false_alarms_per_100_steps": 0.2222222222222222,
+   "median_delay_steps": 3.0,
+   "per_trap": {
+    "blocking_modal": 0.9166666666666666,
+    "bounce_back": 1.0,
+    "dead_clicks": 0.8333333333333334,
+    "save_error": 1.0,
+    "save_hangs": 0.9565217391304348
+   },
+   "buttons_rule4": 0,
+   "repeat_exempt": []
+  },
+  "ci95_selfcheck_full_T_minus_default": {
+   "diff_all": [
+    -0.02564102564102564,
+    0.0
+   ],
+   "diff_fa": [
+    -0.8611111111111112,
+    -0.3888888888888889
+   ]
+  }
+ },
+ "Wagtail 92": {
+  "default": {
+   "recall_all": 0.95,
+   "precision": 1.0,
+   "false_alarms_per_100_steps": 0.027777777777777776,
+   "median_delay_steps": 3.0,
+   "per_trap": {
+    "blocking_modal": 0.9583333333333334,
+    "bounce_back": 0.9583333333333334,
+    "dead_clicks": 0.8333333333333334,
+    "save_error": 1.0,
+    "save_hangs": 1.0
+   },
+   "buttons_rule4": 0,
+   "repeat_exempt": []
+  },
+  "selfcheck_full_T": {
+   "recall_all": 0.95,
+   "precision": 1.0,
+   "false_alarms_per_100_steps": 0.027777777777777776,
+   "median_delay_steps": 3.0,
+   "per_trap": {
+    "blocking_modal": 0.9583333333333334,
+    "bounce_back": 0.9583333333333334,
+    "dead_clicks": 0.8333333333333334,
+    "save_error": 1.0,
+    "save_hangs": 1.0
+   },
+   "buttons_rule4": 0,
+   "repeat_exempt": []
+  },
+  "ci95_selfcheck_full_T_minus_default": {
+   "diff_all": [
+    0.0,
+    0.0
+   ],
+   "diff_fa": [
+    0.0,
+    0.0
+   ]
+  }
+ },
+ "Wagtail 93": {
+  "default": {
+   "recall_all": 0.95,
+   "precision": 0.991869918699187,
+   "false_alarms_per_100_steps": 0.05555555555555555,
+   "median_delay_steps": 3.0,
+   "per_trap": {
+    "blocking_modal": 0.9583333333333334,
+    "bounce_back": 0.9166666666666666,
+    "dead_clicks": 0.875,
+    "save_error": 1.0,
+    "save_hangs": 1.0
+   },
+   "buttons_rule4": 0,
+   "repeat_exempt": []
+  },
+  "selfcheck_full_T": {
+   "recall_all": 0.95,
+   "precision": 0.991869918699187,
+   "false_alarms_per_100_steps": 0.05555555555555555,
+   "median_delay_steps": 3.0,
+   "per_trap": {
+    "blocking_modal": 0.9583333333333334,
+    "bounce_back": 0.9166666666666666,
+    "dead_clicks": 0.875,
+    "save_error": 1.0,
+    "save_hangs": 1.0
+   },
+   "buttons_rule4": 0,
+   "repeat_exempt": []
+  },
+  "ci95_selfcheck_full_T_minus_default": {
+   "diff_all": [
+    0.0,
+    0.0
+   ],
+   "diff_fa": [
+    0.0,
+    0.0
+   ]
+  }
+ },
+ "Wagtail 94": {
+  "default": {
+   "recall_all": 0.975,
+   "precision": 0.6473684210526316,
+   "false_alarms_per_100_steps": 2.5833333333333335,
+   "median_delay_steps": 2.0,
+   "per_trap": {
+    "blocking_modal": 0.9583333333333334,
+    "bounce_back": 0.9166666666666666,
+    "dead_clicks": 1.0,
+    "save_error": 1.0,
+    "save_hangs": 1.0
+   },
+   "buttons_rule4": 6,
+   "repeat_exempt": []
+  },
+  "selfcheck_full_T": {
+   "recall_all": 0.9666666666666667,
+   "precision": 0.9841269841269841,
+   "false_alarms_per_100_steps": 0.08333333333333333,
+   "median_delay_steps": 3.0,
+   "per_trap": {
+    "blocking_modal": 0.9583333333333334,
+    "bounce_back": 0.875,
+    "dead_clicks": 1.0,
+    "save_error": 1.0,
+    "save_hangs": 1.0
+   },
+   "buttons_rule4": 0,
+   "repeat_exempt": []
+  },
+  "ci95_selfcheck_full_T_minus_default": {
+   "diff_all": [
+    -0.025,
+    0.0
+   ],
+   "diff_fa": [
+    -3.0555555555555554,
+    -1.9722222222222223
+   ]
+  }
+ }
+}

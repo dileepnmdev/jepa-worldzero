@@ -65,6 +65,8 @@ SETTINGS = {"hash_bits": 2, "hash_run": 3, "ratio": 0.5, "bad_clicks": 2, "click
             "start_grace": True,        # run 85 (adopted): waits/scrolls before the session's first other action need 5 steps before rules 1 and 3 fire
             "look_session": True,       # run 77, adopted (pre-registered): rule 4 off for a session whose first 3 screens all look unlike warm-up
             "selfcheck_full_T": False,  # run 102 candidate: the self-check judges with the threshold learned on the whole warm-up
+            "selfcheck_buttons": False, # run 102 candidate 2: judge per button (whole-warm-up threshold); drop only buttons with
+                                        # >10% unknown destinations (10+ clicks) instead of switching rule 4 off
             "dest_features": None}      # run 97 candidate: callable img -> L2-normed vector (pretrained.Encoder); rule 4 compares
                                         # destinations by cosine distance of these features instead of the 16x16 hash
 NO_REPEAT = ("type", "select", "start")
@@ -290,11 +292,12 @@ class StuckDetector:
         if self.destination and self.s["dest_selfcheck"] and half >= 2:   # needs at least 2 sessions per half
             sub = StuckDetector(destination=True, **{**self.s, "dest_selfcheck": False})
             sub.warm_up(sessions[:half])
-            if self.s["selfcheck_full_T"]:   # run 102: judge with the threshold the detector will use (whole warm-up), not the half's
+            if self.s["selfcheck_full_T"] or self.s["selfcheck_buttons"]:   # run 102: judge with the threshold the detector will use (whole warm-up), not the half's
                 full = StuckDetector(destination=True, **{**self.s, "dest_selfcheck": False})
                 full._learn_destinations([[ahash(to64(f)) for f in fr] for fr, _ in sessions], [list(a) for _, a in sessions])
                 sub.dest_T = full.dest_T
             n = m = 0
+            per = defaultdict(lambda: [0, 0])
             for frames, actions in sessions[half:]:
                 sub.reset()
                 for f, a in zip(frames, actions):
@@ -303,8 +306,12 @@ class StuckDetector:
                             not [r for r in out["reasons"] if "lead anywhere" not in r]:
                         n += 1
                         m += sub.miss[-1] is not None
+                        per[a.get("sel")][0] += 1
+                        per[a.get("sel")][1] += sub.miss[-1] is not None
             self.selfcheck_share = m / n if n else 0.0
-            if self.selfcheck_share > 0.10:
+            if self.s["selfcheck_buttons"]:
+                self.selfcheck_drop = {b for b, (k, j) in per.items() if k >= 10 and j / k > 0.10}
+            elif self.selfcheck_share > 0.10:
                 self.destination = False
         grids, acts, hashes, fine, looks, feats = [], [], [], [], [], []
         ff = self.s["dest_features"]
@@ -333,6 +340,8 @@ class StuckDetector:
             acts.append(list(actions))
         if self.destination or self.s["circles"]:
             self._learn_destinations(feats if ff is not None else hashes, acts)
+            for b in getattr(self, "selfcheck_drop", ()):   # run 102 candidate 2
+                self.dest_known.pop(b, None)
         if self.s["look_guard"] or self.s["look_session"]:   # run 76: look_T = largest distance of a warm-up screen to the nearest one of other sessions
             allh = np.vstack([np.array(x) for x in looks if x])
             sid = np.concatenate([np.full(len(x), i) for i, x in enumerate(looks) if x])
