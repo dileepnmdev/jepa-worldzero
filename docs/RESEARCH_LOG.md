@@ -1464,3 +1464,19 @@ Earlier entries (setup to run 39): `docs/RESEARCH_LOG_ARCHIVE_1.md`.
 * Deleted `agent_*_realpg99` afterwards (`runs/` 3.4 GB).
 * REVIEWER: false alarms of 100 and 101 computed twice (real_summary, fa_reasons): identical. `lookup_check.py` reads
   committed report files only.
+
+## 2026-12-22 — Run 109 (continuous): Wagtail without the position lookup holds the headline
+
+* WORKER. BACKLOG item 4 (pre-registered in ab3bec3). `--xy 0` added to `record_wt.js`, `record_dj.js`,
+  `record_tw.js` (`XY=0` in their `record_seeds.sh`). Deleted `agent_*_realpg96`, `agent_*_dj95` first.
+  `XY=0 ORDER=interleave bash agentsim/realapp4/record_seeds.sh 102`: the session's worker process restarted near the
+  end and killed the recording: 236 of 240 sessions complete, 4 partial (233, 237, 238, 239; partial dirs deleted).
+  Added `--only` to `record_wt.js`; restarted the server on the same site (not rebuilt) and ran
+  `node agentsim/realapp4/record_wt.js --out runs/agent_raw_wt102 --clean 120 --trap 120 --seed 102 --workers 4 --order interleave --xy 0 --only 233,237,238,239`
+  (0 server errors). First pass: 1 server 500 of 702 POSTs (add-page). `to_npz.py`, PNGs deleted.
+* `real_summary.py reports/agent-fresh-wt102`: 94% caught (90-97), 0.08 false alarms (0.00-0.19) -> **holds** (bar:
+  within 3 points of 95.0%, <= 0.18). `fa_reasons.py reports/agent-fa-reasons-wt102`: self-check share 15.7%, rule 4
+  off, false alarms 0.08 (repeat 2, unchanged 2). Seed 94's escape (runs 101-102) is attributed to the lookup.
+  Docs (AGENT_STUCK_RESULTS, STUCK_DETECTOR, STATUS) updated.
+* REVIEWER: false alarms computed twice (real_summary, fa_reasons): 0.08 both. Caveat: 4 sessions recorded against a
+  restarted server; not re-verified with a clean full recording (UNVERIFIED that it makes no difference).

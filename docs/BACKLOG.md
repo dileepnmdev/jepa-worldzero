@@ -182,6 +182,13 @@ Ordered: top item = next. Each run takes the top open item, then updates this li
    Wagtail seed 102: `XY=0 ORDER=interleave bash agentsim/realapp4/record_seeds.sh 102`; `real_summary.py` and
    `fa_reasons.py`. Bar as run 106 vs the Wagtail headline (95.0%, 0.04): caught within 3 points, false alarms <= 0.18.
    Also reported: the self-check share (seeds 92/93 13.9/17.0%, lookup seed 94 1.7%).
+   **Result (run 109): holds** (`reports/agent-fresh-wt102/`, `reports/agent-fa-reasons-wt102/`): 94% caught (90-97),
+   0.08 false alarms (0.00-0.19); self-check share 15.7% -> rule 4 off, as on 92/93. So the seed-94 escape (runs
+   101-102) was most likely the lookup too. Recording note: the session worker restarted near the end; 236 of 240
+   sessions had finished; the other 4 (233, 237-239) were re-recorded with the new `--only` option against the same
+   running site (not rebuilt), 0 server errors; the first pass had 1 server 500 of 702 POSTs (an add-page POST).
+   **Next:** Django and TiddlyWiki without the lookup, one per run (`XY=0 bash agentsim/realapp3/record_seeds.sh 103`,
+   then `realapp2 ... 104`), same bar.
 
 ## Done
 

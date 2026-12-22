@@ -1,0 +1,22 @@
+{
+ "Wagtail 102": {
+  "default": {
+   "fa": 0.08333333333333333,
+   "reasons": {
+    "same action repeated": 2,
+    "screen unchanged": 2
+   },
+   "share": 0.15699658703071673,
+   "rule4": false
+  },
+  "rule4_off": {
+   "fa": 0.08333333333333333,
+   "reasons": {
+    "same action repeated": 2,
+    "screen unchanged": 2
+   },
+   "share": null,
+   "rule4": false
+  }
+ }
+}

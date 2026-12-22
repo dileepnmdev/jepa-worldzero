@@ -232,6 +232,7 @@ async function episode(browser, idx, fault) {
   let n = 0, missing = 0;
   const t0 = Date.now();
   await Promise.all(Array.from({ length: WORKERS }, async () => {
+    if (args.only) { const keep = new Set(String(args.only).split(",").map(Number)); jobs.splice(0, jobs.length, ...jobs.filter(([i]) => keep.has(i))); }  // run 109: --only 233,237: re-record these
     while (jobs.length) {
       const [idx, fault] = jobs.shift();
       const labels = await episode(browser, idx, fault);

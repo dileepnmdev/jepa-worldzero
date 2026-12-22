@@ -87,7 +87,8 @@ sessions). It catches agents that look busy but aren't getting anywhere, e.g. wo
   the warm-up from time to time. The check is noisy: it separated Wagtail from the other apps with 30 warm-up sessions,
   failed with 20 and had a small margin with 40 (run 94). Use at least 30 warm-up sessions. It can also miss outright: on Wagtail
   seed 94 (run 101) it saw 1.7% because the half-warm-up threshold came out looser than the full one, and rule 4
-  stayed on with 2.58 false alarms per 100 steps. Two fixes (full-warm-up threshold; per-button drop, run 102) also
+  stayed on with 2.58 false alarms per 100 steps (that recording used a recorder change that alters the agent's
+  timing; a seed recorded without it, 102, behaved like 92-93: run 109). Two fixes (full-warm-up threshold; per-button drop, run 102) also
   switched rule 4 off on practice sites where it catches bounce-backs (up to -17.5 points). If you see many
   "clicks did not lead anywhere expected" alarms on normal use, turn rule 4 off for that app (`destination=False`).
 * **Dead links below the fold** (run 88): clicking a dead link far down the page makes the browser scroll to it, so
