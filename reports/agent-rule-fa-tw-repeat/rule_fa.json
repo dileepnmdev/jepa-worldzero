@@ -1,0 +1,39 @@
+{
+ "TiddlyWiki 69": {
+  "alarm_steps": 6,
+  "sessions": 6,
+  "of_sessions": 90,
+  "patterns": {
+   "key:escape > click:tab-recent > key:escape": 5,
+   "wait:None > wait:None > wait:None": 1
+  },
+  "alarm_step_action": {
+   "key:escape (warm-up clicks 0)": 5,
+   "wait:None (warm-up clicks 0)": 1
+  }
+ },
+ "TiddlyWiki 70": {
+  "alarm_steps": 10,
+  "sessions": 9,
+  "of_sessions": 90,
+  "patterns": {
+   "key:escape > click:tab-recent > key:escape": 10
+  },
+  "alarm_step_action": {
+   "key:escape (warm-up clicks 0)": 10
+  }
+ },
+ "TiddlyWiki 71": {
+  "alarm_steps": 7,
+  "sessions": 7,
+  "of_sessions": 90,
+  "patterns": {
+   "key:escape > click:tab-recent > key:escape": 6,
+   "wait:None > click:search-result > wait:None": 1
+  },
+  "alarm_step_action": {
+   "key:escape (warm-up clicks 0)": 6,
+   "wait:None (warm-up clicks 0)": 1
+  }
+ }
+}

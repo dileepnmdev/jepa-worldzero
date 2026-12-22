@@ -233,6 +233,18 @@ Ordered: top item = next. Each run takes the top open item, then updates this li
    others equal. Default on, test added; headline re-scored (false alarms Datasette 0.22 -> 0.13, TiddlyWiki 0.54 ->
    0.39, Django 0.12 -> 0.10, Wagtail 0.04 -> 0.03; caught unchanged). **Next:** TiddlyWiki is now the app with the most
    false alarms (0.39): `fa_reasons.py` on TiddlyWiki 69-71 to see what remains (measurement).
+6. [ ] **TiddlyWiki's remaining false alarms (run 115).** `fa_reasons.py reports/agent-fa-reasons-tw` (69/70/71/104:
+   0.33/0.47/0.36/0.33) and new `agentsim/rule_fa.py` (`reports/agent-rule-fa-tw-{dest,back,repeat}`): rule 4 alarm
+   steps 17/12/14 sit in only 6/4/4 of 90 normal sessions, at clicks whose destination depends on content
+   (`search-result`, `recent-first`); rule 3 "going back and forth" 6/12/11 steps, almost all `click:tab-recent >
+   key:escape > click:tab-recent` (and "same action repeated" 6/10/7 at the matching Escape). That pair also goes back
+   and forth in the warm-up of all three (9/1/5 times).
+   **Candidate `osc_learned` (pre-registered run 115, before coding):** a pair of actions (kind + target) that goes back
+   and forth (A B A B) in a warm-up session is exempt from rule 3's "going back and forth"; repeats and other pairs are
+   unchanged (unlike run 67's rejected `repeat_learned`, which exempted single actions from the repeat check). Scored with
+   `fa_fix_score.py --only=default,osc_learned` on the same 19 recordings as run 114. **Adopt if** pooled TiddlyWiki
+   69-71 false alarms fall by 0.05+, no recording's false alarms rise, and every recording's caught stays within 1
+   point of the default.
 
 ## Done
 
