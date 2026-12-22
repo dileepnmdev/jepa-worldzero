@@ -272,6 +272,14 @@ Ordered: top item = next. Each run takes the top open item, then updates this li
    Scored with `fa_fix_score.py --only=default,same_return` on the 19 recordings of run 114. **Adopt if** blocking-popup
    delay within 3 steps rises (Datasette 56-58 + Wagtail 92-93 pooled, `delay_by_fault.py`) by 5+ points, every
    recording's caught stays within 1 point, and no recording's false alarms rise by more than 0.05.
+   **Result (run 118): adopted** (`reports/agent-same-return-{ds,tw,dj,sites,fresh}`, `reports/agent-delay-same-return`).
+   Blocking popups within 3 steps: Datasette 56-58 61% -> 83% (50 of 60), Wagtail 92-93 59% -> 60% (28 of 47); pooled
+   60.0% (63/105) -> 72.9% (78/107), +12.9 points. Caught: Datasette 56 92.50 -> 93.33, 100 93.33 -> 95.00, 101 88.33 ->
+   91.67, Django 73 94.83 -> 95.69, TiddlyWiki 70 96.58 -> 98.29, 71 94.78 -> 95.65, 104 96.52 -> 97.39; the rest equal;
+   none lower. False alarms identical on all 19. Default on; test added. Headline re-scored: Datasette 95%, TiddlyWiki
+   97%, Django 95% (dead clicks 79 -> 81%), Wagtail 95%; false alarms unchanged. **Item 7 next slice:** Wagtail's
+   blocking popups stayed slow (60% within 3): the agent types into the editor and presses other keys first
+   (run 117) — measure whether rule 2 could judge typing (measurement).
 
 ## Done
 

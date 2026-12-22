@@ -3,6 +3,7 @@ definition as common.evaluate: first matching alarm event's start minus the labe
 labels). Warm-up = first 30 normal sessions per recording, default detector. Recordings with the same app name pool.
 
     PYTHONPATH=.:agentsim python agentsim/delay_by_fault.py OUT_DIR "app=npz:raw" ...
+Run 118: an optional first argument --set=NAME (repeatable) turns that boolean detector setting on.
 """
 from __future__ import annotations
 
@@ -20,13 +21,15 @@ from stuck_detector import StuckDetector
 
 
 def main(out_dir, *specs, tol=1):
+    sets = {a[6:]: True for a in specs if a.startswith("--set=")}
+    specs = [a for a in specs if not a.startswith("--set=")]
     d = collections.defaultdict(lambda: collections.defaultdict(list))   # app -> fault -> delays
     lens = collections.defaultdict(lambda: collections.defaultdict(list))
     for spec in specs:
         app, paths = spec.split("=", 1)
         eps = load(*paths.split(":"))
         clean = [e for e in eps if e["trap"] == "none"]
-        det = StuckDetector()
+        det = StuckDetector(**sets)
         det.warm_up((e[FRAMES], e["log"]) for e in clean[:30])
         for e in eps:
             if e["trap"] == "none" or not e["labels"]:

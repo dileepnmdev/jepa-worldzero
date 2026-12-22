@@ -207,9 +207,9 @@ sessions of each recording. Ranges are 95% bootstrap intervals.
 
 | Real app (kind) | Stuck sessions caught | Caught when stuck 5+ steps | False alarms per 100 normal steps | Weakest fault |
 |---|---|---|---|---|
-| Datasette (data browser, page loads) | 94% (92-97%) | 98% | 0.13 (0.07-0.20) | dead buttons 68% |
-| TiddlyWiki (notes, single page) | 96% (94-98%) | 98% | 0.39 (0.28-0.51) | dead buttons 88% |
-| Django admin (forms, saves) | 95% (93-97%) | 98% | 0.10 (0.05-0.17) | dead buttons 79% |
+| Datasette (data browser, page loads) | 95% (92-97%) | 98% | 0.13 (0.07-0.20) | dead buttons 68% |
+| TiddlyWiki (notes, single page) | 97% (95-98%) | 98% | 0.39 (0.28-0.51) | dead buttons 88% |
+| Django admin (forms, saves) | 95% (93-97%) | 98% | 0.10 (0.05-0.17) | dead buttons 81% |
 | Wagtail CMS admin (page tree, editor; two recordings) | 95% (92-98%) | 97% | 0.03 (0.00-0.07) | dead buttons 85% |
 
 Run 94 re-scored every row with all settings adopted so far (`reports/agent-headline-ds`, `-tw`, `-dj`, `-wt`;
@@ -244,7 +244,12 @@ unchanged" check waits 5 steps instead of 3. Same catches on all 19 test recordi
 equal on the rest. The table's false-alarm column is re-scored with it (before: 0.22 / 0.54 / 0.12 / 0.04).
 **How fast (run 116, `reports/agent-delay-{a,b}`):** on caught stuck periods the first alarm comes a median 1-3 steps
 after the agent gets stuck (stuck periods last 6-12 steps). Slowest: blocking popups on Datasette and Wagtail (about
-60% within 3 steps, 90% within 6). Older reports: `reports/agent-real-summary` (Datasette seeds 56-58), `agent-real-summary-tw` (69-71),
+60% within 3 steps, 90% within 6).
+**Run 118 change (`same_return`, on by default):** a reload or address-bar visit that comes back to the same screen
+no longer counts as the screen changing (unless such reloads normally do that). Blocking popups flagged within 3 steps
+on Datasette 61% -> 83%; caught up on 8 of 19 test recordings, down on none, false alarms identical on all. Table
+re-scored: Datasette 94 -> 95%, TiddlyWiki 96 -> 97%, blocking popups now 98-100% on all four (the "5+ steps" column
+is from run 113). Older reports: `reports/agent-real-summary` (Datasette seeds 56-58), `agent-real-summary-tw` (69-71),
 `agent-real-summary-dj` (73-75), `agent-real-summary-wt` (Wagtail 92-93, normal and fault sessions mixed in time); stuck-length split in `reports/agent-window-recall` and `agent-window-recall-dj`. What still gets through is
 mostly a dead button the agent gives up on after 1-2 tries; on Datasette also dead buttons the agent hardly presses.
 **Wagtail's false alarms** all come from rule 4: its page lists keep changing as pages are added, so the screens after

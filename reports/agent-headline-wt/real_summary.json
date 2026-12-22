@@ -1,23 +1,23 @@
 {
  "per_seed": {
   "Wagtail seed 92": {
-   "recall_all": 0.95,
+   "recall_all": 0.9583333333333334,
    "precision": 1.0,
    "false_alarms_per_100_steps": 0.027777777777777776,
    "median_delay_steps": 3.0
   },
   "Wagtail seed 93": {
    "recall_all": 0.95,
-   "precision": 0.991869918699187,
+   "precision": 0.9919354838709677,
    "false_alarms_per_100_steps": 0.027777777777777776,
    "median_delay_steps": 3.0
   }
  },
  "pooled": {
   "blocking_modal": {
-   "recall": 0.9583333333333334,
+   "recall": 0.9791666666666666,
    "ci95": [
-    0.8958333333333334,
+    0.9375,
     1.0
    ],
    "n": 48
@@ -55,10 +55,10 @@
    "n": 48
   },
   "all": {
-   "recall": 0.95,
+   "recall": 0.9541666666666667,
    "ci95": [
-    0.9208333333333333,
-    0.975
+    0.925,
+    0.9791666666666666
    ],
    "n": 240
   },

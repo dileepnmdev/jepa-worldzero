@@ -4,14 +4,14 @@
 
 | seed | all faults | precision | false alarms /100 steps | median delay |
 |---|---|---|---|---|
-| Wagtail seed 92 | 95% | 100% | 0.03 | 3 |
+| Wagtail seed 92 | 96% | 100% | 0.03 | 3 |
 | Wagtail seed 93 | 95% | 99% | 0.03 | 3 |
 
 ## Pooled
 
 | fault | sessions | caught | 95% interval |
 |---|---|---|---|
-| blocking_modal | 48 | 96% | 90-100% |
+| blocking_modal | 48 | 98% | 94-100% |
 | bounce_back | 48 | 94% | 85-100% |
 | dead_clicks | 48 | 85% | 75-94% |
 | save_error | 48 | 100% | 100-100% |

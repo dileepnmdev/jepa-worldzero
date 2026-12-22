@@ -137,3 +137,30 @@ def test_quiet_keys_wait_longer_after_normally_quiet_actions():
     assert first_alarm([sel] * 6) == 5                      # default (run 114): 5 unchanged steps after quiet actions
     assert first_alarm([sel] * 6, quiet_keys=False) == 3    # before: 3
     assert first_alarm([{"kind": "wait"}] * 6) == 3         # waits alone do not qualify
+
+
+def test_same_return_reload_back_to_the_same_screen_counts_as_unchanged():
+    import numpy as np
+    from stuck_detector import StuckDetector
+    a, b = np.full((64, 64, 3), 40, np.uint8), np.full((64, 64, 3), 40, np.uint8)
+    a[:32] = 200                                 # two different pages: top half bright vs left half bright
+    b[:, :32] = 200
+    b2 = b.copy()
+    b2[40:48, 40:48] = 200                       # the same page with a small part redrawn (e.g. a spinner after reload)
+    reload_ = {"kind": "key", "sel": "reload"}
+    warm = [([a, b, a, b, a, b], [{"kind": "start"}, {"kind": "click", "sel": "go"}, reload_,
+                                   {"kind": "click", "sel": "go"}, reload_, {"kind": "click", "sel": "go"}])] * 4
+
+    def first_alarm(**kw):
+        det = StuckDetector(**kw)
+        det.warm_up(warm)                         # warm-up reloads lead elsewhere: reload is not "normally the same"
+        det.dest_T = 40.0                         # tolerance for "the same place" (learned from warm-up in real use)
+        det.reset()
+        det.update(a, {"kind": "start"})
+        det.update(b, {"kind": "click", "sel": "go"})
+        for i, img in enumerate([b2, b, b2, b, b2, b]):   # popup: every reload comes back to (almost) the same screen
+            if "screen unchanged" in det.update(img, reload_)["reasons"]:
+                return i + 1
+        return None
+    assert first_alarm() == 3                     # default (run 118)
+    assert first_alarm(same_return=False) is None # before: each reload looked like a change

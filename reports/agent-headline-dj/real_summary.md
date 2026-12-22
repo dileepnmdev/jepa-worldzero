@@ -4,7 +4,7 @@
 
 | seed | all faults | precision | false alarms /100 steps | median delay |
 |---|---|---|---|---|
-| Django seed 73 | 95% | 98% | 0.06 | 2 |
+| Django seed 73 | 96% | 98% | 0.06 | 2 |
 | Django seed 74 | 95% | 99% | 0.17 | 2 |
 | Django seed 75 | 95% | 99% | 0.08 | 2 |
 
@@ -14,11 +14,11 @@
 |---|---|---|---|
 | blocking_modal | 72 | 97% | 93-100% |
 | bounce_back | 72 | 100% | 100-100% |
-| dead_clicks | 72 | 79% | 69-89% |
+| dead_clicks | 72 | 81% | 71-89% |
 | save_error | 68 | 100% | 100-100% |
 | save_hangs | 67 | 99% | 96-100% |
 | all | 351 | 95% | 93-97% |
 
 False alarms per 100 steps on 270 normal sessions: 0.10 (95%: 0.05-0.17)
 
-Missed dead-click sessions: 15 of 72; with no failed click in the stuck window: 7; their mean stuck window: 2.8 steps (caught: 9.6)
+Missed dead-click sessions: 14 of 72; with no failed click in the stuck window: 7; their mean stuck window: 2.6 steps (caught: 9.5)

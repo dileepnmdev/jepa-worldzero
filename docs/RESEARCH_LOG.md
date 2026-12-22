@@ -500,3 +500,19 @@ Earlier entries: setup to run 39 in `docs/RESEARCH_LOG_ARCHIVE_1.md`; runs 40-88
 * Candidate `same_return` pre-registered (BACKLOG item 7) for next run; not implemented yet.
 * REVIEWER: caught counts equal run 116's `delay_by_fault.py` (Datasette blocking modal 59 of 60 caught; Wagtail 46 of
   48), and the late shares match its "within 3 steps" (Datasette 36/59 = 61%, Wagtail 27/46 = 59%).
+
+## 2026-12-22 — Run 118 (continuous): `same_return` adopted — blocking popups flagged sooner, more caught
+
+* WORKER. Candidate pre-registered in run 117 (973ca2b). `stuck_detector.py`: `is_return()` (key:reload,
+  navigate:address-bar); such an action whose screen is within `dest_T` bits of the previous one keeps rule 1's run,
+  unless that action returned to the same screen in 60%+ of its warm-up uses. `delay_by_fault.py` got `--set=NAME`.
+  `fa_fix_score.py --only=default,same_return` into `reports/agent-same-return-{ds,tw,dj,sites,fresh}` (19 recordings):
+  false alarms identical on all; caught up on 8 (numbers in BACKLOG item 7), down on none.
+  `delay_by_fault.py reports/agent-delay-same-return --set=same_return` (Datasette 56-58, Wagtail 92-93): blocking modal
+  within 3 steps pooled 60.0% -> 72.9% (bar +5). **Adopted**; test
+  `test_same_return_reload_back_to_the_same_screen_counts_as_unchanged` (first version used flat images whose hashes
+  are equal and did not test anything; rewritten).
+* Headline re-scored (`real_summary.py reports/agent-headline-{ds,tw,dj,wt}`): Datasette 94 -> 95% (blocking modal 98
+  -> 100%), TiddlyWiki 96 -> 97% (blocking modal -> 100%), Django dead clicks 79 -> 81%, Wagtail blocking modal 96 ->
+  98%; false alarms unchanged. `window_recall` ("5+ steps") not re-run.
+* REVIEWER: Datasette 101 re-scored alone into the scratchpad: 88% -> 92%, false alarms 0.31 both, as in the batch.
