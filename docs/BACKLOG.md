@@ -170,6 +170,14 @@ Ordered: top item = next. Each run takes the top open item, then updates this li
    recording):** seed 101 with `--xy 0`. Pooled false alarms of 100+101 vs 96+99 (the mean of the two per-seed values):
    if no-lookup <= 0.39 and lookup > 0.39, the lookup is named as the cause in the docs and the next step re-records
    one seed per other app without it; otherwise the docs say "cause unclear, seed-to-seed spread 0.14-0.69".
+   **Result (run 108, `agentsim/lookup_check.py`, `reports/agent-lookup-check/`):** seed 101 `--xy 0`: 88% caught (82-93),
+   0.36 false alarms (0.19-0.56). Means: without lookup 0.36, with lookup 0.62, before run 104 (56-58) 0.22 -> **lookup
+   named as the cause** (by the pre-registered rule). It also raises catches (with 95.0-95.8%, without 87.5-90.8%,
+   before 90.0-96.7%): the extra position lookup (up to ~1 s when an element is missing) changes the agent's timing.
+   Name-vs-position comparisons (runs 101-106) stay valid (same recording both ways); fresh-seed false-alarm numbers of
+   recordings made with the lookup (Datasette 96/99, Wagtail 94, Django 95, TiddlyWiki 98) are not comparable with the
+   headline. **Next slice:** `--xy 0` for `record_wt.js`, `record_dj.js`, `record_tw.js`, then one fresh seed per app
+   without the lookup (one per run), compared with the headline as in run 106 (same bar).
 
 ## Done
 
@@ -656,7 +664,7 @@ Ordered: top item = next. Each run takes the top open item, then updates this li
 
 ## Housekeeping
 
-* `runs/` is 3.3 GB after recording TiddlyWiki 98 (limit ~3 GB; run 106 deleted `agent_*_dj97` after its slice; run 105 deleted the `runs/feat` cache). Delete a set before the next recording. Run 104 deleted `agent_*_tw87`, `dj80`, `dj81`, `realpg86` (one-off patient /
+* `runs/` is 3.4 GB after run 108 (deleted `agent_*_realpg99`; Datasette 100/101 recorded); was 3.3 GB after recording TiddlyWiki 98 (limit ~3 GB; run 106 deleted `agent_*_dj97` after its slice; run 105 deleted the `runs/feat` cache). Delete a set before the next recording. Run 104 deleted `agent_*_tw87`, `dj80`, `dj81`, `realpg86` (one-off patient /
   lingering-start sets of runs 82-86; commands in the log) and `agent_*_s2hd2train` if present; earlier runs deleted
   `agent_*_br`, `brz`, `brf`, `brzf`, `dj72`, `brz10/25/40f`, `realpi51`, `realp48/49/50`, `tw67`, `tw68`. Before the
   next big recording delete a dataset no open item uses (run 105 deleted `agent_*_wt91`, normal-first Wagtail order; re-record with `bash agentsim/realapp4/record_seeds.sh 91`).

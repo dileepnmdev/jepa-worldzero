@@ -1449,3 +1449,18 @@ Earlier entries (setup to run 39): `docs/RESEARCH_LOG_ARCHIVE_1.md`.
   `--no-xy` seed 100.
 * REVIEWER: `fa_reasons.py reports/agent-fa-reasons-ds99` computes Datasette 99's false alarms separately: 0.69, same;
   `fa_reasons.py` re-run for Datasette 96 into the scratchpad: same row.
+
+## 2026-12-22 — Run 108 (continuous): the run-104 position lookup in the recorder raises Datasette's false alarms
+
+* WORKER. BACKLOG item 4 (pre-registered in run 107 and d61ee56). `record_real.js --xy 0` skips the position lookup.
+  `node agentsim/realapp/record_real.js --db runs/realapp/data.db --out runs/agent_raw_realpg100 --clean 120 --trap 120
+  --seed 100 --workers 8 --style persistent --human-typing 1 --intent 1 --goal-done 1 --xy 0` (and seed 101), both
+  inside the run, 0 unlabelled trap sessions. `real_summary.py reports/agent-fresh-ds100` / `-ds101`: 91% (85-96) /
+  0.36 (0.17-0.58) and 88% (82-93) / 0.36 (0.19-0.56). `fa_reasons.py reports/agent-fa-reasons-ds100` / `-ds101`:
+  rule-1 alarm steps 13 / 15 (+5 repeat on 101), false alarms 0.36 / 0.36 computed separately.
+* New `agentsim/lookup_check.py reports/agent-lookup-check`: mean false alarms before run 104 (56-58) 0.22, with lookup
+  (96, 99) 0.62, without (100, 101) 0.36 -> lookup named as the cause by the pre-registered rule. Catches also differ
+  (90.0/96.7/93.3, 95.8/95.0, 90.8/87.5). Docs updated; name-vs-position results unaffected.
+* Deleted `agent_*_realpg99` afterwards (`runs/` 3.4 GB).
+* REVIEWER: false alarms of 100 and 101 computed twice (real_summary, fa_reasons): identical. `lookup_check.py` reads
+  committed report files only.

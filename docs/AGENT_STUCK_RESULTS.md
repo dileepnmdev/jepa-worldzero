@@ -223,8 +223,12 @@ caught); with rule 4 off, 0.08 (`reports/agent-fa-reasons`). The 0.04 above hold
 Django 0.06 (0.12), Wagtail 2.58 (0.04). Catch rates hold; false alarms vary more between recordings than the table's
 intervals suggest (Datasette and Wagtail higher on the fresh seed). A second fresh Datasette seed (99, run 107):
 95% caught, 0.69 false alarms — Datasette's false alarms on new recordings are higher than the table's 0.22, all from
-rule 1 on normal steps that change nothing (Sort-by box before Apply, reloads, same address). Whether run 104's
-recorder change contributes is being tested. Older reports: `reports/agent-real-summary` (Datasette seeds 56-58), `agent-real-summary-tw` (69-71),
+rule 1 on normal steps that change nothing (Sort-by box before Apply, reloads, same address). **Run 108 found the
+main cause in the recorder, not the detector:** since run 104 the recorders look up each clicked element's screen
+position, which shifts the agent's timing. Two Datasette seeds recorded without that lookup (100, 101) give 0.36 and
+0.36 false alarms (with it: 0.56, 0.69; the table's seeds: 0.14-0.39) and 91% / 88% caught (with it: 96% / 95%).
+So the fresh-seed numbers above (all recorded with the lookup) are not like-for-like with the table; re-checks
+without it follow. Older reports: `reports/agent-real-summary` (Datasette seeds 56-58), `agent-real-summary-tw` (69-71),
 `agent-real-summary-dj` (73-75), `agent-real-summary-wt` (Wagtail 92-93, normal and fault sessions mixed in time); stuck-length split in `reports/agent-window-recall` and `agent-window-recall-dj`. What still gets through is
 mostly a dead button the agent gives up on after 1-2 tries; on Datasette also dead buttons the agent hardly presses.
 **Wagtail's false alarms** all come from rule 4: its page lists keep changing as pages are added, so the screens after

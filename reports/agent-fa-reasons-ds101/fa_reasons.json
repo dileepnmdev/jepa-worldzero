@@ -1,0 +1,22 @@
+{
+ "Datasette 101": {
+  "default": {
+   "fa": 0.3611111111111111,
+   "reasons": {
+    "screen unchanged": 15,
+    "same action repeated": 5
+   },
+   "share": 0.0,
+   "rule4": true
+  },
+  "rule4_off": {
+   "fa": 0.3611111111111111,
+   "reasons": {
+    "screen unchanged": 15,
+    "same action repeated": 5
+   },
+   "share": null,
+   "rule4": false
+  }
+ }
+}
