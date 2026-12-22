@@ -401,3 +401,19 @@ Earlier entries: setup to run 39 in `docs/RESEARCH_LOG_ARCHIVE_1.md`; runs 40-88
   nothing 2, repeat 1); self-check share 0.0%, rule 4 on.
 * REVIEWER: false alarms computed twice (real_summary, fa_reasons): 0.14 both.
 * Next: TiddlyWiki 104 without the lookup.
+
+## 2026-12-22 — Run 111 (continuous): TiddlyWiki without the lookup holds; fresh-seed re-check done (3 of 4 hold)
+
+* WORKER. BACKLOG item 4. Deleted `agent_*_tw98` (lookup recording) first. `XY=0 bash agentsim/realapp2/record_seeds.sh
+  104`: 240 sessions, 5 trap sessions without a stuck label, 0 `xy` entries; the script's fixed `pkill` (run 106)
+  stopped only the server this time. `real_summary.py reports/agent-fresh-tw104`: 97% caught (93-99), 0.58 false alarms
+  (0.36-0.83) -> **holds** (96.0% / 0.54; bar <= 1.18). `fa_reasons.py reports/agent-fa-reasons-tw104`: self-check share
+  6.6% (rule 4 on), 0.58 (0.47 with rule 4 off).
+* `fresh_check.py` accepts `app=DIR[,DIR]` (seed mean). `python agentsim/fresh_check.py reports/agent-fresh-check-nolookup
+  ds=reports/agent-fresh-ds100,reports/agent-fresh-ds101 tw=reports/agent-fresh-tw104 dj=reports/agent-fresh-dj103
+  wt=reports/agent-fresh-wt102`: Datasette 89.2% / 0.36 (fails on caught), TiddlyWiki 96.5% / 0.58, Django 97.5% / 0.14,
+  Wagtail 94.1% / 0.08 (hold). Datasette per fault (from the committed json): dead clicks 55 / 45% (headline 67%),
+  blocking modal 90 / 80% (93%).
+* REVIEWER: the modified `fresh_check.py` in its old mode (`ds tw dj wt`, scratchpad) reproduces run 106's table
+  exactly; TiddlyWiki 104 false alarms computed twice (real_summary, fa_reasons): 0.58 both.
+* Next: Datasette dead clicks on 100/101 vs 56-58 (measurement).

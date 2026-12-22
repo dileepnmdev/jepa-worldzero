@@ -1,0 +1,27 @@
+{
+ "TiddlyWiki 104": {
+  "default": {
+   "fa": 0.5833333333333334,
+   "reasons": {
+    "screen unchanged": 15,
+    "clicks did not lead anywhere expected": 11,
+    "same action repeated": 7,
+    "going back and forth": 10,
+    "clicks did nothing": 5
+   },
+   "share": 0.06584362139917696,
+   "rule4": true
+  },
+  "rule4_off": {
+   "fa": 0.4722222222222222,
+   "reasons": {
+    "screen unchanged": 15,
+    "same action repeated": 7,
+    "going back and forth": 10,
+    "clicks did nothing": 5
+   },
+   "share": null,
+   "rule4": false
+  }
+ }
+}

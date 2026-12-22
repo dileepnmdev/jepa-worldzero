@@ -1,0 +1,47 @@
+{
+ "ds": {
+  "fresh_dirs": [
+   "reports/agent-fresh-ds100",
+   "reports/agent-fresh-ds101"
+  ],
+  "headline_caught": 93.33333333333333,
+  "fresh_caught": 89.16666666666666,
+  "headline_fa": 0.2222222222222222,
+  "fresh_fa": 0.3611111111111111,
+  "caught_ok": false,
+  "fa_ok": true
+ },
+ "tw": {
+  "fresh_dirs": [
+   "reports/agent-fresh-tw104"
+  ],
+  "headline_caught": 95.98853868194843,
+  "fresh_caught": 96.52173913043478,
+  "headline_fa": 0.5370370370370371,
+  "fresh_fa": 0.5833333333333334,
+  "caught_ok": true,
+  "fa_ok": true
+ },
+ "dj": {
+  "fresh_dirs": [
+   "reports/agent-fresh-dj103"
+  ],
+  "headline_caught": 94.87179487179486,
+  "fresh_caught": 97.45762711864407,
+  "headline_fa": 0.12037037037037036,
+  "fresh_fa": 0.1388888888888889,
+  "caught_ok": true,
+  "fa_ok": true
+ },
+ "wt": {
+  "fresh_dirs": [
+   "reports/agent-fresh-wt102"
+  ],
+  "headline_caught": 95.0,
+  "fresh_caught": 94.0677966101695,
+  "headline_fa": 0.041666666666666664,
+  "fresh_fa": 0.08333333333333333,
+  "caught_ok": true,
+  "fa_ok": true
+ }
+}

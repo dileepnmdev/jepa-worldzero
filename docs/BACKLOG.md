@@ -192,6 +192,12 @@ Ordered: top item = next. Each run takes the top open item, then updates this li
    **Django 103 (run 110): holds** (`reports/agent-fresh-dj103/`, `reports/agent-fa-reasons-dj103/`): 97% caught (94-100),
    0.14 false alarms (0.03-0.28) vs headline 94.9% / 0.12 (bar: within 3 points, <= 0.34); 0 server errors, 2 trap
    sessions without a stuck label, no `xy` logged. **Next:** TiddlyWiki 104 (`XY=0 bash agentsim/realapp2/record_seeds.sh 104`).
+   **TiddlyWiki 104 (run 111): holds** (`reports/agent-fresh-tw104/`): 97% caught (93-99), 0.58 false alarms (0.36-0.83)
+   vs 96.0% / 0.54 (bar <= 1.18); 5 trap sessions without a stuck label. **All four without the lookup**
+   (`fresh_check.py reports/agent-fresh-check-nolookup ...`): Datasette 89.2% / 0.36 (**fails on caught**, -4.1 points;
+   dead clicks 55% and 45% vs 67%, blocking modal 90% and 80% vs 93%), TiddlyWiki 96.5% / 0.58, Django 97.5% / 0.14,
+   Wagtail 94.1% / 0.08 (hold). This slice of item 4 is done. **Next slice:** why Datasette's dead clicks are caught
+   less on 100/101 (run 87's `dead_effect.py` on 56-58 vs 100-101), measurement only.
 
 ## Done
 
@@ -678,7 +684,7 @@ Ordered: top item = next. Each run takes the top open item, then updates this li
 
 ## Housekeeping
 
-* `runs/` is 3.3 GB after run 110 (deleted `agent_*_wt94`, Django 103 recorded); 3.4 GB after run 108 (deleted `agent_*_realpg99`; Datasette 100/101 recorded); was 3.3 GB after recording TiddlyWiki 98 (limit ~3 GB; run 106 deleted `agent_*_dj97` after its slice; run 105 deleted the `runs/feat` cache). Delete a set before the next recording. Run 104 deleted `agent_*_tw87`, `dj80`, `dj81`, `realpg86` (one-off patient /
+* `runs/` is 3.2 GB after run 111 (deleted `agent_*_tw98`; TiddlyWiki 104 recorded); 3.3 GB after run 110 (deleted `agent_*_wt94`, Django 103 recorded); 3.4 GB after run 108 (deleted `agent_*_realpg99`; Datasette 100/101 recorded); was 3.3 GB after recording TiddlyWiki 98 (limit ~3 GB; run 106 deleted `agent_*_dj97` after its slice; run 105 deleted the `runs/feat` cache). Delete a set before the next recording. Run 104 deleted `agent_*_tw87`, `dj80`, `dj81`, `realpg86` (one-off patient /
   lingering-start sets of runs 82-86; commands in the log) and `agent_*_s2hd2train` if present; earlier runs deleted
   `agent_*_br`, `brz`, `brf`, `brzf`, `dj72`, `brz10/25/40f`, `realpi51`, `realp48/49/50`, `tw67`, `tw68`. Before the
   next big recording delete a dataset no open item uses (run 105 deleted `agent_*_wt91`, normal-first Wagtail order; re-record with `bash agentsim/realapp4/record_seeds.sh 91`).
