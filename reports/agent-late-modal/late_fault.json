@@ -1,0 +1,1578 @@
+{
+ "Datasette": {
+  "caught": 59,
+  "late": 23,
+  "first_rule_all": {
+   "clicks did nothing": 12,
+   "clicks did not lead anywhere expected + clicks did nothing + screen unchanged": 3,
+   "clicks did not lead anywhere expected": 22,
+   "screen unchanged": 10,
+   "clicks did not lead anywhere expected + clicks did nothing": 4,
+   "clicks did not lead anywhere expected + clicks did nothing + going back and forth": 1,
+   "clicks did nothing + screen unchanged": 2,
+   "same goal for many steps": 4,
+   "clicks did nothing + same goal for many steps + screen unchanged": 1
+  },
+  "first_rule_late": {
+   "clicks did not lead anywhere expected + clicks did nothing + screen unchanged": 2,
+   "screen unchanged": 7,
+   "clicks did nothing": 6,
+   "clicks did not lead anywhere expected": 2,
+   "same goal for many steps": 4,
+   "clicks did nothing + same goal for many steps + screen unchanged": 1,
+   "clicks did not lead anywhere expected + clicks did nothing": 1
+  },
+  "late_first3_actions": {
+   "navigate:address-bar": 13,
+   "key:reload": 11,
+   "type:filter-value": 8,
+   "wait:None": 7,
+   "click:row-link": 4,
+   "click:home bad": 3,
+   "click:link:orders": 3,
+   "click:home": 3,
+   "type:sql-editor": 3,
+   "click:filter-apply": 2,
+   "scroll:None": 2,
+   "click:link:products": 2,
+   "click:crumb:data bad": 2,
+   "click:link:data": 1,
+   "click:facet-value": 1,
+   "click:crumb:data": 1,
+   "click:run-sql bad": 1,
+   "click:facet:status": 1,
+   "click:next-page": 1
+  },
+  "late_first3_kinds": {
+   "click": 25,
+   "key": 11,
+   "navigate": 13,
+   "wait": 7,
+   "scroll": 2,
+   "type": 11
+  },
+  "items": [
+   {
+    "delay": 3,
+    "first_rules": [
+     "clicks did nothing"
+    ],
+    "first3": [
+     "type:sql-editor run=0",
+     "click:home bad run=1",
+     "navigate:address-bar run=0"
+    ]
+   },
+   {
+    "delay": 3,
+    "first_rules": [
+     "clicks did nothing"
+    ],
+    "first3": [
+     "type:filter-value run=1",
+     "key:reload run=0",
+     "click:home bad run=1"
+    ]
+   },
+   {
+    "delay": 6,
+    "first_rules": [
+     "clicks did not lead anywhere expected",
+     "clicks did nothing",
+     "screen unchanged"
+    ],
+    "first3": [
+     "click:filter-apply run=0",
+     "key:reload run=0",
+     "click:home bad run=1"
+    ]
+   },
+   {
+    "delay": 2,
+    "first_rules": [
+     "clicks did not lead anywhere expected"
+    ],
+    "first3": [
+     "click:facet:status run=0",
+     "navigate:address-bar run=0",
+     "click:facet:status bad run=1"
+    ]
+   },
+   {
+    "delay": 5,
+    "first_rules": [
+     "screen unchanged"
+    ],
+    "first3": [
+     "click:link:orders run=0",
+     "navigate:address-bar run=0",
+     "navigate:address-bar run=0"
+    ]
+   },
+   {
+    "delay": 3,
+    "first_rules": [
+     "clicks did not lead anywhere expected"
+    ],
+    "first3": [
+     "click:link:orders run=0",
+     "wait:None run=1",
+     "navigate:address-bar run=0"
+    ]
+   },
+   {
+    "delay": 4,
+    "first_rules": [
+     "clicks did not lead anywhere expected",
+     "clicks did nothing",
+     "screen unchanged"
+    ],
+    "first3": [
+     "click:home bad run=1",
+     "navigate:address-bar run=0",
+     "wait:None run=1"
+    ]
+   },
+   {
+    "delay": 5,
+    "first_rules": [
+     "screen unchanged"
+    ],
+    "first3": [
+     "click:link:orders run=0",
+     "key:reload run=1",
+     "navigate:address-bar run=0"
+    ]
+   },
+   {
+    "delay": 1,
+    "first_rules": [
+     "clicks did not lead anywhere expected"
+    ],
+    "first3": [
+     "click:home run=0",
+     "click:home bad run=1",
+     "type:filter-value run=2"
+    ]
+   },
+   {
+    "delay": 7,
+    "first_rules": [
+     "clicks did nothing"
+    ],
+    "first3": [
+     "click:home run=0",
+     "key:reload run=1",
+     "navigate:address-bar run=0"
+    ]
+   },
+   {
+    "delay": 7,
+    "first_rules": [
+     "clicks did nothing"
+    ],
+    "first3": [
+     "click:link:data run=0",
+     "navigate:address-bar run=0",
+     "wait:None run=1"
+    ]
+   },
+   {
+    "delay": 3,
+    "first_rules": [
+     "clicks did not lead anywhere expected"
+    ],
+    "first3": [
+     "click:link:orders run=0",
+     "key:reload run=1",
+     "navigate:address-bar run=0"
+    ]
+   },
+   {
+    "delay": 7,
+    "first_rules": [
+     "screen unchanged"
+    ],
+    "first3": [
+     "click:filter-apply run=0",
+     "wait:None run=1",
+     "scroll:None run=0"
+    ]
+   },
+   {
+    "delay": 2,
+    "first_rules": [
+     "clicks did not lead anywhere expected",
+     "clicks did nothing"
+    ],
+    "first3": [
+     "click:filter-apply run=0",
+     "click:crumb:data bad run=1",
+     "click:filter-apply bad run=2"
+    ]
+   },
+   {
+    "delay": 1,
+    "first_rules": [
+     "clicks did not lead anywhere expected"
+    ],
+    "first3": [
+     "click:home run=0",
+     "click:home bad run=1",
+     "navigate:address-bar run=0"
+    ]
+   },
+   {
+    "delay": 2,
+    "first_rules": [
+     "screen unchanged"
+    ],
+    "first3": [
+     "click:run-sql bad run=1",
+     "type:sql-editor run=2",
+     "key:reload run=3"
+    ]
+   },
+   {
+    "delay": 1,
+    "first_rules": [
+     "clicks did not lead anywhere expected"
+    ],
+    "first3": [
+     "click:next-page run=0",
+     "click:next-page bad run=1",
+     "key:reload run=2"
+    ]
+   },
+   {
+    "delay": 7,
+    "first_rules": [
+     "clicks did nothing"
+    ],
+    "first3": [
+     "click:facet-value run=0",
+     "key:reload run=1",
+     "click:crumb:data run=0"
+    ]
+   },
+   {
+    "delay": 3,
+    "first_rules": [
+     "clicks did not lead anywhere expected"
+    ],
+    "first3": [
+     "click:link:orders run=0",
+     "navigate:address-bar run=0",
+     "navigate:address-bar run=0"
+    ]
+   },
+   {
+    "delay": 2,
+    "first_rules": [
+     "clicks did not lead anywhere expected",
+     "clicks did nothing",
+     "going back and forth"
+    ],
+    "first3": [
+     "click:link:data run=0",
+     "click:home bad run=1",
+     "click:link:data bad run=2"
+    ]
+   },
+   {
+    "delay": 3,
+    "first_rules": [
+     "clicks did not lead anywhere expected",
+     "clicks did nothing"
+    ],
+    "first3": [
+     "click:home run=0",
+     "click:crumb:data bad run=1",
+     "navigate:address-bar run=0"
+    ]
+   },
+   {
+    "delay": 1,
+    "first_rules": [
+     "clicks did nothing"
+    ],
+    "first3": [
+     "click:link:orders run=0",
+     "click:crumb:data bad run=1",
+     "click:link:orders bad run=2"
+    ]
+   },
+   {
+    "delay": 4,
+    "first_rules": [
+     "clicks did nothing"
+    ],
+    "first3": [
+     "click:run-sql bad run=1",
+     "key:reload run=0",
+     "navigate:address-bar run=0"
+    ]
+   },
+   {
+    "delay": 6,
+    "first_rules": [
+     "screen unchanged"
+    ],
+    "first3": [
+     "click:link:orders run=0",
+     "navigate:address-bar run=0",
+     "key:reload run=1"
+    ]
+   },
+   {
+    "delay": 4,
+    "first_rules": [
+     "screen unchanged"
+    ],
+    "first3": [
+     "type:filter-value run=0",
+     "navigate:address-bar run=0",
+     "type:filter-value run=1"
+    ]
+   },
+   {
+    "delay": 1,
+    "first_rules": [
+     "clicks did not lead anywhere expected"
+    ],
+    "first3": [
+     "click:home run=0",
+     "click:home bad run=1",
+     "key:reload run=2"
+    ]
+   },
+   {
+    "delay": 2,
+    "first_rules": [
+     "clicks did not lead anywhere expected"
+    ],
+    "first3": [
+     "click:row-link run=0",
+     "scroll:None run=0",
+     "click:row-link bad run=0"
+    ]
+   },
+   {
+    "delay": 4,
+    "first_rules": [
+     "clicks did not lead anywhere expected"
+    ],
+    "first3": [
+     "click:link:products run=0",
+     "wait:None run=1",
+     "key:reload run=2"
+    ]
+   },
+   {
+    "delay": 2,
+    "first_rules": [
+     "clicks did nothing",
+     "screen unchanged"
+    ],
+    "first3": [
+     "click:filter-apply bad run=1",
+     "navigate:address-bar run=2",
+     "click:home bad run=3"
+    ]
+   },
+   {
+    "delay": 2,
+    "first_rules": [
+     "clicks did not lead anywhere expected"
+    ],
+    "first3": [
+     "click:link:orders run=0",
+     "navigate:address-bar run=0",
+     "click:link:orders bad run=1"
+    ]
+   },
+   {
+    "delay": 6,
+    "first_rules": [
+     "screen unchanged"
+    ],
+    "first3": [
+     "type:sql-editor run=0",
+     "type:sql-editor run=1",
+     "scroll:None run=0"
+    ]
+   },
+   {
+    "delay": 5,
+    "first_rules": [
+     "clicks did nothing"
+    ],
+    "first3": [
+     "click:link:products run=0",
+     "wait:None run=1",
+     "navigate:address-bar run=0"
+    ]
+   },
+   {
+    "delay": 7,
+    "first_rules": [
+     "same goal for many steps"
+    ],
+    "first3": [
+     "click:row-link run=0",
+     "type:filter-value run=0",
+     "key:reload run=1"
+    ]
+   },
+   {
+    "delay": 1,
+    "first_rules": [
+     "clicks did not lead anywhere expected"
+    ],
+    "first3": [
+     "click:link:data run=0",
+     "click:link:data bad run=1",
+     "navigate:address-bar run=0"
+    ]
+   },
+   {
+    "delay": 2,
+    "first_rules": [
+     "clicks did nothing",
+     "screen unchanged"
+    ],
+    "first3": [
+     "click:filter-apply bad run=1",
+     "type:filter-value run=2",
+     "click:crumb:data bad run=3"
+    ]
+   },
+   {
+    "delay": 5,
+    "first_rules": [
+     "clicks did not lead anywhere expected"
+    ],
+    "first3": [
+     "click:home run=0",
+     "type:sql-editor run=1",
+     "key:reload run=2"
+    ]
+   },
+   {
+    "delay": 3,
+    "first_rules": [
+     "clicks did not lead anywhere expected"
+    ],
+    "first3": [
+     "click:facet:city run=0",
+     "type:filter-value run=0",
+     "key:reload run=1"
+    ]
+   },
+   {
+    "delay": 3,
+    "first_rules": [
+     "screen unchanged"
+    ],
+    "first3": [
+     "type:sql-editor run=0",
+     "type:sql-editor run=1",
+     "type:sql-editor run=2"
+    ]
+   },
+   {
+    "delay": 3,
+    "first_rules": [
+     "screen unchanged"
+    ],
+    "first3": [
+     "click:link:products run=0",
+     "key:reload run=1",
+     "click:home bad run=2"
+    ]
+   },
+   {
+    "delay": 3,
+    "first_rules": [
+     "clicks did nothing"
+    ],
+    "first3": [
+     "click:filter-apply run=0",
+     "key:reload run=0",
+     "click:crumb:data bad run=1"
+    ]
+   },
+   {
+    "delay": 2,
+    "first_rules": [
+     "clicks did not lead anywhere expected"
+    ],
+    "first3": [
+     "click:home run=0",
+     "wait:None run=1",
+     "click:home bad run=2"
+    ]
+   },
+   {
+    "delay": 1,
+    "first_rules": [
+     "clicks did not lead anywhere expected"
+    ],
+    "first3": [
+     "click:home run=0",
+     "click:home bad run=1",
+     "type:sql-editor run=2"
+    ]
+   },
+   {
+    "delay": 2,
+    "first_rules": [
+     "clicks did not lead anywhere expected",
+     "clicks did nothing"
+    ],
+    "first3": [
+     "click:home run=0",
+     "click:crumb:data bad run=1",
+     "click:home bad run=2"
+    ]
+   },
+   {
+    "delay": 5,
+    "first_rules": [
+     "same goal for many steps"
+    ],
+    "first3": [
+     "click:facet:status run=0",
+     "click:home run=0",
+     "wait:None run=1"
+    ]
+   },
+   {
+    "delay": 2,
+    "first_rules": [
+     "clicks did not lead anywhere expected"
+    ],
+    "first3": [
+     "click:home run=0",
+     "navigate:address-bar run=0",
+     "click:home bad run=1"
+    ]
+   },
+   {
+    "delay": 1,
+    "first_rules": [
+     "clicks did nothing"
+    ],
+    "first3": [
+     "click:filter-apply bad run=1",
+     "click:home bad run=2",
+     "navigate:address-bar run=0"
+    ]
+   },
+   {
+    "delay": 4,
+    "first_rules": [
+     "screen unchanged"
+    ],
+    "first3": [
+     "click:next-page run=0",
+     "navigate:address-bar run=0",
+     "wait:None run=1"
+    ]
+   },
+   {
+    "delay": 1,
+    "first_rules": [
+     "clicks did not lead anywhere expected",
+     "clicks did nothing",
+     "screen unchanged"
+    ],
+    "first3": [
+     "click:home bad run=2",
+     "click:home bad run=3",
+     "click:crumb:data bad run=4"
+    ]
+   },
+   {
+    "delay": 7,
+    "first_rules": [
+     "clicks did nothing",
+     "same goal for many steps",
+     "screen unchanged"
+    ],
+    "first3": [
+     "type:filter-value run=0",
+     "click:crumb:data bad run=1",
+     "key:reload run=0"
+    ]
+   },
+   {
+    "delay": 4,
+    "first_rules": [
+     "same goal for many steps"
+    ],
+    "first3": [
+     "type:filter-value run=1",
+     "navigate:address-bar run=0",
+     "type:filter-value run=1"
+    ]
+   },
+   {
+    "delay": 5,
+    "first_rules": [
+     "clicks did nothing"
+    ],
+    "first3": [
+     "click:row-link run=0",
+     "navigate:address-bar run=0",
+     "click:crumb:data bad run=1"
+    ]
+   },
+   {
+    "delay": 1,
+    "first_rules": [
+     "clicks did not lead anywhere expected"
+    ],
+    "first3": [
+     "click:link:data run=0",
+     "click:link:data bad run=1",
+     "click:crumb:data bad run=2"
+    ]
+   },
+   {
+    "delay": 1,
+    "first_rules": [
+     "clicks did not lead anywhere expected"
+    ],
+    "first3": [
+     "click:link:data run=0",
+     "click:link:data bad run=1",
+     "click:link:data bad run=2"
+    ]
+   },
+   {
+    "delay": 4,
+    "first_rules": [
+     "clicks did not lead anywhere expected",
+     "clicks did nothing"
+    ],
+    "first3": [
+     "click:row-link run=0",
+     "type:filter-value run=0",
+     "click:home bad run=1"
+    ]
+   },
+   {
+    "delay": 1,
+    "first_rules": [
+     "clicks did not lead anywhere expected"
+    ],
+    "first3": [
+     "click:home run=0",
+     "click:home bad run=1",
+     "key:reload run=2"
+    ]
+   },
+   {
+    "delay": 2,
+    "first_rules": [
+     "clicks did not lead anywhere expected"
+    ],
+    "first3": [
+     "click:home run=0",
+     "navigate:address-bar run=0",
+     "click:home bad run=1"
+    ]
+   },
+   {
+    "delay": 3,
+    "first_rules": [
+     "clicks did not lead anywhere expected"
+    ],
+    "first3": [
+     "click:home run=0",
+     "key:reload run=1",
+     "navigate:address-bar run=0"
+    ]
+   },
+   {
+    "delay": 5,
+    "first_rules": [
+     "same goal for many steps"
+    ],
+    "first3": [
+     "click:row-link run=0",
+     "type:filter-value run=0",
+     "key:reload run=1"
+    ]
+   },
+   {
+    "delay": 1,
+    "first_rules": [
+     "clicks did nothing"
+    ],
+    "first3": [
+     "click:filter-apply bad run=1",
+     "click:home bad run=2",
+     "navigate:address-bar run=0"
+    ]
+   }
+  ]
+ },
+ "Wagtail": {
+  "caught": 46,
+  "late": 19,
+  "first_rule_all": {
+   "screen unchanged": 8,
+   "clicks did nothing": 21,
+   "going back and forth": 3,
+   "clicks did nothing + same action repeated": 11,
+   "same action repeated": 3
+  },
+  "first_rule_late": {
+   "clicks did nothing": 11,
+   "going back and forth": 3,
+   "screen unchanged": 4,
+   "same action repeated": 1
+  },
+  "late_first3_actions": {
+   "type:intro": 11,
+   "key:reload": 10,
+   "key:None": 9,
+   "click:page-link": 5,
+   "click:page-link bad": 4,
+   "click:section bad": 4,
+   "click:section": 3,
+   "wait:None": 3,
+   "scroll:None": 3,
+   "click:add-page": 2,
+   "click:save-draft": 1,
+   "click:save-draft bad": 1,
+   "navigate:address-bar": 1
+  },
+  "late_first3_kinds": {
+   "click": 20,
+   "key": 19,
+   "wait": 3,
+   "type": 11,
+   "scroll": 3,
+   "navigate": 1
+  },
+  "items": [
+   {
+    "delay": 3,
+    "first_rules": [
+     "screen unchanged"
+    ],
+    "first3": [
+     "click:section run=0",
+     "scroll:None run=1",
+     "click:section bad run=2"
+    ]
+   },
+   {
+    "delay": 5,
+    "first_rules": [
+     "clicks did nothing"
+    ],
+    "first3": [
+     "click:section run=0",
+     "key:None run=0",
+     "key:reload run=0"
+    ]
+   },
+   {
+    "delay": 5,
+    "first_rules": [
+     "clicks did nothing"
+    ],
+    "first3": [
+     "click:add-page run=0",
+     "key:None run=0",
+     "key:None run=1"
+    ]
+   },
+   {
+    "delay": 10,
+    "first_rules": [
+     "going back and forth"
+    ],
+    "first3": [
+     "click:page-link run=0",
+     "click:page-link bad run=1",
+     "key:reload run=0"
+    ]
+   },
+   {
+    "delay": 5,
+    "first_rules": [
+     "clicks did nothing"
+    ],
+    "first3": [
+     "click:save-draft run=0",
+     "click:save-draft bad run=1",
+     "wait:None run=2"
+    ]
+   },
+   {
+    "delay": 2,
+    "first_rules": [
+     "clicks did nothing",
+     "same action repeated"
+    ],
+    "first3": [
+     "click:page-link run=0",
+     "click:page-link bad run=1",
+     "click:page-link bad run=2"
+    ]
+   },
+   {
+    "delay": 3,
+    "first_rules": [
+     "same action repeated"
+    ],
+    "first3": [
+     "click:section bad run=0",
+     "navigate:address-bar run=0",
+     "navigate:address-bar run=1"
+    ]
+   },
+   {
+    "delay": 3,
+    "first_rules": [
+     "screen unchanged"
+    ],
+    "first3": [
+     "type:intro run=0",
+     "wait:None run=1",
+     "scroll:None run=2"
+    ]
+   },
+   {
+    "delay": 8,
+    "first_rules": [
+     "going back and forth"
+    ],
+    "first3": [
+     "type:intro run=0",
+     "type:intro run=0",
+     "type:intro run=1"
+    ]
+   },
+   {
+    "delay": 4,
+    "first_rules": [
+     "clicks did nothing"
+    ],
+    "first3": [
+     "click:section run=0",
+     "key:reload run=0",
+     "key:None run=0"
+    ]
+   },
+   {
+    "delay": 8,
+    "first_rules": [
+     "screen unchanged"
+    ],
+    "first3": [
+     "type:intro run=0",
+     "key:reload run=0",
+     "key:None run=0"
+    ]
+   },
+   {
+    "delay": 3,
+    "first_rules": [
+     "clicks did nothing"
+    ],
+    "first3": [
+     "click:page-link bad run=0",
+     "key:reload run=0",
+     "scroll:None run=1"
+    ]
+   },
+   {
+    "delay": 3,
+    "first_rules": [
+     "clicks did nothing",
+     "same action repeated"
+    ],
+    "first3": [
+     "click:page-link run=0",
+     "key:None run=0",
+     "click:page-link bad run=1"
+    ]
+   },
+   {
+    "delay": 1,
+    "first_rules": [
+     "clicks did nothing"
+    ],
+    "first3": [
+     "click:section bad run=0",
+     "click:section bad run=1",
+     "click:section bad run=2"
+    ]
+   },
+   {
+    "delay": 2,
+    "first_rules": [
+     "clicks did nothing",
+     "same action repeated"
+    ],
+    "first3": [
+     "click:section run=0",
+     "click:section bad run=1",
+     "click:section bad run=2"
+    ]
+   },
+   {
+    "delay": 3,
+    "first_rules": [
+     "clicks did nothing",
+     "same action repeated"
+    ],
+    "first3": [
+     "click:section run=0",
+     "navigate:address-bar run=0",
+     "click:section bad run=1"
+    ]
+   },
+   {
+    "delay": 5,
+    "first_rules": [
+     "clicks did nothing"
+    ],
+    "first3": [
+     "click:page-link run=0",
+     "scroll:None run=1",
+     "click:page-link bad run=2"
+    ]
+   },
+   {
+    "delay": 1,
+    "first_rules": [
+     "clicks did nothing"
+    ],
+    "first3": [
+     "click:section bad run=0",
+     "click:section bad run=1",
+     "wait:None run=2"
+    ]
+   },
+   {
+    "delay": 3,
+    "first_rules": [
+     "clicks did nothing",
+     "same action repeated"
+    ],
+    "first3": [
+     "click:page-link run=0",
+     "key:reload run=0",
+     "click:page-link bad run=0"
+    ]
+   },
+   {
+    "delay": 4,
+    "first_rules": [
+     "clicks did nothing"
+    ],
+    "first3": [
+     "click:section bad run=0",
+     "wait:None run=1",
+     "key:None run=0"
+    ]
+   },
+   {
+    "delay": 3,
+    "first_rules": [
+     "clicks did nothing",
+     "same action repeated"
+    ],
+    "first3": [
+     "click:page-link run=0",
+     "click:page-link bad run=0",
+     "key:None run=0"
+    ]
+   },
+   {
+    "delay": 4,
+    "first_rules": [
+     "clicks did nothing"
+    ],
+    "first3": [
+     "click:page-link run=0",
+     "click:page-link bad run=1",
+     "key:None run=0"
+    ]
+   },
+   {
+    "delay": 2,
+    "first_rules": [
+     "clicks did nothing"
+    ],
+    "first3": [
+     "click:section bad run=0",
+     "key:reload run=0",
+     "click:section bad run=0"
+    ]
+   },
+   {
+    "delay": 4,
+    "first_rules": [
+     "clicks did nothing"
+    ],
+    "first3": [
+     "click:add-page run=0",
+     "key:reload run=0",
+     "scroll:None run=1"
+    ]
+   },
+   {
+    "delay": 6,
+    "first_rules": [
+     "same action repeated"
+    ],
+    "first3": [
+     "click:section bad run=0",
+     "key:None run=0",
+     "key:reload run=0"
+    ]
+   },
+   {
+    "delay": 3,
+    "first_rules": [
+     "same action repeated"
+    ],
+    "first3": [
+     "type:search run=1",
+     "navigate:address-bar run=0",
+     "navigate:address-bar run=1"
+    ]
+   },
+   {
+    "delay": 3,
+    "first_rules": [
+     "clicks did nothing"
+    ],
+    "first3": [
+     "click:page-link bad run=2",
+     "navigate:address-bar run=0",
+     "navigate:address-bar run=0"
+    ]
+   },
+   {
+    "delay": 2,
+    "first_rules": [
+     "clicks did nothing"
+    ],
+    "first3": [
+     "click:page-link bad run=1",
+     "key:None run=0",
+     "click:page-link bad run=1"
+    ]
+   },
+   {
+    "delay": 2,
+    "first_rules": [
+     "clicks did nothing"
+    ],
+    "first3": [
+     "click:section bad run=0",
+     "key:None run=0",
+     "click:section bad run=1"
+    ]
+   },
+   {
+    "delay": 2,
+    "first_rules": [
+     "clicks did nothing",
+     "same action repeated"
+    ],
+    "first3": [
+     "click:add-page run=0",
+     "click:add-page bad run=1",
+     "click:add-page bad run=2"
+    ]
+   },
+   {
+    "delay": 1,
+    "first_rules": [
+     "clicks did nothing"
+    ],
+    "first3": [
+     "click:section bad run=0",
+     "click:section bad run=1",
+     "click:section bad run=2"
+    ]
+   },
+   {
+    "delay": 3,
+    "first_rules": [
+     "screen unchanged"
+    ],
+    "first3": [
+     "type:title run=0",
+     "type:title run=1",
+     "type:title run=2"
+    ]
+   },
+   {
+    "delay": 3,
+    "first_rules": [
+     "screen unchanged"
+    ],
+    "first3": [
+     "type:title run=0",
+     "key:reload run=1",
+     "type:title run=2"
+    ]
+   },
+   {
+    "delay": 2,
+    "first_rules": [
+     "clicks did nothing",
+     "same action repeated"
+    ],
+    "first3": [
+     "click:save-draft run=0",
+     "click:save-draft bad run=0",
+     "click:save-draft bad run=1"
+    ]
+   },
+   {
+    "delay": 3,
+    "first_rules": [
+     "clicks did nothing",
+     "same action repeated"
+    ],
+    "first3": [
+     "click:page-link run=0",
+     "click:page-link bad run=1",
+     "key:reload run=0"
+    ]
+   },
+   {
+    "delay": 6,
+    "first_rules": [
+     "screen unchanged"
+    ],
+    "first3": [
+     "type:intro run=0",
+     "type:intro run=1",
+     "type:intro run=2"
+    ]
+   },
+   {
+    "delay": 2,
+    "first_rules": [
+     "clicks did nothing",
+     "same action repeated"
+    ],
+    "first3": [
+     "click:save-draft run=0",
+     "click:save-draft bad run=1",
+     "click:save-draft bad run=2"
+    ]
+   },
+   {
+    "delay": 4,
+    "first_rules": [
+     "clicks did nothing"
+    ],
+    "first3": [
+     "click:page-link run=0",
+     "click:page-link bad run=1",
+     "key:reload run=0"
+    ]
+   },
+   {
+    "delay": 4,
+    "first_rules": [
+     "going back and forth"
+    ],
+    "first3": [
+     "type:intro run=0",
+     "type:intro run=1",
+     "key:reload run=0"
+    ]
+   },
+   {
+    "delay": 4,
+    "first_rules": [
+     "clicks did nothing"
+    ],
+    "first3": [
+     "click:section bad run=0",
+     "scroll:None run=1",
+     "wait:None run=2"
+    ]
+   },
+   {
+    "delay": 4,
+    "first_rules": [
+     "clicks did nothing"
+    ],
+    "first3": [
+     "click:section run=0",
+     "click:section bad run=1",
+     "key:None run=0"
+    ]
+   },
+   {
+    "delay": 5,
+    "first_rules": [
+     "screen unchanged"
+    ],
+    "first3": [
+     "click:page-link run=0",
+     "key:reload run=0",
+     "navigate:address-bar run=0"
+    ]
+   },
+   {
+    "delay": 5,
+    "first_rules": [
+     "screen unchanged"
+    ],
+    "first3": [
+     "type:intro run=0",
+     "key:reload run=0",
+     "type:intro run=0"
+    ]
+   },
+   {
+    "delay": 1,
+    "first_rules": [
+     "clicks did nothing"
+    ],
+    "first3": [
+     "click:section bad run=0",
+     "click:section bad run=1",
+     "click:section bad run=2"
+    ]
+   },
+   {
+    "delay": 3,
+    "first_rules": [
+     "clicks did nothing"
+    ],
+    "first3": [
+     "click:page-link bad run=2",
+     "key:None run=0",
+     "key:None run=1"
+    ]
+   },
+   {
+    "delay": 2,
+    "first_rules": [
+     "clicks did nothing",
+     "same action repeated"
+    ],
+    "first3": [
+     "click:section run=0",
+     "click:section bad run=1",
+     "click:section bad run=2"
+    ]
+   }
+  ]
+ },
+ "Django": {
+  "caught": 24,
+  "late": 5,
+  "first_rule_all": {
+   "screen unchanged": 5,
+   "going back and forth": 2,
+   "clicks did not lead anywhere expected": 17
+  },
+  "first_rule_late": {
+   "screen unchanged": 2,
+   "going back and forth": 2,
+   "clicks did not lead anywhere expected": 1
+  },
+  "late_first3_actions": {
+   "type:quantity": 5,
+   "scroll:None": 2,
+   "key:reload": 2,
+   "navigate:address-bar": 2,
+   "click:home": 1,
+   "click:save": 1,
+   "key:None": 1,
+   "click:result": 1
+  },
+  "late_first3_kinds": {
+   "type": 5,
+   "scroll": 2,
+   "click": 3,
+   "key": 3,
+   "navigate": 2
+  },
+  "items": [
+   {
+    "delay": 7,
+    "first_rules": [
+     "screen unchanged"
+    ],
+    "first3": [
+     "type:quantity run=0",
+     "type:quantity run=1",
+     "type:quantity run=2"
+    ]
+   },
+   {
+    "delay": 7,
+    "first_rules": [
+     "going back and forth"
+    ],
+    "first3": [
+     "type:quantity run=0",
+     "scroll:None run=0",
+     "type:quantity run=0"
+    ]
+   },
+   {
+    "delay": 1,
+    "first_rules": [
+     "clicks did not lead anywhere expected"
+    ],
+    "first3": [
+     "click:home run=0",
+     "click:home bad run=1",
+     "scroll:None run=0"
+    ]
+   },
+   {
+    "delay": 1,
+    "first_rules": [
+     "clicks did not lead anywhere expected"
+    ],
+    "first3": [
+     "click:save run=0",
+     "click:save bad run=1",
+     "click:save bad run=2"
+    ]
+   },
+   {
+    "delay": 3,
+    "first_rules": [
+     "clicks did not lead anywhere expected"
+    ],
+    "first3": [
+     "click:result run=0",
+     "scroll:None run=0",
+     "navigate:address-bar run=0"
+    ]
+   },
+   {
+    "delay": 2,
+    "first_rules": [
+     "clicks did not lead anywhere expected"
+    ],
+    "first3": [
+     "click:link:customers run=0",
+     "navigate:address-bar run=0",
+     "click:link:customers bad run=1"
+    ]
+   },
+   {
+    "delay": 3,
+    "first_rules": [
+     "screen unchanged"
+    ],
+    "first3": [
+     "click:link:customers run=0",
+     "key:reload run=1",
+     "key:None run=2"
+    ]
+   },
+   {
+    "delay": 2,
+    "first_rules": [
+     "clicks did not lead anywhere expected"
+    ],
+    "first3": [
+     "click:home run=0",
+     "wait:None run=1",
+     "click:home bad run=2"
+    ]
+   },
+   {
+    "delay": 4,
+    "first_rules": [
+     "going back and forth"
+    ],
+    "first3": [
+     "click:home run=0",
+     "key:reload run=0",
+     "navigate:address-bar run=0"
+    ]
+   },
+   {
+    "delay": 1,
+    "first_rules": [
+     "clicks did not lead anywhere expected"
+    ],
+    "first3": [
+     "click:filter run=0",
+     "click:filter bad run=1",
+     "click:filter bad run=2"
+    ]
+   },
+   {
+    "delay": 1,
+    "first_rules": [
+     "clicks did not lead anywhere expected"
+    ],
+    "first3": [
+     "click:save run=0",
+     "click:save bad run=1",
+     "click:save bad run=2"
+    ]
+   },
+   {
+    "delay": 4,
+    "first_rules": [
+     "clicks did not lead anywhere expected"
+    ],
+    "first3": [
+     "click:save run=0",
+     "scroll:None run=1",
+     "key:None run=2"
+    ]
+   },
+   {
+    "delay": 2,
+    "first_rules": [
+     "clicks did not lead anywhere expected"
+    ],
+    "first3": [
+     "click:home run=0",
+     "navigate:address-bar run=0",
+     "click:home bad run=1"
+    ]
+   },
+   {
+    "delay": 2,
+    "first_rules": [
+     "clicks did not lead anywhere expected"
+    ],
+    "first3": [
+     "click:link:orders run=0",
+     "wait:None run=1",
+     "click:link:orders bad run=2"
+    ]
+   },
+   {
+    "delay": 1,
+    "first_rules": [
+     "clicks did not lead anywhere expected"
+    ],
+    "first3": [
+     "click:result run=0",
+     "click:result bad run=1",
+     "key:reload run=2"
+    ]
+   },
+   {
+    "delay": 2,
+    "first_rules": [
+     "clicks did not lead anywhere expected"
+    ],
+    "first3": [
+     "click:save run=0",
+     "wait:None run=1",
+     "click:save bad run=2"
+    ]
+   },
+   {
+    "delay": 3,
+    "first_rules": [
+     "clicks did not lead anywhere expected"
+    ],
+    "first3": [
+     "click:result run=0",
+     "wait:None run=1",
+     "scroll:None run=0"
+    ]
+   },
+   {
+    "delay": 1,
+    "first_rules": [
+     "clicks did not lead anywhere expected"
+    ],
+    "first3": [
+     "click:result run=0",
+     "click:result bad run=1",
+     "key:reload run=2"
+    ]
+   },
+   {
+    "delay": 1,
+    "first_rules": [
+     "clicks did not lead anywhere expected"
+    ],
+    "first3": [
+     "click:link:customers run=0",
+     "click:link:customers bad run=1",
+     "navigate:address-bar run=0"
+    ]
+   },
+   {
+    "delay": 1,
+    "first_rules": [
+     "clicks did not lead anywhere expected"
+    ],
+    "first3": [
+     "click:link:customers run=0",
+     "click:link:customers bad run=1",
+     "click:link:customers bad run=2"
+    ]
+   },
+   {
+    "delay": 5,
+    "first_rules": [
+     "screen unchanged"
+    ],
+    "first3": [
+     "click:result run=0",
+     "key:reload run=1",
+     "navigate:address-bar run=0"
+    ]
+   },
+   {
+    "delay": 3,
+    "first_rules": [
+     "screen unchanged"
+    ],
+    "first3": [
+     "type:search run=0",
+     "key:None run=1",
+     "type:search run=2"
+    ]
+   },
+   {
+    "delay": 3,
+    "first_rules": [
+     "screen unchanged"
+    ],
+    "first3": [
+     "click:link:customers run=0",
+     "key:reload run=1",
+     "key:None run=2"
+    ]
+   },
+   {
+    "delay": 2,
+    "first_rules": [
+     "clicks did not lead anywhere expected"
+    ],
+    "first3": [
+     "click:link:orders run=0",
+     "wait:None run=1",
+     "click:link:orders bad run=2"
+    ]
+   }
+  ]
+ }
+}

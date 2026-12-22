@@ -260,6 +260,18 @@ Ordered: top item = next. Each run takes the top open item, then updates this li
    TiddlyWiki and Wagtail save_hangs (66% / 71%). Fastest: TiddlyWiki bounce_close (98%), Django saves (98-100%).
    **Next slice:** why blocking popups are late on Datasette/Wagtail — which rule fires first and what the agent does
    in the first 3 steps (measurement, `rule_fa.py`-style on trap sessions).
+   **Run 117 measurement** (new `agentsim/late_fault.py`, `reports/agent-late-modal/`; Datasette 56-58, Wagtail 92-93,
+   Django 73): blocking popups flagged after more than 3 steps: Datasette 23 of 59, Wagtail 19 of 46, Django 5 of 24.
+   In late ones the agent's first 3 actions are mostly escape attempts that do change the screen: Datasette
+   `navigate:address-bar` 13, `key:reload` 11, typing 8; Wagtail typing 11, `key:reload` 10, other keys 9 (rule 1's
+   unchanged run is 0-1 at those steps). The first alarm then comes from rule 2 ("clicks did nothing") or rule 1 once
+   the agent stops. So the delay is the agent reloading or retyping, and the page coming back with the popup.
+   **Candidate `same_return` (pre-registered run 117, to test next run):** a reload or address-bar visit whose
+   resulting screen is within `dest_T` of the screen before it (it came back to the same place) does not reset rule
+   1's unchanged run, unless that action does so in 60%+ of its warm-up uses (then it is normal, as `quiet_keys`).
+   Scored with `fa_fix_score.py --only=default,same_return` on the 19 recordings of run 114. **Adopt if** blocking-popup
+   delay within 3 steps rises (Datasette 56-58 + Wagtail 92-93 pooled, `delay_by_fault.py`) by 5+ points, every
+   recording's caught stays within 1 point, and no recording's false alarms rise by more than 0.05.
 
 ## Done
 

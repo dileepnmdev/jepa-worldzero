@@ -489,3 +489,14 @@ Earlier entries: setup to run 39 in `docs/RESEARCH_LOG_ARCHIVE_1.md`; runs 40-88
 * REVIEWER: caught counts equal the headline's per-fault recall (Datasette dead clicks 41/60 = 68.3%, blocking modal
   59/60 = 98.3%; Wagtail dead clicks 41/48 = 85.4%; TiddlyWiki dead clicks 63/72 = 87.5%).
 * Next: why blocking popups are late (BACKLOG item 7).
+
+## 2026-12-22 — Run 117 (continuous): why blocking popups are flagged late
+
+* WORKER. BACKLOG item 7 slice. New `agentsim/late_fault.py`: `PYTHONPATH=.:agentsim python agentsim/late_fault.py
+  reports/agent-late-modal blocking_modal "Datasette=..realpg56" "...57" "...58" "Wagtail=..wt92" "...93" "Django=..dj73"`.
+  Late (> 3 steps): Datasette 23/59, Wagtail 19/46, Django 5/24. First 3 actions in late ones: Datasette address bar
+  13, reload 11, typing 8; Wagtail typing 11, reload 10, keys 9; rule-1 unchanged run 0-1 there. Reading: the agent's
+  escape attempts change the screen briefly and reset rule 1.
+* Candidate `same_return` pre-registered (BACKLOG item 7) for next run; not implemented yet.
+* REVIEWER: caught counts equal run 116's `delay_by_fault.py` (Datasette blocking modal 59 of 60 caught; Wagtail 46 of
+  48), and the late shares match its "within 3 steps" (Datasette 36/59 = 61%, Wagtail 27/46 = 59%).
