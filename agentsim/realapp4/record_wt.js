@@ -30,6 +30,7 @@ const [W, H] = (args.size || "512x512").split("x").map(Number);
 const ZOOM = +(args.zoom ?? 1);
 const START = "home";
 const PATIENCE = +(args.patience ?? 0);
+const XY = args.xy !== "0";   // run 109: --xy 0 skips the click-position lookup (it shifts the agent's timing, run 108)
 const LINGER = +(args.linger ?? 0);
 const ORDER = args.order || "normal-first";   // run 90: "interleave" mixes normal and fault sessions in time
 const FAULTS = args.faults ? args.faults.split(",") : ["dead_clicks", "blocking_modal", "save_error", "save_hangs", "bounce_back"];
@@ -120,7 +121,7 @@ async function doAction(page, kind, css, val) {
   const t = { timeout: 1500 };
   try {
     page.__xy = null;
-    if (kind === "click" || kind === "type") {   // run 101: where on the screen the click lands (element centre, viewport px)
+    if (XY && (kind === "click" || kind === "type")) {   // run 101: where on the screen the click lands (element centre, viewport px)
       try { const loc = page.locator(css).first(); await loc.scrollIntoViewIfNeeded({ timeout: 500 });
         const b = await loc.boundingBox({ timeout: 500 });
         if (b) page.__xy = [Math.round(b.x + b.width / 2), Math.round(b.y + b.height / 2)]; } catch (e) { page.__xy = null; }

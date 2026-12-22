@@ -10,7 +10,7 @@ for s in "$@"; do
   runs/realapp3/venv/bin/python agentsim/realapp3/make_site.py runs/realapp3/site | tail -1
   (nohup runs/realapp3/venv/bin/python runs/realapp3/site/manage.py runserver 127.0.0.1:8970 --noreload > runs/realapp3/server_$s.log 2>&1 &)
   sleep 3
-  node agentsim/realapp3/record_dj.js --out runs/agent_raw_dj$s --clean 120 --trap 120 --seed $s --workers 8 ${THEME:+--theme $THEME} ${ZOOM:+--zoom $ZOOM} ${SIZE:+--size $SIZE} ${START:+--start $START} ${LINGER:+--linger $LINGER} ${PATIENCE:+--patience $PATIENCE} | tail -1
+  node agentsim/realapp3/record_dj.js --out runs/agent_raw_dj$s --clean 120 --trap 120 --seed $s --workers 8 ${THEME:+--theme $THEME} ${ZOOM:+--zoom $ZOOM} ${SIZE:+--size $SIZE} ${START:+--start $START} ${LINGER:+--linger $LINGER} ${PATIENCE:+--patience $PATIENCE} ${XY:+--xy $XY} | tail -1
   echo "seed $s server 500s: $(grep -c '" 500 ' runs/realapp3/server_$s.log) of POSTs $(grep -c 'POST /admin/shop' runs/realapp3/server_$s.log)"
   python agentsim/to_npz.py runs/agent_raw_dj$s runs/agent_npz_dj$s | tail -1
   find runs/agent_raw_dj$s -name "*.png" -delete

@@ -27,6 +27,7 @@ const N_CLEAN = +(args.clean ?? 4), N_TRAP = +(args.trap ?? 6);
 const STEPS = +(args.steps ?? 40), WORKERS = +(args.workers ?? 4), SEED = +(args.seed ?? 0);
 const BASE = args.base || "http://127.0.0.1:8960";
 const PATIENCE = +(args.patience ?? 0);   // run 86: when stuck, wait/scroll with this probability (a patient agent)
+const XY = args.xy !== "0";   // run 109: --xy 0 skips the click-position lookup (it shifts the agent's timing, run 108)
 const FAULTS = args.faults ? args.faults.split(",") : ["dead_clicks", "blocking_modal", "save_error", "save_hangs", "bounce_close"];
 const A = { wait: 0, click: 1, type: 2, scroll: 3, navigate: 4, key: 5 };
 const CITIES = ["Oslo", "Pune", "Lima", "Porto", "Kyoto", "Accra", "Quito", "Perth"];
@@ -135,11 +136,11 @@ async function doAction(page, kind, css, val) {
   const t = { timeout: 1500 };
   try {
     page.__xy = null;
-    if ((kind === "click" || kind === "type") && css !== "body-frame") {   // run 106 (as record_wt.js): element centre on screen
+    if (XY && (kind === "click" || kind === "type") && css !== "body-frame") {   // run 106 (as record_wt.js): element centre on screen
       try { const loc = page.locator(css).first(); await loc.scrollIntoViewIfNeeded({ timeout: 500 });
         const b = await loc.boundingBox({ timeout: 500 });
         if (b) page.__xy = [Math.round(b.x + b.width / 2), Math.round(b.y + b.height / 2)]; } catch (e) { page.__xy = null; }
-    } else if (kind === "type") {   // the note text box inside the editor iframe
+    } else if (XY && kind === "type") {   // the note text box inside the editor iframe
       try { const b = await page.locator(EDIT).frameLocator("iframe").locator("textarea").boundingBox({ timeout: 500 });
         if (b) page.__xy = [Math.round(b.x + b.width / 2), Math.round(b.y + b.height / 2)]; } catch (e) { page.__xy = null; }
     }

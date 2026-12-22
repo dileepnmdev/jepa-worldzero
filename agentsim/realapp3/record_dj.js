@@ -33,6 +33,7 @@ const [W, H] = (args.size || "512x512").split("x").map(Number);   // run 80: win
 const ZOOM = +(args.zoom ?? 1);
 const START = args.start || "home";
 const PATIENCE = +(args.patience ?? 0);   // run 84: when stuck, wait/scroll with this probability (a patient agent)
+const XY = args.xy !== "0";   // run 109: --xy 0 skips the click-position lookup (it shifts the agent's timing, run 108)
 const LINGER = +(args.linger ?? 0);   // run 82: the first N actions are waits/scrolls on the start page (worst case for the look check)   // run 80: "random" = each session starts on a random list or change page, not the home page   // run 78: CSS zoom on every page (as a user zooming the browser); frames stay 512x512   // run 75: "dark" = the browser asks for dark mode; Django admin follows it by default
 const FAULTS = args.faults ? args.faults.split(",") : ["dead_clicks", "blocking_modal", "save_error", "save_hangs", "bounce_back"];
 const A = { wait: 0, click: 1, type: 2, scroll: 3, navigate: 4, key: 5 };
@@ -125,7 +126,7 @@ async function doAction(page, kind, css, val) {
   const t = { timeout: 1500 };
   try {
     page.__xy = null;
-    if (kind === "click" || kind === "type") {   // run 103 (as record_wt.js, run 101): element centre on screen, viewport px
+    if (XY && (kind === "click" || kind === "type")) {   // run 103 (as record_wt.js, run 101): element centre on screen, viewport px
       try { const loc = page.locator(css).first(); await loc.scrollIntoViewIfNeeded({ timeout: 500 });
         const b = await loc.boundingBox({ timeout: 500 });
         if (b) page.__xy = [Math.round(b.x + b.width / 2), Math.round(b.y + b.height / 2)]; } catch (e) { page.__xy = null; }

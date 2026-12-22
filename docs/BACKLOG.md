@@ -178,6 +178,10 @@ Ordered: top item = next. Each run takes the top open item, then updates this li
    recordings made with the lookup (Datasette 96/99, Wagtail 94, Django 95, TiddlyWiki 98) are not comparable with the
    headline. **Next slice:** `--xy 0` for `record_wt.js`, `record_dj.js`, `record_tw.js`, then one fresh seed per app
    without the lookup (one per run), compared with the headline as in run 106 (same bar).
+   **Run 109, pre-registered before recording:** `--xy 0` added to all three (and `XY=0` to their `record_seeds.sh`).
+   Wagtail seed 102: `XY=0 ORDER=interleave bash agentsim/realapp4/record_seeds.sh 102`; `real_summary.py` and
+   `fa_reasons.py`. Bar as run 106 vs the Wagtail headline (95.0%, 0.04): caught within 3 points, false alarms <= 0.18.
+   Also reported: the self-check share (seeds 92/93 13.9/17.0%, lookup seed 94 1.7%).
 
 ## Done
 
