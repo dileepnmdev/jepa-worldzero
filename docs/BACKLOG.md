@@ -245,6 +245,14 @@ Ordered: top item = next. Each run takes the top open item, then updates this li
    `fa_fix_score.py --only=default,osc_learned` on the same 19 recordings as run 114. **Adopt if** pooled TiddlyWiki
    69-71 false alarms fall by 0.05+, no recording's false alarms rise, and every recording's caught stays within 1
    point of the default.
+   **Result (run 115): rejected, stays off** (`reports/agent-osc-learned-{tw,ds,dj,sites,fresh}`): caught identical on
+   all 19; false alarms TiddlyWiki 70 0.472 -> 0.444, TiddlyWiki 104 0.333 -> 0.306, all others equal; pooled 69-71
+   0.389 -> 0.380 (-0.009, bar -0.05). Reason: the same Escape steps also raise "same action repeated", and rule 4 alarms
+   overlap, so dropping one reason rarely removes the alarm. Not retried in another form (run 67's `repeat_learned`
+   already failed for the repeat side). **Item 6 left open as a limit** (TiddlyWiki ~0.3-0.5 false alarms per 100 steps,
+   mostly a normal open-Recent/Escape habit and content-dependent destinations). **Next:** item 1/3 stay blocked on a
+   pretrained video model; next run picks a new measurement: detection delay per fault on the four apps
+   (`window_recall.py`/`real_summary.py` median delay) to see where alarms are late.
 
 ## Done
 

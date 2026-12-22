@@ -464,3 +464,17 @@ Earlier entries: setup to run 39 in `docs/RESEARCH_LOG_ARCHIVE_1.md`; runs 40-88
   exit, not its result). Cause: `self.quiet` was set only in `warm_up`, so a detector used without warm-up crashed.
   Now initialised in `__init__`; scored numbers unaffected (every scoring path calls `warm_up` first). pytest 34
   passed. From now on the push is gated on pytest's own exit code.
+
+## 2026-12-22 — Run 115 (continuous): TiddlyWiki false alarms broken down; `osc_learned` rejected
+
+* WORKER. `fa_reasons.py reports/agent-fa-reasons-tw` (TiddlyWiki 69/70/71/104: 0.33/0.47/0.36/0.33; rule 4 off
+  0.17/0.36/0.22/0.22). New `agentsim/rule_fa.py OUT PREFIX ...` into `reports/agent-rule-fa-tw-{dest,back,repeat}`
+  (69-71): rule 4 alarm steps 17/12/14 in 6/4/4 of 90 sessions (search-result, recent-first, typing after them);
+  back-and-forth 6/12/11, nearly all `tab-recent > escape > tab-recent`; repeat 6/10/7 at that Escape. The pair goes
+  back and forth in warm-up 9/1/5 times (inline count over the first 30 normal sessions).
+* Candidate `osc_learned` pre-registered and pushed (BACKLOG item 6), then `fa_fix_score.py --only=default,osc_learned`
+  on the 19 recordings of run 114 (`reports/agent-osc-learned-*`): caught identical; false alarms TiddlyWiki 70 0.472
+  -> 0.444, 104 0.333 -> 0.306, others equal; pooled 69-71 -0.009 (bar -0.05): **rejected**, off. Item 6 left as a
+  limit.
+* REVIEWER: default rows of this scoring equal run 114's quiet_keys rows on every recording (same default since run
+  114), e.g. TiddlyWiki 69 0.333, Datasette 57 0.167.

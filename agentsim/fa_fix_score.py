@@ -34,7 +34,8 @@ VARIANTS = {"default": {}, "dest_consistent": {"dest_consistent": True}, "repeat
             "selfcheck_full_T": {"selfcheck_full_T": True},    # run 102 row
             "selfcheck_buttons": {"selfcheck_buttons": True},    # run 102 row 2
             "unknown_typ": {"unknown_typ": True},    # run 112 row
-            "quiet_keys": {"quiet_keys": True}}    # run 114 row
+            "quiet_keys": {"quiet_keys": True},    # run 114 row
+            "osc_learned": {"osc_learned": True}}    # run 115 row
 
 
 def score(eps):

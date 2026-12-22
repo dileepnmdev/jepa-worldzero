@@ -67,6 +67,7 @@ SETTINGS = {"hash_bits": 2, "hash_run": 3, "ratio": 0.5, "bad_clicks": 2, "click
             "selfcheck_full_T": False,  # run 102 candidate: the self-check judges with the threshold learned on the whole warm-up
             "selfcheck_buttons": False, # run 102 candidate 2: judge per button (whole-warm-up threshold); drop only buttons with
                                         # >10% unknown destinations (10+ clicks) instead of switching rule 4 off
+            "osc_learned": False,       # run 115 candidate (rejected): pairs that go back and forth in warm-up are exempt from rule 3's back-and-forth
             "quiet_keys": True,         # run 114 (adopted): rule 1 needs 5 steps when the unchanged run is normally-quiet actions
             "unknown_typ": True,        # run 112 (adopted): rule 2 judges never-warmed-up buttons against the median typical effect
             "dest_features": None}      # run 97 candidate: callable img -> L2-normed vector (pretrained.Encoder); rule 4 compares
@@ -249,6 +250,7 @@ class StuckDetector:
         self.repeat_exempt: set = set()
         self.button_typical: dict[str, float] = {}
         self.quiet: set = set()                    # run 114 quiet_keys (learned in warm_up)
+        self.osc_pairs: set = set()                # run 115 osc_learned (learned in warm_up)
         self.warm_up_alarms: dict[str, int] = {}
         self.reset()
 
@@ -388,6 +390,13 @@ class StuckDetector:
                     cnt[k] = cnt.get(k, 0) + 1
                     still[k] = still.get(k, 0) + int(int((hs[t] != hs[t - 1]).sum()) <= self.s["hash_bits"])
             self.quiet = {k for k, n in cnt.items() if n >= 5 and still[k] >= 0.6 * n}
+        self.osc_pairs = set()
+        if self.s["osc_learned"]:   # run 115: (kind, sel) pairs that go A B A B in a warm-up session
+            for a_s in acts:
+                ks = [key(a)[:2] for a in a_s]
+                for t in range(3, len(ks)):
+                    if ks[t] == ks[t - 2] and ks[t - 1] == ks[t - 3] and ks[t] != ks[t - 1]:
+                        self.osc_pairs.add(frozenset((ks[t], ks[t - 1])))
         if self.s["repeat_learned"]:   # run 67: keys that already repeat rep_k times within rep_w steps in a warm-up session
             w, kk = self.s["rep_w"], self.s["rep_k"]
             for a_s in acts:
@@ -529,6 +538,8 @@ class StuckDetector:
         ks = list(self.keys)
         repeat = k[0] not in NO_REPEAT and ks[-s["rep_w"]:].count(k) >= s["rep_k"] and k not in self.repeat_exempt
         osc = len(ks) >= 4 and ks[-1] == ks[-3] and ks[-2] == ks[-4] and ks[-1] != ks[-2]
+        if osc and s["osc_learned"] and frozenset((ks[-1][:2], ks[-2][:2])) in self.osc_pairs:
+            osc = False   # run 115 candidate
         reasons = []
         if s["circles"]:
             self.new_hist.append(not self.seen or int((np.array(self.seen) != h).sum(1).min()) > self.dest_T)
