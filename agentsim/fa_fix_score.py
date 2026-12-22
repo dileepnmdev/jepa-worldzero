@@ -36,7 +36,8 @@ VARIANTS = {"default": {}, "dest_consistent": {"dest_consistent": True}, "repeat
             "unknown_typ": {"unknown_typ": True},    # run 112 row
             "quiet_keys": {"quiet_keys": True},    # run 114 row
             "osc_learned": {"osc_learned": True},    # run 115 row
-            "same_return": {"same_return": True}}    # run 118 row
+            "same_return": {"same_return": True},    # run 118 row
+            "run111": {"unknown_typ": False, "quiet_keys": False, "same_return": False}}    # run 119: settings before runs 112-118
 
 
 def score(eps):
