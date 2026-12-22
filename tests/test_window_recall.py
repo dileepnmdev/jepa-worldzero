@@ -113,3 +113,27 @@ def test_unknown_typ_judges_never_warmed_up_buttons():
         return any(r.startswith("clicks did nothing") for o in out for r in o["reasons"])
     assert did_nothing()                          # default (run 112): judged against the median known button
     assert not did_nothing(unknown_typ=False)     # before: unknown buttons were never counted
+
+
+def test_quiet_keys_wait_longer_after_normally_quiet_actions():
+    import numpy as np
+    from stuck_detector import StuckDetector
+    a, b = np.full((64, 64, 3), 200, np.uint8), np.full((64, 64, 3), 40, np.uint8)
+    sel = {"kind": "select", "sel": "sort-by", "val": "name"}
+    # warm-up: picking in the sort box never changes the screen; the click does
+    warm = [([a, b, b, b, a, a, a], [{"kind": "start"}, {"kind": "click", "sel": "go"}, sel, sel,
+                                      {"kind": "click", "sel": "go"}, sel, sel])] * 4
+
+    def first_alarm(steps, **kw):
+        det = StuckDetector(destination=False, **kw)
+        det.warm_up(warm)
+        det.reset()
+        det.update(a, {"kind": "start"})
+        det.update(b, {"kind": "click", "sel": "go"})
+        for i, act in enumerate(steps):
+            if "screen unchanged" in det.update(b, act)["reasons"]:
+                return i + 1
+        return None
+    assert first_alarm([sel] * 6) == 5                      # default (run 114): 5 unchanged steps after quiet actions
+    assert first_alarm([sel] * 6, quiet_keys=False) == 3    # before: 3
+    assert first_alarm([{"kind": "wait"}] * 6) == 3         # waits alone do not qualify

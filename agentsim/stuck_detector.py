@@ -67,6 +67,7 @@ SETTINGS = {"hash_bits": 2, "hash_run": 3, "ratio": 0.5, "bad_clicks": 2, "click
             "selfcheck_full_T": False,  # run 102 candidate: the self-check judges with the threshold learned on the whole warm-up
             "selfcheck_buttons": False, # run 102 candidate 2: judge per button (whole-warm-up threshold); drop only buttons with
                                         # >10% unknown destinations (10+ clicks) instead of switching rule 4 off
+            "quiet_keys": True,         # run 114 (adopted): rule 1 needs 5 steps when the unchanged run is normally-quiet actions
             "unknown_typ": True,        # run 112 (adopted): rule 2 judges never-warmed-up buttons against the median typical effect
             "dest_features": None}      # run 97 candidate: callable img -> L2-normed vector (pretrained.Encoder); rule 4 compares
                                         # destinations by cosine distance of these features instead of the 16x16 hash
@@ -374,6 +375,18 @@ class StuckDetector:
         if fine:   # run 45 candidate (c): cells that change in most normal steps (the clock) are ignored by rule 1
             self.fine_keep = np.mean(fine, 0) <= 0.5
         self.button_typical = self._stats(grids, acts, self.mode, self.keep)
+        self.quiet = set()
+        if self.s["quiet_keys"]:   # run 114: actions that leave the screen unchanged in 60%+ of 5+ warm-up uses
+            cnt, still = {}, {}
+            for hs, a_s in zip(hashes, acts):
+                for t in range(1, min(len(hs), len(a_s))):
+                    a = a_s[t]
+                    if a.get("kind") in ("wait", "scroll", "start", None):
+                        continue
+                    k = key(a)
+                    cnt[k] = cnt.get(k, 0) + 1
+                    still[k] = still.get(k, 0) + int(int((hs[t] != hs[t - 1]).sum()) <= self.s["hash_bits"])
+            self.quiet = {k for k, n in cnt.items() if n >= 5 and still[k] >= 0.6 * n}
         if self.s["repeat_learned"]:   # run 67: keys that already repeat rep_k times within rep_w steps in a warm-up session
             w, kk = self.s["rep_w"], self.s["rep_k"]
             for a_s in acts:
@@ -447,6 +460,7 @@ class StuckDetector:
         self.miss = deque(maxlen=self.s["dest_window"])
         self.look_far, self.look_off = [], False   # run 77 look_session
         self.idle_run = 0                          # run 84 pause_grace
+        self.quiet_run, self.since_quiet = 0, 10 ** 6   # run 114 quiet_keys
         self.acted = False                         # run 85 start_grace: any action other than wait/scroll seen yet
         self.pending = []                          # run 91 dest_confirm: [button, screen hash, steps left]
         self.layout_far = []                       # run 79 look_layout
@@ -528,6 +542,13 @@ class StuckDetector:
             if self.intent_K and self.intent_run >= self.intent_K:
                 reasons.append("same goal for many steps")
         idle_only = grace and self.idle_run >= self.run   # run 84: the unchanged run is all waits/scrolls
+        if s["quiet_keys"]:   # run 114 candidate
+            idle = action.get("kind") in ("wait", "scroll")
+            q = key(action) in self.quiet
+            self.quiet_run = self.quiet_run + 1 if (idle or q) else 0
+            self.since_quiet = 0 if q else self.since_quiet + 1
+            if self.run and self.quiet_run >= self.run and self.since_quiet < self.run:
+                idle_only = True
         if self.run >= (5 if idle_only else s["hash_run"]):
             reasons.append("screen unchanged")
         if s["clicks_only"] and action.get("kind") == "click":

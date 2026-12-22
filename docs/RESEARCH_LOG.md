@@ -446,3 +446,17 @@ Earlier entries: setup to run 39 in `docs/RESEARCH_LOG_ARCHIVE_1.md`; runs 40-88
   Wagtail summaries identical to before. Datasette: all 93% (91-96) -> 94% (92-97); blocking modal 93 -> 98%; dead
   clicks 67 -> 68%; false alarms 0.22 unchanged; stuck 5+ steps 97 -> 98%. AGENT_STUCK_RESULTS table row updated.
 * REVIEWER: Datasette re-run into the scratchpad: `real_summary.md` identical.
+
+## 2026-12-22 — Run 114 (continuous): `quiet_keys` adopted — fewer "screen unchanged" false alarms, same catches
+
+* WORKER. New BACKLOG item 5 (from run 107's diagnosis), candidate `quiet_keys` pre-registered and pushed before coding.
+  Implemented in `stuck_detector.py` (warm-up learns actions with 5+ uses that leave the 16x16 hash within `hash_bits`
+  in 60%+ of uses; an unchanged run of only such actions plus waits/scrolls, with at least one such action, needs 5
+  steps). `fa_fix_score.py --only=default,quiet_keys` into `reports/agent-quiet-keys-ds` (Datasette 56-58, 100, 101),
+  `-tw` (69-71), `-dj` (73-75), `-sites` (5 practice guardrails), `-fresh` (Wagtail 102, Django 103, TiddlyWiki 104).
+  Caught identical on all 19; false alarms lower on 11, equal on 8 (numbers in BACKLOG item 5); Datasette pooled
+  0.278 -> 0.183 (bar -0.05). **Adopted**; test `test_quiet_keys_wait_longer_after_normally_quiet_actions`.
+* Headline re-scored (`real_summary.py reports/agent-headline-{ds,tw,dj,wt}`, run-94 arguments): caught unchanged
+  (94 / 96 / 95 / 95%); false alarms 0.22 -> 0.13, 0.54 -> 0.39, 0.12 -> 0.10, 0.04 -> 0.03. Results table updated.
+  Fresh-seed table (`agent-fresh-check-nolookup`) not re-scored with runs 112-114's changes (said so in STATUS).
+* REVIEWER: Datasette 57 re-scored alone into the scratchpad: 0.39 -> 0.17, caught 97% both, same as the batch.

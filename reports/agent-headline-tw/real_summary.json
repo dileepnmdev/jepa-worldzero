@@ -2,20 +2,20 @@
  "per_seed": {
   "TiddlyWiki seed 69": {
    "recall_all": 0.9658119658119658,
-   "precision": 0.8581560283687943,
-   "false_alarms_per_100_steps": 0.5,
+   "precision": 0.8823529411764706,
+   "false_alarms_per_100_steps": 0.3333333333333333,
    "median_delay_steps": 2.0
   },
   "TiddlyWiki seed 70": {
    "recall_all": 0.9658119658119658,
-   "precision": 0.8531468531468531,
-   "false_alarms_per_100_steps": 0.6666666666666666,
+   "precision": 0.8897058823529411,
+   "false_alarms_per_100_steps": 0.4722222222222222,
    "median_delay_steps": 2.0
   },
   "TiddlyWiki seed 71": {
    "recall_all": 0.9478260869565217,
-   "precision": 0.8098591549295775,
-   "false_alarms_per_100_steps": 0.4444444444444444,
+   "precision": 0.8518518518518519,
+   "false_alarms_per_100_steps": 0.3611111111111111,
    "median_delay_steps": 2.0
   }
  },
@@ -69,10 +69,10 @@
    "n": 349
   },
   "false_alarms_per_100_steps": {
-   "value": 0.5370370370370371,
+   "value": 0.3888888888888889,
    "ci95": [
-    0.39814814814814814,
-    0.6851851851851852
+    0.27754629629629635,
+    0.5092592592592593
    ],
    "n_normal_sessions": 270
   }

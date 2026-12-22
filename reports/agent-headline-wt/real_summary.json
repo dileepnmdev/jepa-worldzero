@@ -9,7 +9,7 @@
   "Wagtail seed 93": {
    "recall_all": 0.95,
    "precision": 0.991869918699187,
-   "false_alarms_per_100_steps": 0.05555555555555555,
+   "false_alarms_per_100_steps": 0.027777777777777776,
    "median_delay_steps": 3.0
   }
  },
@@ -63,10 +63,10 @@
    "n": 240
   },
   "false_alarms_per_100_steps": {
-   "value": 0.041666666666666664,
+   "value": 0.027777777777777776,
    "ci95": [
     0.0,
-    0.09722222222222222
+    0.06944444444444445
    ],
    "n_normal_sessions": 180
   }

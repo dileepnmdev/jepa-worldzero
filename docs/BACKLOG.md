@@ -215,7 +215,7 @@ Ordered: top item = next. Each run takes the top open item, then updates this li
    **Done (run 113):** headline re-scored into `reports/agent-headline-{ds,tw,dj,wt}` and `agent-headline-window-ds`:
    TiddlyWiki, Django, Wagtail byte-identical; Datasette 93 -> 94% (92-97), blocking modal 93 -> 98%, dead clicks 67 ->
    68%, false alarms 0.22 (same), stuck 5+ steps 97 -> 98%. Results table updated. Item 4's current slices are done.
-5. [ ] **Rule-1 false alarms after steps that normally change nothing (from run 107).** On Datasette every rule-1 false
+5. [x] **Rule-1 false alarms after steps that normally change nothing (from run 107).** On Datasette every rule-1 false
    alarm follows normal steps such as picking in the "Sort by" box before Apply, reloads, or typing the same address.
    **Candidate `quiet_keys` (pre-registered run 114, before coding):** from the warm-up, learn the actions (kind +
    target, not wait/scroll) used 5+ times that leave the screen unchanged (16x16 hash within `hash_bits`) in 60%+ of
@@ -226,6 +226,13 @@ Ordered: top item = next. Each run takes the top open item, then updates this li
    Datasette false alarms fall by 0.05+ per 100 steps, no recording's false alarms rise, and every recording's caught
    stays within 1 point of the default (2 points on Django 73-75, whose save_hangs relies on rule 1). Otherwise
    rejected and written as a limit.
+   **Result (run 114): adopted** (`reports/agent-quiet-keys-{ds,tw,dj,sites,fresh}`): caught identical on all 19
+   recordings; false alarms Datasette 56 0.139 -> 0.083, 57 0.389 -> 0.167, 58 0.139 = , 100 0.361 -> 0.222, 101 0.361 ->
+   0.306 (pooled 0.278 -> 0.183, -0.094); TiddlyWiki 69-71 0.50/0.67/0.44 -> 0.33/0.47/0.36; Django 73/74 0.083/0.194 ->
+   0.056/0.167, 75 = ; Django 103 0.139 -> 0.056; TiddlyWiki 104 0.583 -> 0.333; site2 harsh dynamic 0.111 -> 0.056;
+   others equal. Default on, test added; headline re-scored (false alarms Datasette 0.22 -> 0.13, TiddlyWiki 0.54 ->
+   0.39, Django 0.12 -> 0.10, Wagtail 0.04 -> 0.03; caught unchanged). **Next:** TiddlyWiki is now the app with the most
+   false alarms (0.39): `fa_reasons.py` on TiddlyWiki 69-71 to see what remains (measurement).
 
 ## Done
 
