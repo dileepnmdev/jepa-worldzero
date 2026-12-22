@@ -478,3 +478,14 @@ Earlier entries: setup to run 39 in `docs/RESEARCH_LOG_ARCHIVE_1.md`; runs 40-88
   limit.
 * REVIEWER: default rows of this scoring equal run 114's quiet_keys rows on every recording (same default since run
   114), e.g. TiddlyWiki 69 0.333, Datasette 57 0.167.
+
+## 2026-12-22 — Run 116 (continuous): alarm delay per fault on the four apps
+
+* WORKER. New `agentsim/delay_by_fault.py`. `PYTHONPATH=.:agentsim python agentsim/delay_by_fault.py reports/agent-delay-a
+  "Datasette=..realpg56" "...57" "...58" "TiddlyWiki=..tw69" "...70" "...71"` and `reports/agent-delay-b` (Django 73-75,
+  Wagtail 92-93). Median delay 1-3 steps for every app/fault; within 3 steps: blocking modal Datasette 61%, Wagtail
+  59%, TiddlyWiki 80%, Django 83%; Wagtail bounce_back 69%; save_hangs TiddlyWiki 66%, Wagtail 71%; the rest 76-100%.
+  Median stuck length 6-12 steps.
+* REVIEWER: caught counts equal the headline's per-fault recall (Datasette dead clicks 41/60 = 68.3%, blocking modal
+  59/60 = 98.3%; Wagtail dead clicks 41/48 = 85.4%; TiddlyWiki dead clicks 63/72 = 87.5%).
+* Next: why blocking popups are late (BACKLOG item 7).

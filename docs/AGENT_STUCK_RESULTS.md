@@ -241,7 +241,10 @@ a typical button. Datasette dead buttons 60.0 -> 65.0% pooled over seeds 56-58/1
 **Run 114 change (`quiet_keys`, on by default):** when the screen stays the same only because the agent repeats steps
 that normally change nothing (picking in a sort box before Apply, reloading, retyping the same address), the "screen
 unchanged" check waits 5 steps instead of 3. Same catches on all 19 test recordings; false alarms down on 11 and
-equal on the rest. The table's false-alarm column is re-scored with it (before: 0.22 / 0.54 / 0.12 / 0.04). Older reports: `reports/agent-real-summary` (Datasette seeds 56-58), `agent-real-summary-tw` (69-71),
+equal on the rest. The table's false-alarm column is re-scored with it (before: 0.22 / 0.54 / 0.12 / 0.04).
+**How fast (run 116, `reports/agent-delay-{a,b}`):** on caught stuck periods the first alarm comes a median 1-3 steps
+after the agent gets stuck (stuck periods last 6-12 steps). Slowest: blocking popups on Datasette and Wagtail (about
+60% within 3 steps, 90% within 6). Older reports: `reports/agent-real-summary` (Datasette seeds 56-58), `agent-real-summary-tw` (69-71),
 `agent-real-summary-dj` (73-75), `agent-real-summary-wt` (Wagtail 92-93, normal and fault sessions mixed in time); stuck-length split in `reports/agent-window-recall` and `agent-window-recall-dj`. What still gets through is
 mostly a dead button the agent gives up on after 1-2 tries; on Datasette also dead buttons the agent hardly presses.
 **Wagtail's false alarms** all come from rule 4: its page lists keep changing as pages are added, so the screens after

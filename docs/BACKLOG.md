@@ -253,6 +253,13 @@ Ordered: top item = next. Each run takes the top open item, then updates this li
    mostly a normal open-Recent/Escape habit and content-dependent destinations). **Next:** item 1/3 stay blocked on a
    pretrained video model; next run picks a new measurement: detection delay per fault on the four apps
    (`window_recall.py`/`real_summary.py` median delay) to see where alarms are late.
+7. [~] **How fast alarms come, per fault (run 116, measurement).** New `agentsim/delay_by_fault.py` (same delay as
+   `common.evaluate`), `reports/agent-delay-a` (Datasette 56-58, TiddlyWiki 69-71), `-b` (Django 73-75, Wagtail 92-93).
+   Median delay 1-3 steps everywhere (stuck periods last 6-12 steps). Slowest: blocking popups on Datasette and Wagtail
+   (median 3, 90th pct 6; only 61% / 59% caught within 3 steps), Wagtail bounce_back (69% within 3, 90th pct 7),
+   TiddlyWiki and Wagtail save_hangs (66% / 71%). Fastest: TiddlyWiki bounce_close (98%), Django saves (98-100%).
+   **Next slice:** why blocking popups are late on Datasette/Wagtail — which rule fires first and what the agent does
+   in the first 3 steps (measurement, `rule_fa.py`-style on trap sessions).
 
 ## Done
 

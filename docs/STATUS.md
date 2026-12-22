@@ -1,15 +1,14 @@
 # Status (plain English)
 
-*Updated by every research run. Last update: 2026-12-22 ~15:35 UTC (continuous run 115).*
+*Updated by every research run. Last update: 2026-12-22 ~17:15 UTC (continuous run 116).*
 
 **Summary of everything so far:** `docs/AGENT_STUCK_RESULTS.md`. **How to use the detector:** `docs/STUCK_DETECTOR.md`.
 
-**This run:** looked at TiddlyWiki's remaining false alarms (now the highest of the four apps) and tested one fix.
-- **Cause:** a few normal sessions where the agent opens the "Recent" tab, presses Escape and opens it again, and
-  clicks on search results whose page depends on what was found.
-- **Fix tested and rejected:** ignoring the back-and-forth pattern when it also happens in warm-up removed almost
-  nothing (0.39 -> 0.38), because the same steps trip another check too. Nothing got worse; it stays off.
-- **Next:** measure how quickly alarms come after an agent gets stuck, per problem type.
+**This run:** measured how quickly the detector raises the alarm after an agent gets stuck, per problem type.
+- **Usually fast:** a median of 1-3 steps after getting stuck, out of the 6-12 steps a stuck period lasts.
+- **Slowest:** popups that block the page on Datasette and Wagtail: only about 60% flagged within 3 steps (90% within
+  6). Saves that hang on TiddlyWiki and Wagtail are next slowest (about 70% within 3 steps).
+- **Next:** find out why blocking popups are flagged late.
 
 **Four-app results (run 114 settings):** Datasette 94%, TiddlyWiki 96%, Django 95%, Wagtail 95% of problems caught;
 false alarms per 100 normal steps 0.13 / 0.39 / 0.10 / 0.03. Fresh recordings (run 109-111, scored before runs 112-114)

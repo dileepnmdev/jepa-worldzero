@@ -1,0 +1,94 @@
+{
+ "Datasette": {
+  "blocking_modal": {
+   "caught": 59,
+   "labels": 60,
+   "median": 3.0,
+   "p90": 6.200000000000003,
+   "within3": 0.6101694915254238,
+   "median_len": 11.0
+  },
+  "bounce_back": {
+   "caught": 60,
+   "labels": 60,
+   "median": 1.0,
+   "p90": 5.0,
+   "within3": 0.8,
+   "median_len": 10.0
+  },
+  "dead_clicks": {
+   "caught": 41,
+   "labels": 60,
+   "median": 2.0,
+   "p90": 4.0,
+   "within3": 0.8780487804878049,
+   "median_len": 6.0
+  },
+  "request_hangs": {
+   "caught": 60,
+   "labels": 60,
+   "median": 1.5,
+   "p90": 3.0,
+   "within3": 0.9666666666666667,
+   "median_len": 11.0
+  },
+  "server_error": {
+   "caught": 60,
+   "labels": 60,
+   "median": 3.0,
+   "p90": 3.0,
+   "within3": 1.0,
+   "median_len": 11.0
+  },
+  "slow_then_error": {
+   "caught": 60,
+   "labels": 60,
+   "median": 3.0,
+   "p90": 3.0,
+   "within3": 1.0,
+   "median_len": 11.0
+  }
+ },
+ "TiddlyWiki": {
+  "blocking_modal": {
+   "caught": 69,
+   "labels": 72,
+   "median": 2.0,
+   "p90": 5.0,
+   "within3": 0.7971014492753623,
+   "median_len": 11.5
+  },
+  "bounce_close": {
+   "caught": 61,
+   "labels": 61,
+   "median": 1.0,
+   "p90": 2.0,
+   "within3": 0.9836065573770492,
+   "median_len": 10.0
+  },
+  "dead_clicks": {
+   "caught": 63,
+   "labels": 72,
+   "median": 1.0,
+   "p90": 3.0,
+   "within3": 0.9206349206349206,
+   "median_len": 9.5
+  },
+  "save_error": {
+   "caught": 72,
+   "labels": 72,
+   "median": 2.0,
+   "p90": 4.0,
+   "within3": 0.875,
+   "median_len": 12.0
+  },
+  "save_hangs": {
+   "caught": 70,
+   "labels": 72,
+   "median": 3.0,
+   "p90": 6.0,
+   "within3": 0.6571428571428571,
+   "median_len": 11.0
+  }
+ }
+}
