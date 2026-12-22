@@ -164,6 +164,12 @@ Ordered: top item = next. Each run takes the top open item, then updates this li
    `record_real.js` (skips the position lookup only) and record seed 100 with it; if its false alarms are <= 0.39 the
    lookup is the likely cause (then re-check Wagtail 94 / Django 95 / TiddlyWiki 98 the same way); if > 0.39 the
    recorder change is not the cause.
+   **Run 108:** seed 100 with `--xy 0` (the flag is `--xy 0`, not `--no-xy`): 91% caught (85-96), **0.36 false alarms**
+   (0.17-0.58), rule-1 alarm steps 13 (`reports/agent-fresh-ds100/`, `reports/agent-fa-reasons-ds100/`). Under 0.39, so by
+   the rule above the lookup is the likely cause — but one seed each, intervals overlap. **Pre-registered (run 108, before
+   recording):** seed 101 with `--xy 0`. Pooled false alarms of 100+101 vs 96+99 (the mean of the two per-seed values):
+   if no-lookup <= 0.39 and lookup > 0.39, the lookup is named as the cause in the docs and the next step re-records
+   one seed per other app without it; otherwise the docs say "cause unclear, seed-to-seed spread 0.14-0.69".
 
 ## Done
 
