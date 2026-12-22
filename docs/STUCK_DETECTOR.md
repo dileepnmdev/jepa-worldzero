@@ -35,7 +35,8 @@ A session is a folder:
 
 1. The screen hasn't changed for 3 steps (ignoring spots that change all the time in normal use, like a clock; since
    run 45 small changes such as a counter going up count as a change).
-2. A click changed much less of the screen than that button usually does (2 of the last 5 actions).
+2. A click changed much less of the screen than that button usually does (2 of the last 5 actions). A button never
+   clicked in the normal sessions is compared with a typical button (the median of the known ones; since run 112).
 3. The same action repeated 3 times in 4 steps, or going back and forth between two.
 4. The same button twice didn't lead to any screen it usually leads to (in the last 6 actions).
 

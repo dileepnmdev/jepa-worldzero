@@ -96,3 +96,20 @@ def test_dest_selfcheck_switches_rule4_off_when_destinations_drift():
     det = StuckDetector()
     det.warm_up([session(i >= 15) for i in range(30)])   # pages changed half-way through warm-up
     assert not det.destination and det.selfcheck_share > 0.10
+
+
+def test_unknown_typ_judges_never_warmed_up_buttons():
+    import numpy as np
+    from stuck_detector import StuckDetector
+    a, b = np.full((64, 64, 3), 200, np.uint8), np.full((64, 64, 3), 40, np.uint8)
+    warm = [([a, b, a, b, a, b], [{"kind": "start"}] + [{"kind": "click", "sel": "a"}] * 5)] * 4   # "a" changes the screen
+
+    def did_nothing(**kw):
+        det = StuckDetector(**kw)
+        det.warm_up(warm)
+        det.reset()
+        out = [det.update(a, {"kind": "start"})]
+        out += [det.update(a, {"kind": "click", "sel": "new-button"}) for _ in range(3)]   # never seen in warm-up, no effect
+        return any(r.startswith("clicks did nothing") for o in out for r in o["reasons"])
+    assert did_nothing()                          # default (run 112): judged against the median known button
+    assert not did_nothing(unknown_typ=False)     # before: unknown buttons were never counted

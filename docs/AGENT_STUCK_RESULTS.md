@@ -232,7 +232,11 @@ the lookup (seed 102, run 109): 94% caught, 0.08 false alarms, the warm-up self-
 seed-94 problem came with the lookup. Django without the lookup (seed 103, run 110): 97% caught, 0.14 false alarms.
 TiddlyWiki without the lookup (seed 104, run 111): 97% caught, 0.58 false alarms. **Summary of fresh recordings
 without the lookup** (`reports/agent-fresh-check-nolookup`): TiddlyWiki, Django and Wagtail match the table; Datasette
-catches fewer (89% vs 93%, mostly dead buttons: 45-55% vs 67%) with 0.36 false alarms (table 0.22). Older reports: `reports/agent-real-summary` (Datasette seeds 56-58), `agent-real-summary-tw` (69-71),
+catches fewer (89% vs 93%, mostly dead buttons: 45-55% vs 67%) with 0.36 false alarms (table 0.22).
+**Run 112 change (`unknown_typ`, on by default):** buttons never clicked during warm-up are now judged by rule 2 against
+a typical button. Datasette dead buttons 60.0 -> 65.0% pooled over seeds 56-58/100/101, Datasette 56-58 all faults
+90.0/96.7/93.3 -> 92.5/96.7/94.2%, C varied +3.3; every other recording identical and no false-alarm change
+(`reports/agent-unknown-typ-*`). The table above was scored before this change. Older reports: `reports/agent-real-summary` (Datasette seeds 56-58), `agent-real-summary-tw` (69-71),
 `agent-real-summary-dj` (73-75), `agent-real-summary-wt` (Wagtail 92-93, normal and fault sessions mixed in time); stuck-length split in `reports/agent-window-recall` and `agent-window-recall-dj`. What still gets through is
 mostly a dead button the agent gives up on after 1-2 tries; on Datasette also dead buttons the agent hardly presses.
 **Wagtail's false alarms** all come from rule 4: its page lists keep changing as pages are added, so the screens after

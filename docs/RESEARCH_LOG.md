@@ -429,3 +429,12 @@ Earlier entries: setup to run 39 in `docs/RESEARCH_LOG_ARCHIVE_1.md`; runs 40-88
   the known weak spot, not a new mechanism.
 * Pre-registered for next run: `unknown_typ` (BACKLOG item 4).
 * REVIEWER: re-ran `dead_effect.py` + `dead_seed.py` for Datasette 101 into the scratchpad: row identical.
+* Same run, second slice: `unknown_typ` (pre-registered in e678c80) implemented in `stuck_detector.py` and scored:
+  `fa_fix_score.py --only=default,unknown_typ` into `reports/agent-unknown-typ-ds` (Datasette 56, 57, 58, 100, 101),
+  `-tw` (69-71), `-dj` (73-75), `-sites` (C, site2 hard, C varied 48, site2 harsh dynamic, site3 51), `-fresh`
+  (Datasette 100, Wagtail 102, Django 103, TiddlyWiki 104). Datasette dead clicks 60/80/60/55/45 -> 60/80/65/70/50%
+  (pooled +5.0); all-fault caught Datasette 56 90.00 -> 92.50, 58 93.33 -> 94.17, 100 90.83 -> 93.33, 101 87.50 ->
+  88.33, C varied 48 83.33 -> 86.67; all others identical; false alarms unchanged everywhere. **Adopted** (default on,
+  new test `test_unknown_typ_judges_never_warmed_up_buttons`; pytest 33 passed). Docs updated; headline table not yet
+  re-scored.
+* REVIEWER: Datasette 100 re-scored in the `-fresh` call: both rows identical to the `-ds` call.

@@ -1,0 +1,172 @@
+{
+ "Datasette 100": {
+  "default": {
+   "recall_all": 0.9083333333333333,
+   "precision": 0.8936170212765957,
+   "false_alarms_per_100_steps": 0.3611111111111111,
+   "median_delay_steps": 3.0,
+   "per_trap": {
+    "blocking_modal": 0.9,
+    "bounce_back": 1.0,
+    "dead_clicks": 0.55,
+    "request_hangs": 1.0,
+    "server_error": 1.0,
+    "slow_then_error": 1.0
+   },
+   "buttons_rule4": 11,
+   "repeat_exempt": []
+  },
+  "unknown_typ": {
+   "recall_all": 0.9333333333333333,
+   "precision": 0.8936170212765957,
+   "false_alarms_per_100_steps": 0.3611111111111111,
+   "median_delay_steps": 2.0,
+   "per_trap": {
+    "blocking_modal": 0.9,
+    "bounce_back": 1.0,
+    "dead_clicks": 0.7,
+    "request_hangs": 1.0,
+    "server_error": 1.0,
+    "slow_then_error": 1.0
+   },
+   "buttons_rule4": 11,
+   "repeat_exempt": []
+  },
+  "ci95_unknown_typ_minus_default": {
+   "diff_all": [
+    0.0,
+    0.058333333333333334
+   ],
+   "diff_fa": [
+    0.0,
+    0.0
+   ]
+  }
+ },
+ "Wagtail 102": {
+  "default": {
+   "recall_all": 0.940677966101695,
+   "precision": 0.983739837398374,
+   "false_alarms_per_100_steps": 0.08333333333333333,
+   "median_delay_steps": 3.0,
+   "per_trap": {
+    "blocking_modal": 1.0,
+    "bounce_back": 1.0,
+    "dead_clicks": 0.7083333333333334,
+    "save_error": 1.0,
+    "save_hangs": 1.0
+   },
+   "buttons_rule4": 0,
+   "repeat_exempt": []
+  },
+  "unknown_typ": {
+   "recall_all": 0.940677966101695,
+   "precision": 0.983739837398374,
+   "false_alarms_per_100_steps": 0.08333333333333333,
+   "median_delay_steps": 3.0,
+   "per_trap": {
+    "blocking_modal": 1.0,
+    "bounce_back": 1.0,
+    "dead_clicks": 0.7083333333333334,
+    "save_error": 1.0,
+    "save_hangs": 1.0
+   },
+   "buttons_rule4": 0,
+   "repeat_exempt": []
+  },
+  "ci95_unknown_typ_minus_default": {
+   "diff_all": [
+    0.0,
+    0.0
+   ],
+   "diff_fa": [
+    0.0,
+    0.0
+   ]
+  }
+ },
+ "Django 103": {
+  "default": {
+   "recall_all": 0.9745762711864406,
+   "precision": 0.952755905511811,
+   "false_alarms_per_100_steps": 0.1388888888888889,
+   "median_delay_steps": 2.0,
+   "per_trap": {
+    "blocking_modal": 1.0,
+    "bounce_back": 1.0,
+    "dead_clicks": 0.875,
+    "save_error": 1.0,
+    "save_hangs": 1.0
+   },
+   "buttons_rule4": 7,
+   "repeat_exempt": []
+  },
+  "unknown_typ": {
+   "recall_all": 0.9745762711864406,
+   "precision": 0.952755905511811,
+   "false_alarms_per_100_steps": 0.1388888888888889,
+   "median_delay_steps": 2.0,
+   "per_trap": {
+    "blocking_modal": 1.0,
+    "bounce_back": 1.0,
+    "dead_clicks": 0.875,
+    "save_error": 1.0,
+    "save_hangs": 1.0
+   },
+   "buttons_rule4": 7,
+   "repeat_exempt": []
+  },
+  "ci95_unknown_typ_minus_default": {
+   "diff_all": [
+    0.0,
+    0.0
+   ],
+   "diff_fa": [
+    0.0,
+    0.0
+   ]
+  }
+ },
+ "TiddlyWiki 104": {
+  "default": {
+   "recall_all": 0.9652173913043478,
+   "precision": 0.8840579710144928,
+   "false_alarms_per_100_steps": 0.5833333333333334,
+   "median_delay_steps": 2.0,
+   "per_trap": {
+    "blocking_modal": 0.9166666666666666,
+    "bounce_close": 0.9473684210526315,
+    "dead_clicks": 0.9583333333333334,
+    "save_error": 1.0,
+    "save_hangs": 1.0
+   },
+   "buttons_rule4": 6,
+   "repeat_exempt": []
+  },
+  "unknown_typ": {
+   "recall_all": 0.9652173913043478,
+   "precision": 0.8840579710144928,
+   "false_alarms_per_100_steps": 0.5833333333333334,
+   "median_delay_steps": 2.0,
+   "per_trap": {
+    "blocking_modal": 0.9166666666666666,
+    "bounce_close": 0.9473684210526315,
+    "dead_clicks": 0.9583333333333334,
+    "save_error": 1.0,
+    "save_hangs": 1.0
+   },
+   "buttons_rule4": 6,
+   "repeat_exempt": []
+  },
+  "ci95_unknown_typ_minus_default": {
+   "diff_all": [
+    0.0,
+    0.0
+   ],
+   "diff_fa": [
+    0.0,
+    0.0
+   ]
+  }
+ }
+}

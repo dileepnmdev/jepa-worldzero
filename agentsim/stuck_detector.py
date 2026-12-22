@@ -67,6 +67,7 @@ SETTINGS = {"hash_bits": 2, "hash_run": 3, "ratio": 0.5, "bad_clicks": 2, "click
             "selfcheck_full_T": False,  # run 102 candidate: the self-check judges with the threshold learned on the whole warm-up
             "selfcheck_buttons": False, # run 102 candidate 2: judge per button (whole-warm-up threshold); drop only buttons with
                                         # >10% unknown destinations (10+ clicks) instead of switching rule 4 off
+            "unknown_typ": True,        # run 112 (adopted): rule 2 judges never-warmed-up buttons against the median typical effect
             "dest_features": None}      # run 97 candidate: callable img -> L2-normed vector (pretrained.Encoder); rule 4 compares
                                         # destinations by cosine distance of these features instead of the 16x16 hash
 NO_REPEAT = ("type", "select", "start")
@@ -475,6 +476,9 @@ class StuckDetector:
         grace = s["pause_grace"] or (s["start_grace"] and not self.acted)
         e = mode_effect(g, self.prev_grid if self.t >= 2 else None, self.mode, self.keep)
         sel, typ = action.get("sel"), self.button_typical.get(action.get("sel"))
+        if typ is None and s["unknown_typ"] and action.get("kind") == "click" and sel is not None:
+            known = [v for v in self.button_typical.values() if v]   # run 112 candidate
+            typ = float(np.median(known)) if known else None
         if s["click_shift"] and action.get("kind") == "click" and pure_shift(self.prev, cur):
             e = 0.0   # run 88: the screen only scrolled (e.g. to a dead link below the fold)
         self.last_effect, self.last_typ = e, typ   # run 87 diagnosis (dead_effect.py)

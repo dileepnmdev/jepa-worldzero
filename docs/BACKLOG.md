@@ -207,6 +207,11 @@ Ordered: top item = next. Each run takes the top open item, then updates this li
    effect of all known buttons (now it is never counted). Scored with `fa_fix_score.py --only=default,unknown_typ` on
    Datasette 56-58, 100, 101 and the 14 guardrails. Adopt if pooled Datasette dead clicks +5 points or more, no
    recording's caught down by more than 1 point, false alarms at most +0.2 on any.
+   **Result (run 112): adopted** (`reports/agent-unknown-typ-{ds,tw,dj,sites}`, `-fresh`). Datasette dead clicks per seed
+   60/80/60/55/45 -> 60/80/65/70/50% (pooled +5.0 points); all-fault caught Datasette 56 90.00 -> 92.50, 58 93.33 ->
+   94.17, 100 90.83 -> 93.33, 101 87.50 -> 88.33, C varied 48 83.33 -> 86.67; every other recording identical
+   (TiddlyWiki, Django, C, site2 x2, site3, Wagtail 102, Django 103, TiddlyWiki 104); false alarms unchanged on all.
+   Default on; test added. **Next:** re-score the four-app headline with the new default (`real_summary.py`, as run 94).
 
 ## Done
 
