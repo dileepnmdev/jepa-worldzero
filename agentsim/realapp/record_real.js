@@ -49,6 +49,7 @@ const PARA_ON = args["intent-noise"] === "paraphrase";
 // URL after loading, no error page, no popup) has worked around the fault: the stuck label ends at that step, the fault is
 // switched off and the agent starts a new task from the start page next step. Default off, so old recordings reproduce.
 const GOAL_DONE = args["goal-done"] === "1";
+const XY = args.xy !== "0";   // run 108: --xy 0 skips the click-position lookup (run 104), to test whether it changes behaviour
 const sameUrl = (a, b) => { try { return new URL(a).href === new URL(b, a).href; } catch { return false; } };
 const NOISE_HIGH = args["intent-noise"] === "high" || PARA_ON;
 const P_PARA = 0.3;
@@ -165,7 +166,7 @@ async function doAction(page, kind, css, val) {
   const t = { timeout: 1500 };
   try {
     page.__xy = null;
-    if (kind === "click" || kind === "type") {   // run 104 (as record_wt.js, run 101): element centre on screen, viewport px
+    if (XY && (kind === "click" || kind === "type")) {   // run 104 (as record_wt.js, run 101): element centre on screen, viewport px
       try { const loc = page.locator(css).first(); await loc.scrollIntoViewIfNeeded({ timeout: 500 });
         const b = await loc.boundingBox({ timeout: 500 });
         if (b) page.__xy = [Math.round(b.x + b.width / 2), Math.round(b.y + b.height / 2)]; } catch (e) { page.__xy = null; }
