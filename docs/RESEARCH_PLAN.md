@@ -78,7 +78,8 @@ than simple heuristics, especially on the hard cases simple heuristics miss.
 * **Missing data:** `runs/` is not in git and can disappear when the cloud machine is replaced.
   If it is missing, regenerate it with the commands in the log (step 2) before anything else.
 * **Disk:** delete scratch outputs you no longer need; keep `runs/` under ~3 GB.
-* **Tests:** run `pytest` before every push; never push code that breaks it.
+* **Tests:** run `pytest` before every push; never push code that breaks it. Gate the commit on pytest's own exit code
+  (`python -m pytest -q > log; [ $? -eq 0 ] && git commit ...`), not on a pipe such as `| tail` (run 114 pushed red tests that way).
 * **Nothing left running:** a process started in one run is stopped soon after that run ends (run 90's recording
   died after 6 minutes). Finish every recording and scoring job inside the run that starts it; never hand one to the
   next run.
