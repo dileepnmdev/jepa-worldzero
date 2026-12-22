@@ -189,6 +189,9 @@ Ordered: top item = next. Each run takes the top open item, then updates this li
    running site (not rebuilt), 0 server errors; the first pass had 1 server 500 of 702 POSTs (an add-page POST).
    **Next:** Django and TiddlyWiki without the lookup, one per run (`XY=0 bash agentsim/realapp3/record_seeds.sh 103`,
    then `realapp2 ... 104`), same bar.
+   **Django 103 (run 110): holds** (`reports/agent-fresh-dj103/`, `reports/agent-fa-reasons-dj103/`): 97% caught (94-100),
+   0.14 false alarms (0.03-0.28) vs headline 94.9% / 0.12 (bar: within 3 points, <= 0.34); 0 server errors, 2 trap
+   sessions without a stuck label, no `xy` logged. **Next:** TiddlyWiki 104 (`XY=0 bash agentsim/realapp2/record_seeds.sh 104`).
 
 ## Done
 
@@ -675,7 +678,7 @@ Ordered: top item = next. Each run takes the top open item, then updates this li
 
 ## Housekeeping
 
-* `runs/` is 3.4 GB after run 108 (deleted `agent_*_realpg99`; Datasette 100/101 recorded); was 3.3 GB after recording TiddlyWiki 98 (limit ~3 GB; run 106 deleted `agent_*_dj97` after its slice; run 105 deleted the `runs/feat` cache). Delete a set before the next recording. Run 104 deleted `agent_*_tw87`, `dj80`, `dj81`, `realpg86` (one-off patient /
+* `runs/` is 3.3 GB after run 110 (deleted `agent_*_wt94`, Django 103 recorded); 3.4 GB after run 108 (deleted `agent_*_realpg99`; Datasette 100/101 recorded); was 3.3 GB after recording TiddlyWiki 98 (limit ~3 GB; run 106 deleted `agent_*_dj97` after its slice; run 105 deleted the `runs/feat` cache). Delete a set before the next recording. Run 104 deleted `agent_*_tw87`, `dj80`, `dj81`, `realpg86` (one-off patient /
   lingering-start sets of runs 82-86; commands in the log) and `agent_*_s2hd2train` if present; earlier runs deleted
   `agent_*_br`, `brz`, `brf`, `brzf`, `dj72`, `brz10/25/40f`, `realpi51`, `realp48/49/50`, `tw67`, `tw68`. Before the
   next big recording delete a dataset no open item uses (run 105 deleted `agent_*_wt91`, normal-first Wagtail order; re-record with `bash agentsim/realapp4/record_seeds.sh 91`).
