@@ -280,11 +280,15 @@ Ordered: top item = next. Each run takes the top open item, then updates this li
    97%, Django 95% (dead clicks 79 -> 81%), Wagtail 95%; false alarms unchanged. **Item 7 next slice:** Wagtail's
    blocking popups stayed slow (60% within 3): the agent types into the editor and presses other keys first
    (run 117) — measure whether rule 2 could judge typing (measurement).
-8. [ ] **Held-out check of runs 112-118's three changes (pre-registered run 119, before recording).** `unknown_typ`,
+8. [x] **Held-out check of runs 112-118's three changes (pre-registered run 119, before recording).** `unknown_typ`,
    `quiet_keys` and `same_return` were each chosen on recordings the detector had been scored on. New Datasette seed 105
    (never used), same command as seeds 100/101 (`--xy 0`), scored with `fa_fix_score.py` rows: run-111 settings (all
    three off) vs current defaults. **Holds if** current caught >= run-111 caught - 1 point and current false alarms <=
    run-111 false alarms + 0.05. Reported either way.
+   **Result (run 119): holds** (`reports/agent-heldout-ds105/`, `reports/agent-fresh-ds105/`). Seed 105 recorded inside
+   the run (240 sessions, 0 trap sessions without a label). Run-111 settings 92.50% caught / 0.472 false alarms;
+   current defaults 94.17% / 0.361 (dead clicks 60 -> 70%, bounce_back 95% both). `real_summary.py` gives 94% (90-98) /
+   0.36 (0.17-0.58) for the defaults. One recording, 20 sessions per fault: the direction is confirmed, the size is not.
 
 ## Done
 

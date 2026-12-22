@@ -249,7 +249,10 @@ after the agent gets stuck (stuck periods last 6-12 steps). Slowest: blocking po
 no longer counts as the screen changing (unless such reloads normally do that). Blocking popups flagged within 3 steps
 on Datasette 61% -> 83%; caught up on 8 of 19 test recordings, down on none, false alarms identical on all. Table
 re-scored: Datasette 94 -> 95%, TiddlyWiki 96 -> 97%, blocking popups now 98-100% on all four (the "5+ steps" column
-is from run 113). Older reports: `reports/agent-real-summary` (Datasette seeds 56-58), `agent-real-summary-tw` (69-71),
+is from run 113).
+**Held-out check (run 119):** on a new Datasette recording used by no earlier run (seed 105), the detector with runs
+112-118's changes caught 94% vs 92.5% without them, with 0.36 vs 0.47 false alarms per 100 normal steps
+(`reports/agent-heldout-ds105`). Older reports: `reports/agent-real-summary` (Datasette seeds 56-58), `agent-real-summary-tw` (69-71),
 `agent-real-summary-dj` (73-75), `agent-real-summary-wt` (Wagtail 92-93, normal and fault sessions mixed in time); stuck-length split in `reports/agent-window-recall` and `agent-window-recall-dj`. What still gets through is
 mostly a dead button the agent gives up on after 1-2 tries; on Datasette also dead buttons the agent hardly presses.
 **Wagtail's false alarms** all come from rule 4: its page lists keep changing as pages are added, so the screens after

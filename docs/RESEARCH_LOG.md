@@ -516,3 +516,13 @@ Earlier entries: setup to run 39 in `docs/RESEARCH_LOG_ARCHIVE_1.md`; runs 40-88
   -> 100%), TiddlyWiki 96 -> 97% (blocking modal -> 100%), Django dead clicks 79 -> 81%, Wagtail blocking modal 96 ->
   98%; false alarms unchanged. `window_recall` ("5+ steps") not re-run.
 * REVIEWER: Datasette 101 re-scored alone into the scratchpad: 88% -> 92%, false alarms 0.31 both, as in the batch.
+
+## 2026-12-22 — Run 119 (continuous): held-out Datasette seed 105 confirms runs 112-118
+
+* WORKER. BACKLOG item 8, pre-registered and pushed before recording; `fa_fix_score.py` row `run111` (the three run
+  112-118 settings off). `node agentsim/realapp/record_real.js --db runs/realapp/data.db --out runs/agent_raw_realpg105
+  --clean 120 --trap 120 --seed 105 --workers 8 --style persistent --human-typing 1 --intent 1 --goal-done 1 --xy 0`
+  (1,430 s, 0 unlabelled trap sessions), `to_npz.py`, PNGs deleted, no server left running.
+  `fa_fix_score.py reports/agent-heldout-ds105 --only=run111,default`: 92.50% / 0.472 -> 94.17% / 0.361 -> **holds**.
+* REVIEWER: `real_summary.py reports/agent-fresh-ds105`: 94% (90-98), 0.36 (0.17-0.58), dead clicks 70%: same.
+  `runs/` 3.4 GB.
