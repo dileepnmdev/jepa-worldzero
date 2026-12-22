@@ -215,6 +215,17 @@ Ordered: top item = next. Each run takes the top open item, then updates this li
    **Done (run 113):** headline re-scored into `reports/agent-headline-{ds,tw,dj,wt}` and `agent-headline-window-ds`:
    TiddlyWiki, Django, Wagtail byte-identical; Datasette 93 -> 94% (92-97), blocking modal 93 -> 98%, dead clicks 67 ->
    68%, false alarms 0.22 (same), stuck 5+ steps 97 -> 98%. Results table updated. Item 4's current slices are done.
+5. [ ] **Rule-1 false alarms after steps that normally change nothing (from run 107).** On Datasette every rule-1 false
+   alarm follows normal steps such as picking in the "Sort by" box before Apply, reloads, or typing the same address.
+   **Candidate `quiet_keys` (pre-registered run 114, before coding):** from the warm-up, learn the actions (kind +
+   target, not wait/scroll) used 5+ times that leave the screen unchanged (16x16 hash within `hash_bits`) in 60%+ of
+   their uses. An unchanged run made only of such actions and waits/scrolls, with at least one such action, needs 5
+   steps for rule 1 instead of 3 (like run 84's start grace). Unlike the rejected `pause_grace`, waits alone never
+   qualify. Scored with `fa_fix_score.py --only=default,quiet_keys` on Datasette 56-58, 100, 101, TiddlyWiki 69-71,
+   Django 73-75, the 5 practice guardrails and the fresh Wagtail 102 / Django 103 / TiddlyWiki 104. **Adopt if** pooled
+   Datasette false alarms fall by 0.05+ per 100 steps, no recording's false alarms rise, and every recording's caught
+   stays within 1 point of the default (2 points on Django 73-75, whose save_hangs relies on rule 1). Otherwise
+   rejected and written as a limit.
 
 ## Done
 
