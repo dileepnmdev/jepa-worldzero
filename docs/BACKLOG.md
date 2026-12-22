@@ -212,6 +212,9 @@ Ordered: top item = next. Each run takes the top open item, then updates this li
    94.17, 100 90.83 -> 93.33, 101 87.50 -> 88.33, C varied 48 83.33 -> 86.67; every other recording identical
    (TiddlyWiki, Django, C, site2 x2, site3, Wagtail 102, Django 103, TiddlyWiki 104); false alarms unchanged on all.
    Default on; test added. **Next:** re-score the four-app headline with the new default (`real_summary.py`, as run 94).
+   **Done (run 113):** headline re-scored into `reports/agent-headline-{ds,tw,dj,wt}` and `agent-headline-window-ds`:
+   TiddlyWiki, Django, Wagtail byte-identical; Datasette 93 -> 94% (92-97), blocking modal 93 -> 98%, dead clicks 67 ->
+   68%, false alarms 0.22 (same), stuck 5+ steps 97 -> 98%. Results table updated. Item 4's current slices are done.
 
 ## Done
 

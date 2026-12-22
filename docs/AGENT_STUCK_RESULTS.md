@@ -207,7 +207,7 @@ sessions of each recording. Ranges are 95% bootstrap intervals.
 
 | Real app (kind) | Stuck sessions caught | Caught when stuck 5+ steps | False alarms per 100 normal steps | Weakest fault |
 |---|---|---|---|---|
-| Datasette (data browser, page loads) | 93% (91-96%) | 97% | 0.22 (0.14-0.31) | dead buttons 67% |
+| Datasette (data browser, page loads) | 94% (92-97%) | 98% | 0.22 (0.14-0.31) | dead buttons 68% |
 | TiddlyWiki (notes, single page) | 96% (94-98%) | 98% | 0.54 (0.40-0.69) | dead buttons 88% |
 | Django admin (forms, saves) | 95% (93-97%) | 98% | 0.12 (0.06-0.19) | dead buttons 79% |
 | Wagtail CMS admin (page tree, editor; two recordings) | 95% (92-98%) | 97% | 0.04 (0.00-0.10) | dead buttons 85% |
@@ -236,7 +236,8 @@ catches fewer (89% vs 93%, mostly dead buttons: 45-55% vs 67%) with 0.36 false a
 **Run 112 change (`unknown_typ`, on by default):** buttons never clicked during warm-up are now judged by rule 2 against
 a typical button. Datasette dead buttons 60.0 -> 65.0% pooled over seeds 56-58/100/101, Datasette 56-58 all faults
 90.0/96.7/93.3 -> 92.5/96.7/94.2%, C varied +3.3; every other recording identical and no false-alarm change
-(`reports/agent-unknown-typ-*`). The table above was scored before this change. Older reports: `reports/agent-real-summary` (Datasette seeds 56-58), `agent-real-summary-tw` (69-71),
+(`reports/agent-unknown-typ-*`). The table above was re-scored with it in run 113: only the Datasette row changed
+(93% -> 94% caught; blocking popups 93% -> 98%, dead buttons 67% -> 68%; false alarms the same). Older reports: `reports/agent-real-summary` (Datasette seeds 56-58), `agent-real-summary-tw` (69-71),
 `agent-real-summary-dj` (73-75), `agent-real-summary-wt` (Wagtail 92-93, normal and fault sessions mixed in time); stuck-length split in `reports/agent-window-recall` and `agent-window-recall-dj`. What still gets through is
 mostly a dead button the agent gives up on after 1-2 tries; on Datasette also dead buttons the agent hardly presses.
 **Wagtail's false alarms** all come from rule 4: its page lists keep changing as pages are added, so the screens after

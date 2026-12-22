@@ -438,3 +438,11 @@ Earlier entries: setup to run 39 in `docs/RESEARCH_LOG_ARCHIVE_1.md`; runs 40-88
   new test `test_unknown_typ_judges_never_warmed_up_buttons`; pytest 33 passed). Docs updated; headline table not yet
   re-scored.
 * REVIEWER: Datasette 100 re-scored in the `-fresh` call: both rows identical to the `-ds` call.
+
+## 2026-12-22 — Run 113 (continuous): headline re-scored with `unknown_typ` on
+
+* WORKER. `real_summary.py` into `reports/agent-headline-ds` (Datasette 56-58), `-tw` (69-71), `-dj` (73-75), `-wt`
+  (92-93), same arguments as run 94; `window_recall.py reports/agent-headline-window-ds` (56-58). TiddlyWiki, Django,
+  Wagtail summaries identical to before. Datasette: all 93% (91-96) -> 94% (92-97); blocking modal 93 -> 98%; dead
+  clicks 67 -> 68%; false alarms 0.22 unchanged; stuck 5+ steps 97 -> 98%. AGENT_STUCK_RESULTS table row updated.
+* REVIEWER: Datasette re-run into the scratchpad: `real_summary.md` identical.
