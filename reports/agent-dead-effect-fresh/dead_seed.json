@@ -1,0 +1,67 @@
+{
+ "Datasette 56": {
+  "caught": 12,
+  "sessions": 20,
+  "missed_steps": 5.5,
+  "missed_clicks": 2.0,
+  "missed_one_click": 3,
+  "caught_steps": 7.083333333333333,
+  "caught_clicks": 3.75,
+  "mc_unknown": 6,
+  "mc_usual": 5,
+  "mc_bad": 5,
+  "mc": 16
+ },
+ "Datasette 57": {
+  "caught": 16,
+  "sessions": 20,
+  "missed_steps": 5.25,
+  "missed_clicks": 1.75,
+  "missed_one_click": 2,
+  "caught_steps": 6.9375,
+  "caught_clicks": 3.5,
+  "mc_unknown": 1,
+  "mc_usual": 3,
+  "mc_bad": 3,
+  "mc": 7
+ },
+ "Datasette 58": {
+  "caught": 12,
+  "sessions": 20,
+  "missed_steps": 4.0,
+  "missed_clicks": 1.75,
+  "missed_one_click": 4,
+  "caught_steps": 7.416666666666667,
+  "caught_clicks": 3.75,
+  "mc_unknown": 2,
+  "mc_usual": 7,
+  "mc_bad": 5,
+  "mc": 14
+ },
+ "Datasette 100": {
+  "caught": 11,
+  "sessions": 20,
+  "missed_steps": 5.0,
+  "missed_clicks": 1.8888888888888888,
+  "missed_one_click": 3,
+  "caught_steps": 7.909090909090909,
+  "caught_clicks": 4.2727272727272725,
+  "mc_unknown": 6,
+  "mc_usual": 5,
+  "mc_bad": 6,
+  "mc": 17
+ },
+ "Datasette 101": {
+  "caught": 9,
+  "sessions": 20,
+  "missed_steps": 4.2727272727272725,
+  "missed_clicks": 1.6363636363636365,
+  "missed_one_click": 6,
+  "caught_steps": 8.11111111111111,
+  "caught_clicks": 3.888888888888889,
+  "mc_unknown": 2,
+  "mc_usual": 10,
+  "mc_bad": 6,
+  "mc": 18
+ }
+}

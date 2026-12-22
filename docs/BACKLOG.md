@@ -198,6 +198,15 @@ Ordered: top item = next. Each run takes the top open item, then updates this li
    dead clicks 55% and 45% vs 67%, blocking modal 90% and 80% vs 93%), TiddlyWiki 96.5% / 0.58, Django 97.5% / 0.14,
    Wagtail 94.1% / 0.08 (hold). This slice of item 4 is done. **Next slice:** why Datasette's dead clicks are caught
    less on 100/101 (run 87's `dead_effect.py` on 56-58 vs 100-101), measurement only.
+   **Run 112 result** (`dead_effect.py reports/agent-dead-effect-fresh` + new `agentsim/dead_seed.py`): dead-click
+   sessions caught 56 12/20, 57 16/20, 58 12/20, 100 11/20, 101 9/20. Same miss types as run 87 (single-click give-ups:
+   3/2/4/3/6; clicks that change the screen as usual, e.g. `home`, `next-page`; never-warmed-up buttons, e.g.
+   `crumb:data` 17 of 72 missed-window clicks pooled). Pooled 67% vs 50%, about 1.7 standard errors: not a new
+   mechanism, read as seed spread plus the known weak spot. **Next candidate, pre-registered (run 112):** setting
+   `unknown_typ` (off): a click on a button with no warm-up history is judged by rule 2 against the median typical
+   effect of all known buttons (now it is never counted). Scored with `fa_fix_score.py --only=default,unknown_typ` on
+   Datasette 56-58, 100, 101 and the 14 guardrails. Adopt if pooled Datasette dead clicks +5 points or more, no
+   recording's caught down by more than 1 point, false alarms at most +0.2 on any.
 
 ## Done
 

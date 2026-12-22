@@ -417,3 +417,15 @@ Earlier entries: setup to run 39 in `docs/RESEARCH_LOG_ARCHIVE_1.md`; runs 40-88
 * REVIEWER: the modified `fresh_check.py` in its old mode (`ds tw dj wt`, scratchpad) reproduces run 106's table
   exactly; TiddlyWiki 104 false alarms computed twice (real_summary, fa_reasons): 0.58 both.
 * Next: Datasette dead clicks on 100/101 vs 56-58 (measurement).
+
+## 2026-12-22 — Run 112 (continuous): Datasette dead clicks on fresh seeds — seed spread, same miss types
+
+* WORKER. BACKLOG item 4 next slice (measurement). `PYTHONPATH=.:agentsim python agentsim/dead_effect.py
+  reports/agent-dead-effect-fresh "Datasette 56=..realpg56" "... 57" "... 58" "Datasette 100=..realpg100" "Datasette 101=..realpg101"`
+  (pooled: missed-window clicks 72, unknown button 17, counted bad 35%; normal clicks counted bad 1%). New
+  `agentsim/dead_seed.py reports/agent-dead-effect-fresh` per recording: caught dead-click sessions 12/16/12/11/9 of 20;
+  missed with a single click 3/2/4/3/6; missed-window clicks on unknown buttons 6/1/2/6/2, with a usual screen change
+  5/3/7/5/10. Reading: the fresh-seed drop (67% -> 50% pooled, ~1.7 SE) is seed spread on 20 sessions per seed plus
+  the known weak spot, not a new mechanism.
+* Pre-registered for next run: `unknown_typ` (BACKLOG item 4).
+* REVIEWER: re-ran `dead_effect.py` + `dead_seed.py` for Datasette 101 into the scratchpad: row identical.
