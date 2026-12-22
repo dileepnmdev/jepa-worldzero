@@ -248,6 +248,7 @@ class StuckDetector:
         self.intent_K = None
         self.repeat_exempt: set = set()
         self.button_typical: dict[str, float] = {}
+        self.quiet: set = set()                    # run 114 quiet_keys (learned in warm_up)
         self.warm_up_alarms: dict[str, int] = {}
         self.reset()
 
@@ -542,7 +543,7 @@ class StuckDetector:
             if self.intent_K and self.intent_run >= self.intent_K:
                 reasons.append("same goal for many steps")
         idle_only = grace and self.idle_run >= self.run   # run 84: the unchanged run is all waits/scrolls
-        if s["quiet_keys"]:   # run 114 candidate
+        if s["quiet_keys"]:   # run 114 (adopted)
             idle = action.get("kind") in ("wait", "scroll")
             q = key(action) in self.quiet
             self.quiet_run = self.quiet_run + 1 if (idle or q) else 0

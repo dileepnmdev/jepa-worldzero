@@ -460,3 +460,7 @@ Earlier entries: setup to run 39 in `docs/RESEARCH_LOG_ARCHIVE_1.md`; runs 40-88
   (94 / 96 / 95 / 95%); false alarms 0.22 -> 0.13, 0.54 -> 0.39, 0.12 -> 0.10, 0.04 -> 0.03. Results table updated.
   Fresh-seed table (`agent-fresh-check-nolookup`) not re-scored with runs 112-114's changes (said so in STATUS).
 * REVIEWER: Datasette 57 re-scored alone into the scratchpad: 0.39 -> 0.17, caught 97% both, same as the batch.
+* Fix (same run): commit 653ab57 was pushed with 6 failing tests (the push command checked only pytest's last line's
+  exit, not its result). Cause: `self.quiet` was set only in `warm_up`, so a detector used without warm-up crashed.
+  Now initialised in `__init__`; scored numbers unaffected (every scoring path calls `warm_up` first). pytest 34
+  passed. From now on the push is gated on pytest's own exit code.
