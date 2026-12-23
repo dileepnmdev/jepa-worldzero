@@ -333,6 +333,10 @@ Ordered: top item = next. Each run takes the top open item, then updates this li
    Datasette 56 false alarms 0.083 -> 0.111 (+0.028); none caught lower. Default on; test
    `test_return_fallback_used_only_when_dest_T_is_zero` (and `return_T` initialised in `__init__`). Headline: Wagtail
    95 -> 97% (94-99), Datasette false alarms 0.13 -> 0.14.
+   **Held-out check (pre-registered run 123, before recording):** new Wagtail seed 107 (`XY=0 ORDER=interleave bash
+   agentsim/realapp4/record_seeds.sh 107`, never used), `fa_fix_score.py` rows run111 / run121 / default. **Holds if**
+   default caught >= run121 caught - 1 point and default false alarms <= run121 + 0.05 (run111 reported for the whole
+   set of runs 112-122).
 
 ## Done
 
