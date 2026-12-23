@@ -1,16 +1,14 @@
 # Status (plain English)
 
-*Updated by every research run. Last update: 2026-12-23 ~17:45 UTC (continuous run 128).*
+*Updated by every research run. Last update: 2026-12-23 ~19:05 UTC (continuous run 129).*
 
 **Summary of everything so far:** `docs/AGENT_STUCK_RESULTS.md`. **How to use the detector:** `docs/STUCK_DETECTOR.md`.
 
-**This run:** fixed and adopted the "learn while in use" check from last run.
-- **Why last run's version lost 2 catches:** it still learned from sessions where the agent was stuck (when only that
-  check had fired), so it started ignoring two buttons that were actually broken.
-- **Fix:** learn only from sessions with no alarm at all. On all 21 earlier recordings: nothing missed that was caught
-  before, and false alarms the same or lower (Wagtail's problem recording 2.5 -> 0 per 100 normal steps).
-- **Fresh check:** a new Wagtail recording (seed 109) came out identical with and without it (94% caught, 0.06 false
-  alarms), so it is now on by default. The four-app headline numbers below are unchanged.
+**This run:** checked how quickly last run's new "learn while in use" check starts helping.
+- **Answer:** after about 2 normal sessions. On Wagtail's problem recording, false alarms went from 1-3.5 per 100
+  normal steps to 0 from the very first group of 10 sessions. Without it the first false alarm came in session 4.
+- **It does not learn from sessions where something went wrong** (checked: its memory stays unchanged after them).
+- **Housekeeping:** deleted three old practice-site recordings (they can be re-made); runs/ is 3.1 GB.
 
 **Four-app results (run 122 settings):** Datasette 95%, TiddlyWiki 97%, Django 95%, Wagtail 97% of problems caught;
 false alarms per 100 normal steps 0.14 / 0.39 / 0.10 / 0.03 — but Wagtail is about 2.5 on 2 of its 5 recordings

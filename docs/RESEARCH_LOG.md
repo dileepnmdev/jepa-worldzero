@@ -635,3 +635,11 @@ Earlier entries: setup to run 39 in `docs/RESEARCH_LOG_ARCHIVE_1.md`; runs 40-88
   (rule 4 off there by the self-check, 26.8%). Adopted: `dest_gate`, `gate_clean`, `gate_quiet` default True. New test.
 * REVIEWER: headline re-scored with the gate on (`real_summary.py`, four apps): output files byte-identical to the
   committed ones. runs/ now 3.4 GB (over the ~3 GB guide; next run deletes an old recording).
+
+## 2026-12-23 — Run 129 (continuous): how fast the rule-4 gate helps (measurement)
+
+* Deleted runs/agent_{npz,raw}_{b2,b3,v3} (old practice site recordings, re-makeable by their scripts): runs/ 3.4 -> 3.1 GB.
+* WORKER. New `agentsim/gate_speed.py` (`reports/agent-gate-speed`): Wagtail 107 gate off 1.25-3.50 false alarms per 100
+  normal steps per block of 10 sessions, gate on 0.00 in all 9 blocks; TiddlyWiki 108 equal except one block. BACKLOG 15.
+* REVIEWER: session-by-session inline check — gate memory empty after warm-up, grows by ~7 per quiet session (0, 7, 14,
+  20), unchanged after fault sessions; gate-off first false alarm in normal session 4. Consistent with the table.

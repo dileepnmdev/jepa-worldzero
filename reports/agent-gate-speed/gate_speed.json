@@ -1,0 +1,196 @@
+{
+ "Wagtail 107": {
+  "rule4_on": true,
+  "gate_on": [
+   {
+    "sessions": 10,
+    "fa_per_100": 0.0,
+    "gated_buttons": 1
+   },
+   {
+    "sessions": 20,
+    "fa_per_100": 0.0,
+    "gated_buttons": 1
+   },
+   {
+    "sessions": 30,
+    "fa_per_100": 0.0,
+    "gated_buttons": 1
+   },
+   {
+    "sessions": 40,
+    "fa_per_100": 0.0,
+    "gated_buttons": 1
+   },
+   {
+    "sessions": 50,
+    "fa_per_100": 0.0,
+    "gated_buttons": 1
+   },
+   {
+    "sessions": 60,
+    "fa_per_100": 0.0,
+    "gated_buttons": 1
+   },
+   {
+    "sessions": 70,
+    "fa_per_100": 0.0,
+    "gated_buttons": 1
+   },
+   {
+    "sessions": 80,
+    "fa_per_100": 0.0,
+    "gated_buttons": 1
+   },
+   {
+    "sessions": 90,
+    "fa_per_100": 0.0,
+    "gated_buttons": 1
+   }
+  ],
+  "gate_off": [
+   {
+    "sessions": 10,
+    "fa_per_100": 2.25,
+    "gated_buttons": 0
+   },
+   {
+    "sessions": 20,
+    "fa_per_100": 3.25,
+    "gated_buttons": 0
+   },
+   {
+    "sessions": 30,
+    "fa_per_100": 1.25,
+    "gated_buttons": 0
+   },
+   {
+    "sessions": 40,
+    "fa_per_100": 2.75,
+    "gated_buttons": 0
+   },
+   {
+    "sessions": 50,
+    "fa_per_100": 2.0,
+    "gated_buttons": 0
+   },
+   {
+    "sessions": 60,
+    "fa_per_100": 3.0,
+    "gated_buttons": 0
+   },
+   {
+    "sessions": 70,
+    "fa_per_100": 1.75,
+    "gated_buttons": 0
+   },
+   {
+    "sessions": 80,
+    "fa_per_100": 2.5,
+    "gated_buttons": 0
+   },
+   {
+    "sessions": 90,
+    "fa_per_100": 3.5,
+    "gated_buttons": 0
+   }
+  ]
+ },
+ "TiddlyWiki 108": {
+  "rule4_on": true,
+  "gate_on": [
+   {
+    "sessions": 10,
+    "fa_per_100": 0.25,
+    "gated_buttons": 0
+   },
+   {
+    "sessions": 20,
+    "fa_per_100": 0.25,
+    "gated_buttons": 0
+   },
+   {
+    "sessions": 30,
+    "fa_per_100": 0.25,
+    "gated_buttons": 0
+   },
+   {
+    "sessions": 40,
+    "fa_per_100": 1.0,
+    "gated_buttons": 0
+   },
+   {
+    "sessions": 50,
+    "fa_per_100": 0.0,
+    "gated_buttons": 0
+   },
+   {
+    "sessions": 60,
+    "fa_per_100": 0.25,
+    "gated_buttons": 1
+   },
+   {
+    "sessions": 70,
+    "fa_per_100": 0.25,
+    "gated_buttons": 1
+   },
+   {
+    "sessions": 80,
+    "fa_per_100": 0.0,
+    "gated_buttons": 0
+   },
+   {
+    "sessions": 90,
+    "fa_per_100": 0.5,
+    "gated_buttons": 0
+   }
+  ],
+  "gate_off": [
+   {
+    "sessions": 10,
+    "fa_per_100": 0.25,
+    "gated_buttons": 0
+   },
+   {
+    "sessions": 20,
+    "fa_per_100": 0.25,
+    "gated_buttons": 0
+   },
+   {
+    "sessions": 30,
+    "fa_per_100": 0.25,
+    "gated_buttons": 0
+   },
+   {
+    "sessions": 40,
+    "fa_per_100": 1.0,
+    "gated_buttons": 0
+   },
+   {
+    "sessions": 50,
+    "fa_per_100": 0.0,
+    "gated_buttons": 0
+   },
+   {
+    "sessions": 60,
+    "fa_per_100": 0.25,
+    "gated_buttons": 0
+   },
+   {
+    "sessions": 70,
+    "fa_per_100": 0.5,
+    "gated_buttons": 0
+   },
+   {
+    "sessions": 80,
+    "fa_per_100": 0.0,
+    "gated_buttons": 0
+   },
+   {
+    "sessions": 90,
+    "fa_per_100": 0.5,
+    "gated_buttons": 0
+   }
+  ]
+ }
+}

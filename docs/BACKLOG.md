@@ -428,6 +428,13 @@ Ordered: top item = next. Each run takes the top open item, then updates this li
    re-scored with the gate on (`real_summary.py`, four apps): files identical to before. Test
    `test_dest_gate_learns_only_from_quiet_sessions` added. **Caveat:** the gate only helps when one detector sees
    many sessions in a row (as `stuck_cli.py` does); its only measured win is Wagtail 107 (2.47 -> 0 false alarms).
+15. [x] **How fast the rule-4 gate helps (run 129, measurement).** New `agentsim/gate_speed.py`
+   (`reports/agent-gate-speed`, stream order): Wagtail 107 false alarms per block of 10 normal sessions, gate off
+   1.25-3.50, gate on 0.00 in every block including sessions 1-10; TiddlyWiki 108 equal except sessions 61-70 (0.50 ->
+   0.25). Session-by-session check (inline): the warm-up does not feed the gate (empty after `warm_up`); each quiet
+   Wagtail session adds ~7 clicks on the drifting button, so the gate has its 10 after 2 normal sessions; without the
+   gate the first false alarm came in the 4th normal session. Fault sessions did not feed it (memory unchanged after
+   them). **Caveat:** in real use the gate is empty for the first one or two quiet sessions after warm-up.
 
 ## Done
 
