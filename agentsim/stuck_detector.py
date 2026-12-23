@@ -68,6 +68,8 @@ SETTINGS = {"hash_bits": 2, "hash_run": 3, "ratio": 0.5, "bad_clicks": 2, "click
             "selfcheck_buttons": False, # run 102 candidate 2: judge per button (whole-warm-up threshold); drop only buttons with
                                         # >10% unknown destinations (10+ clicks) instead of switching rule 4 off
             "osc_learned": False,       # run 115 candidate (rejected): pairs that go back and forth in warm-up are exempt from rule 3's back-and-forth
+            "dest_gate": False,         # run 127 candidate: rule 4 stops judging a button whose recent clicks (across sessions) mostly land somewhere unknown
+            "gate_n": 20, "gate_min": 10, "gate_rate": 0.3,
             "typing_judged": False,     # run 121 candidate (rejected): rule 2 also judges typing against that field's typical effect
             "same_return": True, # run 118 (adopted): a reload / address-bar visit that lands on the same screen keeps rule 1's run
             "return_fallback": True,    # run 122 (adopted): same_return tolerance when dest_T is 0 (rule 4 off)
@@ -260,6 +262,7 @@ class StuckDetector:
         self.quiet: set = set()                    # run 114 quiet_keys (learned in warm_up)
         self.return_normal: set = set()            # run 118 same_return (learned in warm_up)
         self.return_T = None                       # run 122 return_fallback (learned in warm_up)
+        self.gate_hist: dict = {}                  # run 127 dest_gate: kept across sessions (not cleared by reset)
         self.type_typical: dict = {}               # run 121 typing_judged (learned in warm_up)
         self.osc_pairs: set = set()                # run 115 osc_learned (learned in warm_up)
         self.warm_up_alarms: dict[str, int] = {}
@@ -306,10 +309,10 @@ class StuckDetector:
             sessions = [(list(f), list(a)) for f, a in sessions]   # frames may be one-pass iterators (stuck_cli)
             half = len(sessions) // 2
         if self.destination and self.s["dest_selfcheck"] and half >= 2:   # needs at least 2 sessions per half
-            sub = StuckDetector(destination=True, **{**self.s, "dest_selfcheck": False})
+            sub = StuckDetector(destination=True, **{**self.s, "dest_selfcheck": False, "dest_gate": False})   # run 127: self-check without the gate
             sub.warm_up(sessions[:half])
             if self.s["selfcheck_full_T"] or self.s["selfcheck_buttons"]:   # run 102: judge with the threshold the detector will use (whole warm-up), not the half's
-                full = StuckDetector(destination=True, **{**self.s, "dest_selfcheck": False})
+                full = StuckDetector(destination=True, **{**self.s, "dest_selfcheck": False, "dest_gate": False})
                 full._learn_destinations([[ahash(to64(f)) for f in fr] for fr, _ in sessions], [list(a) for _, a in sessions])
                 sub.dest_T = full.dest_T
             n = m = 0
@@ -564,6 +567,12 @@ class StuckDetector:
                 np.abs(self.look_hists - grey_hist(cur)).sum(1).min() > self.look_T:
             known = None   # run 76: this screen looks unlike every warm-up screen (theme change?): rule 4 does not judge it
         hd = h if known is None or s["dest_features"] is None or tag != sel else s["dest_features"](screenshot)
+        if s["dest_gate"] and known is not None and tag == sel:   # run 127 candidate
+            hist = self.gate_hist.setdefault(sel, deque(maxlen=s["gate_n"]))
+            gated = len(hist) >= s["gate_min"] and sum(hist) > s["gate_rate"] * len(hist)
+            hist.append(bool(self._dist(known, hd).min() > self.dest_T))
+            if gated:
+                known = None
         missed = known is not None and self._dist(known, hd).min() > self.dest_T
         self.miss.append(tag if missed else None)
         if s["dest_confirm"] and tag == sel and action.get("kind") == "click" and known is not None:

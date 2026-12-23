@@ -391,6 +391,15 @@ Ordered: top item = next. Each run takes the top open item, then updates this li
    Django 73-75, 106 and the 5 practice guardrails. **Adopt a row if** no recording's caught falls by more than 1
    point and no recording's false alarms rise by more than 0.05 versus the default, and Wagtail 107's false alarms
    fall to 0.5 or less; `dest_gate_on` additionally only if it beats `dest_gate` on Wagtail caught or delay.
+   **Result (run 127): both rows rejected** (`reports/agent-gate-{wt,ds,tw,dj,sites}`, stream mode; first pass had a bug
+   — the self-check's helper detector also ran the gate, which kept rule 4 on where it should be off; fixed and all
+   rows re-run). Wagtail 107 2.472 -> 0.000 false alarms, caught equal; TiddlyWiki false alarms -0.03 to -0.11;
+   Datasette and Django identical; stream-mode default rows equal the normal mode. But practice sites lose catches:
+   site2 hard 98.33 -> 86.67, C varied 48 86.67 -> 83.33, C 97.50 -> 95.83, site3 96.67 -> 95.83 (bounce-back sessions
+   feed the gate, as with run 68's `dest_online`). `dest_gate_on` also raises Wagtail 92 false alarms 0.028 -> 0.139.
+   **Variant `gate_clean` (pre-registered run 127 after that result, before coding):** same gate, but a session's
+   rule-4 outcomes are added to the gate only when the session ends, and only if it raised no alarm from any rule other
+   than rule 4. Same scoring and bar (row `gate_clean`, self-check as now).
 
 ## Done
 

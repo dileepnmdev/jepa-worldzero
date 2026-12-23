@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import collections
 import json
+import os
 import sys
 from pathlib import Path
 
@@ -39,6 +40,8 @@ VARIANTS = {"default": {}, "dest_consistent": {"dest_consistent": True}, "repeat
             "same_return": {"same_return": True},    # run 118 row
             "typing_judged": {"typing_judged": True},    # run 121 row
             "return_fallback": {"return_fallback": True},    # run 122 row
+            "dest_gate": {"dest_gate": True},    # run 127 row
+            "dest_gate_on": {"dest_gate": True, "dest_selfcheck": False},    # run 127 row
             "run121": {"return_fallback": False},    # run 123: settings before run 122
             "run111": {"unknown_typ": False, "quiet_keys": False, "same_return": False, "return_fallback": False}}    # run 119: settings before runs 112-118
 
@@ -55,7 +58,12 @@ def score(eps):
         def run(e):
             det.reset()
             return runs_to_events(np.array([det.update(f, a)["alarm"] for f, a in zip(e[FRAMES], e["log"])]))
-        et, ec = [run(e) for e in trap], [run(e) for e in clean]
+        if os.environ.get("STREAM") == "1":   # run 127: one detector, sessions in a fixed time order (normal/fault alternating)
+            order = [x for pair in zip(clean, trap) for x in pair] + clean[len(trap):] + trap[len(clean):]
+            got = {id(e): run(e) for e in order}
+            et, ec = [got[id(e)] for e in trap], [got[id(e)] for e in clean]
+        else:
+            et, ec = [run(e) for e in trap], [run(e) for e in clean]
         r = evaluate(et, trap, ec, clean)
         per = collections.defaultdict(lambda: [0, 0])
         for e, h in zip(trap, per_session(et, trap)):
