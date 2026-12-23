@@ -361,8 +361,8 @@ Ordered: top item = next. Each run takes the top open item, then updates this li
    keeps state across sessions in time order).
 12. [ ] **Held-out TiddlyWiki (pre-registered run 125, before recording).** New seed 108 (`XY=0 bash
    agentsim/realapp2/record_seeds.sh 108`, never used), `fa_fix_score.py` rows run111 (all of runs 112-122 off; this
-   run also adds `return_fallback: False` to that row, which on earlier apps changes nothing as rule 4's tolerance was
-   non-zero there) vs default. **Holds if** default caught >= run111 - 1 point and default false alarms <= run111 + 0.05.
+   run also adds `return_fallback: False` to that row; runs 119-120's held-out numbers were scored before that and are
+   left as they were) vs default. **Holds if** default caught >= run111 - 1 point and default false alarms <= run111 + 0.05.
 
 ## Done
 
