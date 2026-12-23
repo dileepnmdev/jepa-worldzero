@@ -359,6 +359,10 @@ Ordered: top item = next. Each run takes the top open item, then updates this li
    limit**: STUCK_DETECTOR says to turn rule 4 off for apps whose pages change as they are used (Wagtail).
    Idea kept, not pre-registered: a cross-session per-button "unknown rate" gate during use (needs a scorer that
    keeps state across sessions in time order).
+12. [ ] **Held-out TiddlyWiki (pre-registered run 125, before recording).** New seed 108 (`XY=0 bash
+   agentsim/realapp2/record_seeds.sh 108`, never used), `fa_fix_score.py` rows run111 (all of runs 112-122 off; this
+   run also adds `return_fallback: False` to that row, which on earlier apps changes nothing as rule 4's tolerance was
+   non-zero there) vs default. **Holds if** default caught >= run111 - 1 point and default false alarms <= run111 + 0.05.
 
 ## Done
 
