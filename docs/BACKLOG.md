@@ -359,10 +359,16 @@ Ordered: top item = next. Each run takes the top open item, then updates this li
    limit**: STUCK_DETECTOR says to turn rule 4 off for apps whose pages change as they are used (Wagtail).
    Idea kept, not pre-registered: a cross-session per-button "unknown rate" gate during use (needs a scorer that
    keeps state across sessions in time order).
-12. [ ] **Held-out TiddlyWiki (pre-registered run 125, before recording).** New seed 108 (`XY=0 bash
+12. [x] **Held-out TiddlyWiki (pre-registered run 125, before recording).** New seed 108 (`XY=0 bash
    agentsim/realapp2/record_seeds.sh 108`, never used), `fa_fix_score.py` rows run111 (all of runs 112-122 off; this
    run also adds `return_fallback: False` to that row; runs 119-120's held-out numbers were scored before that and are
    left as they were) vs default. **Holds if** default caught >= run111 - 1 point and default false alarms <= run111 + 0.05.
+   **Result (run 125): holds** (`reports/agent-heldout-tw108/`, `reports/agent-fresh-tw108/`). Seed 108: 240
+   sessions, 2 trap sessions without a label. run111 98.31% / 0.500; default 98.31% / 0.333 (precision 82 -> 85%).
+   Held-out checks now on all four apps: Datasette 105 (+1.7 points, -0.11 false alarms), Django 106 (+0.8, same),
+   Wagtail 107 (+0.8, -0.03), TiddlyWiki 108 (same, -0.17). Recording note: the script printed "Terminated" at its
+   final `pkill` and its wrapper's exit line was lost; all 240 sessions were converted and PNGs deleted (cause not
+   found, UNVERIFIED).
 
 ## Done
 

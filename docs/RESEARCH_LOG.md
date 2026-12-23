@@ -590,3 +590,13 @@ Earlier entries: setup to run 39 in `docs/RESEARCH_LOG_ARCHIVE_1.md`; runs 40-88
   `dest_online` (run 68) already rejected. Item 11 closed as a limit; STUCK_DETECTOR advice added.
 * REVIEWER: self-check shares in the new table equal earlier runs' (Wagtail 92 13.9%, 93 17.0%, 102 15.7%, 107 9.6%;
   TiddlyWiki 69 7.1% as run 115).
+
+## 2026-12-23 — Run 125 (continuous): held-out TiddlyWiki seed 108 — improvements hold on all four apps
+
+* Housekeeping: deleted `agent_*_dj103`, `agent_*_realpg100` (scored earlier): `runs/` 3.1 GB before recording.
+* WORKER. BACKLOG item 12 pre-registered and pushed (row `run111` now also turns `return_fallback` off; a wrong
+  sentence in the pre-registration about earlier apps was corrected and pushed before scoring). `XY=0 bash
+  agentsim/realapp2/record_seeds.sh 108`: 240 sessions, 2 unlabelled trap sessions; the script printed "Terminated"
+  at its final pkill (wrapper's EXIT line lost; data complete: 240 npz, 0 PNGs left).
+  `fa_fix_score.py reports/agent-heldout-tw108 --only=run111,default`: 98.31 / 0.500 -> 98.31 / 0.333: **holds**.
+* REVIEWER: `real_summary.py reports/agent-fresh-tw108`: same caught and false alarms as the default row.

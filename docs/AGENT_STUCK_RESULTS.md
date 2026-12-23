@@ -259,7 +259,8 @@ is from run 113).
 **Held-out check (run 119):** on a new Datasette recording used by no earlier run (seed 105), the detector with runs
 112-118's changes caught 94% vs 92.5% without them, with 0.36 vs 0.47 false alarms per 100 normal steps
 (`reports/agent-heldout-ds105`). Same on a new Django recording (seed 106): 93.3% vs 92.4% caught, false alarms 0.06
-both (`reports/agent-heldout-dj106`).
+both (`reports/agent-heldout-dj106`). And on new Wagtail (seed 107) and TiddlyWiki (seed 108) recordings: 95.8% vs 95.0% and 98.3% vs 98.3% caught,
+false alarms 2.47 vs 2.50 (see the Wagtail caution) and 0.33 vs 0.50 (`reports/agent-heldout-wt107`, `-tw108`).
 **Run 122 change (`return_fallback`, on by default):** where the warm-up switches rule 4 off (Wagtail), run 118's
 "reload came back to the same screen" check had no tolerance and accepted only identical screens; it now uses a
 quarter of a normal reload's screen change. Wagtail 95% -> 97% caught (seed 93 95.0 -> 97.5%), bounce-backs flagged
