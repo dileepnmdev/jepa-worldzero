@@ -316,6 +316,17 @@ Ordered: top item = next. Each run takes the top open item, then updates this li
    site2 harsh dynamic 0.056 -> 1.056, C 0.028 -> 0.056. Django all identical. Reason: on these apps typing into some
    fields normally changes little (median effect is a poor yardstick there). Written as a limit: typing under a
    popup is a strong signal on Wagtail only; a per-field reliability check would be a new candidate, not a retry.
+10. [ ] **Wagtail bounce_back late (run 122).** `late_fault.py reports/agent-late-bounce-wt bounce_back` (Wagtail
+   92-93): 14 of 45 caught periods flagged after 3+ steps, first alarm mostly rule 1; first actions typing and
+   `key:reload` with rule 1's run at 0. Inline check: on Wagtail `dest_T` = 0 (rule 4 is off there, so run 118's
+   `same_return` only accepts identical screens); reload/address-bar steps inside bounce periods change a median 13 / 11
+   hash bits (22-23% within dest_T), normal ones 55 / 56 (3%).
+   **Candidate `return_fallback` (pre-registered run 122, before coding):** when `dest_T` is 0, `same_return` uses
+   instead 0.25 x the median hash change of reload/address-bar actions in the warm-up (needs 5+ uses; else unchanged).
+   Scored with `fa_fix_score.py --only=default,return_fallback` on the 21 recordings of run 121 and
+   `delay_by_fault.py --set=return_fallback` on Wagtail 92-93. **Adopt if** Wagtail bounce_back within 3 steps rises
+   by 5+ points or Wagtail caught rises, no recording's caught falls by more than 1 point, and no recording's false
+   alarms rise by more than 0.05.
 
 ## Done
 

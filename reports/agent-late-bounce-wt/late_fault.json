@@ -1,0 +1,546 @@
+{
+ "Wagtail": {
+  "caught": 45,
+  "late": 14,
+  "first_rule_all": {
+   "screen unchanged": 16,
+   "clicks did nothing": 20,
+   "clicks did nothing + screen unchanged": 2,
+   "same action repeated + screen unchanged": 1,
+   "clicks did nothing + same action repeated + screen unchanged": 1,
+   "same action repeated": 1,
+   "going back and forth": 3,
+   "clicks did nothing + same action repeated": 1
+  },
+  "first_rule_late": {
+   "screen unchanged": 9,
+   "same action repeated + screen unchanged": 1,
+   "clicks did nothing": 1,
+   "same action repeated": 1,
+   "going back and forth": 1,
+   "clicks did nothing + screen unchanged": 1
+  },
+  "late_first3_actions": {
+   "type:intro": 9,
+   "key:reload": 9,
+   "type:title": 8,
+   "wait:None": 4,
+   "key:None": 4,
+   "scroll:None": 4,
+   "click:save-draft": 1,
+   "click:section bad": 1,
+   "click:save-draft bad": 1,
+   "click:more-actions bad": 1
+  },
+  "late_first3_kinds": {
+   "type": 17,
+   "key": 13,
+   "wait": 4,
+   "click": 4,
+   "scroll": 4
+  },
+  "items": [
+   {
+    "delay": 6,
+    "first_rules": [
+     "screen unchanged"
+    ],
+    "first3": [
+     "type:intro run=0",
+     "key:reload run=0",
+     "wait:None run=1"
+    ]
+   },
+   {
+    "delay": 3,
+    "first_rules": [
+     "screen unchanged"
+    ],
+    "first3": [
+     "type:title run=0",
+     "type:title run=1",
+     "wait:None run=2"
+    ]
+   },
+   {
+    "delay": 5,
+    "first_rules": [
+     "screen unchanged"
+    ],
+    "first3": [
+     "type:title run=0",
+     "key:reload run=0",
+     "key:None run=0"
+    ]
+   },
+   {
+    "delay": 4,
+    "first_rules": [
+     "screen unchanged"
+    ],
+    "first3": [
+     "type:intro run=0",
+     "key:reload run=0",
+     "type:intro run=1"
+    ]
+   },
+   {
+    "delay": 2,
+    "first_rules": [
+     "screen unchanged"
+    ],
+    "first3": [
+     "type:intro run=1",
+     "type:intro run=2",
+     "type:intro run=3"
+    ]
+   },
+   {
+    "delay": 1,
+    "first_rules": [
+     "clicks did nothing"
+    ],
+    "first3": [
+     "click:section bad run=1",
+     "click:section bad run=2",
+     "wait:None run=3"
+    ]
+   },
+   {
+    "delay": 1,
+    "first_rules": [
+     "clicks did nothing"
+    ],
+    "first3": [
+     "click:more-actions bad run=1",
+     "click:more-actions bad run=2",
+     "key:None run=0"
+    ]
+   },
+   {
+    "delay": 1,
+    "first_rules": [
+     "clicks did nothing"
+    ],
+    "first3": [
+     "click:more-actions bad run=1",
+     "click:more-actions bad run=2",
+     "click:more-actions bad run=3"
+    ]
+   },
+   {
+    "delay": 1,
+    "first_rules": [
+     "clicks did nothing",
+     "screen unchanged"
+    ],
+    "first3": [
+     "click:more-actions bad run=2",
+     "click:more-actions bad run=3",
+     "click:more-actions bad run=4"
+    ]
+   },
+   {
+    "delay": 7,
+    "first_rules": [
+     "same action repeated",
+     "screen unchanged"
+    ],
+    "first3": [
+     "type:title run=0",
+     "wait:None run=1",
+     "key:reload run=0"
+    ]
+   },
+   {
+    "delay": 1,
+    "first_rules": [
+     "clicks did nothing"
+    ],
+    "first3": [
+     "click:more-actions bad run=1",
+     "click:more-actions bad run=2",
+     "click:more-actions bad run=3"
+    ]
+   },
+   {
+    "delay": 1,
+    "first_rules": [
+     "clicks did nothing"
+    ],
+    "first3": [
+     "click:save-draft bad run=1",
+     "click:save-draft bad run=2",
+     "click:save-draft bad run=3"
+    ]
+   },
+   {
+    "delay": 4,
+    "first_rules": [
+     "screen unchanged"
+    ],
+    "first3": [
+     "type:title run=0",
+     "key:None run=0",
+     "type:title run=1"
+    ]
+   },
+   {
+    "delay": 4,
+    "first_rules": [
+     "screen unchanged"
+    ],
+    "first3": [
+     "type:intro run=1",
+     "key:None run=0",
+     "type:intro run=1"
+    ]
+   },
+   {
+    "delay": 2,
+    "first_rules": [
+     "screen unchanged"
+    ],
+    "first3": [
+     "type:intro run=1",
+     "type:intro run=2",
+     "wait:None run=3"
+    ]
+   },
+   {
+    "delay": 3,
+    "first_rules": [
+     "clicks did nothing",
+     "same action repeated",
+     "screen unchanged"
+    ],
+    "first3": [
+     "click:more-actions run=0",
+     "click:more-actions bad run=1",
+     "wait:None run=2"
+    ]
+   },
+   {
+    "delay": 1,
+    "first_rules": [
+     "clicks did nothing"
+    ],
+    "first3": [
+     "click:more-actions bad run=1",
+     "click:more-actions bad run=2",
+     "wait:None run=3"
+    ]
+   },
+   {
+    "delay": 1,
+    "first_rules": [
+     "clicks did nothing"
+    ],
+    "first3": [
+     "click:save-draft bad run=1",
+     "click:save-draft bad run=2",
+     "key:None run=0"
+    ]
+   },
+   {
+    "delay": 7,
+    "first_rules": [
+     "clicks did nothing"
+    ],
+    "first3": [
+     "click:save-draft run=0",
+     "wait:None run=1",
+     "scroll:None run=0"
+    ]
+   },
+   {
+    "delay": 7,
+    "first_rules": [
+     "same action repeated"
+    ],
+    "first3": [
+     "click:section bad run=1",
+     "scroll:None run=0",
+     "key:None run=0"
+    ]
+   },
+   {
+    "delay": 1,
+    "first_rules": [
+     "clicks did nothing"
+    ],
+    "first3": [
+     "click:section bad run=1",
+     "click:section bad run=2",
+     "key:None run=0"
+    ]
+   },
+   {
+    "delay": 7,
+    "first_rules": [
+     "going back and forth"
+    ],
+    "first3": [
+     "type:title run=0",
+     "type:title run=1",
+     "key:reload run=0"
+    ]
+   },
+   {
+    "delay": 5,
+    "first_rules": [
+     "screen unchanged"
+    ],
+    "first3": [
+     "click:save-draft bad run=1",
+     "scroll:None run=0",
+     "key:reload run=0"
+    ]
+   },
+   {
+    "delay": 1,
+    "first_rules": [
+     "clicks did nothing"
+    ],
+    "first3": [
+     "click:save-draft bad run=1",
+     "click:save-draft bad run=2",
+     "click:save-draft bad run=3"
+    ]
+   },
+   {
+    "delay": 1,
+    "first_rules": [
+     "clicks did nothing"
+    ],
+    "first3": [
+     "click:more-actions bad run=1",
+     "click:more-actions bad run=2",
+     "wait:None run=3"
+    ]
+   },
+   {
+    "delay": 3,
+    "first_rules": [
+     "going back and forth"
+    ],
+    "first3": [
+     "type:intro run=0",
+     "scroll:None run=0",
+     "type:intro run=1"
+    ]
+   },
+   {
+    "delay": 4,
+    "first_rules": [
+     "clicks did nothing",
+     "screen unchanged"
+    ],
+    "first3": [
+     "click:more-actions bad run=1",
+     "key:reload run=0",
+     "wait:None run=1"
+    ]
+   },
+   {
+    "delay": 1,
+    "first_rules": [
+     "clicks did nothing"
+    ],
+    "first3": [
+     "click:section bad run=1",
+     "click:section bad run=2",
+     "click:section bad run=3"
+    ]
+   },
+   {
+    "delay": 2,
+    "first_rules": [
+     "screen unchanged"
+    ],
+    "first3": [
+     "type:intro run=1",
+     "type:intro run=2",
+     "key:reload run=3"
+    ]
+   },
+   {
+    "delay": 6,
+    "first_rules": [
+     "screen unchanged"
+    ],
+    "first3": [
+     "type:intro run=0",
+     "type:intro run=1",
+     "key:reload run=0"
+    ]
+   },
+   {
+    "delay": 1,
+    "first_rules": [
+     "clicks did nothing"
+    ],
+    "first3": [
+     "click:more-actions bad run=1",
+     "click:more-actions bad run=2",
+     "click:more-actions bad run=3"
+    ]
+   },
+   {
+    "delay": 8,
+    "first_rules": [
+     "screen unchanged"
+    ],
+    "first3": [
+     "type:title run=0",
+     "type:title run=1",
+     "key:reload run=0"
+    ]
+   },
+   {
+    "delay": 2,
+    "first_rules": [
+     "screen unchanged"
+    ],
+    "first3": [
+     "click:section bad run=1",
+     "key:reload run=2",
+     "navigate:address-bar run=3"
+    ]
+   },
+   {
+    "delay": 1,
+    "first_rules": [
+     "clicks did nothing"
+    ],
+    "first3": [
+     "click:section bad run=1",
+     "click:section bad run=2",
+     "key:reload run=3"
+    ]
+   },
+   {
+    "delay": 1,
+    "first_rules": [
+     "clicks did nothing"
+    ],
+    "first3": [
+     "click:save-draft bad run=1",
+     "click:save-draft bad run=2",
+     "key:reload run=0"
+    ]
+   },
+   {
+    "delay": 1,
+    "first_rules": [
+     "clicks did nothing"
+    ],
+    "first3": [
+     "click:save-draft bad run=1",
+     "click:save-draft bad run=2",
+     "scroll:None run=0"
+    ]
+   },
+   {
+    "delay": 1,
+    "first_rules": [
+     "clicks did nothing"
+    ],
+    "first3": [
+     "click:more-actions bad run=1",
+     "click:more-actions bad run=2",
+     "click:more-actions bad run=3"
+    ]
+   },
+   {
+    "delay": 1,
+    "first_rules": [
+     "clicks did nothing"
+    ],
+    "first3": [
+     "click:save-draft bad run=1",
+     "click:save-draft bad run=2",
+     "wait:None run=3"
+    ]
+   },
+   {
+    "delay": 3,
+    "first_rules": [
+     "going back and forth"
+    ],
+    "first3": [
+     "type:title run=0",
+     "key:None run=0",
+     "type:title run=1"
+    ]
+   },
+   {
+    "delay": 2,
+    "first_rules": [
+     "screen unchanged"
+    ],
+    "first3": [
+     "type:intro run=1",
+     "type:intro run=2",
+     "wait:None run=3"
+    ]
+   },
+   {
+    "delay": 2,
+    "first_rules": [
+     "clicks did nothing"
+    ],
+    "first3": [
+     "click:section bad run=1",
+     "scroll:None run=0",
+     "click:section bad run=1"
+    ]
+   },
+   {
+    "delay": 2,
+    "first_rules": [
+     "screen unchanged"
+    ],
+    "first3": [
+     "type:intro run=1",
+     "type:intro run=2",
+     "type:intro run=3"
+    ]
+   },
+   {
+    "delay": 3,
+    "first_rules": [
+     "clicks did nothing",
+     "same action repeated"
+    ],
+    "first3": [
+     "click:save-draft run=0",
+     "key:reload run=0",
+     "click:save-draft bad run=1"
+    ]
+   },
+   {
+    "delay": 8,
+    "first_rules": [
+     "screen unchanged"
+    ],
+    "first3": [
+     "type:intro run=0",
+     "scroll:None run=0",
+     "type:intro run=1"
+    ]
+   },
+   {
+    "delay": 1,
+    "first_rules": [
+     "clicks did nothing"
+    ],
+    "first3": [
+     "click:more-actions bad run=1",
+     "click:more-actions bad run=2",
+     "click:more-actions bad run=3"
+    ]
+   }
+  ]
+ }
+}
