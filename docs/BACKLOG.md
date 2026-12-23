@@ -435,13 +435,19 @@ Ordered: top item = next. Each run takes the top open item, then updates this li
    Wagtail session adds ~7 clicks on the drifting button, so the gate has its 10 after 2 normal sessions; without the
    gate the first false alarm came in the 4th normal session. Fault sessions did not feed it (memory unchanged after
    them). **Caveat:** in real use the gate is empty for the first one or two quiet sessions after warm-up.
-16. [ ] **With the gate, can rule 4 stay on everywhere? (run 130)** Run 126 showed rule 4 off (by the warm-up
+16. [x] **With the gate, can rule 4 stay on everywhere? (run 130)** Run 126 showed rule 4 off (by the warm-up
    self-check) costs Wagtail speed (hanging saves within 3 steps 71% vs 92%); run 127's `dest_gate_on` (gate without
    the quiet-session rule) raised Wagtail 92 false alarms. **Candidate `gate_on_all` (pre-registered run 130, before
    scoring):** current defaults (gate with gate_clean + gate_quiet) plus `dest_selfcheck=False`. Stream mode
    (`fa_fix_score.py`, STREAM=1) on all 22 recordings (the 21 of item 14 + Wagtail 109). **Adopt if** no recording's
    caught falls by more than 1 point and no recording's false alarms rise by more than 0.05, and Wagtail (pooled over
    92, 93, 102, 107, 109) gains caught or median delay. Otherwise the gate stays as is and the CMS advice stays.
+   **Result (run 130): rejected** (`reports/agent-gateonall-{wt,wt2,sites,ds,tw,dj}`, stream mode, 22 recordings).
+   Identical on all 17 non-Wagtail recordings (the self-check already keeps rule 4 on there, so the row changes
+   nothing). Wagtail median delay 3 -> 1-2 steps and caught 92 +0.8, 102 +1.7, 93 -0.8, but false alarms 92 0.028 ->
+   0.389, 93 0.028 -> 0.306, 102 0.083 -> 0.333, 109 0.056 -> 0.083 (bar +0.05); 107 unchanged (0.000). The gate only
+   drops a button after >30% unknown landings; on these seeds rule-4 false alarms come from buttons below that share.
+   Not retried with a lower share (that would be tuning on the same data). CMS advice stays; item closed.
 
 ## Done
 

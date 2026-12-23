@@ -643,3 +643,11 @@ Earlier entries: setup to run 39 in `docs/RESEARCH_LOG_ARCHIVE_1.md`; runs 40-88
   normal steps per block of 10 sessions, gate on 0.00 in all 9 blocks; TiddlyWiki 108 equal except one block. BACKLOG 15.
 * REVIEWER: session-by-session inline check — gate memory empty after warm-up, grows by ~7 per quiet session (0, 7, 14,
   20), unchanged after fault sessions; gate-off first false alarm in normal session 4. Consistent with the table.
+
+## 2026-12-23 — Run 130 (continuous): rule 4 kept on with the gate (`gate_on_all`) — rejected
+
+* WORKER. BACKLOG 16 pre-registered and pushed before scoring. `STREAM=1 fa_fix_score.py --only=default,gate_on_all`
+  on 22 recordings (`reports/agent-gateonall-*`): 17 non-Wagtail identical; Wagtail delay 3 -> 1-2, false alarms
+  92 0.028 -> 0.389, 93 0.028 -> 0.306, 102 0.083 -> 0.333, 109 0.056 -> 0.083, 107 0.000 both. Rejected.
+* REVIEWER: default rows equal run 128's stream numbers (e.g. Wagtail 107 0.000, TiddlyWiki 108 0.306, C varied 48
+  86.67 / 0.333, Wagtail 109 94.17 / 0.056).

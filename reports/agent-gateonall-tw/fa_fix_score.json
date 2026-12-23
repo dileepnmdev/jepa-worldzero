@@ -1,0 +1,170 @@
+{
+ "TiddlyWiki 69": {
+  "default": {
+   "recall_all": 0.9658119658119658,
+   "precision": 0.8823529411764706,
+   "false_alarms_per_100_steps": 0.3333333333333333,
+   "median_delay_steps": 2.0,
+   "per_trap": {
+    "blocking_modal": 1.0,
+    "bounce_close": 1.0,
+    "dead_clicks": 0.875,
+    "save_error": 1.0,
+    "save_hangs": 0.9583333333333334
+   },
+   "buttons_rule4": 6,
+   "repeat_exempt": []
+  },
+  "gate_on_all": {
+   "recall_all": 0.9658119658119658,
+   "precision": 0.8823529411764706,
+   "false_alarms_per_100_steps": 0.3333333333333333,
+   "median_delay_steps": 2.0,
+   "per_trap": {
+    "blocking_modal": 1.0,
+    "bounce_close": 1.0,
+    "dead_clicks": 0.875,
+    "save_error": 1.0,
+    "save_hangs": 0.9583333333333334
+   },
+   "buttons_rule4": 6,
+   "repeat_exempt": []
+  },
+  "ci95_gate_on_all_minus_default": {
+   "diff_all": [
+    0.0,
+    0.0
+   ],
+   "diff_fa": [
+    0.0,
+    0.0
+   ]
+  }
+ },
+ "TiddlyWiki 70": {
+  "default": {
+   "recall_all": 0.9829059829059829,
+   "precision": 0.8913043478260869,
+   "false_alarms_per_100_steps": 0.4722222222222222,
+   "median_delay_steps": 2.0,
+   "per_trap": {
+    "blocking_modal": 1.0,
+    "bounce_close": 1.0,
+    "dead_clicks": 0.9166666666666666,
+    "save_error": 1.0,
+    "save_hangs": 1.0
+   },
+   "buttons_rule4": 6,
+   "repeat_exempt": []
+  },
+  "gate_on_all": {
+   "recall_all": 0.9829059829059829,
+   "precision": 0.8913043478260869,
+   "false_alarms_per_100_steps": 0.4722222222222222,
+   "median_delay_steps": 2.0,
+   "per_trap": {
+    "blocking_modal": 1.0,
+    "bounce_close": 1.0,
+    "dead_clicks": 0.9166666666666666,
+    "save_error": 1.0,
+    "save_hangs": 1.0
+   },
+   "buttons_rule4": 6,
+   "repeat_exempt": []
+  },
+  "ci95_gate_on_all_minus_default": {
+   "diff_all": [
+    0.0,
+    0.0
+   ],
+   "diff_fa": [
+    0.0,
+    0.0
+   ]
+  }
+ },
+ "TiddlyWiki 71": {
+  "default": {
+   "recall_all": 0.9565217391304348,
+   "precision": 0.8613138686131386,
+   "false_alarms_per_100_steps": 0.3611111111111111,
+   "median_delay_steps": 2.0,
+   "per_trap": {
+    "blocking_modal": 1.0,
+    "bounce_close": 1.0,
+    "dead_clicks": 0.8333333333333334,
+    "save_error": 1.0,
+    "save_hangs": 0.9583333333333334
+   },
+   "buttons_rule4": 6,
+   "repeat_exempt": []
+  },
+  "gate_on_all": {
+   "recall_all": 0.9565217391304348,
+   "precision": 0.8613138686131386,
+   "false_alarms_per_100_steps": 0.3611111111111111,
+   "median_delay_steps": 2.0,
+   "per_trap": {
+    "blocking_modal": 1.0,
+    "bounce_close": 1.0,
+    "dead_clicks": 0.8333333333333334,
+    "save_error": 1.0,
+    "save_hangs": 0.9583333333333334
+   },
+   "buttons_rule4": 6,
+   "repeat_exempt": []
+  },
+  "ci95_gate_on_all_minus_default": {
+   "diff_all": [
+    0.0,
+    0.0
+   ],
+   "diff_fa": [
+    0.0,
+    0.0
+   ]
+  }
+ },
+ "TiddlyWiki 108": {
+  "default": {
+   "recall_all": 0.9830508474576272,
+   "precision": 0.8489208633093526,
+   "false_alarms_per_100_steps": 0.3055555555555556,
+   "median_delay_steps": 2.0,
+   "per_trap": {
+    "blocking_modal": 1.0,
+    "bounce_close": 1.0,
+    "dead_clicks": 0.9583333333333334,
+    "save_error": 1.0,
+    "save_hangs": 0.9583333333333334
+   },
+   "buttons_rule4": 6,
+   "repeat_exempt": []
+  },
+  "gate_on_all": {
+   "recall_all": 0.9830508474576272,
+   "precision": 0.8489208633093526,
+   "false_alarms_per_100_steps": 0.3055555555555556,
+   "median_delay_steps": 2.0,
+   "per_trap": {
+    "blocking_modal": 1.0,
+    "bounce_close": 1.0,
+    "dead_clicks": 0.9583333333333334,
+    "save_error": 1.0,
+    "save_hangs": 0.9583333333333334
+   },
+   "buttons_rule4": 6,
+   "repeat_exempt": []
+  },
+  "ci95_gate_on_all_minus_default": {
+   "diff_all": [
+    0.0,
+    0.0
+   ],
+   "diff_fa": [
+    0.0,
+    0.0
+   ]
+  }
+ }
+}
