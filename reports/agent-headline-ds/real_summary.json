@@ -2,8 +2,8 @@
  "per_seed": {
   "Datasette seed 56": {
    "recall_all": 0.9333333333333333,
-   "precision": 0.9448818897637795,
-   "false_alarms_per_100_steps": 0.08333333333333333,
+   "precision": 0.9375,
+   "false_alarms_per_100_steps": 0.1111111111111111,
    "median_delay_steps": 2.0
   },
   "Datasette seed 57": {
@@ -77,10 +77,10 @@
    "n": 360
   },
   "false_alarms_per_100_steps": {
-   "value": 0.12962962962962962,
+   "value": 0.1388888888888889,
    "ci95": [
     0.07407407407407407,
-    0.2037037037037037
+    0.21296296296296297
    ],
    "n_normal_sessions": 270
   }

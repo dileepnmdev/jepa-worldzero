@@ -164,3 +164,20 @@ def test_same_return_reload_back_to_the_same_screen_counts_as_unchanged():
         return None
     assert first_alarm() == 3                     # default (run 118)
     assert first_alarm(same_return=False) is None # before: each reload looked like a change
+
+
+def test_return_fallback_used_only_when_dest_T_is_zero():
+    import numpy as np
+    from stuck_detector import StuckDetector
+    rng = np.random.default_rng(0)
+    pages = [rng.integers(0, 255, (64, 64, 3)).astype(np.uint8) for _ in range(3)]
+    reload_ = {"kind": "key", "sel": "reload"}
+    # warm-up: every reload lands on a different page; no click repeats, so rule 4 learns no tolerance (dest_T = 0)
+    frames, acts = [pages[0]], [{"kind": "start"}]
+    for k in range(1, 7):
+        frames.append(pages[k % 3])
+        acts.append(reload_)
+    det = StuckDetector()
+    det.warm_up([(frames, acts)] * 5)
+    assert det.dest_T == 0 and det.return_T is not None and det.return_T > 0
+    assert StuckDetector(return_fallback=False).return_T is None

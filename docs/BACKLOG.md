@@ -316,7 +316,7 @@ Ordered: top item = next. Each run takes the top open item, then updates this li
    site2 harsh dynamic 0.056 -> 1.056, C 0.028 -> 0.056. Django all identical. Reason: on these apps typing into some
    fields normally changes little (median effect is a poor yardstick there). Written as a limit: typing under a
    popup is a strong signal on Wagtail only; a per-field reliability check would be a new candidate, not a retry.
-10. [ ] **Wagtail bounce_back late (run 122).** `late_fault.py reports/agent-late-bounce-wt bounce_back` (Wagtail
+10. [x] **Wagtail bounce_back late (run 122).** `late_fault.py reports/agent-late-bounce-wt bounce_back` (Wagtail
    92-93): 14 of 45 caught periods flagged after 3+ steps, first alarm mostly rule 1; first actions typing and
    `key:reload` with rule 1's run at 0. Inline check: on Wagtail `dest_T` = 0 (rule 4 is off there, so run 118's
    `same_return` only accepts identical screens); reload/address-bar steps inside bounce periods change a median 13 / 11
@@ -327,6 +327,12 @@ Ordered: top item = next. Each run takes the top open item, then updates this li
    `delay_by_fault.py --set=return_fallback` on Wagtail 92-93. **Adopt if** Wagtail bounce_back within 3 steps rises
    by 5+ points or Wagtail caught rises, no recording's caught falls by more than 1 point, and no recording's false
    alarms rise by more than 0.05.
+   **Result (run 122): adopted** (`reports/agent-retfb-{wt,ds,tw,dj,sites}`, `reports/agent-delay-retfb` vs
+   `reports/agent-delay-default-wt`): Wagtail bounce_back within 3 steps 31/45 (68.9%) -> 35/47 (74.5%), caught 45 -> 47
+   of 48; blocking modal within 3 28/47 -> 30/48; Wagtail 93 caught 95.00 -> 97.50 (92, 102 equal); only other change
+   Datasette 56 false alarms 0.083 -> 0.111 (+0.028); none caught lower. Default on; test
+   `test_return_fallback_used_only_when_dest_T_is_zero` (and `return_T` initialised in `__init__`). Headline: Wagtail
+   95 -> 97% (94-99), Datasette false alarms 0.13 -> 0.14.
 
 ## Done
 

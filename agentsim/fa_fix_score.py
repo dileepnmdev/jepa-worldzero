@@ -38,6 +38,7 @@ VARIANTS = {"default": {}, "dest_consistent": {"dest_consistent": True}, "repeat
             "osc_learned": {"osc_learned": True},    # run 115 row
             "same_return": {"same_return": True},    # run 118 row
             "typing_judged": {"typing_judged": True},    # run 121 row
+            "return_fallback": {"return_fallback": True},    # run 122 row
             "run111": {"unknown_typ": False, "quiet_keys": False, "same_return": False}}    # run 119: settings before runs 112-118
 
 

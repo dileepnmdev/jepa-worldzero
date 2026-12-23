@@ -69,7 +69,8 @@ SETTINGS = {"hash_bits": 2, "hash_run": 3, "ratio": 0.5, "bad_clicks": 2, "click
                                         # >10% unknown destinations (10+ clicks) instead of switching rule 4 off
             "osc_learned": False,       # run 115 candidate (rejected): pairs that go back and forth in warm-up are exempt from rule 3's back-and-forth
             "typing_judged": False,     # run 121 candidate (rejected): rule 2 also judges typing against that field's typical effect
-            "same_return": True,        # run 118 (adopted): a reload / address-bar visit that lands on the same screen keeps rule 1's run
+            "same_return": True, # run 118 (adopted): a reload / address-bar visit that lands on the same screen keeps rule 1's run
+            "return_fallback": True,    # run 122 (adopted): same_return tolerance when dest_T is 0 (rule 4 off)
             "quiet_keys": True,         # run 114 (adopted): rule 1 needs 5 steps when the unchanged run is normally-quiet actions
             "unknown_typ": True,        # run 112 (adopted): rule 2 judges never-warmed-up buttons against the median typical effect
             "dest_features": None}      # run 97 candidate: callable img -> L2-normed vector (pretrained.Encoder); rule 4 compares
@@ -258,6 +259,7 @@ class StuckDetector:
         self.button_typical: dict[str, float] = {}
         self.quiet: set = set()                    # run 114 quiet_keys (learned in warm_up)
         self.return_normal: set = set()            # run 118 same_return (learned in warm_up)
+        self.return_T = None                       # run 122 return_fallback (learned in warm_up)
         self.type_typical: dict = {}               # run 121 typing_judged (learned in warm_up)
         self.osc_pairs: set = set()                # run 115 osc_learned (learned in warm_up)
         self.warm_up_alarms: dict[str, int] = {}
@@ -417,6 +419,12 @@ class StuckDetector:
                         cnt[k] = cnt.get(k, 0) + 1
                         same_n[k] = same_n.get(k, 0) + int(int((hs[t] != hs[t - 1]).sum()) <= self.dest_T)
             self.return_normal = {k for k, n in cnt.items() if same_n[k] >= 0.6 * n}
+        self.return_T = None
+        if self.s["same_return"] and self.s["return_fallback"] and not self.dest_T:   # run 122 (adopted)
+            dd = [int((hs[t] != hs[t - 1]).sum()) for hs, a_s in zip(hashes, acts)
+                  for t in range(1, min(len(hs), len(a_s))) if is_return(a_s[t])]
+            if len(dd) >= 5:
+                self.return_T = 0.25 * float(np.median(dd))
         self.osc_pairs = set()
         if self.s["osc_learned"]:   # run 115: (kind, sel) pairs that go A B A B in a warm-up session
             for a_s in acts:
@@ -521,7 +529,7 @@ class StuckDetector:
         if s["still_patches"] and self.prev is not None and g.any():   # run 45 candidate (a): any changed patch = not unchanged
             same = False
         if s["same_return"] and not same and is_return(action) and key(action)[:2] not in self.return_normal \
-                and self.prev_hash is not None and int((h != self.prev_hash).sum()) <= self.dest_T:
+                and self.prev_hash is not None and int((h != self.prev_hash).sum()) <= (self.dest_T if getattr(self, "return_T", None) is None else self.return_T):
             same = True   # run 118 (adopted): the reload / address-bar visit came back to the same screen
         self.run = self.run + 1 if same else 0
         self.idle_run = self.idle_run + 1 if action.get("kind") in ("wait", "scroll") else 0

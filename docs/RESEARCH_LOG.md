@@ -552,3 +552,16 @@ Earlier entries: setup to run 39 in `docs/RESEARCH_LOG_ARCHIVE_1.md`; runs 40-88
   recordings by up to +1.0 (site2 harsh dynamic): **rejected**.
 * REVIEWER: default rows equal earlier runs' current-default numbers (Django 73 95.69 / 0.056 as run 118's same_return
   row; Datasette 105 94.17 / 0.361 as run 119; Django 106 93.28 / 0.056 as run 120).
+
+## 2026-12-23 — Run 122 (continuous): `return_fallback` adopted — Wagtail 95 -> 97%
+
+* WORKER. `late_fault.py reports/agent-late-bounce-wt bounce_back` (Wagtail 92-93): 14 of 45 late; rule 1's run reset
+  by reloads. Inline: Wagtail `dest_T` = 0 (rule 4 off), so `same_return` needed identical screens; bounce-period
+  reloads change 13/11 bits (median), normal 55/56. Candidate `return_fallback` pre-registered and pushed (BACKLOG
+  item 10), then `fa_fix_score.py --only=default,return_fallback` on 21 recordings (`reports/agent-retfb-*`) and
+  `delay_by_fault.py --set=return_fallback` (`reports/agent-delay-retfb`): passes (numbers in BACKLOG). **Adopted.**
+  First test version failed because the threshold was frozen at warm-up, breaking run 118's test (which sets dest_T
+  afterwards): fixed to fall back only when used; `return_T` also missing without warm-up: initialised in `__init__`.
+* Headline re-scored for Wagtail and Datasette (the only apps whose numbers moved): Wagtail all 95 -> 97% (94-99),
+  blocking modal -> 100%, bounce_back -> 98%; Datasette false alarms 0.13 -> 0.14.
+* REVIEWER: Wagtail 93 re-scored alone with the new default (scratchpad): 98% / 0.03 = the candidate row.

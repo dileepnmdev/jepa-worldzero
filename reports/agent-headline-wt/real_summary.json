@@ -7,25 +7,25 @@
    "median_delay_steps": 3.0
   },
   "Wagtail seed 93": {
-   "recall_all": 0.95,
-   "precision": 0.9919354838709677,
+   "recall_all": 0.975,
+   "precision": 0.9921259842519685,
    "false_alarms_per_100_steps": 0.027777777777777776,
    "median_delay_steps": 3.0
   }
  },
  "pooled": {
   "blocking_modal": {
-   "recall": 0.9791666666666666,
+   "recall": 1.0,
    "ci95": [
-    0.9375,
+    1.0,
     1.0
    ],
    "n": 48
   },
   "bounce_back": {
-   "recall": 0.9375,
+   "recall": 0.9791666666666666,
    "ci95": [
-    0.8541666666666666,
+    0.9375,
     1.0
    ],
    "n": 48
@@ -55,10 +55,10 @@
    "n": 48
   },
   "all": {
-   "recall": 0.9541666666666667,
+   "recall": 0.9666666666666667,
    "ci95": [
-    0.925,
-    0.9791666666666666
+    0.9416666666666667,
+    0.9875
    ],
    "n": 240
   },
@@ -503,7 +503,7 @@
    "typing": 0,
    "navigate": 1,
    "distinct_buttons": 1,
-   "max_unchanged_run": 3,
+   "max_unchanged_run": 4,
    "max_bad_clicks": 3,
    "max_same_action": 3,
    "max_intent_run": 11,
@@ -579,7 +579,7 @@
    "typing": 0,
    "navigate": 1,
    "distinct_buttons": 1,
-   "max_unchanged_run": 2,
+   "max_unchanged_run": 4,
    "max_bad_clicks": 3,
    "max_same_action": 3,
    "max_intent_run": 8,
@@ -883,7 +883,7 @@
    "typing": 0,
    "navigate": 1,
    "distinct_buttons": 1,
-   "max_unchanged_run": 1,
+   "max_unchanged_run": 2,
    "max_bad_clicks": 2,
    "max_same_action": 2,
    "max_intent_run": 16,

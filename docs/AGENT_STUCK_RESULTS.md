@@ -207,10 +207,10 @@ sessions of each recording. Ranges are 95% bootstrap intervals.
 
 | Real app (kind) | Stuck sessions caught | Caught when stuck 5+ steps | False alarms per 100 normal steps | Weakest fault |
 |---|---|---|---|---|
-| Datasette (data browser, page loads) | 95% (92-97%) | 98% | 0.13 (0.07-0.20) | dead buttons 68% |
+| Datasette (data browser, page loads) | 95% (92-97%) | 98% | 0.14 (0.07-0.21) | dead buttons 68% |
 | TiddlyWiki (notes, single page) | 97% (95-98%) | 98% | 0.39 (0.28-0.51) | dead buttons 88% |
 | Django admin (forms, saves) | 95% (93-97%) | 98% | 0.10 (0.05-0.17) | dead buttons 81% |
-| Wagtail CMS admin (page tree, editor; two recordings) | 95% (92-98%) | 97% | 0.03 (0.00-0.07) | dead buttons 85% |
+| Wagtail CMS admin (page tree, editor; two recordings) | 97% (94-99%) | 97% | 0.03 (0.00-0.07) | dead buttons 85% |
 
 Run 94 re-scored every row with all settings adopted so far (`reports/agent-headline-ds`, `-tw`, `-dj`, `-wt`;
 stuck length in `agent-headline-window-*`): the first three rows are unchanged to the last digit. Wagtail's row uses
@@ -253,7 +253,12 @@ is from run 113).
 **Held-out check (run 119):** on a new Datasette recording used by no earlier run (seed 105), the detector with runs
 112-118's changes caught 94% vs 92.5% without them, with 0.36 vs 0.47 false alarms per 100 normal steps
 (`reports/agent-heldout-ds105`). Same on a new Django recording (seed 106): 93.3% vs 92.4% caught, false alarms 0.06
-both (`reports/agent-heldout-dj106`). Older reports: `reports/agent-real-summary` (Datasette seeds 56-58), `agent-real-summary-tw` (69-71),
+both (`reports/agent-heldout-dj106`).
+**Run 122 change (`return_fallback`, on by default):** where the warm-up switches rule 4 off (Wagtail), run 118's
+"reload came back to the same screen" check had no tolerance and accepted only identical screens; it now uses a
+quarter of a normal reload's screen change. Wagtail 95% -> 97% caught (seed 93 95.0 -> 97.5%), bounce-backs flagged
+within 3 steps 69% -> 74%; other apps unchanged except Datasette 56's false alarms 0.08 -> 0.11
+(`reports/agent-retfb-*`). Older reports: `reports/agent-real-summary` (Datasette seeds 56-58), `agent-real-summary-tw` (69-71),
 `agent-real-summary-dj` (73-75), `agent-real-summary-wt` (Wagtail 92-93, normal and fault sessions mixed in time); stuck-length split in `reports/agent-window-recall` and `agent-window-recall-dj`. What still gets through is
 mostly a dead button the agent gives up on after 1-2 tries; on Datasette also dead buttons the agent hardly presses.
 **Wagtail's false alarms** all come from rule 4: its page lists keep changing as pages are added, so the screens after
