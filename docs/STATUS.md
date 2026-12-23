@@ -1,16 +1,18 @@
 # Status (plain English)
 
-*Updated by every research run. Last update: 2026-12-23 ~13:20 UTC (continuous run 126).*
+*Updated by every research run. Last update: 2026-12-23 ~15:30 UTC (continuous run 127).*
 
 **Summary of everything so far:** `docs/AGENT_STUCK_RESULTS.md`. **How to use the detector:** `docs/STUCK_DETECTOR.md`.
 
-**This run:** looked at why saves that hang are flagged late on TiddlyWiki and Wagtail.
-- **Cause:** the first click on a hanging save looks normal (the page starts saving). Then the agent reloads or
-  presses Escape, which changes the screen and restarts the "nothing is changing" count.
-- **Only the "led somewhere unexpected" check can flag that first click.** On Wagtail that check is switched off
-  (it causes false alarms there). With it on, hanging saves would be flagged within 3 steps 92% of the time instead
-  of 71%, but with many more false alarms. Recorded as the cost of the Wagtail setting; no change made.
-- **Next:** the open items left are blocked (pretrained video model) or need a different approach; next run picks one.
+**This run:** tried letting the detector learn, while in use, which buttons have stopped leading to familiar pages.
+- **Why:** Wagtail's false-alarm problem comes from one button whose destination changes after the warm-up.
+- **First version (rejected):** it also learned from sessions where the agent really was stuck, and then stopped
+  catching "bounced back" problems on a practice site (98% -> 87%).
+- **Second version (narrowly rejected):** it only learns from sessions that raised no other alarm. On Wagtail's
+  problem recording, false alarms went from 2.5 to 0 per 100 normal steps, with nothing missed. Nothing changed for
+  the worse on 14 of 15 recordings, but one practice recording lost 2 catches (1.7 points; the limit set beforehand
+  was 1). It stays off.
+- **Next:** find out why those 2 were lost before trying again.
 
 **Four-app results (run 122 settings):** Datasette 95%, TiddlyWiki 97%, Django 95%, Wagtail 97% of problems caught;
 false alarms per 100 normal steps 0.14 / 0.39 / 0.10 / 0.03 — but Wagtail is about 2.5 on 2 of its 5 recordings

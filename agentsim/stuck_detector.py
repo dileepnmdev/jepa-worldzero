@@ -69,6 +69,7 @@ SETTINGS = {"hash_bits": 2, "hash_run": 3, "ratio": 0.5, "bad_clicks": 2, "click
                                         # >10% unknown destinations (10+ clicks) instead of switching rule 4 off
             "osc_learned": False,       # run 115 candidate (rejected): pairs that go back and forth in warm-up are exempt from rule 3's back-and-forth
             "dest_gate": False,         # run 127 candidate: rule 4 stops judging a button whose recent clicks (across sessions) mostly land somewhere unknown
+            "gate_clean": False,        # run 127 variant: the gate only learns from sessions with no alarm except rule 4's
             "gate_n": 20, "gate_min": 10, "gate_rate": 0.3,
             "typing_judged": False,     # run 121 candidate (rejected): rule 2 also judges typing against that field's typical effect
             "same_return": True, # run 118 (adopted): a reload / address-bar visit that lands on the same screen keeps rule 1's run
@@ -263,6 +264,7 @@ class StuckDetector:
         self.return_normal: set = set()            # run 118 same_return (learned in warm_up)
         self.return_T = None                       # run 122 return_fallback (learned in warm_up)
         self.gate_hist: dict = {}                  # run 127 dest_gate: kept across sessions (not cleared by reset)
+        self.gate_pending, self.gate_other = [], False   # run 127 gate_clean: this session's outcomes, other rules fired
         self.type_typical: dict = {}               # run 121 typing_judged (learned in warm_up)
         self.osc_pairs: set = set()                # run 115 osc_learned (learned in warm_up)
         self.warm_up_alarms: dict[str, int] = {}
@@ -309,7 +311,7 @@ class StuckDetector:
             sessions = [(list(f), list(a)) for f, a in sessions]   # frames may be one-pass iterators (stuck_cli)
             half = len(sessions) // 2
         if self.destination and self.s["dest_selfcheck"] and half >= 2:   # needs at least 2 sessions per half
-            sub = StuckDetector(destination=True, **{**self.s, "dest_selfcheck": False, "dest_gate": False})   # run 127: self-check without the gate
+            sub = StuckDetector(destination=True, **{**self.s, "dest_selfcheck": False, "dest_gate": False, "gate_clean": False})   # run 127: self-check without the gate
             sub.warm_up(sessions[:half])
             if self.s["selfcheck_full_T"] or self.s["selfcheck_buttons"]:   # run 102: judge with the threshold the detector will use (whole warm-up), not the half's
                 full = StuckDetector(destination=True, **{**self.s, "dest_selfcheck": False, "dest_gate": False})
@@ -498,6 +500,11 @@ class StuckDetector:
             self.dest_known = keep
 
     def reset(self):
+        if self.s["gate_clean"]:   # run 127 variant: commit the finished session's rule-4 outcomes if it was otherwise quiet
+            if getattr(self, "gate_pending", None) and not self.gate_other:
+                for b, u in self.gate_pending:
+                    self.gate_hist.setdefault(b, deque(maxlen=self.s["gate_n"])).append(u)
+            self.gate_pending, self.gate_other = [], False
         self.prev, self.prev_hash, self.run, self.prev_grid, self.t = None, None, 0, None, 0
         self.prev_fine = self.prev256 = None
         self.seen, self.new_hist = [], deque(maxlen=16)
@@ -570,7 +577,11 @@ class StuckDetector:
         if s["dest_gate"] and known is not None and tag == sel:   # run 127 candidate
             hist = self.gate_hist.setdefault(sel, deque(maxlen=s["gate_n"]))
             gated = len(hist) >= s["gate_min"] and sum(hist) > s["gate_rate"] * len(hist)
-            hist.append(bool(self._dist(known, hd).min() > self.dest_T))
+            u = bool(self._dist(known, hd).min() > self.dest_T)
+            if s["gate_clean"]:
+                self.gate_pending.append((sel, u))
+            else:
+                hist.append(u)
             if gated:
                 known = None
         missed = known is not None and self._dist(known, hd).min() > self.dest_T
@@ -630,4 +641,6 @@ class StuckDetector:
         if s["dest_online"] and not reasons and not same and known is not None and tag == sel and action.get("kind") == "click":
             self.dest_known[sel] = np.vstack([self.dest_known[sel], h[None]])[-200:]   # run 68: keep learning (newest 200)
         self.prev, self.prev_hash, self.prev_grid, self.t = cur, h, g, self.t + 1
+        if s["gate_clean"] and any(not r.startswith("clicks did not lead") for r in reasons):
+            self.gate_other = True
         return {"alarm": bool(reasons), "reasons": reasons, "effect": e}

@@ -379,7 +379,7 @@ Ordered: top item = next. Each run takes the top open item, then updates this li
    of 48 — but rule 4 on is what gives Wagtail ~1.5-2.5 false alarms (runs 90-94, 123). It would need rule 4 on for
    stable buttons (`save-draft`: 0-9% unknown after warm-up) and off for the drifting `section`, which the warm-up
    cannot tell apart (item 11). Not a candidate; written as the cost of the Wagtail setting.
-14. [ ] **A rule-4 gate that learns during use (run 127, from item 11's kept idea).** New scoring mode `STREAM=1` in
+14. [~] **A rule-4 gate that learns during use (run 127, from item 11's kept idea).** New scoring mode `STREAM=1` in
    `fa_fix_score.py`: after warm-up, all test sessions run through ONE detector in a fixed time order (normal and
    fault sessions alternating: normal 0, fault 0, normal 1, ...; the rest appended); `reset()` between sessions as now,
    but settings may keep memory across sessions. Sanity check: rows without such memory must equal the normal mode.
@@ -400,6 +400,13 @@ Ordered: top item = next. Each run takes the top open item, then updates this li
    **Variant `gate_clean` (pre-registered run 127 after that result, before coding):** same gate, but a session's
    rule-4 outcomes are added to the gate only when the session ends, and only if it raised no alarm from any rule other
    than rule 4. Same scoring and bar (row `gate_clean`, self-check as now).
+   **Result: rejected by the bar, narrowly** (`reports/agent-gateclean-{sites,sites2,wt,wt2,tw,ds}`, stream mode; 15 of
+   the 21 recordings, the rest not run in time: Datasette 56/58, TiddlyWiki 70, Django 73-75). Wagtail 107 false alarms
+   2.472 -> 0.000 (caught equal); TiddlyWiki 108 0.333 -> 0.306; site2 hard, C, site2 harsh dynamic, site3, Wagtail 92,
+   93, 102, Datasette 57/105, Django 106, TiddlyWiki 69/71 identical; **C varied 48 caught 86.67 -> 85.00 (-1.67, two
+   sessions; bar -1)**, false alarms 0.361 -> 0.333. Stays off. **Next slice (measurement, no tuning):** which two C
+   varied 48 sessions are lost and why; then, if it is one identifiable mechanism, pre-register one fix and test it
+   on a fresh recording as well as the 21.
 
 ## Done
 

@@ -609,3 +609,17 @@ Earlier entries: setup to run 39 in `docs/RESEARCH_LOG_ARCHIVE_1.md`; runs 40-88
   Wagtail 92-93) vs default (scratchpad): within 3 steps save_hangs 71 -> 92%, blocking modal 62 -> 81%, dead clicks
   76 -> 93%. Informative only (rule 4 on = Wagtail's known false alarms). BACKLOG item 13, STUCK_DETECTOR note.
 * REVIEWER: the default run reproduces run 122's Wagtail numbers (blocking modal 62%, bounce_back 74%, 47 of 48).
+
+## 2026-12-23 — Run 127 (continuous): a rule-4 gate learned during use — two versions, both rejected
+
+* WORKER. BACKLOG item 14 pre-registered and pushed. New `STREAM=1` mode in `fa_fix_score.py` (one detector, test
+  sessions in a fixed alternating order; stream-mode default rows equal the normal mode on all recordings, e.g.
+  Wagtail 107 95.83 / 2.472). `dest_gate` / `dest_gate_on` in `stuck_detector.py`. First pass had a bug (the self-check
+  helper detector also ran the gate: Wagtail 93 self-check share 17% -> 9.3%, rule 4 wrongly kept on); fixed, all rows
+  re-run: `reports/agent-gate-{wt,ds,tw,dj,sites}`. Rejected (site2 hard 98.33 -> 86.67 and three other practice
+  recordings lower). Pushed that result (commit 2c... "dest_gate rejected") **without running pytest first** — a rule
+  break; pytest run right after: 36 passed.
+* Variant `gate_clean` pre-registered in that commit, then coded and scored (`reports/agent-gateclean-*`, 15 of 21
+  recordings): Wagtail 107 2.472 -> 0.000; one loss, C varied 48 86.67 -> 85.00 (bar -1): rejected, off.
+* REVIEWER: the stream default rows reproduce earlier normal-mode numbers for every recording run (e.g. site2 hard
+  98.33 / 0.083, TiddlyWiki 108 98.31 / 0.333, Datasette 105 94.17 / 0.361).
