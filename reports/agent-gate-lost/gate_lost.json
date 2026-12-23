@@ -1,0 +1,27 @@
+{
+ "C varied seed 48": [
+  {
+   "fault": "infinite_spinner",
+   "start": 11,
+   "end": 20,
+   "clicks": [
+    "#submit (gate 20 remembered, 35% unknown)",
+    "#home",
+    "#task-shop (gate 20 remembered, 0% unknown)",
+    "#submit (gate 20 remembered, 35% unknown)"
+   ]
+  },
+  {
+   "fault": "dead_button",
+   "start": 20,
+   "end": 29,
+   "clicks": [
+    "#add (gate 20 remembered, 35% unknown)",
+    "#home",
+    "#add (gate 20 remembered, 35% unknown)",
+    "#task-shop (gate 20 remembered, 0% unknown)",
+    "#overlay-close (gate 20 remembered, 25% unknown)"
+   ]
+  }
+ ]
+}

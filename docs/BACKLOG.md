@@ -407,6 +407,14 @@ Ordered: top item = next. Each run takes the top open item, then updates this li
    sessions; bar -1)**, false alarms 0.361 -> 0.333. Stays off. **Next slice (measurement, no tuning):** which two C
    varied 48 sessions are lost and why; then, if it is one identifiable mechanism, pre-register one fix and test it
    on a fresh recording as well as the 21.
+   **Measured (run 128, new `agentsim/gate_lost.py`, `reports/agent-gate-lost/`):** the two lost C varied 48 periods
+   (infinite_spinner 11-20, dead_button 20-29) are at clicks on `#submit` / `#add`, which the gate had switched off
+   (20 remembered, 35% unknown), although after warm-up these buttons land on an unknown destination in 0% of normal
+   clicks (run 124). Inline count of what fed the gate: C varied 48 normal sessions 1,761 clicks / 65 unknown (3.7%),
+   fault sessions 576 / 90 (15.6%); Wagtail 107 normal 1,790 / 416 (23%), fault 171 / 49. So fault sessions whose
+   only alarm was rule 4's (or none) still fed it. **Variant `gate_quiet` (pre-registered run 128, before coding):** as
+   `gate_clean`, but a session feeds the gate only if it raised no alarm at all. Stream mode on all 21 recordings, same
+   bar as item 14 (Wagtail 107 false alarms <= 0.5; no recording's caught -1+; no false alarms +0.05+).
 
 ## Done
 
