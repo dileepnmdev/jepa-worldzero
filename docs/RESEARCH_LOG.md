@@ -634,4 +634,4 @@ Earlier entries: setup to run 39 in `docs/RESEARCH_LOG_ARCHIVE_1.md`; runs 40-88
 * Fresh Wagtail 109 recorded (pre-registered): `reports/agent-gatequiet-wt109` default = gate_quiet, 94% / 0.06
   (rule 4 off there by the self-check, 26.8%). Adopted: `dest_gate`, `gate_clean`, `gate_quiet` default True. New test.
 * REVIEWER: headline re-scored with the gate on (`real_summary.py`, four apps): output files byte-identical to the
-  committed ones. runs/ now 3.3 GB + Wagtail 109 (UNVERIFIED size, see next run's cleanup).
+  committed ones. runs/ now 3.4 GB (over the ~3 GB guide; next run deletes an old recording).
