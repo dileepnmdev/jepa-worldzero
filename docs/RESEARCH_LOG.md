@@ -540,3 +540,15 @@ Earlier entries: setup to run 39 in `docs/RESEARCH_LOG_ARCHIVE_1.md`; runs 40-88
 * REVIEWER: `real_summary.py reports/agent-fresh-dj106`: 93% (88-97), 0.06 (0.00-0.14): same. Caveat: 80 of 240
   sessions were recorded against a site already used by the first 160 (data edited by those sessions); not checked
   whether that matters (UNVERIFIED). `runs/` ~3.5 GB (over the ~3 GB target by the new seeds; delete next run).
+
+## 2026-12-23 — Run 121 (continuous): `typing_judged` rejected; space freed
+
+* Housekeeping: deleted `agent_*_tw104`, `agent_*_realpg101` (scored; regenerable with the logged commands): 3.2 GB.
+* WORKER. Inline measurement (Wagtail 92/93, hash bits changed per `type` action; normal 0% unchanged, in blocking-popup
+  stuck periods 50-100% unchanged; numbers in BACKLOG item 9). Candidate `typing_judged` pre-registered and pushed,
+  then `fa_fix_score.py --only=default,typing_judged` on 21 recordings (`reports/agent-typing-*`) and `delay_by_fault.py
+  --set=typing_judged` on Wagtail 92-93 (`reports/agent-delay-typing`; default re-measured in
+  `reports/agent-delay-default-wt`: 60%). Wagtail caught +0.8/+1.7, within-3 60 -> 62%; false alarms up on 7
+  recordings by up to +1.0 (site2 harsh dynamic): **rejected**.
+* REVIEWER: default rows equal earlier runs' current-default numbers (Django 73 95.69 / 0.056 as run 118's same_return
+  row; Datasette 105 94.17 / 0.361 as run 119; Django 106 93.28 / 0.056 as run 120).

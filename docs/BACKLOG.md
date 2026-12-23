@@ -299,7 +299,7 @@ Ordered: top item = next. Each run takes the top open item, then updates this li
    rebuilt; 0 server errors; no episode failed). `to_npz.py` now keeps episodes already converted. Also my own slip:
    after the first crash I deleted the converted npz files whose PNGs were already gone, so the first pass was lost
    and the seed re-recorded from a fresh site. Held-out check done on two apps.
-9. [ ] **Typing that does nothing (from item 7, run 121).** Measured inline on Wagtail 92/93 (16x16 hash bits changed
+9. [x] **Typing that does nothing (from item 7, run 121).** Measured inline on Wagtail 92/93 (16x16 hash bits changed
    by each `type` action): normal sessions intro 479/479, search 167/156, title 176/154 uses, 0% unchanged (medians
    49-70 bits); inside blocking-popup stuck periods 50-100% unchanged (intro 14/23 uses, median 1/0 bits). Rule 2
    judges clicks only. **Candidate `typing_judged` (pre-registered run 121, before coding):** rule 2 also judges `type`
@@ -309,6 +309,13 @@ Ordered: top item = next. Each run takes the top open item, then updates this li
    103, 106 and the 5 practice guardrails (tw104 and realpg101 deleted this run for space). **Adopt if** Wagtail
    92+93 blocking-popup within-3-steps (`delay_by_fault.py --set=typing_judged`) rises by 5+ points or their caught
    rises, no recording's caught falls by more than 1 point, and no recording's false alarms rise by more than 0.05.
+   **Result (run 121): rejected, stays off** (`reports/agent-typing-{wt,ds,tw,dj,sites}`, `reports/agent-delay-typing`
+   vs `reports/agent-delay-default-wt`). Wagtail gains: caught 92 95.83 -> 96.67, 93 95.00 -> 96.67, false alarms the
+   same; blocking popups within 3 steps 60% -> 62% (+2, bar +5). But false alarms rise far past +0.05 elsewhere:
+   TiddlyWiki 69/70/71 0.333/0.472/0.361 -> 0.528/0.833/0.861, Datasette 57 0.167 -> 0.333, C varied 48 0.361 -> 0.806,
+   site2 harsh dynamic 0.056 -> 1.056, C 0.028 -> 0.056. Django all identical. Reason: on these apps typing into some
+   fields normally changes little (median effect is a poor yardstick there). Written as a limit: typing under a
+   popup is a strong signal on Wagtail only; a per-field reliability check would be a new candidate, not a retry.
 
 ## Done
 
@@ -795,7 +802,7 @@ Ordered: top item = next. Each run takes the top open item, then updates this li
 
 ## Housekeeping
 
-* `runs/` is 3.2 GB after run 111 (deleted `agent_*_tw98`; TiddlyWiki 104 recorded); 3.3 GB after run 110 (deleted `agent_*_wt94`, Django 103 recorded); 3.4 GB after run 108 (deleted `agent_*_realpg99`; Datasette 100/101 recorded); was 3.3 GB after recording TiddlyWiki 98 (limit ~3 GB; run 106 deleted `agent_*_dj97` after its slice; run 105 deleted the `runs/feat` cache). Delete a set before the next recording. Run 104 deleted `agent_*_tw87`, `dj80`, `dj81`, `realpg86` (one-off patient /
+* `runs/` is 3.2 GB after run 121 (deleted `agent_*_tw104`, `agent_*_realpg101`); 3.2 GB after run 111 (deleted `agent_*_tw98`; TiddlyWiki 104 recorded); 3.3 GB after run 110 (deleted `agent_*_wt94`, Django 103 recorded); 3.4 GB after run 108 (deleted `agent_*_realpg99`; Datasette 100/101 recorded); was 3.3 GB after recording TiddlyWiki 98 (limit ~3 GB; run 106 deleted `agent_*_dj97` after its slice; run 105 deleted the `runs/feat` cache). Delete a set before the next recording. Run 104 deleted `agent_*_tw87`, `dj80`, `dj81`, `realpg86` (one-off patient /
   lingering-start sets of runs 82-86; commands in the log) and `agent_*_s2hd2train` if present; earlier runs deleted
   `agent_*_br`, `brz`, `brf`, `brzf`, `dj72`, `brz10/25/40f`, `realpi51`, `realp48/49/50`, `tw67`, `tw68`. Before the
   next big recording delete a dataset no open item uses (run 105 deleted `agent_*_wt91`, normal-first Wagtail order; re-record with `bash agentsim/realapp4/record_seeds.sh 91`).

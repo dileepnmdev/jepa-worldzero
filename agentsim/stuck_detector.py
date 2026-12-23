@@ -68,6 +68,7 @@ SETTINGS = {"hash_bits": 2, "hash_run": 3, "ratio": 0.5, "bad_clicks": 2, "click
             "selfcheck_buttons": False, # run 102 candidate 2: judge per button (whole-warm-up threshold); drop only buttons with
                                         # >10% unknown destinations (10+ clicks) instead of switching rule 4 off
             "osc_learned": False,       # run 115 candidate (rejected): pairs that go back and forth in warm-up are exempt from rule 3's back-and-forth
+            "typing_judged": False,     # run 121 candidate (rejected): rule 2 also judges typing against that field's typical effect
             "same_return": True,        # run 118 (adopted): a reload / address-bar visit that lands on the same screen keeps rule 1's run
             "quiet_keys": True,         # run 114 (adopted): rule 1 needs 5 steps when the unchanged run is normally-quiet actions
             "unknown_typ": True,        # run 112 (adopted): rule 2 judges never-warmed-up buttons against the median typical effect
@@ -257,6 +258,7 @@ class StuckDetector:
         self.button_typical: dict[str, float] = {}
         self.quiet: set = set()                    # run 114 quiet_keys (learned in warm_up)
         self.return_normal: set = set()            # run 118 same_return (learned in warm_up)
+        self.type_typical: dict = {}               # run 121 typing_judged (learned in warm_up)
         self.osc_pairs: set = set()                # run 115 osc_learned (learned in warm_up)
         self.warm_up_alarms: dict[str, int] = {}
         self.reset()
@@ -385,6 +387,14 @@ class StuckDetector:
         if fine:   # run 45 candidate (c): cells that change in most normal steps (the clock) are ignored by rule 1
             self.fine_keep = np.mean(fine, 0) <= 0.5
         self.button_typical = self._stats(grids, acts, self.mode, self.keep)
+        self.type_typical = {}
+        if self.s["typing_judged"]:   # run 121: typical effect of typing into each field
+            per = defaultdict(list)
+            for g, a_s in zip(grids, acts):
+                for t, a in enumerate(a_s):
+                    if a.get("kind") == "type" and a.get("sel") and t < len(g):
+                        per[a["sel"]].append(mode_effect(g[t], g[t - 1] if t >= 2 else None, self.mode, self.keep))
+            self.type_typical = {b: float(np.median(v)) for b, v in per.items() if len(v) >= 3}
         self.quiet = set()
         if self.s["quiet_keys"]:   # run 114: actions that leave the screen unchanged in 60%+ of 5+ warm-up uses
             cnt, still = {}, {}
@@ -526,7 +536,10 @@ class StuckDetector:
         if s["click_shift"] and action.get("kind") == "click" and pure_shift(self.prev, cur):
             e = 0.0   # run 88: the screen only scrolled (e.g. to a dead link below the fold)
         self.last_effect, self.last_typ = e, typ   # run 87 diagnosis (dead_effect.py)
-        self.bad.append(bool(action.get("kind") == "click" and typ and e < s["ratio"] * typ))
+        judged = action.get("kind") == "click"
+        if s["typing_judged"] and action.get("kind") == "type":   # run 121 candidate
+            typ, judged = self.type_typical.get(sel), True
+        self.bad.append(bool(judged and typ and e < s["ratio"] * typ))
         known = self.dest_known.get(sel) if self.destination and action.get("kind") == "click" else None
         tag = sel
         if self.destination and s["nav_dest"] and action.get("kind") == "navigate" and isinstance(action.get("val"), str):
