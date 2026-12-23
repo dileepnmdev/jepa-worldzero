@@ -289,6 +289,8 @@ Ordered: top item = next. Each run takes the top open item, then updates this li
    the run (240 sessions, 0 trap sessions without a label). Run-111 settings 92.50% caught / 0.472 false alarms;
    current defaults 94.17% / 0.361 (dead clicks 60 -> 70%, bounce_back 95% both). `real_summary.py` gives 94% (90-98) /
    0.36 (0.17-0.58) for the defaults. One recording, 20 sessions per fault: the direction is confirmed, the size is not.
+   **Second app (pre-registered run 120, before recording):** new Django seed 106 (`XY=0 bash
+   agentsim/realapp3/record_seeds.sh 106`, never used), same rows and same bar.
 
 ## Done
 
