@@ -379,6 +379,18 @@ Ordered: top item = next. Each run takes the top open item, then updates this li
    of 48 — but rule 4 on is what gives Wagtail ~1.5-2.5 false alarms (runs 90-94, 123). It would need rule 4 on for
    stable buttons (`save-draft`: 0-9% unknown after warm-up) and off for the drifting `section`, which the warm-up
    cannot tell apart (item 11). Not a candidate; written as the cost of the Wagtail setting.
+14. [ ] **A rule-4 gate that learns during use (run 127, from item 11's kept idea).** New scoring mode `STREAM=1` in
+   `fa_fix_score.py`: after warm-up, all test sessions run through ONE detector in a fixed time order (normal and
+   fault sessions alternating: normal 0, fault 0, normal 1, ...; the rest appended); `reset()` between sessions as now,
+   but settings may keep memory across sessions. Sanity check: rows without such memory must equal the normal mode.
+   **Candidate `dest_gate` (pre-registered run 127, before coding):** per rule-4 button, remember whether each of its
+   last 20 judged clicks (across sessions) landed on an unknown destination; once 10+ are remembered and more than 30%
+   were unknown, rule 4 stops judging that button (it is judged again if the share falls back). Rows: `dest_gate`
+   (self-check as now) and `dest_gate_on` (gate + `dest_selfcheck=False`, i.e. rule 4 kept on and only drifting
+   buttons dropped). Scored in stream mode on Wagtail 92, 93, 102, 107, Datasette 56-58, 105, TiddlyWiki 69-71, 108,
+   Django 73-75, 106 and the 5 practice guardrails. **Adopt a row if** no recording's caught falls by more than 1
+   point and no recording's false alarms rise by more than 0.05 versus the default, and Wagtail 107's false alarms
+   fall to 0.5 or less; `dest_gate_on` additionally only if it beats `dest_gate` on Wagtail caught or delay.
 
 ## Done
 
