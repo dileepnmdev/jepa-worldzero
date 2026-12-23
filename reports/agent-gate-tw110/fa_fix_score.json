@@ -1,0 +1,44 @@
+{
+ "TiddlyWiki 110": {
+  "default": {
+   "recall_all": 0.9830508474576272,
+   "precision": 0.8905109489051095,
+   "false_alarms_per_100_steps": 0.6666666666666666,
+   "median_delay_steps": 2.0,
+   "per_trap": {
+    "blocking_modal": 1.0,
+    "bounce_close": 1.0,
+    "dead_clicks": 0.9166666666666666,
+    "save_error": 1.0,
+    "save_hangs": 1.0
+   },
+   "buttons_rule4": 6,
+   "repeat_exempt": []
+  },
+  "no_gate": {
+   "recall_all": 0.9830508474576272,
+   "precision": 0.8905109489051095,
+   "false_alarms_per_100_steps": 0.6666666666666666,
+   "median_delay_steps": 2.0,
+   "per_trap": {
+    "blocking_modal": 1.0,
+    "bounce_close": 1.0,
+    "dead_clicks": 0.9166666666666666,
+    "save_error": 1.0,
+    "save_hangs": 1.0
+   },
+   "buttons_rule4": 6,
+   "repeat_exempt": []
+  },
+  "ci95_no_gate_minus_default": {
+   "diff_all": [
+    0.0,
+    0.0
+   ],
+   "diff_fa": [
+    0.0,
+    0.0
+   ]
+  }
+ }
+}

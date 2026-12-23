@@ -1,13 +1,13 @@
 # Status (plain English)
 
-*Updated by every research run. Last update: 2026-12-23 ~21:05 UTC (continuous run 130).*
+*Updated by every research run. Last update: 2026-12-23 ~23:15 UTC (continuous run 131).*
 
 **Summary of everything so far:** `docs/AGENT_STUCK_RESULTS.md`. **How to use the detector:** `docs/STUCK_DETECTOR.md`.
 
-**This run:** tested whether, with last run's new check, the "led somewhere unexpected" rule could stay on for Wagtail.
-- **Result: no.** Problems would be flagged sooner (typically 1-2 steps instead of 3), but false alarms rose on 4 of
-  5 Wagtail recordings (up to 0.4 per 100 normal steps, limit 0.05). Nothing changed on the other 17 recordings.
-- **So:** settings unchanged; for apps whose pages change as the agent uses them, the advice to switch that rule off stays.
+**This run:** recorded a new TiddlyWiki test (seed 110) to check the new "learn while in use" check on fresh data.
+- **Result:** identical with and without it: 98% of problems caught, 0.67 false alarms per 100 normal steps. It stays on.
+- **Note:** this seed has more false alarms than earlier TiddlyWiki seeds (0.3-0.5); the cause is not yet known.
+- **Next:** look at where those extra false alarms come from.
 
 **Four-app results (run 122 settings):** Datasette 95%, TiddlyWiki 97%, Django 95%, Wagtail 97% of problems caught;
 false alarms per 100 normal steps 0.14 / 0.39 / 0.10 / 0.03 — but Wagtail is about 2.5 on 2 of its 5 recordings

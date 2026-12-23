@@ -651,3 +651,10 @@ Earlier entries: setup to run 39 in `docs/RESEARCH_LOG_ARCHIVE_1.md`; runs 40-88
   92 0.028 -> 0.389, 93 0.028 -> 0.306, 102 0.083 -> 0.333, 109 0.056 -> 0.083, 107 0.000 both. Rejected.
 * REVIEWER: default rows equal run 128's stream numbers (e.g. Wagtail 107 0.000, TiddlyWiki 108 0.306, C varied 48
   86.67 / 0.333, Wagtail 109 94.17 / 0.056).
+
+## 2026-12-23 — Run 131 (continuous): fresh TiddlyWiki 110 check of the rule-4 gate — holds (no effect)
+
+* WORKER. BACKLOG 17 pre-registered and pushed before recording. `XY=0 bash agentsim/realapp2/record_seeds.sh 110`
+  (240 episodes; script ended with "Terminated" at its final cleanup as in run 125, data complete). `STREAM=1
+  fa_fix_score.py --only=default,no_gate` (`reports/agent-gate-tw110`): both 98% / 0.67 / delay 2. Holds.
+* REVIEWER: converter counts 120 normal + 5 x 24 fault; false alarms 0.67 higher than seeds 69-71/108 — open (UNVERIFIED cause).
