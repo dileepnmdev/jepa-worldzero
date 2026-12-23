@@ -1,0 +1,44 @@
+{
+ "Django 106": {
+  "run111": {
+   "recall_all": 0.9243697478991597,
+   "precision": 0.9752066115702479,
+   "false_alarms_per_100_steps": 0.05555555555555555,
+   "median_delay_steps": 1.0,
+   "per_trap": {
+    "blocking_modal": 0.9583333333333334,
+    "bounce_back": 1.0,
+    "dead_clicks": 0.7083333333333334,
+    "save_error": 0.9583333333333334,
+    "save_hangs": 1.0
+   },
+   "buttons_rule4": 7,
+   "repeat_exempt": []
+  },
+  "default": {
+   "recall_all": 0.9327731092436975,
+   "precision": 0.9831932773109243,
+   "false_alarms_per_100_steps": 0.05555555555555555,
+   "median_delay_steps": 1.0,
+   "per_trap": {
+    "blocking_modal": 1.0,
+    "bounce_back": 1.0,
+    "dead_clicks": 0.7083333333333334,
+    "save_error": 0.9583333333333334,
+    "save_hangs": 1.0
+   },
+   "buttons_rule4": 7,
+   "repeat_exempt": []
+  },
+  "ci95_default_minus_default": {
+   "diff_all": [
+    0.0,
+    0.0
+   ],
+   "diff_fa": [
+    0.0,
+    0.0
+   ]
+  }
+ }
+}

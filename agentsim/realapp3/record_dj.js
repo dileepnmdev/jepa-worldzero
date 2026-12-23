@@ -225,16 +225,21 @@ async function episode(browser, idx, fault) {
   const jobs = [];
   for (let i = 0; i < N_CLEAN; i++) jobs.push([i, null]);
   for (let i = 0; i < N_TRAP; i++) jobs.push([N_CLEAN + i, FAULTS[i % FAULTS.length]]);
-  let n = 0, missing = 0;
+  if (args.only) { const keep = new Set(String(args.only).split(",").map(Number)); jobs.splice(0, jobs.length, ...jobs.filter(([i]) => keep.has(i))); }  // run 120: --only 158,163: re-record these
+  let n = 0, missing = 0; const failed = [];
   const t0 = Date.now();
   await Promise.all(Array.from({ length: WORKERS }, async () => {
     while (jobs.length) {
       const [idx, fault] = jobs.shift();
-      const labels = await episode(browser, idx, fault);
+      let labels;
+      try { labels = await episode(browser, idx, fault); }
+      catch (e) {   // run 120: a page that detaches (browser tab crash) used to kill the whole recording
+        failed.push(idx); console.log(`episode ${idx} failed: ${String(e.message).split("\n")[0]}`);
+        fs.rmSync(path.join(OUT, `ep_${String(idx).padStart(4, "0")}`), { recursive: true, force: true }); continue; }
       if (fault && !labels.length) missing++;
       if (++n % 20 === 0) console.log(`${n} episodes (${((Date.now() - t0) / 1000).toFixed(0)}s)`);
     }
   }));
   await browser.close();
-  console.log(`recorded ${n} episodes to ${OUT}; trap episodes with no stuck label: ${missing}`);
+  console.log(`recorded ${n} episodes to ${OUT}; trap episodes with no stuck label: ${missing}${failed.length ? `; failed (dropped): ${failed.join(",")}` : ""}`);
 })();

@@ -291,6 +291,14 @@ Ordered: top item = next. Each run takes the top open item, then updates this li
    0.36 (0.17-0.58) for the defaults. One recording, 20 sessions per fault: the direction is confirmed, the size is not.
    **Second app (pre-registered run 120, before recording):** new Django seed 106 (`XY=0 bash
    agentsim/realapp3/record_seeds.sh 106`, never used), same rows and same bar.
+   **Result (run 120): holds** (`reports/agent-heldout-dj106/`, `reports/agent-fresh-dj106/`): run-111 settings 92.44% /
+   0.056; current defaults 93.28% / 0.056 (blocking modal 96 -> 100%). Recording note: `record_dj.js` crashed twice at
+   about 160 sessions (Playwright "Not attached to an active page" during a screenshot: one tab died and the unhandled
+   error stopped the whole recorder). Fix: a failed episode is now dropped and listed instead (`record_dj.js`), and
+   `--only` re-records chosen sessions; the 80 missing sessions were re-recorded against the same running site (not
+   rebuilt; 0 server errors; no episode failed). `to_npz.py` now keeps episodes already converted. Also my own slip:
+   after the first crash I deleted the converted npz files whose PNGs were already gone, so the first pass was lost
+   and the seed re-recorded from a fresh site. Held-out check done on two apps.
 
 ## Done
 

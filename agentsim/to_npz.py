@@ -54,6 +54,9 @@ def main(src: str, dst: str) -> None:
     for d in sorted(Path(src).glob("ep_*")):
         if not (d / "meta.json").exists():
             continue
+        if (out / f"{d.name}.npz").exists() and not any(d.glob("*.png")):   # run 120: converted earlier, PNGs deleted
+            n[json.loads((d / "meta.json").read_text())["trap"]] = n.get(json.loads((d / "meta.json").read_text())["trap"], 0) + 1
+            continue
         meta = convert(d, out / f"{d.name}.npz")
         n[meta["trap"]] = n.get(meta["trap"], 0) + 1
     print(f"converted {sum(n.values())} episodes -> {out}: {n}")

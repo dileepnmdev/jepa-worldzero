@@ -252,7 +252,8 @@ re-scored: Datasette 94 -> 95%, TiddlyWiki 96 -> 97%, blocking popups now 98-100
 is from run 113).
 **Held-out check (run 119):** on a new Datasette recording used by no earlier run (seed 105), the detector with runs
 112-118's changes caught 94% vs 92.5% without them, with 0.36 vs 0.47 false alarms per 100 normal steps
-(`reports/agent-heldout-ds105`). Older reports: `reports/agent-real-summary` (Datasette seeds 56-58), `agent-real-summary-tw` (69-71),
+(`reports/agent-heldout-ds105`). Same on a new Django recording (seed 106): 93.3% vs 92.4% caught, false alarms 0.06
+both (`reports/agent-heldout-dj106`). Older reports: `reports/agent-real-summary` (Datasette seeds 56-58), `agent-real-summary-tw` (69-71),
 `agent-real-summary-dj` (73-75), `agent-real-summary-wt` (Wagtail 92-93, normal and fault sessions mixed in time); stuck-length split in `reports/agent-window-recall` and `agent-window-recall-dj`. What still gets through is
 mostly a dead button the agent gives up on after 1-2 tries; on Datasette also dead buttons the agent hardly presses.
 **Wagtail's false alarms** all come from rule 4: its page lists keep changing as pages are added, so the screens after

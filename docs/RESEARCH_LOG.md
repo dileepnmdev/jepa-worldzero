@@ -526,3 +526,17 @@ Earlier entries: setup to run 39 in `docs/RESEARCH_LOG_ARCHIVE_1.md`; runs 40-88
   `fa_fix_score.py reports/agent-heldout-ds105 --only=run111,default`: 92.50% / 0.472 -> 94.17% / 0.361 -> **holds**.
 * REVIEWER: `real_summary.py reports/agent-fresh-ds105`: 94% (90-98), 0.36 (0.17-0.58), dead clicks 70%: same.
   `runs/` 3.4 GB.
+
+## 2026-12-23 — Run 120 (continuous): held-out Django seed 106 also confirms runs 112-118
+
+* WORKER. BACKLOG item 8, second app, pre-registered and pushed first. `XY=0 bash agentsim/realapp3/record_seeds.sh
+  106` crashed at ~160 sessions (Playwright `Page.captureScreenshot: Not attached to an active page`, unhandled).
+  Re-recorded the 78 missing with a new `record_dj.js --only`, then by mistake deleted the converted npz of the first
+  162 (their PNGs were already deleted), so re-ran the whole seed from a rebuilt site: same crash at ~160. Fix:
+  `record_dj.js` drops and lists an episode that throws instead of stopping; `to_npz.py` keeps already-converted
+  episodes. Restarted the server on the same site (no rebuild), `--only` the 80 missing: 0 failed, 0 server 500s of
+  202 POSTs (first pass 0 of 357), 1 trap session without a label. 240 sessions.
+* `fa_fix_score.py reports/agent-heldout-dj106 --only=run111,default`: 92.44% / 0.056 -> 93.28% / 0.056: **holds**.
+* REVIEWER: `real_summary.py reports/agent-fresh-dj106`: 93% (88-97), 0.06 (0.00-0.14): same. Caveat: 80 of 240
+  sessions were recorded against a site already used by the first 160 (data edited by those sessions); not checked
+  whether that matters (UNVERIFIED). `runs/` ~3.5 GB (over the ~3 GB target by the new seeds; delete next run).
