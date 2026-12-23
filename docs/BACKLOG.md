@@ -448,6 +448,11 @@ Ordered: top item = next. Each run takes the top open item, then updates this li
    0.389, 93 0.028 -> 0.306, 102 0.083 -> 0.333, 109 0.056 -> 0.083 (bar +0.05); 107 unchanged (0.000). The gate only
    drops a button after >30% unknown landings; on these seeds rule-4 false alarms come from buttons below that share.
    Not retried with a lower share (that would be tuning on the same data). CMS advice stays; item closed.
+17. [ ] **Fresh check of the gate where rule 4 is on (run 131).** Wagtail 109 (run 128) did not test the gate (rule 4
+   was off there). **Pre-registered run 131, before recording:** new TiddlyWiki seed 110 (`XY=0 bash
+   agentsim/realapp2/record_seeds.sh 110`), `STREAM=1 fa_fix_score.py --only=default,no_gate` (`no_gate` =
+   `dest_gate=False`). The gate holds if default caught >= no_gate - 1 point and default false alarms <= no_gate +
+   0.05; otherwise it is switched off again.
 
 ## Done
 

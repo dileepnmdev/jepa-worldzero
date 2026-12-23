@@ -45,6 +45,7 @@ VARIANTS = {"default": {}, "dest_consistent": {"dest_consistent": True}, "repeat
             "gate_clean": {"dest_gate": True, "gate_clean": True},    # run 127 variant row
             "gate_quiet": {"dest_gate": True, "gate_clean": True, "gate_quiet": True},    # run 128 variant row
             "gate_on_all": {"dest_selfcheck": False},    # run 130 row (gate on by default since run 128)
+            "no_gate": {"dest_gate": False},    # run 131 row: settings before run 128
             "run121": {"return_fallback": False},    # run 123: settings before run 122
             "run111": {"unknown_typ": False, "quiet_keys": False, "same_return": False, "return_fallback": False}}    # run 119: settings before runs 112-118
 
