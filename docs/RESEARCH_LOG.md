@@ -617,7 +617,7 @@ Earlier entries: setup to run 39 in `docs/RESEARCH_LOG_ARCHIVE_1.md`; runs 40-88
   Wagtail 107 95.83 / 2.472). `dest_gate` / `dest_gate_on` in `stuck_detector.py`. First pass had a bug (the self-check
   helper detector also ran the gate: Wagtail 93 self-check share 17% -> 9.3%, rule 4 wrongly kept on); fixed, all rows
   re-run: `reports/agent-gate-{wt,ds,tw,dj,sites}`. Rejected (site2 hard 98.33 -> 86.67 and three other practice
-  recordings lower). Pushed that result (commit 2c... "dest_gate rejected") **without running pytest first** — a rule
+  recordings lower). Pushed that result (commit af39111) **without running pytest first** — a rule
   break; pytest run right after: 36 passed.
 * Variant `gate_clean` pre-registered in that commit, then coded and scored (`reports/agent-gateclean-*`, 15 of 21
   recordings): Wagtail 107 2.472 -> 0.000; one loss, C varied 48 86.67 -> 85.00 (bar -1): rejected, off.
