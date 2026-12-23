@@ -1,0 +1,1468 @@
+{
+ "TiddlyWiki": {
+  "caught": 70,
+  "late": 24,
+  "first_rule_all": {
+   "clicks did nothing + screen unchanged": 2,
+   "same action repeated": 6,
+   "clicks did nothing + same action repeated": 20,
+   "clicks did not lead anywhere expected": 8,
+   "going back and forth + screen unchanged": 1,
+   "same action repeated + screen unchanged": 1,
+   "clicks did not lead anywhere expected + clicks did nothing + same action repeated": 7,
+   "going back and forth": 2,
+   "clicks did nothing": 2,
+   "screen unchanged": 9,
+   "clicks did not lead anywhere expected + clicks did nothing + screen unchanged": 5,
+   "clicks did nothing + same action repeated + screen unchanged": 3,
+   "clicks did not lead anywhere expected + clicks did nothing": 3,
+   "clicks did not lead anywhere expected + screen unchanged": 1
+  },
+  "first_rule_late": {
+   "clicks did nothing + screen unchanged": 2,
+   "same action repeated": 2,
+   "same action repeated + screen unchanged": 1,
+   "clicks did nothing": 2,
+   "screen unchanged": 8,
+   "clicks did not lead anywhere expected + clicks did nothing + screen unchanged": 5,
+   "clicks did not lead anywhere expected + clicks did nothing": 3,
+   "clicks did nothing + same action repeated": 1
+  },
+  "late_first3_actions": {
+   "click:confirm": 20,
+   "key:reload": 18,
+   "key:None": 10,
+   "click:confirm bad": 8,
+   "scroll:None": 8,
+   "click:tab-recent": 5,
+   "wait:None": 2,
+   "click:tab-recent bad": 1
+  },
+  "late_first3_kinds": {
+   "click": 34,
+   "key": 28,
+   "wait": 2,
+   "scroll": 8
+  },
+  "items": [
+   {
+    "delay": 6,
+    "first_rules": [
+     "clicks did nothing",
+     "screen unchanged"
+    ],
+    "first3": [
+     "click:confirm run=0",
+     "key:None run=1",
+     "click:confirm bad run=2"
+    ]
+   },
+   {
+    "delay": 7,
+    "first_rules": [
+     "same action repeated"
+    ],
+    "first3": [
+     "click:tab-recent run=0",
+     "key:reload run=0",
+     "key:None run=1"
+    ]
+   },
+   {
+    "delay": 2,
+    "first_rules": [
+     "clicks did nothing",
+     "same action repeated"
+    ],
+    "first3": [
+     "click:confirm run=0",
+     "click:confirm bad run=1",
+     "click:confirm bad run=2"
+    ]
+   },
+   {
+    "delay": 2,
+    "first_rules": [
+     "clicks did not lead anywhere expected"
+    ],
+    "first3": [
+     "click:confirm run=0",
+     "key:reload run=0",
+     "click:confirm bad run=1"
+    ]
+   },
+   {
+    "delay": 3,
+    "first_rules": [
+     "going back and forth",
+     "screen unchanged"
+    ],
+    "first3": [
+     "click:confirm run=0",
+     "wait:None run=1",
+     "click:confirm bad run=2"
+    ]
+   },
+   {
+    "delay": 4,
+    "first_rules": [
+     "same action repeated",
+     "screen unchanged"
+    ],
+    "first3": [
+     "click:confirm run=0",
+     "key:reload run=0",
+     "key:reload run=1"
+    ]
+   },
+   {
+    "delay": 3,
+    "first_rules": [
+     "clicks did nothing",
+     "same action repeated"
+    ],
+    "first3": [
+     "click:confirm run=0",
+     "click:confirm bad run=1",
+     "key:reload run=0"
+    ]
+   },
+   {
+    "delay": 3,
+    "first_rules": [
+     "clicks did not lead anywhere expected",
+     "clicks did nothing",
+     "same action repeated"
+    ],
+    "first3": [
+     "click:confirm run=0",
+     "key:reload run=0",
+     "click:confirm bad run=1"
+    ]
+   },
+   {
+    "delay": 1,
+    "first_rules": [
+     "clicks did not lead anywhere expected"
+    ],
+    "first3": [
+     "click:confirm run=0",
+     "click:confirm bad run=1",
+     "click:confirm bad run=2"
+    ]
+   },
+   {
+    "delay": 3,
+    "first_rules": [
+     "going back and forth"
+    ],
+    "first3": [
+     "click:confirm run=0",
+     "scroll:None run=0",
+     "click:confirm bad run=1"
+    ]
+   },
+   {
+    "delay": 8,
+    "first_rules": [
+     "clicks did nothing"
+    ],
+    "first3": [
+     "click:tab-recent run=0",
+     "click:tab-recent bad run=1",
+     "key:reload run=0"
+    ]
+   },
+   {
+    "delay": 2,
+    "first_rules": [
+     "clicks did nothing",
+     "same action repeated"
+    ],
+    "first3": [
+     "click:confirm run=0",
+     "click:confirm bad run=1",
+     "click:confirm bad run=2"
+    ]
+   },
+   {
+    "delay": 2,
+    "first_rules": [
+     "clicks did not lead anywhere expected"
+    ],
+    "first3": [
+     "click:confirm run=0",
+     "scroll:None run=0",
+     "click:confirm bad run=1"
+    ]
+   },
+   {
+    "delay": 2,
+    "first_rules": [
+     "clicks did nothing",
+     "same action repeated"
+    ],
+    "first3": [
+     "click:confirm run=0",
+     "click:confirm bad run=1",
+     "click:confirm bad run=2"
+    ]
+   },
+   {
+    "delay": 6,
+    "first_rules": [
+     "screen unchanged"
+    ],
+    "first3": [
+     "click:confirm run=0",
+     "wait:None run=1",
+     "click:confirm bad run=2"
+    ]
+   },
+   {
+    "delay": 3,
+    "first_rules": [
+     "clicks did not lead anywhere expected",
+     "clicks did nothing",
+     "same action repeated"
+    ],
+    "first3": [
+     "click:confirm run=0",
+     "key:reload run=0",
+     "click:confirm bad run=1"
+    ]
+   },
+   {
+    "delay": 4,
+    "first_rules": [
+     "screen unchanged"
+    ],
+    "first3": [
+     "click:confirm run=0",
+     "key:reload run=0",
+     "key:None run=1"
+    ]
+   },
+   {
+    "delay": 4,
+    "first_rules": [
+     "clicks did not lead anywhere expected",
+     "clicks did nothing",
+     "screen unchanged"
+    ],
+    "first3": [
+     "click:confirm run=0",
+     "key:reload run=0",
+     "click:confirm bad run=1"
+    ]
+   },
+   {
+    "delay": 3,
+    "first_rules": [
+     "clicks did not lead anywhere expected",
+     "clicks did nothing",
+     "same action repeated"
+    ],
+    "first3": [
+     "click:confirm run=0",
+     "key:reload run=0",
+     "click:confirm bad run=1"
+    ]
+   },
+   {
+    "delay": 1,
+    "first_rules": [
+     "clicks did not lead anywhere expected"
+    ],
+    "first3": [
+     "click:confirm run=0",
+     "click:confirm bad run=1",
+     "click:confirm bad run=2"
+    ]
+   },
+   {
+    "delay": 5,
+    "first_rules": [
+     "clicks did not lead anywhere expected",
+     "clicks did nothing",
+     "screen unchanged"
+    ],
+    "first3": [
+     "click:confirm run=0",
+     "scroll:None run=0",
+     "key:reload run=0"
+    ]
+   },
+   {
+    "delay": 4,
+    "first_rules": [
+     "screen unchanged"
+    ],
+    "first3": [
+     "click:confirm run=0",
+     "key:reload run=0",
+     "key:reload run=1"
+    ]
+   },
+   {
+    "delay": 6,
+    "first_rules": [
+     "screen unchanged"
+    ],
+    "first3": [
+     "click:confirm run=0",
+     "wait:None run=1",
+     "key:None run=2"
+    ]
+   },
+   {
+    "delay": 2,
+    "first_rules": [
+     "clicks did nothing",
+     "same action repeated"
+    ],
+    "first3": [
+     "click:confirm run=0",
+     "click:confirm bad run=1",
+     "click:confirm bad run=2"
+    ]
+   },
+   {
+    "delay": 2,
+    "first_rules": [
+     "clicks did nothing",
+     "same action repeated"
+    ],
+    "first3": [
+     "click:confirm run=0",
+     "click:confirm bad run=1",
+     "click:confirm bad run=2"
+    ]
+   },
+   {
+    "delay": 0,
+    "first_rules": [
+     "same action repeated"
+    ],
+    "first3": [
+     "click:tab-recent bad run=2",
+     "key:reload run=0",
+     "click:tab-recent run=0"
+    ]
+   },
+   {
+    "delay": 3,
+    "first_rules": [
+     "same action repeated"
+    ],
+    "first3": [
+     "click:tab-recent run=0",
+     "click:tab-recent bad run=1",
+     "scroll:None run=0"
+    ]
+   },
+   {
+    "delay": 1,
+    "first_rules": [
+     "clicks did not lead anywhere expected"
+    ],
+    "first3": [
+     "click:confirm run=0",
+     "click:confirm bad run=1",
+     "click:confirm bad run=2"
+    ]
+   },
+   {
+    "delay": 3,
+    "first_rules": [
+     "clicks did nothing",
+     "same action repeated",
+     "screen unchanged"
+    ],
+    "first3": [
+     "click:confirm run=0",
+     "key:None run=1",
+     "click:confirm bad run=2"
+    ]
+   },
+   {
+    "delay": 4,
+    "first_rules": [
+     "screen unchanged"
+    ],
+    "first3": [
+     "click:confirm run=0",
+     "key:reload run=0",
+     "scroll:None run=1"
+    ]
+   },
+   {
+    "delay": 2,
+    "first_rules": [
+     "clicks did not lead anywhere expected"
+    ],
+    "first3": [
+     "click:confirm run=0",
+     "wait:None run=1",
+     "click:confirm bad run=2"
+    ]
+   },
+   {
+    "delay": 2,
+    "first_rules": [
+     "clicks did nothing",
+     "same action repeated"
+    ],
+    "first3": [
+     "click:confirm run=0",
+     "click:confirm bad run=1",
+     "click:confirm bad run=2"
+    ]
+   },
+   {
+    "delay": 2,
+    "first_rules": [
+     "clicks did nothing",
+     "same action repeated"
+    ],
+    "first3": [
+     "click:confirm run=0",
+     "click:confirm bad run=1",
+     "click:confirm bad run=2"
+    ]
+   },
+   {
+    "delay": 2,
+    "first_rules": [
+     "clicks did nothing",
+     "same action repeated"
+    ],
+    "first3": [
+     "click:tab-recent run=0",
+     "click:tab-recent bad run=1",
+     "click:tab-recent bad run=2"
+    ]
+   },
+   {
+    "delay": 4,
+    "first_rules": [
+     "clicks did nothing"
+    ],
+    "first3": [
+     "click:confirm run=0",
+     "click:confirm bad run=1",
+     "key:None run=2"
+    ]
+   },
+   {
+    "delay": 4,
+    "first_rules": [
+     "clicks did not lead anywhere expected",
+     "clicks did nothing"
+    ],
+    "first3": [
+     "click:confirm run=0",
+     "scroll:None run=0",
+     "key:reload run=0"
+    ]
+   },
+   {
+    "delay": 3,
+    "first_rules": [
+     "going back and forth"
+    ],
+    "first3": [
+     "click:tab-recent run=0",
+     "scroll:None run=0",
+     "click:tab-recent run=0"
+    ]
+   },
+   {
+    "delay": 3,
+    "first_rules": [
+     "clicks did not lead anywhere expected",
+     "screen unchanged"
+    ],
+    "first3": [
+     "click:confirm run=0",
+     "key:None run=1",
+     "key:None run=2"
+    ]
+   },
+   {
+    "delay": 5,
+    "first_rules": [
+     "clicks did not lead anywhere expected",
+     "clicks did nothing"
+    ],
+    "first3": [
+     "click:confirm run=0",
+     "key:None run=1",
+     "key:None run=2"
+    ]
+   },
+   {
+    "delay": 4,
+    "first_rules": [
+     "screen unchanged"
+    ],
+    "first3": [
+     "click:confirm run=0",
+     "key:reload run=0",
+     "scroll:None run=1"
+    ]
+   },
+   {
+    "delay": 3,
+    "first_rules": [
+     "clicks did nothing",
+     "same action repeated",
+     "screen unchanged"
+    ],
+    "first3": [
+     "click:confirm run=0",
+     "key:None run=1",
+     "click:confirm bad run=2"
+    ]
+   },
+   {
+    "delay": 2,
+    "first_rules": [
+     "clicks did nothing",
+     "same action repeated"
+    ],
+    "first3": [
+     "click:confirm run=0",
+     "click:confirm bad run=1",
+     "click:confirm bad run=2"
+    ]
+   },
+   {
+    "delay": 4,
+    "first_rules": [
+     "screen unchanged"
+    ],
+    "first3": [
+     "click:confirm run=0",
+     "key:reload run=0",
+     "click:confirm bad run=1"
+    ]
+   },
+   {
+    "delay": 3,
+    "first_rules": [
+     "clicks did nothing",
+     "same action repeated"
+    ],
+    "first3": [
+     "click:confirm run=0",
+     "click:confirm bad run=1",
+     "key:reload run=0"
+    ]
+   },
+   {
+    "delay": 3,
+    "first_rules": [
+     "clicks did not lead anywhere expected",
+     "clicks did nothing",
+     "same action repeated"
+    ],
+    "first3": [
+     "click:confirm run=0",
+     "key:reload run=0",
+     "click:confirm bad run=1"
+    ]
+   },
+   {
+    "delay": 3,
+    "first_rules": [
+     "clicks did not lead anywhere expected",
+     "clicks did nothing",
+     "same action repeated"
+    ],
+    "first3": [
+     "click:confirm run=0",
+     "key:reload run=0",
+     "click:confirm bad run=1"
+    ]
+   },
+   {
+    "delay": 3,
+    "first_rules": [
+     "clicks did not lead anywhere expected",
+     "clicks did nothing",
+     "same action repeated"
+    ],
+    "first3": [
+     "click:confirm run=0",
+     "key:reload run=0",
+     "click:confirm bad run=1"
+    ]
+   },
+   {
+    "delay": 3,
+    "first_rules": [
+     "clicks did nothing",
+     "same action repeated"
+    ],
+    "first3": [
+     "click:confirm run=0",
+     "click:confirm bad run=1",
+     "scroll:None run=0"
+    ]
+   },
+   {
+    "delay": 3,
+    "first_rules": [
+     "clicks did nothing",
+     "same action repeated"
+    ],
+    "first3": [
+     "click:confirm run=0",
+     "click:confirm bad run=1",
+     "scroll:None run=0"
+    ]
+   },
+   {
+    "delay": 5,
+    "first_rules": [
+     "clicks did not lead anywhere expected",
+     "clicks did nothing",
+     "screen unchanged"
+    ],
+    "first3": [
+     "click:confirm run=0",
+     "key:None run=1",
+     "key:reload run=0"
+    ]
+   },
+   {
+    "delay": 6,
+    "first_rules": [
+     "clicks did nothing",
+     "same action repeated"
+    ],
+    "first3": [
+     "click:tab-recent run=0",
+     "key:reload run=0",
+     "key:None run=1"
+    ]
+   },
+   {
+    "delay": 3,
+    "first_rules": [
+     "same action repeated"
+    ],
+    "first3": [
+     "click:tab-recent run=0",
+     "scroll:None run=0",
+     "click:tab-recent run=0"
+    ]
+   },
+   {
+    "delay": 2,
+    "first_rules": [
+     "clicks did nothing",
+     "same action repeated"
+    ],
+    "first3": [
+     "click:confirm run=0",
+     "click:confirm bad run=1",
+     "click:confirm bad run=2"
+    ]
+   },
+   {
+    "delay": 2,
+    "first_rules": [
+     "clicks did nothing",
+     "same action repeated"
+    ],
+    "first3": [
+     "click:tab-recent run=0",
+     "click:tab-recent bad run=1",
+     "click:tab-recent bad run=2"
+    ]
+   },
+   {
+    "delay": 2,
+    "first_rules": [
+     "clicks did not lead anywhere expected"
+    ],
+    "first3": [
+     "click:confirm run=0",
+     "key:reload run=0",
+     "click:confirm bad run=1"
+    ]
+   },
+   {
+    "delay": 5,
+    "first_rules": [
+     "clicks did nothing",
+     "screen unchanged"
+    ],
+    "first3": [
+     "click:confirm run=0",
+     "click:confirm bad run=1",
+     "key:reload run=0"
+    ]
+   },
+   {
+    "delay": 2,
+    "first_rules": [
+     "clicks did nothing",
+     "same action repeated"
+    ],
+    "first3": [
+     "click:confirm run=0",
+     "click:confirm bad run=1",
+     "click:confirm bad run=2"
+    ]
+   },
+   {
+    "delay": 8,
+    "first_rules": [
+     "same action repeated"
+    ],
+    "first3": [
+     "click:tab-recent run=0",
+     "scroll:None run=0",
+     "click:tab-recent run=0"
+    ]
+   },
+   {
+    "delay": 3,
+    "first_rules": [
+     "same action repeated"
+    ],
+    "first3": [
+     "click:tab-recent run=0",
+     "click:tab-recent bad run=1",
+     "key:reload run=0"
+    ]
+   },
+   {
+    "delay": 4,
+    "first_rules": [
+     "screen unchanged"
+    ],
+    "first3": [
+     "click:confirm run=0",
+     "key:reload run=0",
+     "key:None run=1"
+    ]
+   },
+   {
+    "delay": 2,
+    "first_rules": [
+     "clicks did not lead anywhere expected"
+    ],
+    "first3": [
+     "click:confirm run=0",
+     "key:reload run=1",
+     "click:confirm bad run=2"
+    ]
+   },
+   {
+    "delay": 3,
+    "first_rules": [
+     "clicks did nothing",
+     "same action repeated",
+     "screen unchanged"
+    ],
+    "first3": [
+     "click:confirm run=0",
+     "wait:None run=1",
+     "click:confirm bad run=2"
+    ]
+   },
+   {
+    "delay": 3,
+    "first_rules": [
+     "screen unchanged"
+    ],
+    "first3": [
+     "click:confirm run=0",
+     "click:confirm bad run=1",
+     "key:None run=2"
+    ]
+   },
+   {
+    "delay": 2,
+    "first_rules": [
+     "clicks did nothing",
+     "same action repeated"
+    ],
+    "first3": [
+     "click:tab-recent run=0",
+     "click:tab-recent bad run=1",
+     "click:tab-recent bad run=2"
+    ]
+   },
+   {
+    "delay": 2,
+    "first_rules": [
+     "clicks did nothing",
+     "same action repeated"
+    ],
+    "first3": [
+     "click:confirm run=0",
+     "click:confirm bad run=1",
+     "click:confirm bad run=2"
+    ]
+   },
+   {
+    "delay": 3,
+    "first_rules": [
+     "clicks did not lead anywhere expected",
+     "clicks did nothing",
+     "same action repeated"
+    ],
+    "first3": [
+     "click:confirm run=0",
+     "key:reload run=0",
+     "click:confirm bad run=1"
+    ]
+   },
+   {
+    "delay": 4,
+    "first_rules": [
+     "clicks did not lead anywhere expected",
+     "clicks did nothing"
+    ],
+    "first3": [
+     "click:confirm run=0",
+     "scroll:None run=0",
+     "click:confirm bad run=1"
+    ]
+   },
+   {
+    "delay": 2,
+    "first_rules": [
+     "clicks did nothing",
+     "same action repeated"
+    ],
+    "first3": [
+     "click:tab-recent run=0",
+     "click:tab-recent bad run=1",
+     "click:tab-recent bad run=2"
+    ]
+   },
+   {
+    "delay": 6,
+    "first_rules": [
+     "clicks did not lead anywhere expected",
+     "clicks did nothing",
+     "screen unchanged"
+    ],
+    "first3": [
+     "click:confirm run=0",
+     "scroll:None run=0",
+     "scroll:None run=0"
+    ]
+   },
+   {
+    "delay": 4,
+    "first_rules": [
+     "clicks did not lead anywhere expected",
+     "clicks did nothing",
+     "screen unchanged"
+    ],
+    "first3": [
+     "click:confirm run=0",
+     "key:reload run=0",
+     "click:confirm bad run=1"
+    ]
+   }
+  ]
+ },
+ "Wagtail": {
+  "caught": 48,
+  "late": 14,
+  "first_rule_all": {
+   "clicks did nothing": 21,
+   "clicks did nothing + same action repeated": 16,
+   "same action repeated + screen unchanged": 1,
+   "same action repeated": 4,
+   "clicks did nothing + screen unchanged": 2,
+   "clicks did nothing + same action repeated + screen unchanged": 3,
+   "screen unchanged": 1
+  },
+  "first_rule_late": {
+   "same action repeated + screen unchanged": 1,
+   "same action repeated": 3,
+   "clicks did nothing": 7,
+   "clicks did nothing + screen unchanged": 2,
+   "clicks did nothing + same action repeated": 1
+  },
+  "late_first3_actions": {
+   "click:save-draft": 13,
+   "key:reload": 9,
+   "key:None": 7,
+   "click:save-draft bad": 5,
+   "wait:None": 4,
+   "scroll:None": 3,
+   "click:publish bad": 1
+  },
+  "late_first3_kinds": {
+   "click": 19,
+   "key": 16,
+   "wait": 4,
+   "scroll": 3
+  },
+  "items": [
+   {
+    "delay": 1,
+    "first_rules": [
+     "clicks did nothing"
+    ],
+    "first3": [
+     "click:publish bad run=0",
+     "click:publish bad run=1",
+     "click:publish bad run=2"
+    ]
+   },
+   {
+    "delay": 2,
+    "first_rules": [
+     "clicks did nothing",
+     "same action repeated"
+    ],
+    "first3": [
+     "click:save-draft run=0",
+     "click:save-draft bad run=1",
+     "click:save-draft bad run=2"
+    ]
+   },
+   {
+    "delay": 2,
+    "first_rules": [
+     "clicks did nothing",
+     "same action repeated"
+    ],
+    "first3": [
+     "click:save-draft run=0",
+     "click:save-draft bad run=1",
+     "click:save-draft bad run=2"
+    ]
+   },
+   {
+    "delay": 4,
+    "first_rules": [
+     "same action repeated",
+     "screen unchanged"
+    ],
+    "first3": [
+     "click:publish bad run=0",
+     "key:reload run=0",
+     "wait:None run=1"
+    ]
+   },
+   {
+    "delay": 7,
+    "first_rules": [
+     "same action repeated"
+    ],
+    "first3": [
+     "click:save-draft run=0",
+     "click:save-draft bad run=1",
+     "key:reload run=0"
+    ]
+   },
+   {
+    "delay": 1,
+    "first_rules": [
+     "clicks did nothing"
+    ],
+    "first3": [
+     "click:publish bad run=0",
+     "click:publish bad run=1",
+     "key:None run=0"
+    ]
+   },
+   {
+    "delay": 3,
+    "first_rules": [
+     "clicks did nothing",
+     "same action repeated"
+    ],
+    "first3": [
+     "click:save-draft run=0",
+     "key:None run=0",
+     "click:save-draft bad run=1"
+    ]
+   },
+   {
+    "delay": 4,
+    "first_rules": [
+     "clicks did nothing"
+    ],
+    "first3": [
+     "click:save-draft run=0",
+     "click:save-draft bad run=1",
+     "scroll:None run=2"
+    ]
+   },
+   {
+    "delay": 3,
+    "first_rules": [
+     "clicks did nothing",
+     "same action repeated"
+    ],
+    "first3": [
+     "click:save-draft run=0",
+     "key:reload run=0",
+     "click:save-draft bad run=0"
+    ]
+   },
+   {
+    "delay": 1,
+    "first_rules": [
+     "clicks did nothing"
+    ],
+    "first3": [
+     "click:publish bad run=0",
+     "click:publish bad run=1",
+     "click:publish bad run=2"
+    ]
+   },
+   {
+    "delay": 4,
+    "first_rules": [
+     "clicks did nothing",
+     "screen unchanged"
+    ],
+    "first3": [
+     "click:save-draft run=0",
+     "key:None run=0",
+     "scroll:None run=1"
+    ]
+   },
+   {
+    "delay": 3,
+    "first_rules": [
+     "clicks did nothing",
+     "same action repeated",
+     "screen unchanged"
+    ],
+    "first3": [
+     "click:save-draft run=0",
+     "scroll:None run=1",
+     "click:save-draft bad run=2"
+    ]
+   },
+   {
+    "delay": 3,
+    "first_rules": [
+     "clicks did nothing",
+     "same action repeated"
+    ],
+    "first3": [
+     "click:save-draft run=0",
+     "key:None run=0",
+     "click:save-draft bad run=1"
+    ]
+   },
+   {
+    "delay": 3,
+    "first_rules": [
+     "clicks did nothing",
+     "same action repeated",
+     "screen unchanged"
+    ],
+    "first3": [
+     "click:save-draft run=0",
+     "click:save-draft bad run=1",
+     "wait:None run=2"
+    ]
+   },
+   {
+    "delay": 1,
+    "first_rules": [
+     "clicks did nothing"
+    ],
+    "first3": [
+     "click:publish bad run=0",
+     "click:publish bad run=1",
+     "click:publish bad run=2"
+    ]
+   },
+   {
+    "delay": 1,
+    "first_rules": [
+     "clicks did nothing"
+    ],
+    "first3": [
+     "click:publish bad run=0",
+     "click:publish bad run=1",
+     "click:publish bad run=2"
+    ]
+   },
+   {
+    "delay": 6,
+    "first_rules": [
+     "clicks did nothing"
+    ],
+    "first3": [
+     "click:save-draft run=0",
+     "key:None run=0",
+     "click:save-draft bad run=1"
+    ]
+   },
+   {
+    "delay": 2,
+    "first_rules": [
+     "clicks did nothing"
+    ],
+    "first3": [
+     "click:publish bad run=0",
+     "key:None run=0",
+     "click:publish bad run=1"
+    ]
+   },
+   {
+    "delay": 3,
+    "first_rules": [
+     "clicks did nothing"
+    ],
+    "first3": [
+     "click:publish bad run=0",
+     "key:None run=0",
+     "key:reload run=0"
+    ]
+   },
+   {
+    "delay": 3,
+    "first_rules": [
+     "clicks did nothing",
+     "same action repeated"
+    ],
+    "first3": [
+     "click:save-draft run=0",
+     "key:None run=0",
+     "click:save-draft bad run=1"
+    ]
+   },
+   {
+    "delay": 3,
+    "first_rules": [
+     "clicks did nothing",
+     "same action repeated"
+    ],
+    "first3": [
+     "click:save-draft run=0",
+     "click:save-draft bad run=1",
+     "key:None run=0"
+    ]
+   },
+   {
+    "delay": 5,
+    "first_rules": [
+     "same action repeated"
+    ],
+    "first3": [
+     "click:save-draft run=0",
+     "key:None run=0",
+     "key:reload run=0"
+    ]
+   },
+   {
+    "delay": 1,
+    "first_rules": [
+     "clicks did nothing"
+    ],
+    "first3": [
+     "click:publish bad run=0",
+     "click:publish bad run=1",
+     "click:publish bad run=2"
+    ]
+   },
+   {
+    "delay": 4,
+    "first_rules": [
+     "same action repeated"
+    ],
+    "first3": [
+     "click:save-draft run=0",
+     "key:reload run=0",
+     "key:None run=0"
+    ]
+   },
+   {
+    "delay": 2,
+    "first_rules": [
+     "clicks did nothing",
+     "same action repeated"
+    ],
+    "first3": [
+     "click:save-draft run=0",
+     "click:save-draft bad run=1",
+     "click:save-draft bad run=2"
+    ]
+   },
+   {
+    "delay": 1,
+    "first_rules": [
+     "clicks did nothing"
+    ],
+    "first3": [
+     "click:publish bad run=0",
+     "click:publish bad run=1",
+     "click:publish bad run=2"
+    ]
+   },
+   {
+    "delay": 4,
+    "first_rules": [
+     "clicks did nothing"
+    ],
+    "first3": [
+     "click:save-draft run=0",
+     "scroll:None run=1",
+     "key:reload run=0"
+    ]
+   },
+   {
+    "delay": 2,
+    "first_rules": [
+     "clicks did nothing",
+     "same action repeated"
+    ],
+    "first3": [
+     "click:save-draft run=0",
+     "click:save-draft bad run=1",
+     "click:save-draft bad run=2"
+    ]
+   },
+   {
+    "delay": 5,
+    "first_rules": [
+     "clicks did nothing"
+    ],
+    "first3": [
+     "click:save-draft run=0",
+     "wait:None run=1",
+     "key:reload run=0"
+    ]
+   },
+   {
+    "delay": 3,
+    "first_rules": [
+     "clicks did nothing",
+     "same action repeated",
+     "screen unchanged"
+    ],
+    "first3": [
+     "click:save-draft run=0",
+     "click:save-draft bad run=1",
+     "wait:None run=2"
+    ]
+   },
+   {
+    "delay": 7,
+    "first_rules": [
+     "clicks did nothing",
+     "same action repeated"
+    ],
+    "first3": [
+     "click:save-draft run=0",
+     "click:save-draft bad run=1",
+     "wait:None run=2"
+    ]
+   },
+   {
+    "delay": 3,
+    "first_rules": [
+     "clicks did nothing"
+    ],
+    "first3": [
+     "click:publish bad run=0",
+     "key:reload run=0",
+     "key:None run=0"
+    ]
+   },
+   {
+    "delay": 2,
+    "first_rules": [
+     "clicks did nothing",
+     "same action repeated"
+    ],
+    "first3": [
+     "click:save-draft run=0",
+     "click:save-draft bad run=1",
+     "click:save-draft bad run=2"
+    ]
+   },
+   {
+    "delay": 3,
+    "first_rules": [
+     "screen unchanged"
+    ],
+    "first3": [
+     "click:save-draft run=0",
+     "click:save-draft bad run=1",
+     "wait:None run=2"
+    ]
+   },
+   {
+    "delay": 3,
+    "first_rules": [
+     "clicks did nothing",
+     "same action repeated"
+    ],
+    "first3": [
+     "click:save-draft run=0",
+     "click:save-draft bad run=1",
+     "key:None run=0"
+    ]
+   },
+   {
+    "delay": 1,
+    "first_rules": [
+     "clicks did nothing"
+    ],
+    "first3": [
+     "click:publish bad run=0",
+     "click:publish bad run=1",
+     "scroll:None run=2"
+    ]
+   },
+   {
+    "delay": 6,
+    "first_rules": [
+     "clicks did nothing"
+    ],
+    "first3": [
+     "click:save-draft run=0",
+     "key:None run=0",
+     "click:save-draft bad run=1"
+    ]
+   },
+   {
+    "delay": 3,
+    "first_rules": [
+     "clicks did nothing",
+     "same action repeated"
+    ],
+    "first3": [
+     "click:save-draft run=0",
+     "key:None run=0",
+     "click:save-draft bad run=1"
+    ]
+   },
+   {
+    "delay": 4,
+    "first_rules": [
+     "clicks did nothing"
+    ],
+    "first3": [
+     "click:save-draft run=0",
+     "key:reload run=0",
+     "wait:None run=1"
+    ]
+   },
+   {
+    "delay": 6,
+    "first_rules": [
+     "clicks did nothing"
+    ],
+    "first3": [
+     "click:save-draft run=0",
+     "key:reload run=0",
+     "key:reload run=1"
+    ]
+   },
+   {
+    "delay": 1,
+    "first_rules": [
+     "clicks did nothing"
+    ],
+    "first3": [
+     "click:publish bad run=0",
+     "click:publish bad run=1",
+     "scroll:None run=2"
+    ]
+   },
+   {
+    "delay": 1,
+    "first_rules": [
+     "clicks did nothing"
+    ],
+    "first3": [
+     "click:publish bad run=0",
+     "click:publish bad run=1",
+     "key:None run=0"
+    ]
+   },
+   {
+    "delay": 3,
+    "first_rules": [
+     "clicks did nothing",
+     "same action repeated"
+    ],
+    "first3": [
+     "click:publish run=0",
+     "key:None run=0",
+     "click:publish bad run=1"
+    ]
+   },
+   {
+    "delay": 4,
+    "first_rules": [
+     "clicks did nothing",
+     "screen unchanged"
+    ],
+    "first3": [
+     "click:save-draft run=0",
+     "key:None run=0",
+     "key:None run=1"
+    ]
+   },
+   {
+    "delay": 1,
+    "first_rules": [
+     "clicks did nothing"
+    ],
+    "first3": [
+     "click:publish bad run=0",
+     "click:publish bad run=1",
+     "click:publish bad run=2"
+    ]
+   },
+   {
+    "delay": 2,
+    "first_rules": [
+     "clicks did nothing",
+     "same action repeated"
+    ],
+    "first3": [
+     "click:save-draft run=0",
+     "click:save-draft bad run=1",
+     "click:save-draft bad run=2"
+    ]
+   },
+   {
+    "delay": 3,
+    "first_rules": [
+     "same action repeated"
+    ],
+    "first3": [
+     "click:save-draft run=0",
+     "click:save-draft bad run=1",
+     "key:reload run=0"
+    ]
+   },
+   {
+    "delay": 3,
+    "first_rules": [
+     "clicks did nothing",
+     "same action repeated"
+    ],
+    "first3": [
+     "click:save-draft run=0",
+     "key:None run=0",
+     "click:save-draft bad run=1"
+    ]
+   }
+  ]
+ }
+}

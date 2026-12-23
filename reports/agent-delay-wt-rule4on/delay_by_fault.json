@@ -1,0 +1,44 @@
+{
+ "Wagtail": {
+  "blocking_modal": {
+   "caught": 48,
+   "labels": 48,
+   "median": 2.0,
+   "p90": 4.0,
+   "within3": 0.8125,
+   "median_len": 11.0
+  },
+  "bounce_back": {
+   "caught": 46,
+   "labels": 48,
+   "median": 2.0,
+   "p90": 6.0,
+   "within3": 0.7391304347826086,
+   "median_len": 12.0
+  },
+  "dead_clicks": {
+   "caught": 43,
+   "labels": 48,
+   "median": 1.0,
+   "p90": 3.0,
+   "within3": 0.9302325581395349,
+   "median_len": 10.0
+  },
+  "save_error": {
+   "caught": 48,
+   "labels": 48,
+   "median": 1.5,
+   "p90": 3.0,
+   "within3": 1.0,
+   "median_len": 11.0
+  },
+  "save_hangs": {
+   "caught": 48,
+   "labels": 48,
+   "median": 1.0,
+   "p90": 3.0,
+   "within3": 0.9166666666666666,
+   "median_len": 11.0
+  }
+ }
+}

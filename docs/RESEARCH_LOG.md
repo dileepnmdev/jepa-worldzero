@@ -600,3 +600,12 @@ Earlier entries: setup to run 39 in `docs/RESEARCH_LOG_ARCHIVE_1.md`; runs 40-88
   at its final pkill (wrapper's EXIT line lost; data complete: 240 npz, 0 PNGs left).
   `fa_fix_score.py reports/agent-heldout-tw108 --only=run111,default`: 98.31 / 0.500 -> 98.31 / 0.333: **holds**.
 * REVIEWER: `real_summary.py reports/agent-fresh-tw108`: same caught and false alarms as the default row.
+
+## 2026-12-23 — Run 126 (continuous): why hanging saves are flagged late (measurement)
+
+* WORKER. `late_fault.py reports/agent-late-savehang save_hangs "TiddlyWiki=..tw69" "...70" "...71" "Wagtail=..wt92"
+  "...93"`: late 24/70 and 14/48; first save click not counted bad, then reload / Escape reset rule 1.
+  `delay_by_fault.py` takes `--set=NAME=false`; `reports/agent-delay-wt-rule4on` (`--set=dest_selfcheck=false`,
+  Wagtail 92-93) vs default (scratchpad): within 3 steps save_hangs 71 -> 92%, blocking modal 62 -> 81%, dead clicks
+  76 -> 93%. Informative only (rule 4 on = Wagtail's known false alarms). BACKLOG item 13, STUCK_DETECTOR note.
+* REVIEWER: the default run reproduces run 122's Wagtail numbers (blocking modal 62%, bounce_back 74%, 47 of 48).

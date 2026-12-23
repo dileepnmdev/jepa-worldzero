@@ -369,6 +369,16 @@ Ordered: top item = next. Each run takes the top open item, then updates this li
    Wagtail 107 (+0.8, -0.03), TiddlyWiki 108 (same, -0.17). Recording note: the script printed "Terminated" at its
    final `pkill` and its wrapper's exit line was lost; all 240 sessions were converted and PNGs deleted (cause not
    found, UNVERIFIED).
+13. [x] **Hanging saves flagged late (item 7 slice, run 126, measurement).** `late_fault.py reports/agent-late-savehang
+   save_hangs` (TiddlyWiki 69-71, Wagtail 92-93): late (> 3 steps) TiddlyWiki 24 of 70, Wagtail 14 of 48. The first
+   click on the hanging save (`confirm`, `save-draft`) is not counted as doing nothing (the page shows the save
+   starting, which looks like progress); then reloads and Escape change the screen and reset rule 1. Only rule 4
+   ("did not lead where it usually does") can flag that first click. Informative run with rule 4 forced on for
+   Wagtail (`delay_by_fault.py --set=dest_selfcheck=false`, `reports/agent-delay-wt-rule4on`, new `=false` form):
+   within 3 steps save_hangs 71 -> 92%, blocking modal 62 -> 81%, dead clicks 76 -> 93%, dead clicks caught 41 -> 43
+   of 48 — but rule 4 on is what gives Wagtail ~1.5-2.5 false alarms (runs 90-94, 123). It would need rule 4 on for
+   stable buttons (`save-draft`: 0-9% unknown after warm-up) and off for the drifting `section`, which the warm-up
+   cannot tell apart (item 11). Not a candidate; written as the cost of the Wagtail setting.
 
 ## Done
 
