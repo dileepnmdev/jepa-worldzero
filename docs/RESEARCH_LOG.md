@@ -565,3 +565,16 @@ Earlier entries: setup to run 39 in `docs/RESEARCH_LOG_ARCHIVE_1.md`; runs 40-88
 * Headline re-scored for Wagtail and Datasette (the only apps whose numbers moved): Wagtail all 95 -> 97% (94-99),
   blocking modal -> 100%, bounce_back -> 98%; Datasette false alarms 0.13 -> 0.14.
 * REVIEWER: Wagtail 93 re-scored alone with the new default (scratchpad): 98% / 0.03 = the candidate row.
+
+## 2026-12-23 — Run 123 (continuous): held-out Wagtail seed 107 — rule-4 self-check misses again
+
+* WORKER. Pre-registered and pushed first (BACKLOG item 10; `fa_fix_score.py` row `run121`). `XY=0 ORDER=interleave
+  bash agentsim/realapp4/record_seeds.sh 107`: 240 sessions, 0 server 500s of 732 POSTs, 0 unlabelled, 0 `xy`.
+  `fa_fix_score.py reports/agent-heldout-wt107 --only=run111,run121,default`: 95.00 / 2.500, 95.83 / 2.472, 95.83 /
+  2.472 -> holds formally (run 122's change has no effect here).
+* `fa_reasons.py reports/agent-fa-reasons-wt107`: self-check share 9.6% (bar 10%), rule 4 on, 227 of 227 alarm steps
+  rule 4, 0.00 with it off. `selfcheck_why.py reports/agent-selfcheck-why-wt107` (102, 107, 92): half-warm-up dest_T 7
+  vs 5; `section` unknown 19/99 in the check, 126/207 after. Same mechanism as seed 94 (run 102). Run 109's reading
+  ("seed 94's problem came with the lookup") withdrawn; AGENT_STUCK_RESULTS, STUCK_DETECTOR and STATUS corrected.
+  New BACKLOG item 11 (measurement first; run 102's fixes not to be retried).
+* REVIEWER: false alarms computed twice (fa_fix_score, fa_reasons): 2.47 both.

@@ -1,0 +1,134 @@
+{
+ "Wagtail 102": {
+  "self-check (learn 0-14, score 15-29)": {
+   "dest_T": 6.0,
+   "buttons": 6,
+   "share": 0.15699658703071673,
+   "clicks": 293,
+   "per_button": {
+    "add-page": "0/14",
+    "more-actions": "0/19",
+    "page-link": "4/106",
+    "publish": "3/19",
+    "save-draft": "5/37",
+    "section": "34/98"
+   }
+  },
+  "after warm-up (learn 0-29, score 30-59)": {
+   "dest_T": 5.0,
+   "buttons": 6,
+   "share": 0.21680672268907564,
+   "clicks": 595,
+   "per_button": {
+    "add-page": "0/34",
+    "more-actions": "0/37",
+    "page-link": "2/219",
+    "publish": "7/34",
+    "save-draft": "6/69",
+    "section": "114/202"
+   }
+  },
+  "learn 0-14, score 30-59": {
+   "dest_T": 6.0,
+   "buttons": 6,
+   "share": 0.27058823529411763,
+   "clicks": 595,
+   "per_button": {
+    "add-page": "0/34",
+    "more-actions": "0/37",
+    "page-link": "10/219",
+    "publish": "7/34",
+    "save-draft": "6/69",
+    "section": "138/202"
+   }
+  }
+ },
+ "Wagtail 107": {
+  "self-check (learn 0-14, score 15-29)": {
+   "dest_T": 7.0,
+   "buttons": 6,
+   "share": 0.09556313993174062,
+   "clicks": 293,
+   "per_button": {
+    "add-page": "0/19",
+    "more-actions": "0/18",
+    "page-link": "0/103",
+    "publish": "4/18",
+    "save-draft": "5/36",
+    "section": "19/99"
+   }
+  },
+  "after warm-up (learn 0-29, score 30-59)": {
+   "dest_T": 5.0,
+   "buttons": 6,
+   "share": 0.22148760330578512,
+   "clicks": 605,
+   "per_button": {
+    "add-page": "0/37",
+    "more-actions": "0/40",
+    "page-link": "1/205",
+    "publish": "5/37",
+    "save-draft": "2/79",
+    "section": "126/207"
+   }
+  },
+  "learn 0-14, score 30-59": {
+   "dest_T": 7.0,
+   "buttons": 6,
+   "share": 0.19008264462809918,
+   "clicks": 605,
+   "per_button": {
+    "add-page": "0/37",
+    "more-actions": "0/40",
+    "page-link": "0/205",
+    "publish": "5/37",
+    "save-draft": "4/79",
+    "section": "106/207"
+   }
+  }
+ },
+ "Wagtail 92": {
+  "self-check (learn 0-14, score 15-29)": {
+   "dest_T": 7.0,
+   "buttons": 6,
+   "share": 0.1388888888888889,
+   "clicks": 288,
+   "per_button": {
+    "add-page": "1/23",
+    "more-actions": "0/16",
+    "page-link": "0/96",
+    "publish": "8/15",
+    "save-draft": "7/43",
+    "section": "24/95"
+   }
+  },
+  "after warm-up (learn 0-29, score 30-59)": {
+   "dest_T": 6.0,
+   "buttons": 6,
+   "share": 0.16805324459234608,
+   "clicks": 601,
+   "per_button": {
+    "add-page": "0/49",
+    "more-actions": "0/40",
+    "page-link": "0/188",
+    "publish": "5/40",
+    "save-draft": "0/80",
+    "section": "96/204"
+   }
+  },
+  "learn 0-14, score 30-59": {
+   "dest_T": 7.0,
+   "buttons": 6,
+   "share": 0.22129783693843594,
+   "clicks": 601,
+   "per_button": {
+    "add-page": "0/49",
+    "more-actions": "0/40",
+    "page-link": "0/188",
+    "publish": "10/40",
+    "save-draft": "3/80",
+    "section": "120/204"
+   }
+  }
+ }
+}

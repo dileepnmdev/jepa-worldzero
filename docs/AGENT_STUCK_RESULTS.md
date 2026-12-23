@@ -210,7 +210,13 @@ sessions of each recording. Ranges are 95% bootstrap intervals.
 | Datasette (data browser, page loads) | 95% (92-97%) | 98% | 0.14 (0.07-0.21) | dead buttons 68% |
 | TiddlyWiki (notes, single page) | 97% (95-98%) | 98% | 0.39 (0.28-0.51) | dead buttons 88% |
 | Django admin (forms, saves) | 95% (93-97%) | 98% | 0.10 (0.05-0.17) | dead buttons 81% |
-| Wagtail CMS admin (page tree, editor; two recordings) | 97% (94-99%) | 97% | 0.03 (0.00-0.07) | dead buttons 85% |
+| Wagtail CMS admin (page tree, editor; two recordings) | 97% (94-99%) | 97% | 0.03 (0.00-0.07)* | dead buttons 85% |
+
+\* **Caution (run 123):** Wagtail's false alarms are 0.03-0.08 on three of five recordings (seeds 92, 93, 102) but about
+2.5 per 100 normal steps on the other two (seed 94: 2.58, seed 107: 2.47; `reports/agent-heldout-wt107`,
+`reports/agent-fa-reasons-wt107`). In both, the warm-up self-check that should switch rule 4 off on Wagtail just misses
+(1.7% and 9.6% against its 10% bar), and rule 4 then raises almost all the false alarms. Seed 107 was recorded without
+the recorder change that run 109 blamed for seed 94, so that explanation was wrong or incomplete.
 
 Run 94 re-scored every row with all settings adopted so far (`reports/agent-headline-ds`, `-tw`, `-dj`, `-wt`;
 stuck length in `agent-headline-window-*`): the first three rows are unchanged to the last digit. Wagtail's row uses
@@ -228,8 +234,8 @@ main cause in the recorder, not the detector:** since run 104 the recorders look
 position, which shifts the agent's timing. Two Datasette seeds recorded without that lookup (100, 101) give 0.36 and
 0.36 false alarms (with it: 0.56, 0.69; the table's seeds: 0.14-0.39) and 91% / 88% caught (with it: 96% / 95%).
 So the fresh-seed numbers above (all recorded with the lookup) are not like-for-like with the table. Wagtail without
-the lookup (seed 102, run 109): 94% caught, 0.08 false alarms, the warm-up self-check works as on seeds 92-93 — the
-seed-94 problem came with the lookup. Django without the lookup (seed 103, run 110): 97% caught, 0.14 false alarms.
+the lookup (seed 102, run 109): 94% caught, 0.08 false alarms, the warm-up self-check works as on seeds 92-93 (run 109
+read this as "the seed-94 problem came with the lookup"; seed 107, also without it, has the same problem: run 123). Django without the lookup (seed 103, run 110): 97% caught, 0.14 false alarms.
 TiddlyWiki without the lookup (seed 104, run 111): 97% caught, 0.58 false alarms. **Summary of fresh recordings
 without the lookup** (`reports/agent-fresh-check-nolookup`): TiddlyWiki, Django and Wagtail match the table; Datasette
 catches fewer (89% vs 93%, mostly dead buttons: 45-55% vs 67%) with 0.36 false alarms (table 0.22).

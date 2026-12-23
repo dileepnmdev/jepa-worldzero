@@ -337,6 +337,18 @@ Ordered: top item = next. Each run takes the top open item, then updates this li
    agentsim/realapp4/record_seeds.sh 107`, never used), `fa_fix_score.py` rows run111 / run121 / default. **Holds if**
    default caught >= run121 caught - 1 point and default false alarms <= run121 + 0.05 (run111 reported for the whole
    set of runs 112-122).
+   **Result (run 123): holds formally, but exposes a bigger problem.** Seed 107 (240 sessions, 0 server errors of 732
+   POSTs, 0 unlabelled): run111 95.00% / 2.500; run121 95.83% / 2.472; default 95.83% / 2.472 (run 122's change makes
+   no difference here). False alarms ~2.5: `fa_reasons.py reports/agent-fa-reasons-wt107`: self-check share 9.6% (bar
+   10%), rule 4 on, all 227 alarm steps from rule 4, 0.00 with rule 4 off. `selfcheck_why.py
+   reports/agent-selfcheck-why-wt107` (107 vs 102, 92): same mechanism as seed 94 (half-warm-up threshold 7 vs 5
+   bits; `section` drifts: 19/99 unknown in the check, 126/207 after). Run 109's attribution of seed 94 to the lookup
+   is withdrawn (docs corrected).
+11. [ ] **Wagtail rule-4 self-check misses on 2 of 5 recordings (run 123).** Earlier fixes rejected (run 102:
+   full-warm-up threshold, per-button drop: both switched rule 4 off on practice sites where it catches bounce-backs).
+   Not to be retried. **Next:** measurement only — compare per-button drift of `section` across the five Wagtail seeds
+   and the guardrails, to find a signal that separates "drifting button" from "button whose destinations differ"
+   before proposing anything.
 
 ## Done
 

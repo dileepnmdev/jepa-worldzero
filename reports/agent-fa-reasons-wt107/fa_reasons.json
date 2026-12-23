@@ -1,0 +1,18 @@
+{
+ "Wagtail 107": {
+  "default": {
+   "fa": 2.4722222222222223,
+   "reasons": {
+    "clicks did not lead anywhere expected": 227
+   },
+   "share": 0.09556313993174062,
+   "rule4": true
+  },
+  "rule4_off": {
+   "fa": 0.0,
+   "reasons": {},
+   "share": null,
+   "rule4": false
+  }
+ }
+}
