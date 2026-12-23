@@ -623,3 +623,15 @@ Earlier entries: setup to run 39 in `docs/RESEARCH_LOG_ARCHIVE_1.md`; runs 40-88
   recordings): Wagtail 107 2.472 -> 0.000; one loss, C varied 48 86.67 -> 85.00 (bar -1): rejected, off.
 * REVIEWER: the stream default rows reproduce earlier normal-mode numbers for every recording run (e.g. site2 hard
   98.33 / 0.083, TiddlyWiki 108 98.31 / 0.333, Datasette 105 94.17 / 0.361).
+
+## 2026-12-23 — Run 128 (continuous): rule-4 gate fixed (`gate_quiet`) and adopted
+
+* WORKER. New `agentsim/gate_lost.py` (`reports/agent-gate-lost`): gate_clean's two lost C varied 48 periods were at
+  `#submit` / `#add` clicks the gate had switched off (35% of 20 remembered unknown); inline count: fault sessions fed
+  it 576 clicks / 90 unknown vs normal 1,761 / 65. Pre-registered `gate_quiet` (feed only sessions with no alarm) and
+  pushed before coding. Stream mode on all 21 (`reports/agent-gatequiet-{wt,sites,ds,dj,tw}`): caught identical on 21,
+  false alarms equal on 18 and lower on Wagtail 107 (2.472 -> 0.000), TiddlyWiki 108, C varied 48.
+* Fresh Wagtail 109 recorded (pre-registered): `reports/agent-gatequiet-wt109` default = gate_quiet, 94% / 0.06
+  (rule 4 off there by the self-check, 26.8%). Adopted: `dest_gate`, `gate_clean`, `gate_quiet` default True. New test.
+* REVIEWER: headline re-scored with the gate on (`real_summary.py`, four apps): output files byte-identical to the
+  committed ones. runs/ now 3.3 GB + Wagtail 109 (UNVERIFIED size, see next run's cleanup).

@@ -1,18 +1,16 @@
 # Status (plain English)
 
-*Updated by every research run. Last update: 2026-12-23 ~15:30 UTC (continuous run 127).*
+*Updated by every research run. Last update: 2026-12-23 ~17:45 UTC (continuous run 128).*
 
 **Summary of everything so far:** `docs/AGENT_STUCK_RESULTS.md`. **How to use the detector:** `docs/STUCK_DETECTOR.md`.
 
-**This run:** tried letting the detector learn, while in use, which buttons have stopped leading to familiar pages.
-- **Why:** Wagtail's false-alarm problem comes from one button whose destination changes after the warm-up.
-- **First version (rejected):** it also learned from sessions where the agent really was stuck, and then stopped
-  catching "bounced back" problems on a practice site (98% -> 87%).
-- **Second version (narrowly rejected):** it only learns from sessions that raised no other alarm. On Wagtail's
-  problem recording, false alarms went from 2.5 to 0 per 100 normal steps, with nothing missed. Nothing changed for
-  the worse on 14 of 15 recordings, but one practice recording lost 2 catches (1.7 points; the limit set beforehand
-  was 1). It stays off.
-- **Next:** find out why those 2 were lost before trying again.
+**This run:** fixed and adopted the "learn while in use" check from last run.
+- **Why last run's version lost 2 catches:** it still learned from sessions where the agent was stuck (when only that
+  check had fired), so it started ignoring two buttons that were actually broken.
+- **Fix:** learn only from sessions with no alarm at all. On all 21 earlier recordings: nothing missed that was caught
+  before, and false alarms the same or lower (Wagtail's problem recording 2.5 -> 0 per 100 normal steps).
+- **Fresh check:** a new Wagtail recording (seed 109) came out identical with and without it (94% caught, 0.06 false
+  alarms), so it is now on by default. The four-app headline numbers below are unchanged.
 
 **Four-app results (run 122 settings):** Datasette 95%, TiddlyWiki 97%, Django 95%, Wagtail 97% of problems caught;
 false alarms per 100 normal steps 0.14 / 0.39 / 0.10 / 0.03 — but Wagtail is about 2.5 on 2 of its 5 recordings

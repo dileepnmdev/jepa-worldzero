@@ -181,3 +181,22 @@ def test_return_fallback_used_only_when_dest_T_is_zero():
     det.warm_up([(frames, acts)] * 5)
     assert det.dest_T == 0 and det.return_T is not None and det.return_T > 0
     assert StuckDetector(return_fallback=False).return_T is None
+
+
+def test_dest_gate_learns_only_from_quiet_sessions():
+    import numpy as np
+    from stuck_detector import StuckDetector
+    rng = np.random.default_rng(1)
+    home, page = rng.integers(0, 255, (64, 64, 3)).astype(np.uint8), rng.integers(0, 255, (64, 64, 3)).astype(np.uint8)
+    go = {"kind": "click", "sel": "go"}
+    warm = [([home, page, home, page, home, page], [{"kind": "start"}, go, {"kind": "click", "sel": "back"}, go,
+                                                     {"kind": "click", "sel": "back"}, go])] * 6
+    det = StuckDetector(dest_selfcheck=False)
+    det.warm_up(warm)
+    assert det.s["dest_gate"] and det.s["gate_quiet"]
+    det.reset()
+    det.update(home, {"kind": "start"})
+    for _ in range(12):                       # a session with alarms: "go" keeps landing somewhere new
+        det.update(rng.integers(0, 255, (64, 64, 3)).astype(np.uint8), go)
+    det.reset()                               # it raised alarms, so it must not feed the gate
+    assert not det.gate_hist.get("go")

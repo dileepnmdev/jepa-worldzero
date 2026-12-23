@@ -379,7 +379,7 @@ Ordered: top item = next. Each run takes the top open item, then updates this li
    of 48 — but rule 4 on is what gives Wagtail ~1.5-2.5 false alarms (runs 90-94, 123). It would need rule 4 on for
    stable buttons (`save-draft`: 0-9% unknown after warm-up) and off for the drifting `section`, which the warm-up
    cannot tell apart (item 11). Not a candidate; written as the cost of the Wagtail setting.
-14. [~] **A rule-4 gate that learns during use (run 127, from item 11's kept idea).** New scoring mode `STREAM=1` in
+14. [x] **A rule-4 gate that learns during use (run 127, from item 11's kept idea).** New scoring mode `STREAM=1` in
    `fa_fix_score.py`: after warm-up, all test sessions run through ONE detector in a fixed time order (normal and
    fault sessions alternating: normal 0, fault 0, normal 1, ...; the rest appended); `reset()` between sessions as now,
    but settings may keep memory across sessions. Sanity check: rows without such memory must equal the normal mode.
@@ -421,6 +421,13 @@ Ordered: top item = next. Each run takes the top open item, then updates this li
    recording (pre-registered run 128):** new Wagtail seed 109 (`XY=0 ORDER=interleave bash
    agentsim/realapp4/record_seeds.sh 109`), stream mode, default vs gate_quiet: adopt if caught >= default - 1 point and
    false alarms <= default + 0.05 (and, if rule 4 stays on there, false alarms <= 0.5).
+   **Fresh check (run 128): holds, gate adopted (`dest_gate`, `gate_clean`, `gate_quiet` now on by default).** Wagtail
+   109 recorded (240 episodes, 1 server error in 746 saves), `reports/agent-gatequiet-wt109`: default and gate_quiet
+   identical, 94% caught / 0.06 false alarms (the self-check switched rule 4 off on this seed, 26.8% unknown,
+   `reports/agent-fa-reasons-wt109`, so the gate had nothing to do here; the 0.5 cap did not apply). Headline
+   re-scored with the gate on (`real_summary.py`, four apps): files identical to before. Test
+   `test_dest_gate_learns_only_from_quiet_sessions` added. **Caveat:** the gate only helps when one detector sees
+   many sessions in a row (as `stuck_cli.py` does); its only measured win is Wagtail 107 (2.47 -> 0 false alarms).
 
 ## Done
 

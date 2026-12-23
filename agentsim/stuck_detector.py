@@ -68,9 +68,9 @@ SETTINGS = {"hash_bits": 2, "hash_run": 3, "ratio": 0.5, "bad_clicks": 2, "click
             "selfcheck_buttons": False, # run 102 candidate 2: judge per button (whole-warm-up threshold); drop only buttons with
                                         # >10% unknown destinations (10+ clicks) instead of switching rule 4 off
             "osc_learned": False,       # run 115 candidate (rejected): pairs that go back and forth in warm-up are exempt from rule 3's back-and-forth
-            "dest_gate": False,         # run 127 candidate: rule 4 stops judging a button whose recent clicks (across sessions) mostly land somewhere unknown
-            "gate_clean": False,        # run 127 variant: the gate only learns from sessions with no alarm except rule 4's
-            "gate_quiet": False,        # run 128 variant: with gate_clean, only sessions with no alarm at all feed the gate
+            "dest_gate": True,          # run 128 (adopted, with gate_clean + gate_quiet): rule 4 stops judging a button whose recent clicks (across sessions) mostly land somewhere unknown
+            "gate_clean": True,         # run 128 (adopted): the gate only learns from sessions with no alarm except rule 4's
+            "gate_quiet": True,         # run 128 (adopted): with gate_clean, only sessions with no alarm at all feed the gate
             "gate_n": 20, "gate_min": 10, "gate_rate": 0.3,
             "typing_judged": False,     # run 121 candidate (rejected): rule 2 also judges typing against that field's typical effect
             "same_return": True, # run 118 (adopted): a reload / address-bar visit that lands on the same screen keeps rule 1's run

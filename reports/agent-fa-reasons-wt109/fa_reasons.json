@@ -1,0 +1,22 @@
+{
+ "Wagtail 109": {
+  "default": {
+   "fa": 0.05555555555555555,
+   "reasons": {
+    "screen unchanged": 1,
+    "same action repeated": 2
+   },
+   "share": 0.268370607028754,
+   "rule4": false
+  },
+  "rule4_off": {
+   "fa": 0.05555555555555555,
+   "reasons": {
+    "screen unchanged": 1,
+    "same action repeated": 2
+   },
+   "share": null,
+   "rule4": false
+  }
+ }
+}
