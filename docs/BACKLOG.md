@@ -415,6 +415,12 @@ Ordered: top item = next. Each run takes the top open item, then updates this li
    only alarm was rule 4's (or none) still fed it. **Variant `gate_quiet` (pre-registered run 128, before coding):** as
    `gate_clean`, but a session feeds the gate only if it raised no alarm at all. Stream mode on all 21 recordings, same
    bar as item 14 (Wagtail 107 false alarms <= 0.5; no recording's caught -1+; no false alarms +0.05+).
+   **Result on the 21 (run 128): passes** (`reports/agent-gatequiet-{wt,sites,ds,dj,tw}`): caught identical on all 21;
+   false alarms equal on 18, lower on Wagtail 107 (2.472 -> 0.000), TiddlyWiki 108 (0.333 -> 0.306), C varied 48
+   (0.361 -> 0.333). Because the variant was shaped after looking at C varied 48, **adoption waits for a fresh
+   recording (pre-registered run 128):** new Wagtail seed 109 (`XY=0 ORDER=interleave bash
+   agentsim/realapp4/record_seeds.sh 109`), stream mode, default vs gate_quiet: adopt if caught >= default - 1 point and
+   false alarms <= default + 0.05 (and, if rule 4 stays on there, false alarms <= 0.5).
 
 ## Done
 
