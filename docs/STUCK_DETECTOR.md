@@ -91,7 +91,10 @@ sessions). It catches agents that look busy but aren't getting anywhere, e.g. wo
   failed with 20 and had a small margin with 40 (run 94). Use at least 30 warm-up sessions. It can also miss outright: on Wagtail
   seed 94 (run 101) it saw 1.7% because the half-warm-up threshold came out looser than the full one, and rule 4
   stayed on with 2.58 false alarms per 100 steps; on seed 107 (run 123, normal recorder) it saw 9.6% against the 10%
-  bar, with 2.47. So on Wagtail it misses in about 2 of 5 recordings. Two fixes (full-warm-up threshold; per-button drop, run 102) also
+  bar, with 2.47. So on Wagtail it misses in about 2 of 5 recordings.
+  It cannot do better from the warm-up alone: Wagtail's `section` button looks like a normal button during warm-up
+  (10-27% new destinations late in warm-up) and only drifts afterwards (47-61% unknown; run 124). **For an app whose
+  pages change as the agent uses it (editors, CMSs, feeds), set `destination=False`.** Two fixes (full-warm-up threshold; per-button drop, run 102) also
   switched rule 4 off on practice sites where it catches bounce-backs (up to -17.5 points). If you see many
   "clicks did not lead anywhere expected" alarms on normal use, turn rule 4 off for that app (`destination=False`).
 * **Dead links below the fold** (run 88): clicking a dead link far down the page makes the browser scroll to it, so

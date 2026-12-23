@@ -344,11 +344,21 @@ Ordered: top item = next. Each run takes the top open item, then updates this li
    reports/agent-selfcheck-why-wt107` (107 vs 102, 92): same mechanism as seed 94 (half-warm-up threshold 7 vs 5
    bits; `section` drifts: 19/99 unknown in the check, 126/207 after). Run 109's attribution of seed 94 to the lookup
    is withdrawn (docs corrected).
-11. [ ] **Wagtail rule-4 self-check misses on 2 of 5 recordings (run 123).** Earlier fixes rejected (run 102:
+11. [x] **Wagtail rule-4 self-check misses on 2 of 5 recordings (run 123).** Earlier fixes rejected (run 102:
    full-warm-up threshold, per-button drop: both switched rule 4 off on practice sites where it catches bounce-backs).
    Not to be retried. **Next:** measurement only — compare per-button drift of `section` across the five Wagtail seeds
    and the guardrails, to find a signal that separates "drifting button" from "button whose destinations differ"
    before proposing anything.
+   **Measured (run 124, new `agentsim/dest_trend.py`, `reports/agent-dest-trend-{wt,guard}`):** per button, the share of
+   clicks in warm-up sessions 10-19 / 20-29 landing on a destination unseen in earlier warm-up sessions, vs the share
+   unknown after warm-up (sessions 30-59). Wagtail `section`: 10-27% during warm-up on all four seeds (92, 93, 102,
+   107), then 47 / 61 / 56 / 61% after. Guardrail buttons with similar warm-up novelty stay low after warm-up: site2
+   harsh dynamic `#search` 50/35% -> 23%, TiddlyWiki `edit` 18/38% -> 2%, C `#item-red` 50/17% -> 23%. **So no
+   warm-up-only signal separates them:** Wagtail's drift starts after the warm-up (the site's content keeps changing
+   as the agent edits pages). Online learning (`dest_online`, run 68) was already rejected. **Item 11 closed as a
+   limit**: STUCK_DETECTOR says to turn rule 4 off for apps whose pages change as they are used (Wagtail).
+   Idea kept, not pre-registered: a cross-session per-button "unknown rate" gate during use (needs a scorer that
+   keeps state across sessions in time order).
 
 ## Done
 

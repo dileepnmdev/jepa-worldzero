@@ -1,0 +1,1019 @@
+{
+ "site2 hard": {
+  "rule4_on": true,
+  "selfcheck_share": 0.030959752321981424,
+  "dest_T": 2.699999999999932,
+  "buttons": {
+   "#back": {
+    "warm_clicks": 117,
+    "new_10_19": [
+     2,
+     39
+    ],
+    "new_20_29": [
+     2,
+     40
+    ],
+    "unknown_after": [
+     1,
+     115
+    ]
+   },
+   "#export": {
+    "warm_clicks": 45,
+    "new_10_19": [
+     0,
+     12
+    ],
+    "new_20_29": [
+     2,
+     15
+    ],
+    "unknown_after": [
+     3,
+     41
+    ]
+   },
+   "#overlay-close": {
+    "warm_clicks": 80,
+    "new_10_19": [
+     6,
+     28
+    ],
+    "new_20_29": [
+     3,
+     22
+    ],
+    "unknown_after": [
+     10,
+     76
+    ]
+   },
+   "#res-1": {
+    "warm_clicks": 18,
+    "new_10_19": [
+     1,
+     5
+    ],
+    "new_20_29": [
+     0,
+     4
+    ],
+    "unknown_after": [
+     1,
+     11
+    ]
+   },
+   "#res-2": {
+    "warm_clicks": 12,
+    "new_10_19": [
+     1,
+     4
+    ],
+    "new_20_29": [
+     1,
+     5
+    ],
+    "unknown_after": [
+     4,
+     21
+    ]
+   },
+   "#res-3": {
+    "warm_clicks": 21,
+    "new_10_19": [
+     2,
+     7
+    ],
+    "new_20_29": [
+     2,
+     8
+    ],
+    "unknown_after": [
+     1,
+     19
+    ]
+   },
+   "#save": {
+    "warm_clicks": 42,
+    "new_10_19": [
+     3,
+     14
+    ],
+    "new_20_29": [
+     1,
+     15
+    ],
+    "unknown_after": [
+     0,
+     39
+    ]
+   },
+   "#save-settings": {
+    "warm_clicks": 41,
+    "new_10_19": [
+     4,
+     18
+    ],
+    "new_20_29": [
+     0,
+     13
+    ],
+    "unknown_after": [
+     2,
+     42
+    ]
+   },
+   "#search": {
+    "warm_clicks": 54,
+    "new_10_19": [
+     2,
+     16
+    ],
+    "new_20_29": [
+     0,
+     19
+    ],
+    "unknown_after": [
+     0,
+     54
+    ]
+   },
+   "#tab-costs": {
+    "warm_clicks": 50,
+    "new_10_19": [
+     0,
+     15
+    ],
+    "new_20_29": [
+     1,
+     16
+    ],
+    "unknown_after": [
+     6,
+     51
+    ]
+   },
+   "#task-export": {
+    "warm_clicks": 51,
+    "new_10_19": [
+     2,
+     15
+    ],
+    "new_20_29": [
+     2,
+     16
+    ],
+    "unknown_after": [
+     11,
+     55
+    ]
+   },
+   "#task-find": {
+    "warm_clicks": 64,
+    "new_10_19": [
+     2,
+     19
+    ],
+    "new_20_29": [
+     0,
+     23
+    ],
+    "unknown_after": [
+     0,
+     62
+    ]
+   },
+   "#task-settings": {
+    "warm_clicks": 52,
+    "new_10_19": [
+     2,
+     21
+    ],
+    "new_20_29": [
+     0,
+     19
+    ],
+    "unknown_after": [
+     4,
+     54
+    ]
+   }
+  }
+ },
+ "site2 harsh dynamic": {
+  "rule4_on": true,
+  "selfcheck_share": 0.04953560371517028,
+  "dest_T": 42.0,
+  "buttons": {
+   "#back": {
+    "warm_clicks": 123,
+    "new_10_19": [
+     2,
+     38
+    ],
+    "new_20_29": [
+     0,
+     40
+    ],
+    "unknown_after": [
+     0,
+     123
+    ]
+   },
+   "#export": {
+    "warm_clicks": 46,
+    "new_10_19": [
+     0,
+     14
+    ],
+    "new_20_29": [
+     0,
+     17
+    ],
+    "unknown_after": [
+     0,
+     61
+    ]
+   },
+   "#overlay-close": {
+    "warm_clicks": 87,
+    "new_10_19": [
+     0,
+     28
+    ],
+    "new_20_29": [
+     1,
+     22
+    ],
+    "unknown_after": [
+     0,
+     96
+    ]
+   },
+   "#res-1": {
+    "warm_clicks": 18,
+    "new_10_19": [
+     1,
+     7
+    ],
+    "new_20_29": [
+     1,
+     5
+    ],
+    "unknown_after": [
+     0,
+     12
+    ]
+   },
+   "#res-2": {
+    "warm_clicks": 12,
+    "new_10_19": [
+     1,
+     2
+    ],
+    "new_20_29": [
+     0,
+     6
+    ],
+    "unknown_after": [
+     1,
+     15
+    ]
+   },
+   "#res-3": {
+    "warm_clicks": 13,
+    "new_10_19": [
+     2,
+     5
+    ],
+    "new_20_29": [
+     1,
+     6
+    ],
+    "unknown_after": [
+     1,
+     10
+    ]
+   },
+   "#save": {
+    "warm_clicks": 35,
+    "new_10_19": [
+     3,
+     12
+    ],
+    "new_20_29": [
+     2,
+     14
+    ],
+    "unknown_after": [
+     2,
+     32
+    ]
+   },
+   "#save-settings": {
+    "warm_clicks": 50,
+    "new_10_19": [
+     0,
+     15
+    ],
+    "new_20_29": [
+     1,
+     14
+    ],
+    "unknown_after": [
+     3,
+     45
+    ]
+   },
+   "#search": {
+    "warm_clicks": 46,
+    "new_10_19": [
+     8,
+     16
+    ],
+    "new_20_29": [
+     6,
+     17
+    ],
+    "unknown_after": [
+     9,
+     39
+    ]
+   },
+   "#tab-costs": {
+    "warm_clicks": 52,
+    "new_10_19": [
+     5,
+     18
+    ],
+    "new_20_29": [
+     0,
+     18
+    ],
+    "unknown_after": [
+     7,
+     68
+    ]
+   },
+   "#task-export": {
+    "warm_clicks": 56,
+    "new_10_19": [
+     1,
+     18
+    ],
+    "new_20_29": [
+     1,
+     19
+    ],
+    "unknown_after": [
+     1,
+     76
+    ]
+   },
+   "#task-find": {
+    "warm_clicks": 58,
+    "new_10_19": [
+     0,
+     21
+    ],
+    "new_20_29": [
+     1,
+     21
+    ],
+    "unknown_after": [
+     3,
+     44
+    ]
+   },
+   "#task-settings": {
+    "warm_clicks": 56,
+    "new_10_19": [
+     1,
+     18
+    ],
+    "new_20_29": [
+     0,
+     15
+    ],
+    "unknown_after": [
+     3,
+     57
+    ]
+   }
+  }
+ },
+ "C": {
+  "rule4_on": true,
+  "selfcheck_share": 0.017811704834605598,
+  "dest_T": 1.0,
+  "buttons": {
+   "#add": {
+    "warm_clicks": 43,
+    "new_10_19": [
+     1,
+     17
+    ],
+    "new_20_29": [
+     0,
+     13
+    ],
+    "unknown_after": [
+     0,
+     42
+    ]
+   },
+   "#back": {
+    "warm_clicks": 127,
+    "new_10_19": [
+     1,
+     44
+    ],
+    "new_20_29": [
+     0,
+     42
+    ],
+    "unknown_after": [
+     0,
+     126
+    ]
+   },
+   "#checkout": {
+    "warm_clicks": 41,
+    "new_10_19": [
+     0,
+     16
+    ],
+    "new_20_29": [
+     0,
+     13
+    ],
+    "unknown_after": [
+     0,
+     41
+    ]
+   },
+   "#finish": {
+    "warm_clicks": 42,
+    "new_10_19": [
+     1,
+     13
+    ],
+    "new_20_29": [
+     0,
+     16
+    ],
+    "unknown_after": [
+     4,
+     58
+    ]
+   },
+   "#item-blue": {
+    "warm_clicks": 18,
+    "new_10_19": [
+     2,
+     8
+    ],
+    "new_20_29": [
+     0,
+     4
+    ],
+    "unknown_after": [
+     1,
+     13
+    ]
+   },
+   "#item-green": {
+    "warm_clicks": 18,
+    "new_10_19": [
+     1,
+     6
+    ],
+    "new_20_29": [
+     1,
+     6
+    ],
+    "unknown_after": [
+     0,
+     15
+    ]
+   },
+   "#item-red": {
+    "warm_clicks": 15,
+    "new_10_19": [
+     3,
+     6
+    ],
+    "new_20_29": [
+     1,
+     6
+    ],
+    "unknown_after": [
+     5,
+     22
+    ]
+   },
+   "#next1": {
+    "warm_clicks": 48,
+    "new_10_19": [
+     1,
+     15
+    ],
+    "new_20_29": [
+     1,
+     18
+    ],
+    "unknown_after": [
+     3,
+     63
+    ]
+   },
+   "#next2": {
+    "warm_clicks": 43,
+    "new_10_19": [
+     2,
+     14
+    ],
+    "new_20_29": [
+     2,
+     16
+    ],
+    "unknown_after": [
+     16,
+     61
+    ]
+   },
+   "#overlay-close": {
+    "warm_clicks": 112,
+    "new_10_19": [
+     6,
+     37
+    ],
+    "new_20_29": [
+     4,
+     36
+    ],
+    "unknown_after": [
+     15,
+     111
+    ]
+   },
+   "#pay": {
+    "warm_clicks": 36,
+    "new_10_19": [
+     0,
+     15
+    ],
+    "new_20_29": [
+     1,
+     10
+    ],
+    "unknown_after": [
+     2,
+     37
+    ]
+   },
+   "#submit": {
+    "warm_clicks": 61,
+    "new_10_19": [
+     0,
+     19
+    ],
+    "new_20_29": [
+     0,
+     20
+    ],
+    "unknown_after": [
+     0,
+     39
+    ]
+   },
+   "#task-form": {
+    "warm_clicks": 69,
+    "new_10_19": [
+     0,
+     23
+    ],
+    "new_20_29": [
+     1,
+     22
+    ],
+    "unknown_after": [
+     0,
+     52
+    ]
+   },
+   "#task-shop": {
+    "warm_clicks": 52,
+    "new_10_19": [
+     2,
+     20
+    ],
+    "new_20_29": [
+     0,
+     16
+    ],
+    "unknown_after": [
+     0,
+     55
+    ]
+   },
+   "#task-wizard": {
+    "warm_clicks": 56,
+    "new_10_19": [
+     1,
+     17
+    ],
+    "new_20_29": [
+     0,
+     21
+    ],
+    "unknown_after": [
+     3,
+     68
+    ]
+   }
+  }
+ },
+ "TiddlyWiki 69": {
+  "rule4_on": true,
+  "selfcheck_share": 0.07079646017699115,
+  "dest_T": 34.0,
+  "buttons": {
+   "confirm": {
+    "warm_clicks": 111,
+    "new_10_19": [
+     8,
+     38
+    ],
+    "new_20_29": [
+     1,
+     35
+    ],
+    "unknown_after": [
+     7,
+     107
+    ]
+   },
+   "edit": {
+    "warm_clicks": 43,
+    "new_10_19": [
+     3,
+     17
+    ],
+    "new_20_29": [
+     6,
+     16
+    ],
+    "unknown_after": [
+     1,
+     49
+    ]
+   },
+   "new-tiddler": {
+    "warm_clicks": 78,
+    "new_10_19": [
+     0,
+     24
+    ],
+    "new_20_29": [
+     0,
+     23
+    ],
+    "unknown_after": [
+     0,
+     65
+    ]
+   },
+   "recent-first": {
+    "warm_clicks": 22,
+    "new_10_19": [
+     4,
+     11
+    ],
+    "new_20_29": [
+     1,
+     5
+    ],
+    "unknown_after": [
+     9,
+     38
+    ]
+   },
+   "search-result": {
+    "warm_clicks": 155,
+    "new_10_19": [
+     8,
+     47
+    ],
+    "new_20_29": [
+     7,
+     61
+    ],
+    "unknown_after": [
+     16,
+     156
+    ]
+   },
+   "tab-recent": {
+    "warm_clicks": 54,
+    "new_10_19": [
+     1,
+     20
+    ],
+    "new_20_29": [
+     0,
+     11
+    ],
+    "unknown_after": [
+     0,
+     57
+    ]
+   }
+  }
+ },
+ "Django 73": {
+  "rule4_on": true,
+  "selfcheck_share": 0.0,
+  "dest_T": 0.0,
+  "buttons": {
+   "add-order": {
+    "warm_clicks": 42,
+    "new_10_19": [
+     0,
+     13
+    ],
+    "new_20_29": [
+     0,
+     15
+    ],
+    "unknown_after": [
+     0,
+     40
+    ]
+   },
+   "filter": {
+    "warm_clicks": 34,
+    "new_10_19": [
+     0,
+     11
+    ],
+    "new_20_29": [
+     0,
+     11
+    ],
+    "unknown_after": [
+     0,
+     31
+    ]
+   },
+   "home": {
+    "warm_clicks": 186,
+    "new_10_19": [
+     0,
+     62
+    ],
+    "new_20_29": [
+     0,
+     63
+    ],
+    "unknown_after": [
+     0,
+     187
+    ]
+   },
+   "link:customers": {
+    "warm_clicks": 91,
+    "new_10_19": [
+     0,
+     35
+    ],
+    "new_20_29": [
+     0,
+     28
+    ],
+    "unknown_after": [
+     0,
+     97
+    ]
+   },
+   "link:orders": {
+    "warm_clicks": 77,
+    "new_10_19": [
+     0,
+     22
+    ],
+    "new_20_29": [
+     0,
+     27
+    ],
+    "unknown_after": [
+     0,
+     74
+    ]
+   },
+   "result": {
+    "warm_clicks": 124,
+    "new_10_19": [
+     0,
+     44
+    ],
+    "new_20_29": [
+     0,
+     40
+    ],
+    "unknown_after": [
+     0,
+     127
+    ]
+   },
+   "save": {
+    "warm_clicks": 70,
+    "new_10_19": [
+     0,
+     18
+    ],
+    "new_20_29": [
+     0,
+     26
+    ],
+    "unknown_after": [
+     0,
+     67
+    ]
+   }
+  }
+ },
+ "Datasette 56": {
+  "rule4_on": true,
+  "selfcheck_share": 0.010638297872340425,
+  "dest_T": 0.0,
+  "buttons": {
+   "facet-value": {
+    "warm_clicks": 52,
+    "new_10_19": [
+     0,
+     19
+    ],
+    "new_20_29": [
+     0,
+     17
+    ],
+    "unknown_after": [
+     0,
+     50
+    ]
+   },
+   "facet:city": {
+    "warm_clicks": 24,
+    "new_10_19": [
+     0,
+     10
+    ],
+    "new_20_29": [
+     0,
+     7
+    ],
+    "unknown_after": [
+     0,
+     21
+    ]
+   },
+   "facet:status": {
+    "warm_clicks": 29,
+    "new_10_19": [
+     0,
+     9
+    ],
+    "new_20_29": [
+     0,
+     11
+    ],
+    "unknown_after": [
+     0,
+     30
+    ]
+   },
+   "filter-apply": {
+    "warm_clicks": 90,
+    "new_10_19": [
+     1,
+     35
+    ],
+    "new_20_29": [
+     0,
+     29
+    ],
+    "unknown_after": [
+     0,
+     94
+    ]
+   },
+   "home": {
+    "warm_clicks": 170,
+    "new_10_19": [
+     0,
+     55
+    ],
+    "new_20_29": [
+     0,
+     57
+    ],
+    "unknown_after": [
+     0,
+     179
+    ]
+   },
+   "link:data": {
+    "warm_clicks": 44,
+    "new_10_19": [
+     0,
+     8
+    ],
+    "new_20_29": [
+     0,
+     16
+    ],
+    "unknown_after": [
+     0,
+     55
+    ]
+   },
+   "link:orders": {
+    "warm_clicks": 110,
+    "new_10_19": [
+     0,
+     37
+    ],
+    "new_20_29": [
+     0,
+     41
+    ],
+    "unknown_after": [
+     0,
+     105
+    ]
+   },
+   "link:products": {
+    "warm_clicks": 39,
+    "new_10_19": [
+     0,
+     18
+    ],
+    "new_20_29": [
+     0,
+     9
+    ],
+    "unknown_after": [
+     0,
+     47
+    ]
+   },
+   "next-page": {
+    "warm_clicks": 58,
+    "new_10_19": [
+     2,
+     22
+    ],
+    "new_20_29": [
+     0,
+     18
+    ],
+    "unknown_after": [
+     0,
+     46
+    ]
+   },
+   "row-link": {
+    "warm_clicks": 83,
+    "new_10_19": [
+     1,
+     33
+    ],
+    "new_20_29": [
+     0,
+     25
+    ],
+    "unknown_after": [
+     0,
+     89
+    ]
+   },
+   "run-sql": {
+    "warm_clicks": 43,
+    "new_10_19": [
+     1,
+     8
+    ],
+    "new_20_29": [
+     0,
+     15
+    ],
+    "unknown_after": [
+     0,
+     52
+    ]
+   }
+  }
+ }
+}

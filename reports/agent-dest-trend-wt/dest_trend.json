@@ -1,0 +1,390 @@
+{
+ "Wagtail 92": {
+  "rule4_on": false,
+  "selfcheck_share": 0.1388888888888889,
+  "dest_T": 6.0,
+  "buttons": {
+   "add-page": {
+    "warm_clicks": 48,
+    "new_10_19": [
+     0,
+     16
+    ],
+    "new_20_29": [
+     1,
+     17
+    ],
+    "unknown_after": [
+     0,
+     49
+    ]
+   },
+   "more-actions": {
+    "warm_clicks": 36,
+    "new_10_19": [
+     0,
+     7
+    ],
+    "new_20_29": [
+     0,
+     12
+    ],
+    "unknown_after": [
+     0,
+     40
+    ]
+   },
+   "page-link": {
+    "warm_clicks": 187,
+    "new_10_19": [
+     0,
+     67
+    ],
+    "new_20_29": [
+     0,
+     60
+    ],
+    "unknown_after": [
+     0,
+     188
+    ]
+   },
+   "publish": {
+    "warm_clicks": 35,
+    "new_10_19": [
+     3,
+     7
+    ],
+    "new_20_29": [
+     4,
+     11
+    ],
+    "unknown_after": [
+     5,
+     40
+    ]
+   },
+   "save-draft": {
+    "warm_clicks": 83,
+    "new_10_19": [
+     4,
+     30
+    ],
+    "new_20_29": [
+     4,
+     28
+    ],
+    "unknown_after": [
+     0,
+     80
+    ]
+   },
+   "section": {
+    "warm_clicks": 196,
+    "new_10_19": [
+     8,
+     72
+    ],
+    "new_20_29": [
+     6,
+     60
+    ],
+    "unknown_after": [
+     96,
+     204
+    ]
+   }
+  }
+ },
+ "Wagtail 93": {
+  "rule4_on": false,
+  "selfcheck_share": 0.17,
+  "dest_T": 5.0,
+  "buttons": {
+   "add-page": {
+    "warm_clicks": 35,
+    "new_10_19": [
+     0,
+     12
+    ],
+    "new_20_29": [
+     0,
+     10
+    ],
+    "unknown_after": [
+     0,
+     41
+    ]
+   },
+   "more-actions": {
+    "warm_clicks": 42,
+    "new_10_19": [
+     0,
+     15
+    ],
+    "new_20_29": [
+     0,
+     13
+    ],
+    "unknown_after": [
+     0,
+     47
+    ]
+   },
+   "page-link": {
+    "warm_clicks": 206,
+    "new_10_19": [
+     1,
+     69
+    ],
+    "new_20_29": [
+     0,
+     70
+    ],
+    "unknown_after": [
+     0,
+     201
+    ]
+   },
+   "publish": {
+    "warm_clicks": 40,
+    "new_10_19": [
+     6,
+     15
+    ],
+    "new_20_29": [
+     3,
+     11
+    ],
+    "unknown_after": [
+     9,
+     44
+    ]
+   },
+   "save-draft": {
+    "warm_clicks": 73,
+    "new_10_19": [
+     3,
+     25
+    ],
+    "new_20_29": [
+     4,
+     26
+    ],
+    "unknown_after": [
+     3,
+     68
+    ]
+   },
+   "section": {
+    "warm_clicks": 212,
+    "new_10_19": [
+     14,
+     70
+    ],
+    "new_20_29": [
+     6,
+     66
+    ],
+    "unknown_after": [
+     126,
+     207
+    ]
+   }
+  }
+ },
+ "Wagtail 102": {
+  "rule4_on": false,
+  "selfcheck_share": 0.15699658703071673,
+  "dest_T": 5.0,
+  "buttons": {
+   "add-page": {
+    "warm_clicks": 37,
+    "new_10_19": [
+     0,
+     14
+    ],
+    "new_20_29": [
+     0,
+     10
+    ],
+    "unknown_after": [
+     0,
+     34
+    ]
+   },
+   "more-actions": {
+    "warm_clicks": 38,
+    "new_10_19": [
+     0,
+     14
+    ],
+    "new_20_29": [
+     0,
+     12
+    ],
+    "unknown_after": [
+     0,
+     37
+    ]
+   },
+   "page-link": {
+    "warm_clicks": 208,
+    "new_10_19": [
+     1,
+     64
+    ],
+    "new_20_29": [
+     0,
+     71
+    ],
+    "unknown_after": [
+     2,
+     219
+    ]
+   },
+   "publish": {
+    "warm_clicks": 38,
+    "new_10_19": [
+     5,
+     14
+    ],
+    "new_20_29": [
+     3,
+     12
+    ],
+    "unknown_after": [
+     7,
+     34
+    ]
+   },
+   "save-draft": {
+    "warm_clicks": 71,
+    "new_10_19": [
+     3,
+     22
+    ],
+    "new_20_29": [
+     3,
+     28
+    ],
+    "unknown_after": [
+     6,
+     69
+    ]
+   },
+   "section": {
+    "warm_clicks": 202,
+    "new_10_19": [
+     9,
+     64
+    ],
+    "new_20_29": [
+     19,
+     70
+    ],
+    "unknown_after": [
+     114,
+     202
+    ]
+   }
+  }
+ },
+ "Wagtail 107": {
+  "rule4_on": true,
+  "selfcheck_share": 0.09556313993174062,
+  "dest_T": 5.0,
+  "buttons": {
+   "add-page": {
+    "warm_clicks": 38,
+    "new_10_19": [
+     0,
+     11
+    ],
+    "new_20_29": [
+     0,
+     9
+    ],
+    "unknown_after": [
+     0,
+     37
+    ]
+   },
+   "more-actions": {
+    "warm_clicks": 40,
+    "new_10_19": [
+     0,
+     12
+    ],
+    "new_20_29": [
+     0,
+     15
+    ],
+    "unknown_after": [
+     0,
+     40
+    ]
+   },
+   "page-link": {
+    "warm_clicks": 203,
+    "new_10_19": [
+     0,
+     68
+    ],
+    "new_20_29": [
+     0,
+     75
+    ],
+    "unknown_after": [
+     1,
+     205
+    ]
+   },
+   "publish": {
+    "warm_clicks": 40,
+    "new_10_19": [
+     4,
+     12
+    ],
+    "new_20_29": [
+     5,
+     15
+    ],
+    "unknown_after": [
+     5,
+     37
+    ]
+   },
+   "save-draft": {
+    "warm_clicks": 69,
+    "new_10_19": [
+     5,
+     22
+    ],
+    "new_20_29": [
+     1,
+     21
+    ],
+    "unknown_after": [
+     2,
+     79
+    ]
+   },
+   "section": {
+    "warm_clicks": 196,
+    "new_10_19": [
+     13,
+     63
+    ],
+    "new_20_29": [
+     7,
+     66
+    ],
+    "unknown_after": [
+     126,
+     207
+    ]
+   }
+  }
+ }
+}

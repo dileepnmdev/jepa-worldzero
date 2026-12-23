@@ -578,3 +578,15 @@ Earlier entries: setup to run 39 in `docs/RESEARCH_LOG_ARCHIVE_1.md`; runs 40-88
   ("seed 94's problem came with the lookup") withdrawn; AGENT_STUCK_RESULTS, STUCK_DETECTOR and STATUS corrected.
   New BACKLOG item 11 (measurement first; run 102's fixes not to be retried).
 * REVIEWER: false alarms computed twice (fa_fix_score, fa_reasons): 2.47 both.
+
+## 2026-12-23 — Run 124 (continuous): Wagtail drift starts after warm-up — item 11 closed as a limit
+
+* WORKER. BACKLOG item 11 (measurement). New `agentsim/dest_trend.py` (rule 4 learned with `dest_selfcheck=False` so
+  every button is listed; self-check share from the default). `PYTHONPATH=.:agentsim python agentsim/dest_trend.py
+  reports/agent-dest-trend-wt "Wagtail 92=.." "Wagtail 93=.." "Wagtail 102=.." "Wagtail 107=.."` and
+  `reports/agent-dest-trend-guard` (site2 hard, site2 harsh dynamic, C, TiddlyWiki 69, Django 73, Datasette 56).
+  Wagtail `section`: new in warm-up 10-19 / 20-29: 11/10, 20/9, 14/27, 21/11%; unknown after warm-up 47/61/56/61%.
+  Guardrail buttons with similar warm-up novelty stay low afterwards (numbers in BACKLOG). No warm-up-only signal;
+  `dest_online` (run 68) already rejected. Item 11 closed as a limit; STUCK_DETECTOR advice added.
+* REVIEWER: self-check shares in the new table equal earlier runs' (Wagtail 92 13.9%, 93 17.0%, 102 15.7%, 107 9.6%;
+  TiddlyWiki 69 7.1% as run 115).
