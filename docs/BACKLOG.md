@@ -299,6 +299,16 @@ Ordered: top item = next. Each run takes the top open item, then updates this li
    rebuilt; 0 server errors; no episode failed). `to_npz.py` now keeps episodes already converted. Also my own slip:
    after the first crash I deleted the converted npz files whose PNGs were already gone, so the first pass was lost
    and the seed re-recorded from a fresh site. Held-out check done on two apps.
+9. [ ] **Typing that does nothing (from item 7, run 121).** Measured inline on Wagtail 92/93 (16x16 hash bits changed
+   by each `type` action): normal sessions intro 479/479, search 167/156, title 176/154 uses, 0% unchanged (medians
+   49-70 bits); inside blocking-popup stuck periods 50-100% unchanged (intro 14/23 uses, median 1/0 bits). Rule 2
+   judges clicks only. **Candidate `typing_judged` (pre-registered run 121, before coding):** rule 2 also judges `type`
+   actions, against the typical effect of typing into that field learned in warm-up (3+ uses, same ratio 0.5; unknown
+   fields not judged); counted in the same "2 of the last 5 actions". Scored with `fa_fix_score.py
+   --only=default,typing_judged` on Wagtail 92, 93, 102, Datasette 56-58, 100, 105, TiddlyWiki 69-71, Django 73-75,
+   103, 106 and the 5 practice guardrails (tw104 and realpg101 deleted this run for space). **Adopt if** Wagtail
+   92+93 blocking-popup within-3-steps (`delay_by_fault.py --set=typing_judged`) rises by 5+ points or their caught
+   rises, no recording's caught falls by more than 1 point, and no recording's false alarms rise by more than 0.05.
 
 ## Done
 
