@@ -19,6 +19,7 @@ from pathlib import Path
 import numpy as np
 import torch
 
+from big_test_b import per_session
 from common import evaluate, runs_to_events
 from fine_change import FRAMES, load
 from stuck_detector import StuckDetector
@@ -116,10 +117,27 @@ def main(out_dir, *args):
     def rules(e):
         det.reset()
         return runs_to_events(np.array([det.update(f, a)["alarm"] for f, a in zip(e[FRAMES], e["log"])]))
-    r_ru = evaluate([rules(e) for e in trap], trap, [rules(e) for e in clean], clean)
+    ru_t, ru_c = [rules(e) for e in trap], [rules(e) for e in clean]
+    r_ru = evaluate(ru_t, trap, ru_c, clean)
+
+    def mask(evs, n):   # events -> per-step alarm mask
+        m = np.zeros(n, bool)
+        for ev in evs:
+            m[ev["start"]:ev["end"] + 1] = True
+        return m
+    wm_t, wm_c = [wm(e) for e in trap], [wm(e) for e in clean]
+    hy = lambda e, a, b: runs_to_events(mask(a, len(e["log"])) | mask(b, len(e["log"])))   # run 136: rules OR world model
+    hy_t, hy_c = [hy(e, a, b) for e, a, b in zip(trap, ru_t, wm_t)], [hy(e, a, b) for e, a, b in zip(clean, ru_c, wm_c)]
+    r_hy = evaluate(hy_t, trap, hy_c, clean)
+    per = {}
+    for name, ev in (("rules", ru_t), ("world_model", wm_t), ("hybrid", hy_t)):
+        hits = per_session(ev, trap)
+        per[name] = {k: sum(h[2] for e, h in zip(trap, hits) if e["trap"] == k) / max(1, sum(h[1] for e, h in zip(trap, hits) if e["trap"] == k))
+                     for k in sorted({e["trap"] for e in trap})}
     res = {"features": kind, "train": tn, "target": gn, "threshold": T, "plumbing_only": kind == "pixels" or bool(mx),
            "world_model": {k: r_wm[k] for k in ("recall_all", "false_alarms_per_100_steps", "precision")},
-           "rules": {k: r_ru[k] for k in ("recall_all", "false_alarms_per_100_steps", "precision")}}
+           "rules": {k: r_ru[k] for k in ("recall_all", "false_alarms_per_100_steps", "precision")},
+           "hybrid": {k: r_hy[k] for k in ("recall_all", "false_alarms_per_100_steps", "precision")}, "per_fault": per}
     o = Path(out_dir)
     o.mkdir(parents=True, exist_ok=True)
     (o / f"feat_world_{tn}_to_{gn}.json".replace(" ", "_")).write_text(json.dumps(res, indent=1, default=float))

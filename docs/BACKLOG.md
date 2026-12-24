@@ -82,6 +82,10 @@ Ordered: top item = next. Each run takes the top open item, then updates this li
    | ResNet50 | 22.5% / 0.33 / 48% | 21.7% / 0.33 / 46% |
    Neither "beats the rules" nor "step forward" (needs >= 85.8% caught on the unseen app). Even on its own app the
    world model on photo features catches under a third. V-JEPA 2 would have to close a ~70-point gap.
+   **Hybrid check, pre-registered run 136 (before scoring):** does the world model add catches the rules miss?
+   `feat_world.py` adds rows `hybrid` (alarm if rules OR world model) and per-fault caught for rules, world model and
+   hybrid. Same cached photo features, same two settings. **Counts as useful** if, on the unseen app, hybrid caught
+   >= rules + 2 points with false alarms <= rules + 0.10. Per-fault numbers are reported, not tested.
 1. [~] **Pretrained encoder on CPU (unblocked in run 96, partly).** huggingface.co and download.pytorch.org are still
    refused, but timm's ImageNet weights are on GitHub releases, which the network allows: MobileNetV3-large
    (`mobilenetv3_large_100_ra-f55367f5.pth`, 22 MB, Apache-2.0) and ResNet50 (`resnet50_a1_0-14fe96d1.pth`, 102 MB)
