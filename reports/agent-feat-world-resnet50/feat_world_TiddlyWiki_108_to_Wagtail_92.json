@@ -13,5 +13,33 @@
   "recall_all": 0.9583333333333334,
   "false_alarms_per_100_steps": 0.027777777777777776,
   "precision": 1.0
+ },
+ "hybrid": {
+  "recall_all": 0.9583333333333334,
+  "false_alarms_per_100_steps": 0.3611111111111111,
+  "precision": 0.8193548387096774
+ },
+ "per_fault": {
+  "rules": {
+   "blocking_modal": 1.0,
+   "bounce_back": 0.9583333333333334,
+   "dead_clicks": 0.8333333333333334,
+   "save_error": 1.0,
+   "save_hangs": 1.0
+  },
+  "world_model": {
+   "blocking_modal": 0.08333333333333333,
+   "bounce_back": 0.08333333333333333,
+   "dead_clicks": 0.041666666666666664,
+   "save_error": 0.9166666666666666,
+   "save_hangs": 0.0
+  },
+  "hybrid": {
+   "blocking_modal": 1.0,
+   "bounce_back": 0.9583333333333334,
+   "dead_clicks": 0.8333333333333334,
+   "save_error": 1.0,
+   "save_hangs": 1.0
+  }
  }
 }

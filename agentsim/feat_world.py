@@ -109,26 +109,20 @@ def main(out_dir, *args):
     warm, clean, trap = split(tg_eps)
     model = train(*pairs(warm_tr, Ftr))
     T = float(np.percentile(np.concatenate([surprise(model, e, Ftg) for e in warm]), 99))
-    wm = lambda e: runs_to_events(surprise(model, e, Ftg) > T)
-    r_wm = evaluate([wm(e) for e in trap], trap, [wm(e) for e in clean], clean)
+    wm_m = lambda e: surprise(model, e, Ftg) > T
     det = StuckDetector()
     det.warm_up((e[FRAMES], e["log"]) for e in warm)
 
-    def rules(e):
+    def ru_m(e):
         det.reset()
-        return runs_to_events(np.array([det.update(f, a)["alarm"] for f, a in zip(e[FRAMES], e["log"])]))
-    ru_t, ru_c = [rules(e) for e in trap], [rules(e) for e in clean]
-    r_ru = evaluate(ru_t, trap, ru_c, clean)
-
-    def mask(evs, n):   # events -> per-step alarm mask
-        m = np.zeros(n, bool)
-        for ev in evs:
-            m[ev["start"]:ev["end"] + 1] = True
-        return m
-    wm_t, wm_c = [wm(e) for e in trap], [wm(e) for e in clean]
-    hy = lambda e, a, b: runs_to_events(mask(a, len(e["log"])) | mask(b, len(e["log"])))   # run 136: rules OR world model
-    hy_t, hy_c = [hy(e, a, b) for e, a, b in zip(trap, ru_t, wm_t)], [hy(e, a, b) for e, a, b in zip(clean, ru_c, wm_c)]
-    r_hy = evaluate(hy_t, trap, hy_c, clean)
+        return np.array([det.update(f, a)["alarm"] for f, a in zip(e[FRAMES], e["log"])])
+    M = {k: ([fn(e) for e in trap], [fn(e) for e in clean]) for k, fn in (("rules", ru_m), ("world_model", wm_m))}
+    M["hybrid"] = ([a | b for a, b in zip(M["rules"][0], M["world_model"][0])],   # run 136: rules OR world model
+                   [a | b for a, b in zip(M["rules"][1], M["world_model"][1])])
+    EV = {k: ([runs_to_events(m) for m in t], [runs_to_events(m) for m in c]) for k, (t, c) in M.items()}
+    R = {k: evaluate(t, trap, c, clean) for k, (t, c) in EV.items()}
+    r_wm, r_ru, r_hy = R["world_model"], R["rules"], R["hybrid"]
+    wm_t, ru_t, hy_t = EV["world_model"][0], EV["rules"][0], EV["hybrid"][0]
     per = {}
     for name, ev in (("rules", ru_t), ("world_model", wm_t), ("hybrid", hy_t)):
         hits = per_session(ev, trap)

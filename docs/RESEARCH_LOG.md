@@ -704,3 +704,10 @@ Earlier entries: setup to run 39 in `docs/RESEARCH_LOG_ARCHIVE_1.md`; runs 40-88
   parallel and were too slow; ResNet was stopped (its partial outputs deleted) and re-run alone.
 * REVIEWER: rules row equals run 134's and earlier Wagtail 92 numbers. Deleted runs/agent_*_tw110 (fresh check done,
   re-recordable with seed 110): runs/ 3.2 GB.
+
+## 2026-12-24 — Run 136 (continuous): rules + world model hybrid — adds nothing
+
+* `us.aws.cdn.hf.co` still refused. Hybrid pre-registered and pushed before scoring. `feat_world.py` now builds rules,
+  world model and hybrid from per-step masks (not from merged events) and reports per-fault caught. TiddlyWiki 108 ->
+  Wagtail 92: hybrid 95.8% / 0.417 (MobileNet), 95.8% / 0.361 (ResNet) vs rules 95.8% / 0.028. Not useful.
+* REVIEWER: rules and world-model rows equal run 135's (95.8 / 0.028; 15.0 / 0.389; 22.5 / 0.333) after the refactor.

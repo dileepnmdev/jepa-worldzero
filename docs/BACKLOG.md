@@ -86,6 +86,11 @@ Ordered: top item = next. Each run takes the top open item, then updates this li
    `feat_world.py` adds rows `hybrid` (alarm if rules OR world model) and per-fault caught for rules, world model and
    hybrid. Same cached photo features, same two settings. **Counts as useful** if, on the unseen app, hybrid caught
    >= rules + 2 points with false alarms <= rules + 0.10. Per-fault numbers are reported, not tested.
+   **Result (run 136): not useful** (`reports/agent-feat-world-{mobilenetv3,resnet50}/feat_world_TiddlyWiki_108_to_Wagtail_92.json`,
+   unseen app): hybrid caught = rules caught (95.8%) for both encoders; false alarms 0.028 -> 0.417 (MobileNet) and
+   0.361 (ResNet). Per fault (rules / world model): blocking modal 100 / 29 and 8, bounce back 96 / 8 and 8, dead
+   clicks 83 / 4 and 4, save error 100 / 33 and 92, save hangs 100 / 0 and 0. The rules' misses (dead clicks 83%)
+   are not caught by the world model either. Same-app hybrid not re-run (the same-app world model is weaker still).
 1. [~] **Pretrained encoder on CPU (unblocked in run 96, partly).** huggingface.co and download.pytorch.org are still
    refused, but timm's ImageNet weights are on GitHub releases, which the network allows: MobileNetV3-large
    (`mobilenetv3_large_100_ra-f55367f5.pth`, 22 MB, Apache-2.0) and ResNet50 (`resnet50_a1_0-14fe96d1.pth`, 102 MB)
