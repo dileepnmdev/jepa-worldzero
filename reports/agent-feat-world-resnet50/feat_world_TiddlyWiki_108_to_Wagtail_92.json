@@ -1,0 +1,17 @@
+{
+ "features": "resnet50",
+ "train": "TiddlyWiki 108",
+ "target": "Wagtail 92",
+ "threshold": 0.3298558181524276,
+ "plumbing_only": false,
+ "world_model": {
+  "recall_all": 0.225,
+  "false_alarms_per_100_steps": 0.3333333333333333,
+  "precision": 0.4827586206896552
+ },
+ "rules": {
+  "recall_all": 0.9583333333333334,
+  "false_alarms_per_100_steps": 0.027777777777777776,
+  "precision": 1.0
+ }
+}

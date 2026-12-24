@@ -74,6 +74,14 @@ Ordered: top item = next. Each run takes the top open item, then updates this li
    TiddlyWiki 108 -> Wagtail 92 (unseen app) and Wagtail 92 -> Wagtail 92 (same app). Same bars as above. A pass would
    be a real result for those encoders; a fail says nothing about V-JEPA 2 (photo encoders already failed on
    practice sites in runs 98-100), it only gives the bar V-JEPA 2 must clear.
+   **Result (run 135): both fail clearly** (`reports/agent-feat-world-{mobilenetv3,resnet50}/`; rules on the same
+   Wagtail 92 sessions 95.8% caught / 0.028 false alarms / precision 100%):
+   | encoder | unseen app (TiddlyWiki 108 -> Wagtail 92) | same app (Wagtail 92) |
+   |---|---|---|
+   | MobileNetV3 | 15.0% / 0.39 / precision 31% | 30.0% / 0.33 / 58% |
+   | ResNet50 | 22.5% / 0.33 / 48% | 21.7% / 0.33 / 46% |
+   Neither "beats the rules" nor "step forward" (needs >= 85.8% caught on the unseen app). Even on its own app the
+   world model on photo features catches under a third. V-JEPA 2 would have to close a ~70-point gap.
 1. [~] **Pretrained encoder on CPU (unblocked in run 96, partly).** huggingface.co and download.pytorch.org are still
    refused, but timm's ImageNet weights are on GitHub releases, which the network allows: MobileNetV3-large
    (`mobilenetv3_large_100_ra-f55367f5.pth`, 22 MB, Apache-2.0) and ResNet50 (`resnet50_a1_0-14fe96d1.pth`, 102 MB)

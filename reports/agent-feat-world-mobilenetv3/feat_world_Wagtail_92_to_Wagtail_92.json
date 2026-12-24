@@ -1,0 +1,17 @@
+{
+ "features": "mobilenetv3",
+ "train": "Wagtail 92",
+ "target": "Wagtail 92",
+ "threshold": 0.2953214389085758,
+ "plumbing_only": false,
+ "world_model": {
+  "recall_all": 0.3,
+  "false_alarms_per_100_steps": 0.3333333333333333,
+  "precision": 0.5833333333333334
+ },
+ "rules": {
+  "recall_all": 0.9583333333333334,
+  "false_alarms_per_100_steps": 0.027777777777777776,
+  "precision": 1.0
+ }
+}

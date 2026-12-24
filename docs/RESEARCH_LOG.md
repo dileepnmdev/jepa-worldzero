@@ -695,3 +695,12 @@ Earlier entries: setup to run 39 in `docs/RESEARCH_LOG_ARCHIVE_1.md`; runs 40-88
   60% / 0.86, rules 95.8% / 0.028. `vjepa2_feats.py encode` now reads `frames256`.
 * REVIEWER: rules row equals Wagtail 92's earlier 95.83 / 0.028 (runs 127-130 stream default rows). Pixel numbers
   are plumbing only, not a result.
+
+## 2026-12-24 — Run 135 (continuous): deciding test with photo encoders — both fail
+
+* `us.aws.cdn.hf.co` still refused. Stand-in pre-registered and pushed before scoring; `feat_world.py --feat=mobilenetv3
+  / resnet50` (features cached in runs/feat_*): unseen app TiddlyWiki 108 -> Wagtail 92: 15.0% / 0.389 and 22.5% / 0.333;
+  same app Wagtail 92: 30.0% / 0.333 and 21.7% / 0.333; rules 95.8% / 0.028. Fail. The two encoders first ran in
+  parallel and were too slow; ResNet was stopped (its partial outputs deleted) and re-run alone.
+* REVIEWER: rules row equals run 134's and earlier Wagtail 92 numbers. Deleted runs/agent_*_tw110 (fresh check done,
+  re-recordable with seed 110): runs/ 3.2 GB.

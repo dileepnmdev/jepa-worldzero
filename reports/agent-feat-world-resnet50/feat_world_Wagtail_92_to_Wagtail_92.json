@@ -1,0 +1,17 @@
+{
+ "features": "resnet50",
+ "train": "Wagtail 92",
+ "target": "Wagtail 92",
+ "threshold": 0.2566398465633383,
+ "plumbing_only": false,
+ "world_model": {
+  "recall_all": 0.21666666666666667,
+  "false_alarms_per_100_steps": 0.3333333333333333,
+  "precision": 0.4642857142857143
+ },
+ "rules": {
+  "recall_all": 0.9583333333333334,
+  "false_alarms_per_100_steps": 0.027777777777777776,
+  "precision": 1.0
+ }
+}
