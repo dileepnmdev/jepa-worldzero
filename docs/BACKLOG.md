@@ -53,6 +53,17 @@ Ordered: top item = next. Each run takes the top open item, then updates this li
    (4 threads, random weights, 326M params): 0.81 s per 2-frame clip, 1.67 s for 4, 5.84 s for 16. A recording is
    ~9,600 steps -> ~2.2 h, so each recording takes two runs: run `encode` under `timeout 80m` per run (nothing left
    running), resume next run. First recordings to encode once weights arrive: Wagtail 92 and TiddlyWiki 108.
+   **Deciding test, pre-registered run 134 (before any V-JEPA 2 numbers exist):** new `agentsim/feat_world.py`. World
+   model = small MLP predicting the next step's feature vector from (this step's vector, action: kind one-hot + target
+   hashed to 32 buckets), trained on 30 normal warm-up sessions; surprise = cosine distance between predicted and
+   real vector; alarm when surprise > the 99th percentile of surprise on those warm-up sessions (fixed on warm-up
+   only). Two settings: **same app** (train and threshold on the app's own warm-up) and **unseen app** (train on
+   TiddlyWiki 108's warm-up, then only the threshold from the target app's warm-up; target Wagtail 92). Compared
+   with the default StuckDetector on the same test sessions. **Beats the rules** if, on the unseen app, caught >=
+   rules' caught and false alarms <= rules' false alarms. **Step forward** if, on the unseen app, caught >= rules -10
+   points with false alarms <= 0.75. Otherwise the world-model version of this product stops, as the
+   "Recommended decision" says. Plumbing check with `--feat=pixels` (16x16 grey screens) only proves the script runs;
+   its numbers are not a result.
 1. [~] **Pretrained encoder on CPU (unblocked in run 96, partly).** huggingface.co and download.pytorch.org are still
    refused, but timm's ImageNet weights are on GitHub releases, which the network allows: MobileNetV3-large
    (`mobilenetv3_large_100_ra-f55367f5.pth`, 22 MB, Apache-2.0) and ResNet50 (`resnet50_a1_0-14fe96d1.pth`, 102 MB)
