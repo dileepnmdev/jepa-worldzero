@@ -91,6 +91,13 @@ Ordered: top item = next. Each run takes the top open item, then updates this li
    0.361 (ResNet). Per fault (rules / world model): blocking modal 100 / 29 and 8, bounce back 96 / 8 and 8, dead
    clicks 83 / 4 and 4, save error 100 / 33 and 92, save hangs 100 / 0 and 0. The rules' misses (dead clicks 83%)
    are not caught by the world model either. Same-app hybrid not re-run (the same-app world model is weaker still).
+18. [x] **Why Wagtail's dead buttons are missed (run 137, measurement).** `dead_miss.py reports/agent-dead-miss-wt`
+   (Wagtail 92, 93, 109; default detector): missed 4 / 3 / 2 of 24 each. 7 of the 9 missed periods end with the agent
+   leaving by the address bar after 1-5 steps, having clicked the dead button once (rule 2 needs 2 bad clicks in the
+   last 5); the other 2 last 10-12 steps but hold only 2 clicks (0-1 judged as doing nothing) plus 2-5 waits or
+   scrolls. Caught periods average 10 steps and 4.5-5.6 clicks. So most misses are short periods the agent fixed by
+   itself. Not a candidate: flagging after one bad click is the opposite of what keeps false alarms low (`bad_clicks`
+   = 2 since early runs); left as a known limit.
 1. [~] **Pretrained encoder on CPU (unblocked in run 96, partly).** huggingface.co and download.pytorch.org are still
    refused, but timm's ImageNet weights are on GitHub releases, which the network allows: MobileNetV3-large
    (`mobilenetv3_large_100_ra-f55367f5.pth`, 22 MB, Apache-2.0) and ResNet50 (`resnet50_a1_0-14fe96d1.pth`, 102 MB)

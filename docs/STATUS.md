@@ -1,13 +1,13 @@
 # Status (plain English)
 
-*Updated by every research run. Last update: 2026-12-24 ~09:05 UTC (continuous run 136).*
+*Updated by every research run. Last update: 2026-12-24 ~11:05 UTC (continuous run 137).*
 
 **Summary of everything so far:** `docs/AGENT_STUCK_RESULTS.md`. **How to use the detector:** `docs/STUCK_DETECTOR.md`.
 
-**This run:** checked whether the world model at least catches the stuck moments the rules miss.
-- **Answer: no.** Adding it to the rules caught nothing extra (still 96%) and raised false alarms about 13-fold
-  (0.03 -> 0.36-0.42 per 100 normal steps). The rules' weakest case (buttons that do nothing, 83% caught) is also
-  where the world model is weakest (4%).
+**This run:** looked at the rules' weakest case: on Wagtail about 1 in 6 "button does nothing" problems is missed.
+- **Why:** in 7 of the 9 missed cases the agent clicked the broken button only once and then got itself out within
+  1-5 steps by typing an address. The rules wait for two clicks that do nothing before raising an alarm, which is
+  what keeps false alarms low. So most misses are short and fixed by the agent itself. No change made.
 - **Still blocked:** V-JEPA 2's file comes from `us.aws.cdn.hf.co`, not yet on the "jepa-worldzero" allowed list.
 
 **Four-app results (run 122 settings):** Datasette 95%, TiddlyWiki 97%, Django 95%, Wagtail 97% of problems caught;

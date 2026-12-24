@@ -711,3 +711,11 @@ Earlier entries: setup to run 39 in `docs/RESEARCH_LOG_ARCHIVE_1.md`; runs 40-88
   world model and hybrid from per-step masks (not from merged events) and reports per-fault caught. TiddlyWiki 108 ->
   Wagtail 92: hybrid 95.8% / 0.417 (MobileNet), 95.8% / 0.361 (ResNet) vs rules 95.8% / 0.028. Not useful.
 * REVIEWER: rules and world-model rows equal run 135's (95.8 / 0.028; 15.0 / 0.389; 22.5 / 0.333) after the refactor.
+
+## 2026-12-24 — Run 137 (continuous): why Wagtail's dead buttons are missed (measurement)
+
+* `us.aws.cdn.hf.co` still refused. WORKER: `dead_miss.py reports/agent-dead-miss-wt` on Wagtail 92/93/109: missed
+  4/3/2 of 24; 7 of 9 missed periods are 2-6 steps long with one dead click and an address-bar exit; caught periods
+  ~10 steps, 4.5-5.6 clicks. BACKLOG 18 (known limit).
+* REVIEWER: missed counts match earlier numbers: Wagtail 92+93 dead clicks caught 41 of 48 (run 126 delay table)
+  = 4 + 3 missed here.
