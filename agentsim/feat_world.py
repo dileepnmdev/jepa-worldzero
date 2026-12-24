@@ -23,6 +23,7 @@ from common import evaluate, runs_to_events
 from fine_change import FRAMES, load
 from stuck_detector import StuckDetector
 
+_ENC: dict = {}
 KINDS = ["start", "click", "key", "type", "scroll", "wait", "navigate", "other"]
 
 
@@ -40,6 +41,16 @@ def feats(e, kind, npz_dir):
         g = f.mean(-1) if f.ndim == 4 else f
         n, h, w = g.shape
         return g[:, :h - h % 16, :w - w % 16].reshape(n, 16, h // 16, 16, w // 16).mean((2, 4)).reshape(n, -1) / 255.0
+    if kind in ("mobilenetv3", "resnet50"):   # run 135: photo-trained encoders, cached on disk per episode
+        c = Path("runs") / f"feat_{kind}_{Path(npz_dir).name}" / f"ep_{e['idx']:04d}.npy"
+        if not c.exists():
+            global _ENC
+            if _ENC.get(kind) is None:
+                from pretrained import Encoder
+                _ENC[kind] = Encoder(kind)
+            c.parent.mkdir(parents=True, exist_ok=True)
+            np.save(c, _ENC[kind](list(e[FRAMES])).astype(np.float16))
+        return np.load(c).astype(np.float32)
     return np.load(Path("runs") / f"vjepa2_{Path(npz_dir).name}" / f"ep_{e['idx']:04d}.npy").astype(np.float32)
 
 

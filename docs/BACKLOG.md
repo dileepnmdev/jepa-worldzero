@@ -69,6 +69,11 @@ Ordered: top item = next. Each run takes the top open item, then updates this li
    60% / 0.86; rules on the same sessions 95.8% / 0.028 (equal to earlier Wagtail 92 numbers, so the comparison
    path is right). Also fixed `vjepa2_feats.py encode` to read the 256x256 copies (`frames256`), and the feature file
    names match (`ep_NNNN.npy`). Waiting only for the weights (`us.aws.cdn.hf.co`, still refused this run).
+   **Stand-in run, pre-registered run 135 (before scoring):** the same `feat_world.py` test with the photo-trained
+   encoders already here (`--feat=mobilenetv3`, `--feat=resnet50`, pooled L2-normed features, `agentsim/pretrained.py`),
+   TiddlyWiki 108 -> Wagtail 92 (unseen app) and Wagtail 92 -> Wagtail 92 (same app). Same bars as above. A pass would
+   be a real result for those encoders; a fail says nothing about V-JEPA 2 (photo encoders already failed on
+   practice sites in runs 98-100), it only gives the bar V-JEPA 2 must clear.
 1. [~] **Pretrained encoder on CPU (unblocked in run 96, partly).** huggingface.co and download.pytorch.org are still
    refused, but timm's ImageNet weights are on GitHub releases, which the network allows: MobileNetV3-large
    (`mobilenetv3_large_100_ra-f55367f5.pth`, 22 MB, Apache-2.0) and ResNet50 (`resnet50_a1_0-14fe96d1.pth`, 102 MB)
