@@ -664,3 +664,12 @@ Earlier entries: setup to run 39 in `docs/RESEARCH_LOG_ARCHIVE_1.md`; runs 40-88
 * The owner approved a personal environment "jepa-worldzero" allowing huggingface.co and its download hosts; this
   session moved onto it. Checked: model API for `facebook/vjepa2-vitl-fpc64-256` answers 200, config.json downloads.
   BACKLOG item 0 (V-JEPA 2 test) added as top priority.
+
+## 2026-12-24 — Run 132 (continuous): V-JEPA 2 download — blocked on us.aws.cdn.hf.co
+
+* WORKER. transformers 5.27.1 installed. `snapshot_download('facebook/vjepa2-vitl-fpc64-256')` into /home/user/hf-cache:
+  config and README fetched (license MIT), `model.safetensors` (1,303,947,864 bytes) refused: the proxy rejects
+  `us.aws.cdn.hf.co` (403, 15 attempts); retry with `HF_HUB_DISABLE_XET=1` refused the same way. `curl -I` of the
+  resolve URL shows the 302 to that host. Not allowed for unattended runs to change network settings: waiting for
+  the owner. BACKLOG item 0 updated.
+* REVIEWER: nothing scored this run.

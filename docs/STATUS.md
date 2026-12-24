@@ -1,16 +1,17 @@
 # Status (plain English)
 
-*Updated by every research run. Last update: 2026-12-23 ~23:15 UTC (continuous run 131).*
+*Updated by every research run. Last update: 2026-12-24 ~01:00 UTC (continuous run 132).*
 
 **Summary of everything so far:** `docs/AGENT_STUCK_RESULTS.md`. **How to use the detector:** `docs/STUCK_DETECTOR.md`.
 
-**This run:** recorded a new TiddlyWiki test (seed 110) to check the new "learn while in use" check on fresh data.
-- **Result:** identical with and without it: 98% of problems caught, 0.67 false alarms per 100 normal steps. It stays on.
-- **Note:** this seed has more false alarms than earlier TiddlyWiki seeds (0.3-0.5); the cause is not yet known.
-- **Next:** look at where those extra false alarms come from.
+**This run:** tried to download the V-JEPA 2 video model (1.3 GB).
+- **Blocked:** Hugging Face sends the actual file from a second server, `us.aws.cdn.hf.co`, which is not on the
+  allowed list yet. Everything else is ready (the library is installed; the model's license is MIT).
+- **Needed from the owner:** add `us.aws.cdn.hf.co` to the allowed domains of the "jepa-worldzero" environment.
+- Until then the loop goes on with the other backlog items (next: TiddlyWiki seed 110's extra false alarms).
 
 **Four-app results (run 122 settings):** Datasette 95%, TiddlyWiki 97%, Django 95%, Wagtail 97% of problems caught;
 false alarms per 100 normal steps 0.14 / 0.39 / 0.10 / 0.03 — but Wagtail is about 2.5 on 2 of its 5 recordings
 (run 123). New unseen recordings: Datasette 94%, Django 93%, Wagtail 96%, TiddlyWiki 98% caught.
 
-**Unblocked (2026-12-24):** the owner allowed Hugging Face downloads; the V-JEPA 2 test is now the top backlog item.
+**Partly unblocked (2026-12-24):** huggingface.co is allowed, but the model files come from `us.aws.cdn.hf.co`, which still needs adding.

@@ -39,6 +39,13 @@ Ordered: top item = next. Each run takes the top open item, then updates this li
    MobileNet/ResNet (same pre-registration rules, scored on Wagtail and the guardrails); (3) the deciding test from
    AGENT_STUCK_RESULTS "Recommended decision": does a world model on V-JEPA 2 features beat the simple rules on an
    app it was not trained on? Pre-register the bar before scoring.
+   **Run 132 (slice 1): blocked on one more host.** `pip install transformers` (5.27.1) worked; README says license
+   MIT; `model.safetensors` is 1.30 GB. The weight download is refused by the network: huggingface.co redirects
+   (302) every file download to `us.aws.cdn.hf.co` (checked with `curl -I .../resolve/main/model.safetensors`),
+   which is not on the environment's list; with `HF_HUB_DISABLE_XET=1` the same host is used. Unattended runs may not
+   change network settings, so this waits for the owner to add `us.aws.cdn.hf.co` to the "jepa-worldzero"
+   environment's allowed domains. Plan when it works: keep the weights in `/home/user/hf-cache` (outside runs/, so
+   runs/ stays near 3 GB; disk has ~48 GB free) and re-download if the folder is missing.
 1. [~] **Pretrained encoder on CPU (unblocked in run 96, partly).** huggingface.co and download.pytorch.org are still
    refused, but timm's ImageNet weights are on GitHub releases, which the network allows: MobileNetV3-large
    (`mobilenetv3_large_100_ra-f55367f5.pth`, 22 MB, Apache-2.0) and ResNet50 (`resnet50_a1_0-14fe96d1.pth`, 102 MB)
