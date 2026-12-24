@@ -31,7 +31,7 @@ Ordered: top item = next. Each run takes the top open item, then updates this li
    a warm-up drift check cannot tell Wagtail's changing lists from site2's pages where rule 4 is needed; advice: turn
    rule 4 off for an app whose normal use shows many rule-4 alarms. Not re-tried with other thresholds.
 
-0. [ ] **V-JEPA 2 test — now unblocked (2026-12-24, owner approved).** This session's environment ("jepa-worldzero")
+0. [ ] **V-JEPA 2 test — blocked on `us.aws.cdn.hf.co` (huggingface.co itself allowed 2026-12-24).** This session's environment ("jepa-worldzero")
    allows huggingface.co and its download hosts; checked: `facebook/vjepa2-vitl-fpc64-256` model page and config.json
    download fine. **Top priority for the next runs.** Plan, in ~90-minute slices: (1) download the smallest V-JEPA 2
    checkpoint into runs/pretrained/ (load with `weights_only=True` / safetensors; keep runs/ under ~3 GB, delete an
@@ -151,7 +151,7 @@ Ordered: top item = next. Each run takes the top open item, then updates this li
    hard / 0.08; + actions 7% / 3% / 0.25. Prediction error site B 1.040 vs copy-last 0.619. **Item 1 now waits for
    V-JEPA 2** (huggingface.co or the owner's Colab); CPU-side pretrained-encoder slices are exhausted. **Slice 3:** frozen encoder + trained predictor on
    site A, tested on unseen site B as in `cross_site.py`; compare with the screen-hash and the tiny encoder.
-2. [~] **"After an action" signal.** No-training rules done (`effect_rule.py`, `effect_rule2.py`, 2026-12-08). Best so far:
+2. [x] **(superseded by the shipped rules, runs 9-40) "After an action" signal.** No-training rules done (`effect_rule.py`, `effect_rule2.py`, 2026-12-08). Best so far:
    per-button click effect + screen-hash, 80% vs 67% of hard cases on unseen site B (warm-up on B), at ~1.4x the false alarms.
    Remaining: the same idea inside a world model once a pretrained encoder is available; identifying buttons without ids.
    **Next slice (from run 100, top item while item 1 waits):** buttons without ids. Real computer-use agents give
@@ -198,7 +198,7 @@ Ordered: top item = next. Each run takes the top open item, then updates this li
    0.03; carry 1/8 cells 98.31% / 0.03. Advice stays "64-px cells" (other sizes fine at 768x512). **Item 2 slice
    "buttons without ids" done** (4 recordings, 3 apps, 2 screen sizes). Remaining idea for item 2: the same check on
    TiddlyWiki (its recorder has no `xy` yet) — low priority.
-3. [~] **Many websites for training.** First slice done (2026-12-08): sites C, D, E (different layouts, same pages); training on
+3. [x] **(closed: tried in runs 99-100 and 135-139, failed) Many websites for training.** First slice done (2026-12-08): sites C, D, E (different layouts, same pages); training on
    4 sites barely helps on unseen site B (23% vs 7% of hard cases; screen-hash 67%). Remaining: sites with different page
    *structure and tasks* (not only CSS), and more of them. Worth doing mainly together with a pretrained encoder.
    **Next slice (from run 98):** `cross_site_pretrained.py` with training on site A + C, D, E (as `cross_site.py
@@ -208,7 +208,7 @@ Ordered: top item = next. Each run takes the top open item, then updates this li
    6.33. Prediction error site B 0.722 vs copy-last 0.487. The tiny model with the same four sites
    (`reports/agent-cross-site-multi`) got 23% / 13% (screen only) and 33% / 23% (+ actions) with warm-up: the frozen
    pretrained features do worse than the tiny encoder here.
-4. [~] **Repeat key results with a second recording seed.** Done for the per-button result (site B, seed 4, 2026-12-08). *Why: check
+4. [x] **(done: every app now has 4-5 recordings) Repeat key results with a second recording seed.** Done for the per-button result (site B, seed 4, 2026-12-08). *Why: check
    that any future win holds on fresh data before trusting it.*
    **Slice pre-registered (run 106, before recording TiddlyWiki 98):** do the four-app headline numbers hold on fresh
    recordings? Fresh seeds, same settings as the headline seeds: Datasette 96, TiddlyWiki 98 (new, `record_tw.js` now
@@ -306,7 +306,7 @@ Ordered: top item = next. Each run takes the top open item, then updates this li
    others equal. Default on, test added; headline re-scored (false alarms Datasette 0.22 -> 0.13, TiddlyWiki 0.54 ->
    0.39, Django 0.12 -> 0.10, Wagtail 0.04 -> 0.03; caught unchanged). **Next:** TiddlyWiki is now the app with the most
    false alarms (0.39): `fa_reasons.py` on TiddlyWiki 69-71 to see what remains (measurement).
-6. [ ] **TiddlyWiki's remaining false alarms (run 115).** `fa_reasons.py reports/agent-fa-reasons-tw` (69/70/71/104:
+6. [x] **(known limit, run 115/132) TiddlyWiki's remaining false alarms (run 115).** `fa_reasons.py reports/agent-fa-reasons-tw` (69/70/71/104:
    0.33/0.47/0.36/0.33) and new `agentsim/rule_fa.py` (`reports/agent-rule-fa-tw-{dest,back,repeat}`): rule 4 alarm
    steps 17/12/14 sit in only 6/4/4 of 90 normal sessions, at clicks whose destination depends on content
    (`search-result`, `recent-first`); rule 3 "going back and forth" 6/12/11 steps, almost all `click:tab-recent >
@@ -326,7 +326,7 @@ Ordered: top item = next. Each run takes the top open item, then updates this li
    mostly a normal open-Recent/Escape habit and content-dependent destinations). **Next:** item 1/3 stay blocked on a
    pretrained video model; next run picks a new measurement: detection delay per fault on the four apps
    (`window_recall.py`/`real_summary.py` median delay) to see where alarms are late.
-7. [~] **How fast alarms come, per fault (run 116, measurement).** New `agentsim/delay_by_fault.py` (same delay as
+7. [x] **(measured, runs 116-118, 126) How fast alarms come, per fault (run 116, measurement).** New `agentsim/delay_by_fault.py` (same delay as
    `common.evaluate`), `reports/agent-delay-a` (Datasette 56-58, TiddlyWiki 69-71), `-b` (Django 73-75, Wagtail 92-93).
    Median delay 1-3 steps everywhere (stuck periods last 6-12 steps). Slowest: blocking popups on Datasette and Wagtail
    (median 3, 90th pct 6; only 61% / 59% caught within 3 steps), Wagtail bounce_back (69% within 3, 90th pct 7),

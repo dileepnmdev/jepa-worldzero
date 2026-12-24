@@ -734,3 +734,8 @@ Earlier entries: setup to run 39 in `docs/RESEARCH_LOG_ARCHIVE_1.md`; runs 40-88
   Datasette 56 -> Django 73: world model 28.4% / 1.861, rules 95.7% / 0.056, hybrid 95.7% / 1.917.
 * REVIEWER: rules row equals Django 73's stream/default numbers (95.69 / 0.056, runs 127-130). MobileNet features for
   Django 73 cached in runs/feat_mobilenetv3_agent_npz_dj73 (236 files: the 240 episodes minus 4 fault episodes without a stuck label, which the test skips).
+
+## 2026-12-24 — Run 140 (continuous): waiting mode
+
+* `us.aws.cdn.hf.co` still refused. Added "Waiting mode" to RESEARCH_PLAN (light runs until the V-JEPA 2 download
+  works or the owner adds work); closed stale backlog items 2, 3, 4, 6, 7 with their reasons; item 0 title corrected.

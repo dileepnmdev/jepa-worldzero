@@ -71,6 +71,13 @@ than simple heuristics, especially on the hard cases simple heuristics miss.
 
 ## Keeping the loop healthy
 
+* **Waiting mode (run 140):** while BACKLOG item 0 (V-JEPA 2) is blocked on its download host and no other item has
+  a pre-registered next step, a run does only this: one `curl` of the model file URL (no other hosts tried), pytest,
+  a one-line log entry, STATUS "This run" line, commit and push. No new experiments are invented to fill the time.
+  As soon as the download works, the run follows item 0's plan (download, encode Wagtail 92 and TiddlyWiki 108 in
+  `timeout 80m` slices, then the pre-registered `feat_world.py --feat=vjepa2` test). The owner can also add work to
+  the backlog at any time, which ends waiting mode.
+
 * **Never repeat a failure:** if the last two log entries failed on the same item for the same
   reason, move that item down the backlog with the reason, and do a different one.
 * **Fair comparisons only:** a new world-model result counts only against baselines scored on
