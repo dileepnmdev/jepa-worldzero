@@ -719,3 +719,11 @@ Earlier entries: setup to run 39 in `docs/RESEARCH_LOG_ARCHIVE_1.md`; runs 40-88
   ~10 steps, 4.5-5.6 clicks. BACKLOG 18 (known limit).
 * REVIEWER: missed counts match earlier numbers: Wagtail 92+93 dead clicks caught 41 of 48 (run 126 delay table)
   = 4 + 3 missed here.
+
+## 2026-12-24 — Run 138 (continuous): results summary brought up to date
+
+* `us.aws.cdn.hf.co` still refused. AGENT_STUCK_RESULTS: new section for runs 126-137 and a run-128 update under the
+  Wagtail caution (numbers from `reports/agent-gateonall-wt{,2}` default rows: 0.028 / 0.028 / 0.083 / 0.000 / 0.056).
+  STATUS headline caveat corrected. No new experiments.
+* REVIEWER: every number in the new section re-read from its committed report json (gateonall, feat-world-*,
+  gate-speed, vjepa2 cpu_timing); headline unchanged since run 128 (`real_summary.py` output identical then).

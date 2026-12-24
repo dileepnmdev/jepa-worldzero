@@ -1,6 +1,6 @@
 # Can our world model tell when an AI agent is stuck? Results so far
 
-*Plain-English summary of all experiments up to 2026-12-19 (plan steps 1–4 and continuous runs 1–74; sections added as runs went on).
+*Plain-English summary of all experiments up to 2026-12-24 (plan steps 1–4 and continuous runs 1–137; sections added as runs went on).
 Every number comes from a saved report in `reports/` that a script in `agentsim/` can recreate; the
 details and commands are in `docs/RESEARCH_LOG.md`.*
 
@@ -216,7 +216,11 @@ sessions of each recording. Ranges are 95% bootstrap intervals.
 2.5 per 100 normal steps on the other two (seed 94: 2.58, seed 107: 2.47; `reports/agent-heldout-wt107`,
 `reports/agent-fa-reasons-wt107`). In both, the warm-up self-check that should switch rule 4 off on Wagtail just misses
 (1.7% and 9.6% against its 10% bar), and rule 4 then raises almost all the false alarms. Seed 107 was recorded without
-the recorder change that run 109 blamed for seed 94, so that explanation was wrong or incomplete.
+the recorder change that run 109 blamed for seed 94, so that explanation was wrong or incomplete. **Update (run 128):** since run 128 rule 4 also learns while in use and stops
+judging a button that keeps landing on unfamiliar pages (only from sessions with no alarm). Scored with one detector
+over each recording's sessions in a fixed order (`reports/agent-gateonall-wt`, `-wt2`, default rows), Wagtail false
+alarms are now 0.028 / 0.028 / 0.083 / 0.000 / 0.056 on seeds 92 / 93 / 102 / 107 / 109 (caught 95.8 / 97.5 / 94.1 /
+95.8 / 94.2%). Seed 94 was deleted to save space before run 128 and was not re-scored.
 
 Run 94 re-scored every row with all settings adopted so far (`reports/agent-headline-ds`, `-tw`, `-dj`, `-wt`;
 stuck length in `agent-headline-window-*`): the first three rows are unchanged to the last digit. Wagtail's row uses
@@ -290,6 +294,23 @@ instead of 0.08 (a different rule, small). Sessions starting on a random page (r
 page first. An agent that first waits 3 steps on an unfamiliar page (run 82): the look check costs nothing (92-93%
 caught), but the 3 idle steps themselves raise false alarms to 1.3-2.1 per 100 steps: on screen, an agent pausing on
 purpose looks like an agent waiting for a page that never loads.
+
+## Runs 126-137 (2026-12-23 to 12-24): a self-correcting rule 4, and the world model on real apps
+
+* **Rule 4 learns during use (run 128, adopted).** After each normal-looking session it remembers where each button
+  led; a button whose clicks keep landing somewhere unfamiliar is no longer judged. Wagtail's worst recording went
+  from 2.47 to 0 false alarms per 100 normal steps; caught unchanged on all 22 recordings; it starts helping after
+  about 2 normal sessions (run 129). Keeping rule 4 on for Wagtail with it was tried and rejected (faster alarms,
+  but up to +0.36 false alarms; run 130).
+* **The deciding world-model test is built (`agentsim/feat_world.py`, bar pre-registered in run 134).** A world model
+  predicts the next screen's features from the current one and the action; a big surprise raises an alarm. With the
+  two photo-trained image models we have (MobileNetV3, ResNet50), trained on TiddlyWiki and tested on Wagtail: 15%
+  and 23% caught at 0.39 / 0.33 false alarms; the rules on the same sessions 96% at 0.03 (run 135). Even on its own
+  app it catches under a third. Combined with the rules it adds no catches, only false alarms (run 136).
+* **V-JEPA 2 is still untested:** huggingface.co is allowed since 2026-12-24, but the model file is served from
+  `us.aws.cdn.hf.co`, which is not yet allowed. Its CPU cost is measured: ~0.8 s per screenshot (run 133).
+* **Why misses happen:** hanging saves are flagged late because the first save click looks like progress (run 126);
+  most missed dead buttons on Wagtail are clicked once and the agent leaves by itself within 1-5 steps (run 137).
 
 ## What doesn't work (yet)
 
