@@ -93,6 +93,10 @@ Ordered: top item = next. Each run takes the top open item, then updates this li
    are not caught by the world model either. Same-app hybrid not re-run (the same-app world model is weaker still).
    **Second pair, pre-registered run 139 (before scoring):** same test and bars, MobileNetV3, Datasette 56 -> Django 73
    (unseen app). Only confirms or contradicts run 135 for photo encoders.
+   **Result (run 139): confirms the failure** (`reports/agent-feat-world-mobilenetv3/feat_world_Datasette_56_to_Django_73.json`):
+   world model 28.4% caught / 1.86 false alarms; rules 95.7% / 0.056 (equal to Django 73's earlier numbers); hybrid
+   95.7% / 1.92 (no extra catches). Per fault (rules / world model): blocking modal 100 / 38, bounce back 100 / 0,
+   dead clicks 83 / 4, save error 100 / 100, save hangs 95 / 0. The world model only sees visible error messages.
 18. [x] **Why Wagtail's dead buttons are missed (run 137, measurement).** `dead_miss.py reports/agent-dead-miss-wt`
    (Wagtail 92, 93, 109; default detector): missed 4 / 3 / 2 of 24 each. 7 of the 9 missed periods end with the agent
    leaving by the address bar after 1-5 steps, having clicked the dead button once (rule 2 needs 2 bad clicks in the

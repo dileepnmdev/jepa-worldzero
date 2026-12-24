@@ -1,0 +1,45 @@
+{
+ "features": "mobilenetv3",
+ "train": "Datasette 56",
+ "target": "Django 73",
+ "threshold": 0.3536690509319305,
+ "plumbing_only": false,
+ "world_model": {
+  "recall_all": 0.28448275862068967,
+  "false_alarms_per_100_steps": 1.8611111111111112,
+  "precision": 0.8409090909090909
+ },
+ "rules": {
+  "recall_all": 0.9568965517241379,
+  "false_alarms_per_100_steps": 0.05555555555555555,
+  "precision": 0.9826086956521739
+ },
+ "hybrid": {
+  "recall_all": 0.9568965517241379,
+  "false_alarms_per_100_steps": 1.9166666666666667,
+  "precision": 0.9328358208955224
+ },
+ "per_fault": {
+  "rules": {
+   "blocking_modal": 1.0,
+   "bounce_back": 1.0,
+   "dead_clicks": 0.8333333333333334,
+   "save_error": 1.0,
+   "save_hangs": 0.9523809523809523
+  },
+  "world_model": {
+   "blocking_modal": 0.375,
+   "bounce_back": 0.0,
+   "dead_clicks": 0.041666666666666664,
+   "save_error": 1.0,
+   "save_hangs": 0.0
+  },
+  "hybrid": {
+   "blocking_modal": 1.0,
+   "bounce_back": 1.0,
+   "dead_clicks": 0.8333333333333334,
+   "save_error": 1.0,
+   "save_hangs": 0.9523809523809523
+  }
+ }
+}
