@@ -13,5 +13,4 @@
 false alarms per 100 normal steps 0.14 / 0.39 / 0.10 / 0.03 — but Wagtail is about 2.5 on 2 of its 5 recordings
 (run 123). New unseen recordings: Datasette 94%, Django 93%, Wagtail 96%, TiddlyWiki 98% caught.
 
-**Still useful from you (optional):** allowing huggingface.co downloads, or running
-`notebooks/colab_train_vjepa2.ipynb` on free Google Colab, would let us test the bigger video model (V-JEPA 2).
+**Unblocked (2026-12-24):** the owner allowed Hugging Face downloads; the V-JEPA 2 test is now the top backlog item.
