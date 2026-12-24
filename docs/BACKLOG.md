@@ -91,6 +91,8 @@ Ordered: top item = next. Each run takes the top open item, then updates this li
    0.361 (ResNet). Per fault (rules / world model): blocking modal 100 / 29 and 8, bounce back 96 / 8 and 8, dead
    clicks 83 / 4 and 4, save error 100 / 33 and 92, save hangs 100 / 0 and 0. The rules' misses (dead clicks 83%)
    are not caught by the world model either. Same-app hybrid not re-run (the same-app world model is weaker still).
+   **Second pair, pre-registered run 139 (before scoring):** same test and bars, MobileNetV3, Datasette 56 -> Django 73
+   (unseen app). Only confirms or contradicts run 135 for photo encoders.
 18. [x] **Why Wagtail's dead buttons are missed (run 137, measurement).** `dead_miss.py reports/agent-dead-miss-wt`
    (Wagtail 92, 93, 109; default detector): missed 4 / 3 / 2 of 24 each. 7 of the 9 missed periods end with the agent
    leaving by the address bar after 1-5 steps, having clicked the dead button once (rule 2 needs 2 bad clicks in the
