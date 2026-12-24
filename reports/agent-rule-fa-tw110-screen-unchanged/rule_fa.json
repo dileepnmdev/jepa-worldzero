@@ -1,0 +1,18 @@
+{
+ "TiddlyWiki 110": {
+  "alarm_steps": 19,
+  "sessions": 6,
+  "of_sessions": 90,
+  "patterns": {
+   "key:escape > click:tab-recent > key:escape": 9,
+   "click:tab-recent > key:escape > click:tab-recent": 8,
+   "click:tab-recent > key:escape > wait:None": 1,
+   "wait:None > key:escape > click:tab-recent": 1
+  },
+  "alarm_step_action": {
+   "key:escape (warm-up clicks 0)": 9,
+   "click:tab-recent (warm-up clicks 63)": 9,
+   "wait:None (warm-up clicks 0)": 1
+  }
+ }
+}

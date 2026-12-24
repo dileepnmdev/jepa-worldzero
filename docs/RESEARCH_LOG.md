@@ -673,3 +673,7 @@ Earlier entries: setup to run 39 in `docs/RESEARCH_LOG_ARCHIVE_1.md`; runs 40-88
   resolve URL shows the 302 to that host. Not allowed for unattended runs to change network settings: waiting for
   the owner. BACKLOG item 0 updated.
 * REVIEWER: nothing scored this run.
+* WORKER (second slice): TiddlyWiki 110 false alarms explained (`reports/agent-fa-reasons-tw110`,
+  `reports/agent-rule-fa-tw110-*`): habit tab-recent > escape > tab-recent 0.64 per 100 normal steps vs 0.17-0.28 on
+  seeds 69/70/71/108 (inline count). Known limit (item 6).
+* REVIEWER: fa_reasons reproduces TiddlyWiki 108 at 0.31 (run 128 stream value 0.306) and TiddlyWiki 110 at 0.67.

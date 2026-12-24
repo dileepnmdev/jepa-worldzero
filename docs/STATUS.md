@@ -8,7 +8,8 @@
 - **Blocked:** Hugging Face sends the actual file from a second server, `us.aws.cdn.hf.co`, which is not on the
   allowed list yet. Everything else is ready (the library is installed; the model's license is MIT).
 - **Needed from the owner:** add `us.aws.cdn.hf.co` to the allowed domains of the "jepa-worldzero" environment.
-- Until then the loop goes on with the other backlog items (next: TiddlyWiki seed 110's extra false alarms).
+- **Also this run:** TiddlyWiki seed 110's extra false alarms come from a normal habit (open the Recent tab, press
+  Escape, open it again) that the test agent happened to do 2-4 times as often on that seed. Known limit, no change.
 
 **Four-app results (run 122 settings):** Datasette 95%, TiddlyWiki 97%, Django 95%, Wagtail 97% of problems caught;
 false alarms per 100 normal steps 0.14 / 0.39 / 0.10 / 0.03 — but Wagtail is about 2.5 on 2 of its 5 recordings

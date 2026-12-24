@@ -473,6 +473,12 @@ Ordered: top item = next. Each run takes the top open item, then updates this li
    false alarms per 100 steps, median delay 2. No button on this seed lands somewhere unknown often enough to be
    gated. 0.67 is above TiddlyWiki's earlier 0.31-0.47 (one seed; not investigated this run, UNVERIFIED cause).
    Gate stays on: across 23 recordings it changed only Wagtail 107 (2.47 -> 0) and small false-alarm drops.
+   **Cause of TiddlyWiki 110's 0.67 (run 132, measurement):** `fa_reasons.py reports/agent-fa-reasons-tw110` and
+   `rule_fa.py reports/agent-rule-fa-tw110-*`: alarm steps going back and forth 29 (14 of 90 sessions; 21 at
+   `click:tab-recent`), clicks did nothing 22, screen unchanged 19 (seed 108: 6 / 0 / 0). Inline count of the
+   normal-use habit `tab-recent > escape > tab-recent` per 100 normal test steps: seeds 69/70/71/108 0.17-0.28,
+   seed 110 0.64. So the same habit as item 6, done 2-4x as often by the scripted agent on this seed; not a new
+   failure. Known limit (item 6), no change.
 
 ## Done
 

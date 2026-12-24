@@ -1,0 +1,48 @@
+{
+ "TiddlyWiki 108": {
+  "default": {
+   "fa": 0.3055555555555556,
+   "reasons": {
+    "clicks did not lead anywhere expected": 12,
+    "same action repeated": 5,
+    "going back and forth": 6
+   },
+   "share": 0.05652173913043478,
+   "rule4": true
+  },
+  "rule4_off": {
+   "fa": 0.16666666666666666,
+   "reasons": {
+    "same action repeated": 5,
+    "going back and forth": 6
+   },
+   "share": null,
+   "rule4": false
+  }
+ },
+ "TiddlyWiki 110": {
+  "default": {
+   "fa": 0.6666666666666666,
+   "reasons": {
+    "clicks did not lead anywhere expected": 17,
+    "same action repeated": 13,
+    "going back and forth": 29,
+    "screen unchanged": 19,
+    "clicks did nothing": 22
+   },
+   "share": 0.04329004329004329,
+   "rule4": true
+  },
+  "rule4_off": {
+   "fa": 0.4722222222222222,
+   "reasons": {
+    "same action repeated": 13,
+    "going back and forth": 29,
+    "screen unchanged": 19,
+    "clicks did nothing": 22
+   },
+   "share": null,
+   "rule4": false
+  }
+ }
+}
