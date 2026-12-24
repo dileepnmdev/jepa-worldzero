@@ -733,4 +733,4 @@ Earlier entries: setup to run 39 in `docs/RESEARCH_LOG_ARCHIVE_1.md`; runs 40-88
 * `us.aws.cdn.hf.co` still refused. Pre-registered and pushed before scoring. `feat_world.py --feat=mobilenetv3`
   Datasette 56 -> Django 73: world model 28.4% / 1.861, rules 95.7% / 0.056, hybrid 95.7% / 1.917.
 * REVIEWER: rules row equals Django 73's stream/default numbers (95.69 / 0.056, runs 127-130). MobileNet features for
-  Django 73 cached in runs/feat_mobilenetv3_agent_npz_dj73 (236 files = the recording's episode count).
+  Django 73 cached in runs/feat_mobilenetv3_agent_npz_dj73 (236 files: the 240 episodes minus 4 fault episodes without a stuck label, which the test skips).
