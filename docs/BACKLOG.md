@@ -31,6 +31,14 @@ Ordered: top item = next. Each run takes the top open item, then updates this li
    a warm-up drift check cannot tell Wagtail's changing lists from site2's pages where rule 4 is needed; advice: turn
    rule 4 off for an app whose normal use shows many rule-4 alarms. Not re-tried with other thresholds.
 
+0. [ ] **V-JEPA 2 test — now unblocked (2026-12-24, owner approved).** This session's environment ("jepa-worldzero")
+   allows huggingface.co and its download hosts; checked: `facebook/vjepa2-vitl-fpc64-256` model page and config.json
+   download fine. **Top priority for the next runs.** Plan, in ~90-minute slices: (1) download the smallest V-JEPA 2
+   checkpoint into runs/pretrained/ (load with `weights_only=True` / safetensors; keep runs/ under ~3 GB, delete an
+   old recording first if needed) and time one frame on CPU; (2) use its frozen features where item 1 slice 2 used
+   MobileNet/ResNet (same pre-registration rules, scored on Wagtail and the guardrails); (3) the deciding test from
+   AGENT_STUCK_RESULTS "Recommended decision": does a world model on V-JEPA 2 features beat the simple rules on an
+   app it was not trained on? Pre-register the bar before scoring.
 1. [~] **Pretrained encoder on CPU (unblocked in run 96, partly).** huggingface.co and download.pytorch.org are still
    refused, but timm's ImageNet weights are on GitHub releases, which the network allows: MobileNetV3-large
    (`mobilenetv3_large_100_ra-f55367f5.pth`, 22 MB, Apache-2.0) and ResNet50 (`resnet50_a1_0-14fe96d1.pth`, 102 MB)

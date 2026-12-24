@@ -658,3 +658,9 @@ Earlier entries: setup to run 39 in `docs/RESEARCH_LOG_ARCHIVE_1.md`; runs 40-88
   (240 episodes; script ended with "Terminated" at its final cleanup as in run 125, data complete). `STREAM=1
   fa_fix_score.py --only=default,no_gate` (`reports/agent-gate-tw110`): both 98% / 0.67 / delay 2. Holds.
 * REVIEWER: converter counts 120 normal + 5 x 24 fault; false alarms 0.67 higher than seeds 69-71/108 — open (UNVERIFIED cause).
+
+## 2026-12-24 — Owner unblocked Hugging Face
+
+* The owner approved a personal environment "jepa-worldzero" allowing huggingface.co and its download hosts; this
+  session moved onto it. Checked: model API for `facebook/vjepa2-vitl-fpc64-256` answers 200, config.json downloads.
+  BACKLOG item 0 (V-JEPA 2 test) added as top priority.
