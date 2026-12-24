@@ -1,0 +1,10 @@
+{
+ "model": "facebook/vjepa2-vitl-fpc64-256",
+ "random_weights": true,
+ "threads": 4,
+ "seconds_per_clip": {
+  "2": 0.8082749843597412,
+  "4": 1.6743042469024658,
+  "16": 5.842692136764526
+ }
+}

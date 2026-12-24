@@ -46,6 +46,13 @@ Ordered: top item = next. Each run takes the top open item, then updates this li
    change network settings, so this waits for the owner to add `us.aws.cdn.hf.co` to the "jepa-worldzero"
    environment's allowed domains. Plan when it works: keep the weights in `/home/user/hf-cache` (outside runs/, so
    runs/ stays near 3 GB; disk has ~48 GB free) and re-download if the folder is missing.
+   **Run 133 (prep while blocked):** host still refused (one check). New `agentsim/vjepa2_feats.py`: `time` (CPU
+   timing; `--random` = same architecture from config.json with random weights, timing/shapes only, never results)
+   and `encode NPZ OUT` (one 1024-d vector per step from a 2-frame clip [previous, current], mean over tokens;
+   loads safetensors only; resumable: skips episodes already encoded). `reports/agent-vjepa2/cpu_timing.json`
+   (4 threads, random weights, 326M params): 0.81 s per 2-frame clip, 1.67 s for 4, 5.84 s for 16. A recording is
+   ~9,600 steps -> ~2.2 h, so each recording takes two runs: run `encode` under `timeout 80m` per run (nothing left
+   running), resume next run. First recordings to encode once weights arrive: Wagtail 92 and TiddlyWiki 108.
 1. [~] **Pretrained encoder on CPU (unblocked in run 96, partly).** huggingface.co and download.pytorch.org are still
    refused, but timm's ImageNet weights are on GitHub releases, which the network allows: MobileNetV3-large
    (`mobilenetv3_large_100_ra-f55367f5.pth`, 22 MB, Apache-2.0) and ResNet50 (`resnet50_a1_0-14fe96d1.pth`, 102 MB)

@@ -677,3 +677,12 @@ Earlier entries: setup to run 39 in `docs/RESEARCH_LOG_ARCHIVE_1.md`; runs 40-88
   `reports/agent-rule-fa-tw110-*`): habit tab-recent > escape > tab-recent 0.64 per 100 normal steps vs 0.17-0.28 on
   seeds 69/70/71/108 (inline count). Known limit (item 6).
 * REVIEWER: fa_reasons reproduces TiddlyWiki 108 at 0.31 (run 128 stream value 0.306) and TiddlyWiki 110 at 0.67.
+
+## 2026-12-24 — Run 133 (continuous): V-JEPA 2 script ready and timed (weights still blocked)
+
+* WORKER. `us.aws.cdn.hf.co` still refused (one curl). New `agentsim/vjepa2_feats.py`; `time --random --frames 2,4,16`
+  (`reports/agent-vjepa2/cpu_timing.json`, random weights, timing only): 0.81 / 1.67 / 5.84 s per clip on 4 threads,
+  model 326M params, load 18.7 s. Recording size ~9,600 steps (first 20 episodes of wt92/tw108/realpg56/dj73 x 12)
+  -> ~2.2 h per recording; encoding made resumable.
+* REVIEWER: timing is with random weights; speed does not depend on weight values, but the pretrained load path
+  (`from_pretrained`, safetensors) is untested until the download works (UNVERIFIED).
