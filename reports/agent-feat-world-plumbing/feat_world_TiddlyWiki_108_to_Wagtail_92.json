@@ -1,0 +1,17 @@
+{
+ "features": "pixels",
+ "train": "TiddlyWiki 108",
+ "target": "Wagtail 92",
+ "threshold": 0.05988495528697967,
+ "plumbing_only": true,
+ "world_model": {
+  "recall_all": 0.016666666666666666,
+  "false_alarms_per_100_steps": 0.25,
+  "precision": 0.1
+ },
+ "rules": {
+  "recall_all": 0.9583333333333334,
+  "false_alarms_per_100_steps": 0.027777777777777776,
+  "precision": 1.0
+ }
+}

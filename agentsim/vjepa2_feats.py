@@ -81,7 +81,7 @@ def cmd_encode(npz_dir, out_dir):
     for f in sorted(Path(npz_dir).glob("*.npz")):
         if (out / (f.stem + ".npy")).exists():   # resumable across runs (each run must finish inside ~90 min)
             continue
-        fr = np.load(f)["frames"]
+        fr = np.load(f)["frames256"]   # 256x256 copies (V-JEPA 2 input size)
         feats = np.stack([embed(model, fr[[max(i - 1, 0), i]]) for i in range(len(fr))])
         np.save(out / (f.stem + ".npy"), feats.astype(np.float16))
     print("encoded", npz_dir, "->", out_dir)

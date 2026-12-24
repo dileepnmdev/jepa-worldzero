@@ -1,0 +1,17 @@
+{
+ "features": "pixels",
+ "train": "Wagtail 92",
+ "target": "Wagtail 92",
+ "threshold": 0.011604343652725219,
+ "plumbing_only": true,
+ "world_model": {
+  "recall_all": 0.6,
+  "false_alarms_per_100_steps": 0.8611111111111112,
+  "precision": 0.75
+ },
+ "rules": {
+  "recall_all": 0.9583333333333334,
+  "false_alarms_per_100_steps": 0.027777777777777776,
+  "precision": 1.0
+ }
+}

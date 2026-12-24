@@ -686,3 +686,12 @@ Earlier entries: setup to run 39 in `docs/RESEARCH_LOG_ARCHIVE_1.md`; runs 40-88
   -> ~2.2 h per recording; encoding made resumable.
 * REVIEWER: timing is with random weights; speed does not depend on weight values, but the pretrained load path
   (`from_pretrained`, safetensors) is untested until the download works (UNVERIFIED).
+
+## 2026-12-24 — Run 134 (continuous): deciding test pre-registered and built (feat_world.py)
+
+* `us.aws.cdn.hf.co` still refused (one curl). Pre-registered the deciding test (BACKLOG item 0) and pushed before
+  any feature numbers. New `agentsim/feat_world.py`; plumbing with `--feat=pixels`
+  (`reports/agent-feat-world-plumbing/`): TiddlyWiki 108 -> Wagtail 92 world model 1.7% / 0.25, same-app Wagtail 92
+  60% / 0.86, rules 95.8% / 0.028. `vjepa2_feats.py encode` now reads `frames256`.
+* REVIEWER: rules row equals Wagtail 92's earlier 95.83 / 0.028 (runs 127-130 stream default rows). Pixel numbers
+  are plumbing only, not a result.
