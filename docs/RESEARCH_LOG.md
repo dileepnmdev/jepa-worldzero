@@ -937,3 +937,5 @@ Earlier entries: setup to run 39 in `docs/RESEARCH_LOG_ARCHIVE_1.md`; runs 40-88
 ## 2027-01-01 — Run 238 (continuous, waiting mode): download still refused (us.aws.cdn.hf.co); pytest passed.
 
 ## 2027-01-01 — Run 239 (continuous, waiting mode): download still refused (us.aws.cdn.hf.co); pytest passed.
+
+## 2027-01-02 — Run 240 (continuous, waiting mode): download still refused (us.aws.cdn.hf.co); pytest passed.
